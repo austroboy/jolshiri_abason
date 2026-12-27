@@ -13,7 +13,8 @@ cookie and cache prefix below carries `jolshiri`.
 | Private files | `/root/jolshiri/private_media` (ID papers, chat files; never served by nginx) |
 | Socket | `/run/jolshiri/gunicorn.sock` |
 | Logs | `/var/log/jolshiri/`, `journalctl -u jolshiri-web` |
-| TLS | `/etc/ssl/jolshiri/origin.pem`, `origin.key` (Cloudflare origin certificate) |
+| Domain | `jolshiriabasons.site` (DNS at Spaceship, not Cloudflare) |
+| TLS | Let's Encrypt via `certbot certonly --webroot` (never `certbot --nginx`), files in `/etc/letsencrypt/live/jolshiriabasons.site/` |
 | nginx | `/etc/nginx/sites-available/jolshiri.conf` + symlink |
 | systemd | `jolshiri-web.service`, `jolshiri-housekeeping.service` + `.timer` |
 | Postgres | `jolshiri_db`, role `jolshiri_user` (LOGIN, NOSUPERUSER) |
@@ -25,29 +26,23 @@ No Celery: the scheduled jobs (renewals, expiries, payouts, bank deductions, acc
 a systemd timer named after the project). So there is no worker, beat or Celery queue, and only one
 Redis DB is needed.
 
-## First install (one command at a time)
+## First install
 
-Replace `DOMAIN` with the real domain and `N` with the free Redis DB number chosen from discovery.
-
-1. Cloudflare: `A` records `DOMAIN` and `www` to `167.233.74.176`, proxied; SSL/TLS mode Full (strict).
-2. Deploy key: `ssh-keygen -t ed25519 -N "" -f /root/.ssh/github_jolshiri -C jolshiri-deploy && cat /root/.ssh/github_jolshiri.pub`
-   Add the printed public key in GitHub, repo Settings, Deploy keys (read-only). Then:
-   `printf 'Host github-jolshiri\n    HostName github.com\n    User git\n    IdentityFile /root/.ssh/github_jolshiri\n    IdentitiesOnly yes\n' >> /root/.ssh/config`
-3. Clone: `git clone git@github-jolshiri:austroboy/jolshiri_abason.git /root/jolshiri`
-4. Packages: `cd /root/jolshiri && /root/.local/bin/uv venv --python 3.12 .venv && /root/.local/bin/uv pip install --python .venv/bin/python -r requirements-prod.txt`
-5. Env: `cd /root/jolshiri && sh deploy/hetzner/make_env.sh DOMAIN N`
-6. Database: `cd /root/jolshiri && sh deploy/hetzner/create_db.sh`
-7. Folders: `mkdir -p /var/www/jolshiri/static /var/www/jolshiri/media /var/log/jolshiri /root/jolshiri/private_media && chown -R root:www-data /var/www/jolshiri && chmod -R 750 /var/www/jolshiri && chmod 700 /root/jolshiri/private_media`
-8. Build: `cd /root/jolshiri && .venv/bin/python manage.py migrate --noinput && .venv/bin/python manage.py setup_live && .venv/bin/python manage.py collectstatic --noinput -v0 && .venv/bin/python manage.py check --deploy`
-9. Services: `cp /root/jolshiri/deploy/hetzner/jolshiri-* /etc/systemd/system/ && systemctl daemon-reload && systemctl enable --now jolshiri-web jolshiri-housekeeping.timer && systemctl is-active jolshiri-web jolshiri-housekeeping.timer`
-10. Socket test: `curl -s -o /dev/null -w "%{http_code}\n" --unix-socket /run/jolshiri/gunicorn.sock -H "Host: DOMAIN" -H "X-Forwarded-Proto: https" http://localhost/` (expect 200)
-11. TLS: Cloudflare, SSL/TLS, Origin Server, Create certificate (DOMAIN and *.DOMAIN).
-    `mkdir -p /etc/ssl/jolshiri`, then `nano /etc/ssl/jolshiri/origin.pem` and `nano /etc/ssl/jolshiri/origin.key`, then `chmod 600 /etc/ssl/jolshiri/*`. Never paste the key into chat.
-12. nginx: `cp /root/jolshiri/deploy/hetzner/nginx.conf /etc/nginx/sites-available/jolshiri.conf && sed -i "s/DOMAIN/realdomain/g" /etc/nginx/sites-available/jolshiri.conf && ln -s /etc/nginx/sites-available/jolshiri.conf /etc/nginx/sites-enabled/jolshiri.conf && nginx -t && systemctl reload nginx`
-    If `nginx -t` fails: do not reload. `rm /etc/nginx/sites-enabled/jolshiri.conf`, fix, try again.
-13. Log rotation: `cp /root/jolshiri/deploy/hetzner/logrotate.conf /etc/logrotate.d/jolshiri`
-14. Check every other site still answers (section 8 of SHARED_SERVER_DEPLOY.md).
-15. Administrator: `cd /root/jolshiri && .venv/bin/python manage.py createsuperuser` (the owner types the password).
+1. DNS (Spaceship): `A` records `@` and `www` to `167.233.74.176`.
+2. Deploy key `/root/.ssh/github_jolshiri` + SSH alias `github-jolshiri` (read-only key added in GitHub).
+3. Clone: `GIT_SSH_COMMAND="ssh -o StrictHostKeyChecking=accept-new" git clone git@github-jolshiri:austroboy/jolshiri_abason.git /root/jolshiri`
+4. Install: `sh /root/jolshiri/deploy/hetzner/install.sh jolshiriabasons.site`
+   (own .venv, a Redis DB that is empty and not named by any other project, `.env` with secrets made on
+   the server, own Postgres role and DB, folders, migrate, `setup_live`, collectstatic, services, socket test).
+5. nginx stage 1 (HTTP, for the certificate):
+   `sed "s/DOMAIN/jolshiriabasons.site/g" /root/jolshiri/deploy/hetzner/nginx-stage1.conf > /etc/nginx/sites-available/jolshiri.conf && ln -sf /etc/nginx/sites-available/jolshiri.conf /etc/nginx/sites-enabled/jolshiri.conf && nginx -t && systemctl reload nginx`
+   If `nginx -t` fails: `rm /etc/nginx/sites-enabled/jolshiri.conf` and do not reload.
+6. Certificate: `certbot certonly --webroot -w /var/www/jolshiri/acme -d jolshiriabasons.site -d www.jolshiriabasons.site --deploy-hook "systemctl reload nginx" --non-interactive --agree-tos --register-unsafely-without-email`
+   The existing `certbot.timer` renews it; the hook only reloads nginx.
+7. nginx final (HTTPS):
+   `sed "s/DOMAIN/jolshiriabasons.site/g" /root/jolshiri/deploy/hetzner/nginx.conf > /etc/nginx/sites-available/jolshiri.conf && nginx -t && systemctl reload nginx`
+8. Check every other site still answers (section 8 of SHARED_SERVER_DEPLOY.md).
+9. Administrator: `cd /root/jolshiri && .venv/bin/python manage.py createsuperuser` (the owner types the password).
 
 Do not run `seed_demo` on the server: it creates demo accounts with known passwords. `setup_live` adds
 only base data (plans with example prices, sectors 1-18, document types, staff groups, chart of
