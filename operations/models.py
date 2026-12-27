@@ -202,7 +202,7 @@ class GatePass(TimeStampedModel):
         SERVICE = "service", _("Service technician")
 
     code = models.CharField(max_length=10, unique=True, default=_code, editable=False)
-    token = models.CharField(max_length=40, unique=True, default=secrets.token_urlsafe, editable=False)
+    token = models.CharField(max_length=64, unique=True, default=secrets.token_urlsafe, editable=False)
     kind = models.CharField(_("type"), max_length=10, choices=Kind.choices, default=Kind.VISITOR)
     host = models.ForeignKey(Profile, on_delete=models.CASCADE, related_name="gate_passes", verbose_name=_("invited by"))
     guest_name = models.CharField(_("name of the person"), max_length=120)

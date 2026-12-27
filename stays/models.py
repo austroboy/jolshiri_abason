@@ -126,7 +126,7 @@ class StayListing(TimeStampedModel):
                                            default=CancellationPolicy.MODERATE)
     status = models.CharField(_("status"), max_length=10, choices=Status.choices, default=Status.DRAFT, db_index=True)
     review_note = models.CharField(max_length=255, blank=True)
-    ical_token = models.CharField(max_length=40, default=secrets.token_urlsafe, editable=False)
+    ical_token = models.CharField(max_length=64, default=secrets.token_urlsafe, editable=False)
     ical_import_url = models.URLField(_("calendar link from another site (iCal)"), blank=True)
     rating = models.DecimalField(max_digits=3, decimal_places=2, null=True, blank=True)
     review_count = models.PositiveIntegerField(default=0)

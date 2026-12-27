@@ -1,5 +1,6 @@
 """Smoke test: load the demo data and open the main pages of every account type."""
 from django.core.management import call_command
+from django.core.management.color import no_style
 from django.test import TestCase, override_settings
 
 from accounts.models import Profile, User
@@ -47,6 +48,16 @@ PAGES = {
 class SmokeTests(TestCase):
     @classmethod
     def setUpTestData(cls):
+        # The page list uses fixed ids; on PostgreSQL earlier tests move the sequences on, so start them at 1.
+        from django.apps import apps
+        from django.db import connection
+        if connection.vendor == "postgresql":
+            sql = connection.ops.sequence_reset_by_name_sql(no_style(), [
+                {"table": m._meta.db_table, "column": "id"} for m in apps.get_models()
+                if m._meta.pk.name == "id" and m._meta.managed and not m._meta.proxy])
+            with connection.cursor() as c:
+                for q in sql:
+                    c.execute(q)
         call_command("seed_demo", history_months=3, stdout=open("/dev/null", "w"))
 
     def test_pages_open(self):
@@ -83,3 +94,25 @@ class SmokeTests(TestCase):
             r = self.client.get(url)
             self.assertContains(r, text, msg_prefix=url)
             self.assertContains(r, '<html lang="bn">')
+
+
+class TextLengthsFitPostgresTest(TestCase):
+    """SQLite ignores max_length; PostgreSQL does not. Every saved text must fit its column."""
+
+    def test_demo_data_fits_columns(self):
+        import io
+        from django.apps import apps
+        from django.core.management import call_command
+        from django.db import models
+        from django.db.models.functions import Length
+        from django.test import override_settings
+        with override_settings(MEDIA_ROOT="/tmp/jtest_media", PRIVATE_MEDIA_ROOT="/tmp/jtest_private"):
+            call_command("setup_live", stdout=io.StringIO())
+            call_command("seed_demo", stdout=io.StringIO())
+        too_long = []
+        for m in apps.get_models():
+            for f in m._meta.concrete_fields:
+                if isinstance(f, models.CharField) and f.max_length:
+                    if m.objects.annotate(_l=Length(f.attname)).filter(_l__gt=f.max_length).exists():
+                        too_long.append(f"{m.__name__}.{f.name}")
+        self.assertEqual(too_long, [])
