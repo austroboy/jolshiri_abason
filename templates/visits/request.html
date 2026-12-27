@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% trans "Request a visit" %}{% endblock %}
+{% block content %}
+<div class="page-head"><div><a href="{{ p.get_absolute_url }}">← {{ p.title }}</a><h1>{% trans "Request a site visit" %}</h1><p class="muted">{% trans "The owner accepts or suggests another time. An entry pass is issued for accepted visits." %}</p></div></div>
+<section class="card pad"><form method="post" class="form narrow">{% csrf_token %}{% include "partials/form.html" %}<button class="btn btn-primary">{% trans "Send request" %}</button></form></section>
+{% endblock %}

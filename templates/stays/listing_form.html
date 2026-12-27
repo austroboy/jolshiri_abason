@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% if s %}{{ s.title }}{% else %}{% trans "List a place" %}{% endif %}{% endblock %}
+{% block rightbar %}{% endblock %}{% block shell_class %}shell-wide{% endblock %}
+{% block content %}
+<div class="page-head"><div><a href="{% url 'stays:host_dashboard' %}">← {% trans "Hosting" %}</a><h1>{% if s %}{{ s.title }}{% else %}{% trans "List a place for short stays" %}{% endif %}</h1></div></div>
+<form method="post" class="form">{% csrf_token %}
+{% for e in form.non_field_errors %}<div class="flash flash-error">{{ e }}</div>{% endfor %}
+{% for title, fields in form.sections %}<section class="card pad"><h3>{{ title }}</h3>
+  {% if forloop.counter == 2 %}<div class="check-grid">{% for c in form.amenities %}<label>{{ c.tag }} {{ c.choice_label }}</label>{% endfor %}</div>
+  {% else %}<div class="grid-2">{% for field in fields %}{% if field.name == 'cancellation_policy' %}<div class="field" style="grid-column:1/-1"><label>{{ field.label }}</label><div class="policy-pick">{% for r in field %}<label class="seg">{{ r.tag }}<span>{{ r.choice_label }}</span></label>{% endfor %}</div>
+    <small class="help">{% trans "Flexible: full refund up to 1 day before. Moderate: full up to 5 days, half up to 1 day. Strict: half up to 7 days." %}</small></div>{% else %}{% include "partials/field.html" %}{% endif %}{% endfor %}</div>{% endif %}
+</section>{% endfor %}
+<div class="actions"><button class="btn btn-primary">{% trans "Save and add photos" %}</button></div></form>
+{% endblock %}

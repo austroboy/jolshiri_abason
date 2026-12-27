@@ -1,0 +1,45 @@
+{% extends "base.html" %}{% load i18n platform_tags static %}
+{% block title %}{{ s.title }}{% endblock %}
+{% block shell_class %}{% if active_profile %}shell-wide{% else %}shell-guest{% endif %}{% endblock %}
+{% block rightbar %}{% endblock %}
+{% block content %}
+{% if is_host and s.status != 'active' %}<div class="banner banner-info"><svg><use href="#i-bed"/></svg><div><b>{% trans "Preview" %} · {{ s.get_status_display }}</b><p>{{ s.review_note }}</p></div><a class="btn btn-ghost" href="{% url 'stays:host_edit' s.pk %}">{% trans "Edit" %}</a></div>{% endif %}
+<h1 class="stay-title">{{ s.title }}</h1>
+<p class="muted">{% if s.rating %}★ {{ s.rating|floatformat:"-2" }} · {{ s.review_count }} {% trans "reviews" %} · {% endif %}{{ s.sector }} · {% trans "exact address after booking" %}</p>
+<div class="gallery {% if photos|length > 2 %}multi{% elif photos|length == 2 %}two{% endif %}">{% for ph in photos|slice:":5" %}<a href="{{ ph.image.url }}" target="_blank" class="g{{ forloop.counter }}"><img src="{{ ph.image.url }}" alt=""></a>{% endfor %}</div>
+<div class="detail-grid">
+<div>
+  <section class="card pad host-line"><span class="avatar lg">{{ s.host.user.initials }}</span><div><b>{% blocktrans with n=s.host.display_name %}Hosted by {{ n }}{% endblocktrans %}</b>{% if s.host.is_verified %} <span class="verified"><svg><use href="#i-shield"/></svg>{% trans "Verified owner" %}</span>{% endif %}
+    <small class="muted">{{ s.get_space_display }} · {{ s.max_guests }} {% trans "guests" %} · {{ s.bedrooms }} {% trans "bedrooms" %} · {{ s.beds }} {% trans "beds" %} · {{ s.bathrooms }} {% trans "baths" %}</small></div></section>
+  {% if s.is_semi %}<section class="card pad notice-box"><svg><use href="#i-hammer"/></svg><div><b>{% trans "Semi-complete building" %}</b><p>{{ s.semi_notice }}</p></div></section>{% endif %}
+  <section class="card pad"><p>{{ s.description|linebreaksbr }}</p></section>
+  <section class="card pad"><h3>{% trans "What this place offers" %}</h3>
+    <div class="amen-grid">{% for g, names in amenity_groups.items %}<div><small class="muted">{{ g }}</small>{% for n in names %}<div class="amen"><svg><use href="#i-check"/></svg>{{ n }}</div>{% endfor %}</div>{% endfor %}</div></section>
+  <section class="card pad"><div class="row-between"><h3>{% trans "Availability" %}</h3><span><a href="?m={{ prev_m }}#cal">←</a> &nbsp; <a href="?m={{ next_m }}#cal">→</a></span></div>
+    <div class="cal-wrap" id="cal">{% for month, grid in months %}{% include "stays/_month.html" %}{% endfor %}</div>
+    <p class="small muted">{% trans "Tap a free date for check-in, then another for check-out." %}</p></section>
+  <section class="card pad two-col"><div><h3>{% trans "House rules" %}</h3><p class="small">{{ s.house_rules|linebreaksbr }}</p><p class="small">{% trans "Check-in from" %} {{ s.checkin_time|time:"g:i a" }} · {% trans "check-out by" %} {{ s.checkout_time|time:"g:i a" }}</p></div>
+    <div><h3>{% trans "Cancellation" %}</h3><p class="small"><b>{{ s.get_cancellation_policy_display }}.</b> {{ s.policy_text }}</p>{% if s.security_deposit %}<p class="small">{% blocktrans with d=s.security_deposit|taka %}Refundable deposit of ৳ {{ d }}, returned after check-out unless damage is reported.{% endblocktrans %}</p>{% endif %}</div></section>
+  {% if s.nearby %}<section class="card pad"><h3>{% trans "Nearby" %}</h3><p class="small">{{ s.nearby|linebreaksbr }}</p></section>{% endif %}
+  <section class="card pad"><h3>{% if s.rating %}★ {{ s.rating|floatformat:"-2" }} · {% endif %}{{ s.review_count }} {% trans "reviews" %}</h3>
+    {% for r in reviews %}<div class="rev"><b>{{ r.author.display_name }}</b> <span class="stars">{% for i in "12345"|make_list %}{% if forloop.counter <= r.overall %}★{% else %}☆{% endif %}{% endfor %}</span><small class="muted"> · {{ r.created_at|date:"M Y" }}</small><p>{{ r.text }}</p>{% if r.reply %}<p class="small muted">{% trans "Host" %}: {{ r.reply }}</p>{% endif %}{% if active_profile and r.author.user_id != user.pk %}<a class="report-link" href="{% url 'operations:report' 'stays.stayreview' r.pk %}"><svg><use href="#i-flag"/></svg>{% trans "Report" %}</a>{% endif %}</div>{% empty %}<p class="muted">{% trans "No reviews yet." %}</p>{% endfor %}</section>
+</div>
+<aside>
+  <section class="card pad book-box" id="book-box" data-quote="{% url 'stays:quote' s.pk %}">
+    <div><b class="big-price">৳ {{ s.base_price|taka }}</b> {% trans "night" %}{% if s.weekend_price %}<small class="muted"> · ৳ {{ s.weekend_price|taka }} {% trans "Fri and Sat" %}</small>{% endif %}</div>
+    <form method="post" action="{% url 'stays:reserve' s.pk %}" class="form">{% csrf_token %}
+      <div class="grid-2 tight">{% include "partials/field.html" with field=form.check_in %}{% include "partials/field.html" with field=form.check_out %}</div>
+      {% include "partials/field.html" with field=form.guests %}
+      <div id="quote" class="quote-box" hidden></div>
+      {% if not s.instant_book %}{% include "partials/field.html" with field=form.message %}{% endif %}
+      {% if is_host %}<a class="btn btn-ghost btn-block" href="{% url 'stays:host_calendar' s.pk %}">{% trans "Manage calendar" %}</a>
+      {% elif can_book %}<button class="btn btn-primary btn-block" id="reserve-btn" disabled>{% if s.instant_book %}{% trans "Reserve" %}{% else %}{% trans "Request to book" %}{% endif %}</button><small class="muted center">{% trans "You will not be charged until the next step." %}</small>
+      {% elif user.is_authenticated %}<a class="btn btn-primary btn-block" href="{% url 'payments:pay_registration' %}">{% trans "Activate your account to book" %}</a>
+      {% else %}<a class="btn btn-primary btn-block" href="{% url 'accounts:register' %}?type=visitor&next={{ request.path }}">{% trans "Register to book" %}</a>{% endif %}
+    </form>
+    {% if can_book and not is_host %}<a class="small center" href="{% url 'messaging:start' s.host.pk %}?about=stay:{{ s.pk }}">{% trans "Message the host" %}</a>{% endif %}
+    {% if active_profile and not is_host %}<a class="report-link center" href="{% url 'operations:report' 'stays.staylisting' s.pk %}"><svg><use href="#i-flag"/></svg>{% trans "Report this stay" %}</a>{% endif %}
+  </section>
+</aside></div>
+{% endblock %}
+{% block scripts %}<script src="{% static 'js/stays.js' %}" defer></script>{% endblock %}

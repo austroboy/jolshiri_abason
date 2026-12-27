@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% trans "Search messages" %}{% endblock %}
+{% block content %}
+<div class="page-head"><div><a href="{% url 'messaging:inbox' %}">← {% trans "Messages" %}</a><h1>{% trans "Search messages" %}</h1></div></div>
+<form class="card pad filters" method="get"><input class="input" name="q" value="{{ q }}" placeholder="{% trans 'Words in a message' %}" autofocus><button class="btn btn-primary">{% trans "Search" %}</button></form>
+<section class="card mt">{% for m in results %}<a class="search-hit" href="{% url 'messaging:thread' m.conversation_id %}#m{{ m.pk }}"><small class="muted">{{ m.created_at|date:"j M Y, g:i a" }} · {% if m.sender_id == active_profile.pk %}{% trans "You" %}{% else %}{{ m.sender.company_name|default:m.sender.display_name }}{% endif %}</small><span>{{ m.body|truncatechars:160 }}</span></a>
+{% empty %}{% if q %}<p class="muted pad">{% trans "No messages found." %}</p>{% endif %}{% endfor %}</section>
+{% endblock %}

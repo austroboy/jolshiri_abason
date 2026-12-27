@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% load i18n platform_tags %}
+{% block title %}{% trans "Compare" %}{% endblock %}
+{% block content %}
+<div class="page-head"><h1>{% trans "Compare properties" %}</h1></div>
+{% if props %}
+<section class="card table-card"><table class="table cmp">
+<thead><tr><th></th>{% for p in props %}<th><a href="{{ p.get_absolute_url }}">{% with c=p.cover %}{% if c %}<img src="{{ c.image.url }}" alt="">{% endif %}{% endwith %}{{ p.title }}</a>
+<form method="post" action="{% url 'listings:toggle_compare' p.pk %}">{% csrf_token %}<input type="hidden" name="next" value="{{ request.path }}"><button class="btn-link danger">{% trans "Remove" %}</button></form></th>{% endfor %}</tr></thead>
+<tbody>{% for label, vals in rows %}<tr><td><b>{{ label }}</b></td>{% for v in vals %}<td>{% if v is True %}✓{% elif v is False %}–{% elif v is None or v == "" %}–{% else %}{% if "Price" in label %}৳ {{ v|taka }}{% else %}{{ v }}{% endif %}{% endif %}</td>{% endfor %}</tr>{% endfor %}</tbody>
+</table></section>
+{% else %}<div class="empty card"><svg><use href="#i-layers"/></svg><h3>{% trans "Nothing to compare yet" %}</h3><p>{% trans "Open a property and choose Add to compare. Up to four." %}</p></div>{% endif %}
+{% endblock %}
+{% block rightbar %}{% endblock %}{% block shell_class %}shell-wide{% endblock %}

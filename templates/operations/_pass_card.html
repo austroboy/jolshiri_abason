@@ -1,0 +1,7 @@
+{% load i18n %}<div class="pass-top"><img src="/static/img/logo.svg" alt="" width="28"><div><b>{{ site.site_name }}</b><small>{% trans "Gate pass" %}</small></div><span class="pass-kind">{{ gp.get_kind_display }}</span></div>
+<div class="pass-qr">{{ qr }}</div><div class="pass-codebig">{{ gp.code }}</div>
+<dl class="pass-dl"><dt>{% trans "Name" %}</dt><dd>{{ gp.guest_name }}{% if gp.persons > 1 %} {% blocktrans count n=gp.persons|add:"-1" %}+ {{ n }} person{% plural %}+ {{ n }} people{% endblocktrans %}{% endif %}</dd>
+<dt>{% trans "Valid" %}</dt><dd>{{ gp.valid_from|date:"j M, g:i a" }} – {{ gp.valid_until|date:"j M Y, g:i a" }}</dd>
+<dt>{% trans "Going to" %}</dt><dd>{{ gp.destination }}</dd><dt>{% trans "Invited by" %}</dt><dd>{{ gp.host.display_name }}</dd>
+{% if gp.vehicle_no %}<dt>{% trans "Vehicle" %}</dt><dd>{{ gp.vehicle_no }}</dd>{% endif %}{% if gp.purpose %}<dt>{% trans "Purpose" %}</dt><dd>{{ gp.purpose }}</dd>{% endif %}</dl>
+<p class="small muted center">{% trans "Show this at the gate with a photo ID." %}</p>

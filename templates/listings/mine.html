@@ -1,0 +1,34 @@
+{% extends "base.html" %}{% load i18n platform_tags %}
+{% block title %}{% trans "My properties" %}{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>{% trans "My properties" %}</h1><p class="muted">{% trans "Plots, buildings and flats you have posted." %}</p></div>
+<a class="btn btn-primary" href="{% url 'listings:create' %}"><svg><use href="#i-plus"/></svg>{% trans "Post a property" %}</a></div>
+{% if not active_profile.is_paid_active %}<div class="banner banner-warn"><svg><use href="#i-wallet"/></svg><div><b>{% trans "You can prepare drafts now" %}</b><p>{% trans "Listings are published after your registration is paid and verified." %}</p></div></div>{% endif %}
+{% if not active_profile.is_verified %}<div class="banner banner-info"><svg><use href="#i-shield"/></svg><div><b>{% trans "Verify your identity" %}</b><p>{% trans "Upload your NID and ownership papers so an officer can approve your account." %}</p></div><a class="btn btn-ghost" href="{% url 'verification:mine' %}">{% trans "Documents" %}</a></div>{% endif %}
+<div class="my-list">
+{% for p in props %}
+<article class="card my-item">
+  <a href="{{ p.get_absolute_url }}" class="my-thumb">{% with c=p.cover %}{% if c %}<img src="{{ c.image.url }}" alt="">{% else %}<div class="no-photo"><svg><use href="#i-image"/></svg></div>{% endif %}{% endwith %}</a>
+  <div class="my-main">
+    <div class="row-between"><a href="{{ p.get_absolute_url }}"><b>{{ p.title }}</b></a><span class="pill tone-{{ p.status_tone }}">{{ p.get_status_display }}</span></div>
+    <small class="muted">{{ p.get_kind_display }} · {{ p.sector }} · {{ p.size_label }}{% if p.asking_price %} · ৳ {{ p.asking_price|lakh_crore }}{% endif %}</small>
+    {% if p.status == 'rejected' and p.review_note %}<small class="tone-text-bad">{% trans "Reviewer:" %} {{ p.review_note }}</small>{% endif %}
+    {% if p.needs_confirmation %}<small class="tone-text-warn">{% trans "Please confirm this property is still available." %}</small>{% endif %}
+    <div class="my-stats"><span><svg><use href="#i-search"/></svg>{{ p.views_count }} {% trans "views" %}</span><span><svg><use href="#i-heart"/></svg>{{ p.n_saves }} {% trans "saves" %}</span><span><svg><use href="#i-image"/></svg>{{ p.photos.all|length }} {% trans "photos" %}</span></div>
+    <div class="my-actions">
+      <a class="btn btn-ghost btn-sm" href="{% url 'listings:edit' p.pk %}">{% trans "Edit" %}</a>
+      <a class="btn btn-ghost btn-sm" href="{% url 'listings:photos' p.pk %}">{% trans "Photos and papers" %}</a>
+      <form method="post" action="{% url 'listings:action' p.pk %}">{% csrf_token %}
+        {% if p.status == 'draft' or p.status == 'rejected' or p.status == 'expired' %}<button class="btn btn-primary btn-sm" name="action" value="submit">{% trans "Submit for review" %}</button>{% endif %}
+        {% if p.status == 'published' %}<button class="btn btn-ghost btn-sm" name="action" value="confirm">{% trans "Still available" %}</button><button class="btn btn-ghost btn-sm" name="action" value="negotiation">{% trans "Under negotiation" %}</button><button class="btn btn-ghost btn-sm" name="action" value="pause">{% trans "Pause" %}</button>{% endif %}
+        {% if p.status == 'paused' and p.published_at %}<button class="btn btn-ghost btn-sm" name="action" value="resume">{% trans "Resume" %}</button>{% endif %}
+        {% if p.status == 'published' or p.status == 'negotiation' or p.status == 'paused' %}
+          <select name="action" class="input input-sm" onchange="if(this.value)this.form.submit()"><option value="">{% trans "Close…" %}</option><option value="sold_platform">{% trans "Sold through the platform" %}</option><option value="sold_elsewhere">{% trans "Sold elsewhere" %}</option><option value="withdrawn">{% trans "Withdraw" %}</option></select>{% endif %}
+        {% if p.status == 'draft' or p.status == 'rejected' %}<button class="btn-link danger" name="action" value="delete" data-confirm-click="{% trans 'Delete this draft?' %}">{% trans "Delete" %}</button>{% endif %}
+      </form>
+    </div>
+  </div>
+</article>
+{% empty %}<div class="empty card"><svg><use href="#i-building"/></svg><h3>{% trans "No property posted yet" %}</h3><p>{% trans "Post a plot, building or flat. It takes about five minutes." %}</p><a class="btn btn-primary mt" href="{% url 'listings:create' %}">{% trans "Post a property" %}</a></div>{% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,72 @@
+{% extends "base.html" %}{% load i18n platform_tags %}
+{% block title %}{% trans "Home" %}{% endblock %}
+{% block shell_class %}{% if is_guest %}shell-guest{% endif %}{% endblock %}
+{% block content %}
+{% if is_guest %}
+<section class="landing-hero">
+  <div class="lh-text">
+    <span class="lh-kicker"><i></i>{% trans "Jolshiri Abashon digital platform" %}</span>
+    <h1>{% trans "Sell, build, stay and maintain, all in one place." %}</h1>
+    <p>{% trans "Owners post plots, buildings and flats. Developers bid. Furnished flats are booked by the night. Trusted shops take service requests. Every payment is secure through SSLCommerz." %}</p>
+    <div class="lh-cta">
+      <a class="btn btn-primary btn-lg" href="{% url 'accounts:register' %}">{% trans "Create your account" %}</a>
+      <a class="btn btn-ghost btn-lg" href="{% url 'core:how_it_works' %}">{% trans "How it works" %}</a>
+    </div>
+    <div class="lh-facts">
+      <div><b>{{ facts.listed }}</b><small>{% trans "Properties listed" %}</small></div>
+      <div><b>{{ facts.stays }}</b><small>{% trans "Stays" %}</small></div>
+      <div><b>{{ facts.tenders }}</b><small>{% trans "Open tenders" %}</small></div>
+      <div><b>{{ facts.shops }}</b><small>{% trans "Home services" %}</small></div>
+    </div>
+  </div>
+  <div class="lh-map" aria-hidden="true">{% include "core/_lake_map.html" %}
+    <div class="lh-legend"><span><i class="lg-sale"></i>{% trans "Plots and flats" %}</span><span><i class="lg-stay"></i>{% trans "Short stays" %}</span><span><i class="lg-tender"></i>{% trans "Open tenders" %}</span></div>
+  </div>
+</section>
+
+<div class="section-head"><div><h2>{% trans "Choose how you will use the platform" %}</h2><p>{% trans "One email can hold one account of each type. Each type has its own dashboard." %}</p></div>
+  <a class="btn btn-ghost btn-sm" href="{% url 'payments:fees' %}">{% trans "See fees" %}</a></div>
+<section class="uses">
+  <a class="use" href="{% url 'accounts:register' %}?type=owner"><span class="kind-ic k-owner"><svg><use href="#i-building"/></svg></span><b>{% trans "Owner" %}</b><p>{% trans "Post plots, buildings and flats, find developers, host stays and request services." %}</p><span class="link">{% trans "Register as owner" %}</span></a>
+  <a class="use" href="{% url 'accounts:register' %}?type=visitor"><span class="kind-ic k-visitor"><svg><use href="#i-search"/></svg></span><b>{% trans "Visitor" %}</b><p>{% trans "See full details of every listing, message owners, visit and book stays." %}</p><span class="link">{% trans "Register as visitor" %}</span></a>
+  <a class="use" href="{% url 'accounts:register' %}?type=developer"><span class="kind-ic k-developer"><svg><use href="#i-hammer"/></svg></span><b>{% trans "Developer" %}</b><p>{% trans "Bid for construction, joint venture and interior work on verified plots." %}</p><span class="link">{% trans "Register your company" %}</span></a>
+  <a class="use" href="{% url 'accounts:register' %}?type=service"><span class="kind-ic k-service"><svg><use href="#i-wrench"/></svg></span><b>{% trans "Service provider" %}</b><p>{% trans "Electric, sanitary and other shops receive service requests from residents." %}</p><span class="link">{% trans "Register your shop" %}</span></a>
+</section>
+<div class="section-head"><div><h2>{% trans "Today's posts" %}</h2></div></div>
+{% else %}
+<section class="composer card">
+  <span class="avatar">{{ user.initials }}</span>
+  <div class="composer-text">
+    {% if active_profile.kind == 'owner' %}{% trans "What would you like to post today?" %}
+    {% elif active_profile.kind == 'developer' %}{% trans "Find open tenders that match your company." %}
+    {% elif active_profile.kind == 'service' %}{% trans "New service requests appear on your dashboard." %}
+    {% else %}{% trans "Search plots, buildings, flats and stays." %}{% endif %}
+  </div>
+  {% if active_profile.kind == 'owner' %}<a class="btn btn-primary" href="{% url 'listings:create' %}"><svg><use href="#i-plus"/></svg>{% trans "Post property" %}</a>{% else %}<a class="btn btn-primary" href="{% url 'listings:search' %}">{% trans "Search" %}</a>{% endif %}
+</section>
+{% endif %}
+
+<div class="tabs" role="tablist">
+  <a class="tab {% if not kind %}is-on{% endif %}" href="?">{% trans "All" %}</a>
+  <a class="tab {% if kind == 'plot' %}is-on{% endif %}" href="?type=plot">{% trans "Plots" %}</a>
+  <a class="tab {% if kind == 'building' %}is-on{% endif %}" href="?type=building">{% trans "Buildings" %}</a>
+  <a class="tab {% if kind == 'flat' %}is-on{% endif %}" href="?type=flat">{% trans "Flats" %}</a>
+  <a class="tab {% if kind == 'stay' %}is-on{% endif %}" href="?type=stay">{% trans "Stays" %}</a>
+  <a class="tab {% if kind == 'tender' %}is-on{% endif %}" href="?type=tender">{% trans "Tenders" %}</a>
+  <a class="tab tab-link" href="{% url 'listings:search' %}">{% trans "Advanced search" %}</a>
+</div>
+
+{% if stays %}<div class="stay-grid mb">{% for s in stays %}{% include "stays/_card.html" %}{% endfor %}</div>{% endif %}
+{% if tenders %}<div class="tender-grid mb">{% for t in tenders %}<a class="card tcard" href="{% if active_profile.kind == 'developer' %}{{ t.get_absolute_url }}{% else %}{{ t.property.get_absolute_url }}{% endif %}">{% with c=t.property.cover %}{% if c %}<img src="{{ c.image.url }}" alt="">{% endif %}{% endwith %}<div class="tc-body"><span class="pill tone-muted">{{ t.get_kind_display }}</span><b>{{ t.title }}</b><small class="muted">{{ t.property.sector }} · {% trans "closes in" %} {{ t.closes_at|timeuntil }}</small></div></a>{% endfor %}</div>{% endif %}
+<div class="feed">
+{% for p in feed %}
+  {% include "listings/_card.html" %}
+{% empty %}{% if not tenders and not stays %}
+  <div class="empty card">
+    <svg><use href="#i-building"/></svg>
+    <h3>{% trans "No posts yet today" %}</h3>
+    <p>{% trans "Verified owners' plots, buildings and flats will appear here as soon as they are posted." %}</p>
+  </div>{% endif %}
+{% endfor %}
+</div>
+{% endblock %}

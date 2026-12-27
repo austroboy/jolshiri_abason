@@ -1,0 +1,7 @@
+{% extends "staff/_base.html" %}{% load i18n platform_tags %}
+{% block title %}{% trans "Announcements" %}{% endblock %}
+{% block content %}
+<div class="page-head"><div><span class="eyebrow">{% trans "Operations" %}</span><h1>{% trans "Send an announcement" %}</h1><p class="muted">{% trans "Goes to the notification bell of every active account of the chosen type, and by e-mail to those who allow it." %}</p></div></div>
+<div class="dash-grid"><form method="post" class="card pad form">{% csrf_token %}{% include "partials/form.html" %}<button class="btn btn-primary" onclick="return confirm('Send this announcement now?')">{% trans "Send now" %}</button></form>
+<section class="card pad"><h3>{% trans "Sent before" %}</h3>{% for a in recent %}<div class="line"><b>{{ a.object_repr }}</b><br><small class="muted">{{ a.at|date:"j M Y, g:i a" }} · {{ a.actor_label }} · {{ a.changes.audience.1 }} · {{ a.changes.people.1 }} {% trans "people" %}</small></div>{% empty %}<p class="muted">{% trans "None yet." %}</p>{% endfor %}</section></div>
+{% endblock %}

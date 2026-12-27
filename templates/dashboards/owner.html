@@ -1,0 +1,10 @@
+{% extends "dashboards/_base.html" %}{% load i18n platform_tags %}
+{% block head_actions %}<a class="btn btn-primary" href="{% url 'listings:create' %}"><svg><use href="#i-plus"/></svg>{% trans "Post property" %}</a>{% endblock %}
+{% block kpis %}
+<div class="kpi"><small>{% trans "Live listings" %}</small><b>{{ stats.live }}</b></div>
+<div class="kpi"><small>{% trans "Bids on open tenders" %}</small><b>{{ stats.new_bids }}</b></div>
+<div class="kpi"><small>{% trans "Stay earnings this month" %}</small><b>৳ {{ stats.stay_month|taka }}</b></div>
+<div class="kpi"><small>{% trans "Open service requests" %}</small><b>{{ stats.open_requests }}</b></div>
+{% endblock %}
+{% block actions %}{% include "dashboards/_actions.html" %}{% endblock %}
+{% block checklist_extra %}<li class="{% if stats.total %}done{% endif %}"><svg><use href="#i-check"/></svg><a href="{% url 'listings:create' %}">{% trans "First property posted" %}</a></li>{% endblock %}

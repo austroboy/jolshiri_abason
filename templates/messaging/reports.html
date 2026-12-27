@@ -1,0 +1,9 @@
+{% extends "staff/_base.html" %}{% load i18n %}
+{% block title %}{% trans "Reported chats" %}{% endblock %}
+{% block content %}
+<div class="page-head"><div><span class="eyebrow">{% trans "Staff desk" %}</span><h1>{% trans "Reported conversations" %}</h1></div></div>
+<div class="tabs"><a class="tab {% if status == 'open' %}is-on{% endif %}" href="?status=open">{% trans "Open" %}</a><a class="tab {% if status == 'actioned' %}is-on{% endif %}" href="?status=actioned">{% trans "Action taken" %}</a><a class="tab {% if status == 'dismissed' %}is-on{% endif %}" href="?status=dismissed">{% trans "No action" %}</a></div>
+<section class="card table-card"><table class="table"><thead><tr><th>{% trans "When" %}</th><th>{% trans "Reported member" %}</th><th>{% trans "Reason" %}</th><th>{% trans "By" %}</th></tr></thead><tbody>
+{% for r in items %}<tr class="clickable" onclick="location='{% url 'messaging:report' r.pk %}'"><td>{{ r.created_at|date:"j M, g:i a" }}</td><td><b>{{ r.reported.company_name|default:r.reported.display_name }}</b> <small class="muted">{{ r.reported.get_kind_display }}</small></td><td>{{ r.get_reason_display }}</td><td>{{ r.reporter.display_name }}</td></tr>
+{% empty %}<tr><td colspan="4" class="center muted">{% trans "Nothing here." %}</td></tr>{% endfor %}</tbody></table></section>
+{% endblock %}

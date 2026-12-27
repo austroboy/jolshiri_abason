@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% load i18n platform_tags %}
+{% block title %}{% trans "Saved" %}{% endblock %}
+{% block content %}
+<div class="page-head"><h1>{% trans "Saved" %}</h1></div>
+{% if searches %}<section class="card pad"><h3>{% trans "Saved searches" %}</h3>
+  {% for s in searches %}<div class="row-between line"><a href="{% url 'listings:search' %}?{{ s.query_string }}"><b>{{ s.name }}</b></a>
+    <span class="muted small">{% if s.alert %}{% trans "Email alerts on" %}{% endif %}{% if s.last_alerted_at %} · {% trans "last match" %} {{ s.last_alerted_at|date:"j M" }}{% endif %}</span>
+    <form method="post" action="{% url 'listings:delete_search' s.pk %}">{% csrf_token %}<button class="btn-link danger">{% trans "Delete" %}</button></form></div>{% endfor %}
+</section>{% endif %}
+<div class="result-grid mt">{% for it in items %}{% with p=it.property %}{% include "listings/_result.html" with saved_ids=None %}{% endwith %}{% empty %}
+<div class="empty card"><svg><use href="#i-heart"/></svg><h3>{% trans "Nothing saved yet" %}</h3><p>{% trans "Tap Save on any property to keep it here." %}</p></div>{% endfor %}</div>
+{% endblock %}

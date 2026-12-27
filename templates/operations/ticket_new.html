@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% if kind == 'dispute' %}{% trans "Raise a dispute" %}{% else %}{% trans "Contact support" %}{% endif %}{% endblock %}
+{% block content %}
+<div class="page-head"><div><a href="{% url 'operations:support' %}">← {% trans "Help and support" %}</a><h1>{% if kind == 'dispute' %}{% trans "Raise a dispute" %}{% else %}{% trans "Contact support" %}{% endif %}</h1>
+<p class="muted">{% if kind == 'dispute' %}{% trans "For a disagreement with another member about a stay, a service job or a project. The other side can reply, and a dispute officer decides. A refund, if any, goes back to the original payment." %}{% else %}{% trans "Tell us what you need. You will get a case number and an answer here and by e-mail." %}{% endif %}</p></div></div>
+{% if kind == 'dispute' and not items %}<div class="banner banner-warn"><svg><use href="#i-help"/></svg><div><b>{% trans "Nothing to dispute yet" %}</b><p>{% trans "A dispute must be about a stay, service job or project you took part in." %}</p></div></div>{% endif %}
+<form method="post" enctype="multipart/form-data" class="card pad form">{% csrf_token %}<input type="hidden" name="kind" value="{{ kind }}">
+<div class="grid-2">{% include "partials/form.html" %}</div>
+<div class="row-between mt"><span class="small muted">{% trans "Do not include passwords or full card numbers." %}</span><button class="btn btn-primary">{% trans "Send" %}</button></div></form>
+{% endblock %}

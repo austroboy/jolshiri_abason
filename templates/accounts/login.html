@@ -1,0 +1,13 @@
+{% extends "accounts/_auth.html" %}{% load i18n %}
+{% block title %}{% trans "Log in" %}{% endblock %}
+{% block auth %}
+<h1>{% trans "Welcome back" %}</h1>
+<p class="muted">{% trans "Log in with your email or mobile number." %}</p>
+<form method="post" class="form">{% csrf_token %}
+  <input type="hidden" name="next" value="{{ next }}">
+  {% include "partials/form.html" %}
+  <div class="row-between"><span></span><a href="{% url 'accounts:password_reset' %}">{% trans "Forgot password?" %}</a></div>
+  <button class="btn btn-primary btn-block">{% trans "Log in" %}</button>
+</form>
+<p class="auth-alt">{% trans "New here?" %} <a href="{% url 'accounts:register' %}">{% trans "Create an account" %}</a></p>
+{% endblock %}

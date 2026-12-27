@@ -1,0 +1,11 @@
+{% extends "staff/_base.html" %}{% load i18n %}
+{% block title %}{% trans "Pages and help" %}{% endblock %}
+{% block content %}
+<div class="page-head"><div><span class="eyebrow">{% trans "Content" %}</span><h1>{% trans "Pages, help and notices" %}</h1><p class="muted">{% trans "Edit the public pages, the help questions and the notice board without a developer." %}</p></div></div>
+<section class="card table-card"><div class="row-between pad-h"><h3>{% trans "Pages" %}</h3><a class="btn btn-ghost btn-sm" href="{% url 'operations:page_new' %}">{% trans "New page" %}</a></div><table class="table"><tbody>
+{% for p in pages %}<tr><td><a href="{% url 'operations:page_edit' p.pk %}"><b>{{ p.title }}</b></a><br><small class="muted">/{{ p.slug }}</small></td><td>{% if p.is_published %}<span class="pill tone-ok">{% trans "published" %}</span>{% else %}<span class="pill tone-muted">{% trans "draft" %}</span>{% endif %}{% if p.in_footer %} <span class="pill tone-muted">{% trans "footer" %}</span>{% endif %}</td><td class="muted small">{{ p.updated_at|date:"j M Y" }}{% if p.updated_by %} · {{ p.updated_by.full_name }}{% endif %}</td></tr>{% endfor %}</tbody></table></section>
+<div class="grid-2 mt"><section class="card table-card"><div class="row-between pad-h"><h3>{% trans "Help questions" %}</h3><a class="btn btn-ghost btn-sm" href="{% url 'operations:faq_new' %}">{% trans "Add" %}</a></div><table class="table"><tbody>
+{% for f in faqs %}<tr><td><a href="{% url 'operations:faq_edit' f.pk %}">{{ f.question }}</a><br><small class="muted">{{ f.get_audience_display }}{% if not f.is_published %} · {% trans "hidden" %}{% endif %}</small></td></tr>{% endfor %}</tbody></table></section>
+<section class="card table-card"><div class="row-between pad-h"><h3>{% trans "Notice board" %}</h3><a class="btn btn-ghost btn-sm" href="{% url 'operations:notice_new' %}">{% trans "Add" %}</a></div><table class="table"><tbody>
+{% for n in notices %}<tr><td><a href="{% url 'operations:notice_edit' n.pk %}">{{ n.title }}</a><br><small class="muted">{{ n.get_audience_display }} · {{ n.created_at|date:"j M Y" }}{% if n.pinned %} · {% trans "pinned" %}{% endif %}{% if not n.is_published %} · {% trans "hidden" %}{% endif %}</small></td></tr>{% endfor %}</tbody></table></section></div>
+{% endblock %}

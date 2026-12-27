@@ -1,0 +1,13 @@
+{% extends "staff/_base.html" %}{% load i18n platform_tags %}
+{% block title %}{{ e.number }}{% endblock %}
+{% block content %}
+<a class="back" href="{% url 'accounting:journal' %}">← {% trans "Journal" %}</a>
+<div class="page-head"><div><span class="eyebrow">{{ e.get_source_display }}</span><h1>{{ e.number }}</h1><p class="muted">{{ e.date|date:"l, j F Y" }} · {{ e.memo }}</p></div></div>
+{% if e.reversal_of %}<div class="banner banner-info"><svg><use href="#i-swap"/></svg><div>{% trans "This entry reverses" %} <a href="{% url 'accounting:entry' e.reversal_of.pk %}">{{ e.reversal_of.number }}</a>.</div></div>{% endif %}
+{% if e.reversed_by %}<div class="banner banner-warn"><svg><use href="#i-swap"/></svg><div>{% trans "Reversed by" %} <a href="{% url 'accounting:entry' e.reversed_by.pk %}">{{ e.reversed_by.number }}</a>.</div></div>{% endif %}
+<section class="card table-card"><table class="table"><thead><tr><th>{% trans "Account" %}</th><th>{% trans "Member" %}</th><th>{% trans "Note" %}</th><th class="num">{% trans "Debit" %}</th><th class="num">{% trans "Credit" %}</th></tr></thead><tbody>
+{% for l in e.lines.all %}<tr><td><a href="{% url 'accounting:ledger' %}?account={{ l.account.pk }}&from={{ e.date|date:'Y-m-01' }}&to={{ e.date|date:'Y-m-d' }}">{{ l.account.code }} · {{ l.account.name }}</a></td><td>{{ l.party.display_name|default:"" }}</td><td class="muted">{{ l.memo }}</td><td class="num">{% if l.debit %}{{ l.debit|money }}{% endif %}</td><td class="num">{% if l.credit %}{{ l.credit|money }}{% endif %}</td></tr>{% endfor %}
+<tr class="total-row"><td colspan="3"><b>{% trans "Total" %}</b></td><td class="num"><b>{{ e.total|money }}</b></td><td class="num"><b>{{ e.total|money }}</b></td></tr></tbody></table></section>
+<p class="muted small mt">{% trans "Reference" %}: {{ e.reference|default:"–" }} · {% trans "Recorded" %} {{ e.created_at|date:"j M Y, g:i a" }}{% if e.created_by %} {% trans "by" %} {{ e.created_by.full_name }}{% else %} {% trans "automatically" %}{% endif %}</p>
+{% if can_reverse %}<form method="post" class="card pad inline-form mt">{% csrf_token %}<input class="input" name="reason" required placeholder="{% trans 'Why is this being reversed?' %}"><button class="btn btn-danger">{% trans "Reverse this entry" %}</button></form>{% endif %}
+{% endblock %}

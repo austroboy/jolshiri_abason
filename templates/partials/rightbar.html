@@ -1,0 +1,18 @@
+{% load i18n %}
+<aside class="rightbar">
+  <section class="panel">
+    <h4><svg><use href="#i-megaphone"/></svg>{% trans "Notices" %}</h4>
+    {% for n in sidebar_notices %}
+      <article class="notice"><strong>{{ n.title }}</strong>{% if n.body %}<p>{{ n.body|truncatewords:18 }}</p>{% endif %}<small>{{ n.created_at|date:"j M Y" }}</small></article>
+    {% empty %}<p class="muted">{% trans "No notices at the moment." %}</p>{% endfor %}
+  </section>
+  {% if active_profile.kind == 'owner' %}<section class="panel"><h4><svg><use href="#i-wrench"/></svg>{% trans "Need a repair?" %}</h4>
+    <p class="small muted">{% trans "Verified electricians, plumbers and more." %}</p><a class="btn btn-ghost btn-sm" href="{% url 'services:new_request' %}">{% trans "Request a service" %}</a></section>{% endif %}
+  {% if site.support_phone or site.support_email %}
+  <section class="panel">
+    <h4>{% trans "Help desk" %}</h4>
+    {% if site.support_phone %}<p>{{ site.support_phone }}</p>{% endif %}
+    {% if site.support_email %}<p>{{ site.support_email }}</p>{% endif %}
+  </section>
+  {% endif %}
+</aside>

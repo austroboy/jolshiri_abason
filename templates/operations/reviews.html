@@ -1,0 +1,13 @@
+{% extends "staff/_base.html" %}{% load i18n platform_tags %}
+{% block title %}{% trans "Reviews" %}{% endblock %}
+{% block content %}
+<div class="page-head"><div><span class="eyebrow">{% trans "Moderation" %}</span><h1>{% trans "Reviews" %}</h1><p class="muted">{% trans "Stay and service reviews in one place. Hiding a review removes it from the page and from the rating." %}</p></div></div>
+<div class="tabs"><a class="tab {% if which == 'all' %}is-on{% endif %}" href="?which=all">{% trans "All" %}</a><a class="tab {% if which == 'stay' %}is-on{% endif %}" href="?which=stay">{% trans "Stays" %}</a><a class="tab {% if which == 'service' %}is-on{% endif %}" href="?which=service">{% trans "Services" %}</a>
+<a class="tab {% if low %}is-on{% endif %}" href="?which={{ which }}&low=1">{% trans "1–2 stars" %}</a><a class="tab {% if request.GET.hidden %}is-on{% endif %}" href="?which={{ which }}&hidden=1">{% trans "Hidden" %}</a></div>
+<section class="card table-card"><table class="table"><tbody>{% for x in rows %}<tr class="{% if x.r.hidden %}muted{% elif x.reported %}row-flag{% endif %}">
+<td style="width:90px"><span class="stars">{% for i in "12345" %}<i class="{% if forloop.counter <= x.r.overall %}on{% endif %}">★</i>{% endfor %}</span><br><small class="muted">{{ x.r.created_at|date:"j M Y" }}</small></td>
+<td><b>{{ x.r.author.display_name }}</b> <small class="muted">{% trans "on" %} <a href="{{ x.url }}">{{ x.about }}</a></small>{% if x.reported %} <span class="pill tone-bad">{% trans "reported" %}</span>{% endif %}{% if x.r.hidden %} <span class="pill tone-muted">{% trans "hidden" %}</span>{% endif %}
+<p>{{ x.r.text|default:"—" }}</p>{% if x.r.reply %}<p class="small muted">↳ {{ x.r.reply }}</p>{% endif %}</td>
+<td><form method="post">{% csrf_token %}<input type="hidden" name="type" value="{{ x.type }}"><input type="hidden" name="pk" value="{{ x.r.pk }}">{% if x.r.hidden %}<button class="btn btn-ghost btn-sm" name="action" value="show">{% trans "Show again" %}</button>{% else %}<button class="btn btn-ghost btn-sm" name="action" value="hide">{% trans "Hide" %}</button>{% endif %}</form></td></tr>
+{% empty %}<tr><td class="center muted">{% trans "No reviews." %}</td></tr>{% endfor %}</tbody></table></section>
+{% endblock %}

@@ -1,0 +1,15 @@
+{% extends "base.html" %}{% load i18n platform_tags %}
+{% block title %}{{ kind_label }}{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>{% if kind == 'interior' %}{% trans "Interior work" %}{% else %}{% trans "Developer tenders" %}{% endif %}</h1>
+<p class="muted">{% if kind == 'interior' %}{% trans "Invite interior companies to quote for a completed or semi-complete building or flat." %}{% else %}{% trans "Invite developer companies to build on your plot, by contract or joint venture." %}{% endif %}</p></div>
+<a class="btn btn-primary" href="{% url 'bidding:create' kind %}"><svg><use href="#i-plus"/></svg>{% trans "New tender" %}</a></div>
+{% if not can_create %}<div class="banner banner-info"><svg><use href="#i-building"/></svg><div><p>{% if kind == 'interior' %}{% trans "Post a complete or semi-complete building or flat first." %}{% else %}{% trans "Post your plot first." %}{% endif %}</p></div><a class="btn btn-ghost" href="{% url 'listings:create' %}">{% trans "Post property" %}</a></div>{% endif %}
+<section class="card table-card"><table class="table">
+<thead><tr><th>{% trans "Tender" %}</th><th>{% trans "Closes" %}</th><th>{% trans "Bids" %}</th><th>{% trans "Status" %}</th></tr></thead>
+<tbody>{% for t in tenders %}<tr class="clickable" onclick="location='{{ t.get_absolute_url }}'">
+<td><a href="{{ t.get_absolute_url }}"><b>{{ t.title }}</b></a><br><small class="muted">{{ t.property.title }} · {{ t.property.sector }}</small></td>
+<td>{{ t.closes_at|date:"j M Y, g:i a" }}{% if t.time_left %}<br><small class="muted">{{ t.closes_at|timeuntil }} {% trans "left" %}</small>{% endif %}</td>
+<td><b>{{ t.n_bids }}</b></td><td><span class="pill tone-{{ t.status_tone }}">{{ t.get_status_display }}</span></td></tr>
+{% empty %}<tr><td colspan="4" class="center muted">{% trans "No tenders yet." %}</td></tr>{% endfor %}</tbody></table></section>
+{% endblock %}

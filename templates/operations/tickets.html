@@ -1,0 +1,19 @@
+{% extends "staff/_base.html" %}{% load i18n platform_tags %}
+{% block title %}{% trans "Support and disputes" %}{% endblock %}
+{% block content %}
+<div class="page-head"><div><span class="eyebrow">{% trans "Operations" %}</span><h1>{% trans "Support and disputes" %}</h1><p class="muted">{% trans "Sorted by when the answer is due." %}</p></div></div>
+<form class="range-bar" method="get">
+<a class="tab {% if not f.view and f.status != 'closed' %}is-on{% endif %}" href="?kind={{ f.kind }}">{% trans "All open" %} ({{ counts.all }})</a>
+<a class="tab {% if f.view == 'mine' %}is-on{% endif %}" href="?view=mine&kind={{ f.kind }}">{% trans "Mine" %} ({{ counts.mine }})</a>
+<a class="tab {% if f.view == 'unassigned' %}is-on{% endif %}" href="?view=unassigned&kind={{ f.kind }}">{% trans "Unassigned" %} ({{ counts.unassigned }})</a>
+<a class="tab {% if f.view == 'overdue' %}is-on{% endif %}" href="?view=overdue&kind={{ f.kind }}">{% trans "Overdue" %} ({{ counts.overdue }})</a>
+<a class="tab {% if f.status == 'closed' %}is-on{% endif %}" href="?status=closed&kind={{ f.kind }}">{% trans "Resolved" %}</a>
+<span class="range-custom"><select class="input input-sm" name="kind" onchange="this.form.submit()"><option value="">{% trans "Support and disputes" %}</option><option value="support" {% if f.kind == 'support' %}selected{% endif %}>{% trans "Support only" %}</option><option value="dispute" {% if f.kind == 'dispute' %}selected{% endif %}>{% trans "Disputes only" %}</option></select>
+<input type="hidden" name="view" value="{{ f.view }}"><input type="hidden" name="status" value="{{ f.status }}"><input class="input input-sm" name="q" value="{{ f.q }}" placeholder="{% trans 'Number, subject, member' %}"><button class="btn btn-ghost btn-sm">{% trans "Search" %}</button></span></form>
+<section class="card table-card"><table class="table"><thead><tr><th>{% trans "Case" %}</th><th>{% trans "Subject" %}</th><th>{% trans "Member" %}</th><th>{% trans "Status" %}</th><th>{% trans "Handled by" %}</th><th>{% trans "Due" %}</th></tr></thead><tbody>
+{% for t in page %}<tr class="{% if t.overdue %}row-flag{% endif %}"><td><a href="{{ t.get_absolute_url }}"><b>{{ t.number }}</b></a><br>{% if t.kind == 'dispute' %}<span class="pill tone-warn">{% trans "dispute" %}</span>{% endif %} <span class="pill tone-{% if t.priority == 'urgent' %}bad{% elif t.priority == 'high' %}warn{% else %}muted{% endif %}">{{ t.get_priority_display }}</span></td>
+<td>{{ t.subject }}<br><small class="muted">{{ t.get_category_display }}</small></td><td>{{ t.raised_by.display_name }}{% if t.against %}<br><small class="muted">↔ {{ t.against.display_name }}</small>{% endif %}</td>
+<td><span class="pill tone-{{ t.tone }}">{{ t.get_status_display }}</span></td><td>{{ t.assigned_to.full_name|default:"–" }}</td><td class="{% if t.overdue %}tone-text-bad{% endif %} small">{% if t.status == 'resolved' or t.status == 'closed' %}{{ t.resolved_at|date:"j M" }}{% else %}{{ t.due_at|date:"j M, g:i a" }}{% endif %}</td></tr>
+{% empty %}<tr><td colspan="6" class="center muted">{% trans "Nothing here." %}</td></tr>{% endfor %}</tbody></table></section>
+{% if page.has_other_pages %}<div class="pager">{% if page.has_previous %}<a class="btn btn-ghost btn-sm" href="?{% query_with request.GET page=page.previous_page_number %}">‹</a>{% endif %}<span class="muted">{{ page.number }} / {{ page.paginator.num_pages }}</span>{% if page.has_next %}<a class="btn btn-ghost btn-sm" href="?{% query_with request.GET page=page.next_page_number %}">›</a>{% endif %}</div>{% endif %}
+{% endblock %}

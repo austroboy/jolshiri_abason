@@ -1,0 +1,1 @@
+{% if messages %}<div class="flash-stack">{% for m in messages %}<div class="flash flash-{{ m.tags }}" role="status">{{ m }}<button class="flash-x" aria-label="Close" data-dismiss>&times;</button></div>{% endfor %}</div>{% endif %}

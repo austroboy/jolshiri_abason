@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{{ p.display_name }}{% endblock %}
+{% block content %}
+<section class="card pad profile-head">
+  <span class="avatar xl">{% if p.avatar %}<img src="{{ p.avatar.url }}" alt="">{% else %}{{ p.user.initials }}{% endif %}</span>
+  <div><h1>{% if p.company_name %}{{ p.company_name }}{% else %}{{ p.display_name }}{% endif %}{% if p.is_verified %} <span class="verified"><svg><use href="#i-shield"/></svg>{% trans "Verified" %}</span>{% endif %}</h1>
+  <p class="muted">{{ p.get_kind_display }}{% if p.sector %} · {{ p.sector }}{% endif %} · {% trans "Member since" %} {{ p.created_at|date:"M Y" }}</p>
+  {% if p.bio %}<p>{{ p.bio|linebreaksbr }}</p>{% endif %}</div>
+</section>
+{% endblock %}

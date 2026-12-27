@@ -1,0 +1,8 @@
+{% extends "staff/_base.html" %}{% load i18n %}
+{% block title %}{{ title }}{% endblock %}
+{% block content %}
+<div class="page-head"><div><a href="{% url 'operations:content' %}">← {% trans "Pages and help" %}</a><h1>{% if obj %}{{ obj }}{% else %}{% trans "New" %} {{ title|lower }}{% endif %}</h1></div></div>
+<div class="{% if preview %}grid-2{% endif %}"><form method="post" class="card pad form">{% csrf_token %}{% include "partials/form.html" %}
+<div class="row-between mt">{% if obj %}<button class="btn-link tone-text-bad" name="action" value="delete" onclick="return confirm('Delete?')">{% trans "Delete" %}</button>{% else %}<span></span>{% endif %}<button class="btn btn-primary">{% trans "Save" %}</button></div></form>
+{% if preview %}<article class="card prose"><span class="eyebrow">{% trans "Preview of the saved text" %}</span><h1>{{ obj.title }}</h1>{{ preview }}</article>{% endif %}</div>
+{% endblock %}

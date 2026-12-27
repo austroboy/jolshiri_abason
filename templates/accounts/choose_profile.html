@@ -1,0 +1,34 @@
+{% extends "accounts/_auth.html" %}{% load i18n %}
+{% block title %}{% trans "Choose account" %}{% endblock %}
+{% block auth %}
+<h1>{% if profiles %}{% trans "Which account do you want to use?" %}{% else %}{% trans "Choose your first account type" %}{% endif %}</h1>
+{% if profiles %}
+<div class="profile-list">
+  {% for p in profiles %}
+  <form method="post" action="{% url 'accounts:switch_profile' p.pk %}">{% csrf_token %}
+    <button class="profile-pick">
+      <span class="kind-ic k-{{ p.kind }}"><svg><use href="{% if p.kind == 'owner' %}#i-building{% elif p.kind == 'visitor' %}#i-search{% elif p.kind == 'developer' %}#i-hammer{% else %}#i-wrench{% endif %}"/></svg></span>
+      <span class="pp-text"><b>{{ p.get_kind_display }}</b><small>{{ p.display_name }}{% if p.company_name %} · {{ p.company_name }}{% endif %}</small></span>
+      <span class="pill tone-{{ p.status_tone }}">{{ p.get_status_display }}</span>
+    </button>
+  </form>
+  {% endfor %}
+</div>
+{% endif %}
+{% if available %}
+<h3 class="mt">{% if profiles %}{% trans "Add another account type" %}{% else %}{% trans "Account types" %}{% endif %}</h3>
+<div class="profile-list">
+  {% for k, label, help in available %}
+  <a class="profile-pick is-add" href="{% url 'accounts:add_profile' k %}">
+    <span class="kind-ic k-{{ k }}"><svg><use href="{% if k == 'owner' %}#i-building{% elif k == 'visitor' %}#i-search{% elif k == 'developer' %}#i-hammer{% else %}#i-wrench{% endif %}"/></svg></span>
+    <span class="pp-text"><b>{{ label }}</b><small>{{ help }}</small></span>
+    <svg class="chev"><use href="#i-plus"/></svg>
+  </a>
+  {% endfor %}
+</div>
+{% endif %}
+{% endblock %}
+{% block side %}
+<h3>{% trans "One email, several accounts" %}</h3>
+<p class="muted">{% trans "You can hold one account of each type with the same email. Each has its own dashboard, messages and registration fee. Switch any time from the profile menu." %}</p>
+{% endblock %}

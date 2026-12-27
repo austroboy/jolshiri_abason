@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% load i18n platform_tags %}
+{% block title %}{% trans "Change dates" %}{% endblock %}
+{% block content %}
+<div class="page-head"><div><a href="{% url 'stays:booking' b.pk %}">← {{ b.code }}</a><h1>{% trans "Change dates or guests" %}</h1></div></div>
+<section class="card pad"><form method="get" class="inline-form"><input type="date" class="input" name="check_in" value="{{ ci|default:b.check_in|date:'Y-m-d' }}"><input type="date" class="input" name="check_out" value="{{ co|default:b.check_out|date:'Y-m-d' }}"><input type="number" class="input" name="guests" min="1" value="{{ guests }}"><button class="btn btn-ghost">{% trans "Check price" %}</button></form></section>
+{% if q %}<section class="card pad"><p>{% trans "New stay total" %}: <b>৳ {{ q.stay_total|taka }}</b> ({% trans "was" %} ৳ {{ b.stay_total|taka }})</p>
+<p>{% if diff > 0 %}{% trans "You pay the difference" %}: <b>৳ {{ diff|taka }}</b>{% elif diff < 0 %}{% trans "You get back" %}: <b>৳ {{ diff|floatformat:2|cut:"-" }}</b>{% else %}{% trans "No price difference." %}{% endif %}</p>
+<form method="post">{% csrf_token %}<input type="hidden" name="check_in" value="{{ ci|date:'Y-m-d' }}"><input type="hidden" name="check_out" value="{{ co|date:'Y-m-d' }}"><input type="hidden" name="guests" value="{{ guests }}"><button class="btn btn-primary">{% trans "Confirm change" %}</button></form></section>{% endif %}
+{% endblock %}

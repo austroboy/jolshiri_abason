@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% trans "Maintenance contract" %}{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>{% trans "Yearly maintenance contract" %}</h1><p class="muted">{% if shop %}{% trans "With" %} {{ shop.company_name|default:shop.display_name }}. {% endif %}{% trans "Visits are scheduled automatically. The yearly price is paid to the shop." %}</p></div></div>
+{% if shop %}<section class="card pad"><form method="post" class="form">{% csrf_token %}<input type="hidden" name="provider" value="{{ shop.pk }}"><div class="grid-2">{% for field in form.visible_fields %}{% include "partials/field.html" %}{% endfor %}</div><div><button class="btn btn-primary">{% trans "Send proposal" %}</button></div></form></section>
+{% else %}<p>{% trans "Choose a shop first." %} <a href="{% url 'services:directory' %}">{% trans "Browse shops" %}</a></p>{% endif %}
+{% endblock %}

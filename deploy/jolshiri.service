@@ -1,0 +1,15 @@
+# /etc/systemd/system/jolshiri.service
+[Unit]
+Description=Jolshiri Abashon web application
+After=network.target postgresql.service
+
+[Service]
+User=jolshiri
+Group=www-data
+WorkingDirectory=/srv/jolshiri
+EnvironmentFile=/srv/jolshiri/.env
+ExecStart=/srv/jolshiri/.venv/bin/gunicorn -c deploy/gunicorn.conf.py config.wsgi
+Restart=always
+
+[Install]
+WantedBy=multi-user.target

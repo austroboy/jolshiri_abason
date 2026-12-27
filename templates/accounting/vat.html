@@ -1,0 +1,11 @@
+{% extends "staff/_base.html" %}{% load i18n platform_tags %}
+{% block title %}{% trans "VAT" %}{% endblock %}
+{% block content %}
+<div class="page-head"><div><span class="eyebrow">{% trans "Reports" %}</span><h1>{% trans "VAT" %}</h1><p class="muted">{% blocktrans with p=cfg.vat_pct|floatformat:"-2" %}Fees include VAT at {{ p }}%. This shows VAT collected, returned in refunds and deposited.{% endblocktrans %}</p></div>
+{% if perms.accounting.post_journal %}<a class="btn btn-primary" href="{% url 'accounting:record_kind' 'vat' %}">{% trans "Record VAT deposit" %}</a>{% endif %}</div>
+{% include "accounting/_reports_tabs.html" %}{% include "accounting/_range.html" with csv=1 %}
+<section class="card table-card"><table class="table"><thead><tr><th>{% trans "Month" %}</th><th class="num">{% trans "Collected" %}</th><th class="num">{% trans "Returned in refunds" %}</th><th class="num">{% trans "Net VAT" %}</th><th class="num">{% trans "Deposited" %}</th></tr></thead><tbody>
+{% for r in data.rows %}<tr><td>{{ r.month|date:"F Y" }}</td><td class="num">{{ r.collected|money }}</td><td class="num">{{ r.refunded|money }}</td><td class="num"><b>{{ r.net|money }}</b></td><td class="num">{{ r.deposited|money }}</td></tr>{% endfor %}
+<tr class="total-row"><td><b>{% trans "Total" %}</b></td><td class="num">{{ data.total.collected|money }}</td><td class="num">{{ data.total.refunded|money }}</td><td class="num"><b>{{ data.total.net|money }}</b></td><td class="num">{{ data.total.deposited|money }}</td></tr></tbody></table></section>
+<div class="banner banner-info mt"><svg><use href="#i-file"/></svg><div><b>{% trans "VAT still to deposit" %}: ৳ {{ data.balance|money }}</b><p>{% trans "Balance of the VAT payable account at the end of the period." %}</p></div></div>
+{% endblock %}

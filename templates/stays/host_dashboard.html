@@ -1,0 +1,34 @@
+{% extends "base.html" %}{% load i18n platform_tags %}
+{% block title %}{% trans "Hosting" %}{% endblock %}
+{% block rightbar %}{% endblock %}{% block shell_class %}shell-wide{% endblock %}
+{% block content %}
+<div class="page-head"><div><span class="eyebrow">{% trans "Short stays" %}</span><h1>{% trans "Hosting" %}</h1></div>
+<div class="row-actions"><a class="btn btn-ghost" href="{% url 'stays:earnings' %}">{% trans "Earnings" %}</a>{% if can_list %}<a class="btn btn-primary" href="{% url 'stays:host_new' %}"><svg><use href="#i-plus"/></svg>{% trans "List a place" %}</a>{% endif %}</div></div>
+{% if not account %}<div class="banner banner-warn"><svg><use href="#i-wallet"/></svg><div><b>{% trans "Add where to send your earnings" %}</b><p>{% trans "A bank account or mobile wallet in your own name." %}</p></div><a class="btn btn-primary" href="{% url 'stays:payout_account' %}">{% trans "Add account" %}</a></div>
+{% elif account.in_cooling %}<div class="banner banner-info"><svg><use href="#i-lock"/></svg><div><p>{% trans "Your payout account was changed recently. Payouts resume after the safety period." %}</p></div></div>{% endif %}
+<div class="kpis">
+  <div class="kpi"><small>{% trans "Occupancy this month" %}</small><b>{{ occupancy }}%</b></div>
+  <div class="kpi"><small>{% trans "Earned this month" %}</small><b>৳ {{ earned_month|taka }}</b></div>
+  <div class="kpi"><small>{% trans "Ready for payout" %}</small><b>৳ {{ balance|taka }}</b>{% if penalties %}<small class="tone-text-bad">{% trans "after penalty" %} ৳ {{ penalties|taka }}</small>{% endif %}</div>
+  <div class="kpi"><small>{% trans "Requests waiting" %}</small><b>{{ requests|length }}</b></div>
+</div>
+<div class="dash-grid">
+<section class="card pad"><h3>{% trans "Today" %}</h3>
+  <h4>{% trans "Arriving" %}</h4>{% for b in arrivals %}<div class="row-between line"><a href="{{ b.get_absolute_url }}">{{ b.guest.user.full_name }} · {{ b.listing.title }}</a><small>{{ b.guests }} {% trans "guests" %} · {{ b.guest_list.count }} {% trans "IDs" %}</small></div>{% empty %}<p class="muted small">{% trans "No arrivals." %}</p>{% endfor %}
+  <h4 class="mt">{% trans "Leaving (clean after)" %}</h4>{% for b in departures %}<div class="row-between line"><a href="{{ b.get_absolute_url }}">{{ b.guest.user.full_name }} · {{ b.listing.title }}</a><small>{% trans "by" %} {{ b.listing.checkout_time|time:"g:i a" }}</small></div>{% empty %}<p class="muted small">{% trans "No departures." %}</p>{% endfor %}
+  {% if requests %}<h4 class="mt">{% trans "Requests" %}</h4>{% for b in requests %}<div class="row-between line"><a href="{{ b.get_absolute_url }}">{{ b.guest.user.full_name }} · {{ b.check_in|date:"j M" }}–{{ b.check_out|date:"j M" }}</a><small class="tone-text-warn">{% trans "answer by" %} {{ b.respond_by|date:"j M, g:i a" }}</small></div>{% endfor %}{% endif %}
+</section>
+<section class="card pad"><h3>{% trans "Upcoming" %}</h3>{% for b in upcoming %}<div class="row-between line"><a href="{{ b.get_absolute_url }}">{{ b.check_in|date:"j M" }} · {{ b.guest.user.full_name }}</a><small>{{ b.nights }} {% trans "nights" %} · ৳ {{ b.host_share|taka }}</small></div>{% empty %}<p class="muted small">{% trans "Nothing booked yet." %}</p>{% endfor %}
+<p class="small mt"><a href="{% url 'stays:payout_account' %}">{% trans "Payout account" %}</a>{% if account %}: {{ account.get_method_display }} {{ account.masked }}{% endif %}</p></section>
+</div>
+<h3 class="mt">{% trans "Your places" %}</h3>
+<div class="my-list">{% for s in listings %}<article class="card my-item">
+  <a class="my-thumb" href="{{ s.get_absolute_url }}">{% with c=s.cover %}{% if c %}<img src="{{ c.image.url }}" alt="">{% endif %}{% endwith %}</a>
+  <div class="my-main"><div class="row-between"><a href="{{ s.get_absolute_url }}"><b>{{ s.title }}</b></a><span class="pill tone-{{ s.status_tone }}">{{ s.get_status_display }}</span></div>
+  <small class="muted">{{ s.sector }} · ৳ {{ s.base_price|taka }} / {% trans "night" %} · {% if s.instant_book %}{% trans "instant booking" %}{% else %}{% trans "requests" %}{% endif %} · {{ s.get_cancellation_policy_display }}{% if s.rating %} · ★ {{ s.rating }}{% endif %}</small>
+  {% if s.status == 'rejected' %}<small class="tone-text-bad">{{ s.review_note }}</small>{% endif %}
+  {% if not s.property.sector.stays_enabled %}<small class="tone-text-warn">{% trans "Short stays are not yet allowed in this sector." %}</small>{% endif %}
+  <div class="my-actions"><a class="btn btn-ghost btn-sm" href="{% url 'stays:host_edit' s.pk %}">{% trans "Edit" %}</a><a class="btn btn-ghost btn-sm" href="{% url 'stays:host_photos' s.pk %}">{% trans "Photos" %}</a><a class="btn btn-ghost btn-sm" href="{% url 'stays:host_calendar' s.pk %}">{% trans "Calendar and prices" %}</a>
+  <form method="post" action="{% url 'stays:host_action' s.pk %}">{% csrf_token %}{% if s.status == 'draft' or s.status == 'rejected' %}<button class="btn btn-primary btn-sm" name="action" value="submit">{% trans "Send for approval" %}</button>{% elif s.status == 'active' %}<button class="btn btn-ghost btn-sm" name="action" value="pause">{% trans "Pause" %}</button>{% elif s.status == 'paused' %}<button class="btn btn-ghost btn-sm" name="action" value="resume">{% trans "Resume" %}</button>{% endif %}</form></div></div>
+</article>{% empty %}<div class="empty card"><svg><use href="#i-bed"/></svg><h3>{% trans "Earn from your furnished flat" %}</h3><p>{% trans "List a complete or semi-complete flat for short stays. The Authority approves each place." %}</p>{% if can_list %}<a class="btn btn-primary mt" href="{% url 'stays:host_new' %}">{% trans "List a place" %}</a>{% endif %}</div>{% endfor %}</div>
+{% endblock %}

@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% trans "Photos" %}{% endblock %}
+{% block rightbar %}{% endblock %}{% block shell_class %}shell-wide{% endblock %}
+{% block content %}
+<div class="page-head"><div><a href="{% url 'stays:host_dashboard' %}">← {% trans "Hosting" %}</a><h1>{{ s.title }}</h1><p class="muted">{% trans "Bright photos of every room sell more nights. If you add none, the property photos are used." %}</p></div>
+{% if s.status == 'draft' or s.status == 'rejected' %}<form method="post" action="{% url 'stays:host_action' s.pk %}">{% csrf_token %}<button class="btn btn-primary" name="action" value="submit">{% trans "Send for approval" %}</button></form>{% endif %}</div>
+<section class="card pad"><div class="photo-grid">{% for ph in s.photos.all %}<figure class="ph"><img src="{{ ph.image.url }}" alt=""><form method="post">{% csrf_token %}<button name="delete" value="{{ ph.pk }}" class="del">✕</button></form></figure>{% empty %}<p class="muted">{% trans "No photos yet." %}</p>{% endfor %}</div>
+<form method="post" enctype="multipart/form-data" class="upload-row">{% csrf_token %}<input type="file" name="photos" multiple accept="image/*" class="input"><button class="btn btn-ghost">{% trans "Upload" %}</button></form></section>
+{% endblock %}

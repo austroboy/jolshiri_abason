@@ -1,0 +1,51 @@
+{% load static i18n platform_tags %}
+<header class="topbar">
+  <div class="topbar-in">
+    {% if user.is_authenticated and active_profile %}<button class="icon-btn only-mobile" data-toggle="sidebar" aria-label="{% trans 'Menu' %}"><svg><use href="#i-menu"/></svg></button>{% endif %}
+    <a class="brand" href="{% url 'core:home' %}"><img src="{% static 'img/logo.svg' %}" alt="" width="30" height="30"><span>{{ site.site_name }}</span></a>
+    <form class="search" action="{% url_or_none 'listings:search' %}" method="get" role="search">
+      <svg><use href="#i-search"/></svg>
+      <input name="q" placeholder="{% trans 'Search sector, size, price…' %}" aria-label="{% trans 'Search' %}">
+    </form>
+    <nav class="top-actions">
+      <form action="{% url 'set_language' %}" method="post" class="lang">{% csrf_token %}
+        <input type="hidden" name="next" value="{{ request.get_full_path }}">
+        {% get_current_language as LANG %}
+        <button name="language" value="{% if LANG == 'bn' %}en{% else %}bn{% endif %}" class="icon-btn" title="{% trans 'Language' %}"><svg><use href="#i-globe"/></svg><span class="hide-sm">{% if LANG == 'bn' %}English{% else %}বাংলা{% endif %}</span></button>
+      </form>
+      {% if user.is_authenticated %}
+        {% url_or_none 'messaging:inbox' as inbox_url %}
+        <a class="icon-btn {% if not active_profile.can_message %}is-locked{% endif %}" href="{{ inbox_url|default:'#' }}" title="{% trans 'Messages' %}"><svg><use href="#i-chat"/></svg><span class="hide-sm">{% trans "Messages" %}</span>{% if unread_messages %}<em class="badge">{{ unread_messages }}</em>{% endif %}</a>
+        {% url_or_none 'notifications:list' as notif_url %}
+        <a class="icon-btn" href="{{ notif_url|default:'#' }}" title="{% trans 'Notifications' %}"><svg><use href="#i-bell"/></svg>{% if unread_notifications %}<em class="badge">{{ unread_notifications }}</em>{% endif %}</a>
+        <div class="menu" data-menu>
+          <button class="avatar-btn" data-menu-btn aria-haspopup="true">
+            <span class="avatar">{{ user.initials }}</span>
+            <span class="hide-sm">{% if active_profile %}{{ active_profile.get_kind_display }}{% else %}{% trans "Profile" %}{% endif %}</span>
+          </button>
+          <div class="menu-pop" role="menu">
+            <div class="menu-head"><strong>{{ user.full_name }}</strong><small>{{ user.email }}</small></div>
+            <div class="menu-label">{% trans "Your accounts" %}</div>
+            {% for p in user.profiles.all %}{% if p.status != 'closed' %}
+              <form method="post" action="{% url 'accounts:switch_profile' p.pk %}">{% csrf_token %}
+                <button class="menu-item {% if active_profile and p.pk == active_profile.pk %}is-current{% endif %}">
+                  <span class="dot tone-{{ p.status_tone }}"></span>{{ p.get_kind_display }}<small>{{ p.get_status_display }}</small>
+                </button>
+              </form>
+            {% endif %}{% endfor %}
+            <a class="menu-item" href="{% url 'accounts:choose_profile' %}"><svg><use href="#i-plus"/></svg>{% trans "Add another account type" %}</a>
+            <hr>
+            <a class="menu-item" href="{% url 'accounts:settings' %}"><svg><use href="#i-settings"/></svg>{% trans "Settings" %}</a>
+            <a class="menu-item" href="{% url 'accounts:security' %}"><svg><use href="#i-lock"/></svg>{% trans "Password and security" %}</a>
+            {% if perms.verification.decide_verification or perms.listings.review_property or perms.messaging.review_message_reports or perms.stays.review_stay or perms.stays.manage_payouts or perms.accounting.view_finance or perms.operations.view_ops_dashboard or perms.operations.handle_ticket or perms.operations.check_gate_pass or perms.operations.moderate_content %}<a class="menu-item" href="{% if user.is_superuser or perms.operations.view_ops_dashboard %}{% url 'operations:dashboard' %}{% elif perms.operations.check_gate_pass and not perms.verification.decide_verification %}{% url 'operations:gate_desk' %}{% elif perms.operations.handle_ticket and not perms.verification.decide_verification %}{% url 'operations:tickets' %}{% elif perms.verification.decide_verification %}{% url 'verification:queue' %}{% elif perms.listings.review_property %}{% url 'listings:review_queue' %}{% elif perms.accounting.view_finance %}{% url 'accounting:dashboard' %}{% else %}{% url 'stays:staff_payouts' %}{% endif %}"><svg><use href="#i-inbox"/></svg>{% trans "Staff desk" %}</a>{% endif %}
+            {% if user.is_staff %}<a class="menu-item" href="/django-admin/"><svg><use href="#i-shield"/></svg>{% trans "Administration" %}</a>{% endif %}
+            <form method="post" action="{% url 'accounts:logout' %}">{% csrf_token %}<button class="menu-item"><svg><use href="#i-logout"/></svg>{% trans "Log out" %}</button></form>
+          </div>
+        </div>
+      {% else %}
+        <a class="btn btn-ghost" href="{% url 'accounts:login' %}">{% trans "Log in" %}</a>
+        <a class="btn btn-primary" href="{% url 'accounts:register' %}">{% trans "Register" %}</a>
+      {% endif %}
+    </nav>
+  </div>
+</header>

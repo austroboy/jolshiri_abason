@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% trans "Post a property" %}{% endblock %}
+{% block content %}
+<div class="page-head"><h1>{% trans "What are you posting?" %}</h1></div>
+<div class="kind-grid three">
+  <a class="kind-card" href="{% url 'listings:create_kind' 'plot' %}"><span class="kind-ic k-owner"><svg><use href="#i-pin"/></svg></span><b>{% trans "Plot" %}</b><p>{% trans "Land for sale, or offered to developers for construction or joint venture." %}</p></a>
+  <a class="kind-card" href="{% url 'listings:create_kind' 'building' %}"><span class="kind-ic k-developer"><svg><use href="#i-building"/></svg></span><b>{% trans "Building" %}</b><p>{% trans "A whole building, complete or under construction." %}</p></a>
+  <a class="kind-card" href="{% url 'listings:create_kind' 'flat' %}"><span class="kind-ic k-visitor"><svg><use href="#i-home"/></svg></span><b>{% trans "Flat" %}</b><p>{% trans "One apartment in a building." %}</p></a>
+</div>
+{% endblock %}

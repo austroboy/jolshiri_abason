@@ -1,0 +1,8 @@
+{% extends "staff/_base.html" %}{% load i18n platform_tags %}
+{% block title %}{% trans "Stay approval" %}{% endblock %}
+{% block content %}
+<div class="page-head"><div><span class="eyebrow">{% trans "Staff desk" %}</span><h1>{% trans "Stays waiting for approval" %}</h1></div></div>
+{% for s in items %}<section class="card pad"><div class="row-between"><div><a href="{{ s.get_absolute_url }}" target="_blank"><b>{{ s.title }}</b></a><br><small class="muted">{{ s.sector }}{% if not s.sector.stays_enabled %} ({% trans "stays not enabled" %}){% endif %} · {{ s.host.display_name }}{% if not s.host.is_verified %} · {% trans "owner not verified" %}{% endif %} · ৳ {{ s.base_price|taka }} · {{ s.max_guests }} {% trans "guests" %}{% if s.is_semi %} · {% trans "semi-complete" %}{% endif %}</small></div>
+<form method="post" class="inline-form">{% csrf_token %}<input type="hidden" name="listing" value="{{ s.pk }}"><input class="input input-sm" name="note" placeholder="{% trans 'Note if returning' %}"><button class="btn btn-primary btn-sm" name="decision" value="approve">{% trans "Approve" %}</button><button class="btn btn-ghost btn-sm" name="decision" value="reject">{% trans "Return" %}</button></form></div></section>
+{% empty %}<div class="empty card"><p>{% trans "Nothing waiting." %}</p></div>{% endfor %}
+{% endblock %}

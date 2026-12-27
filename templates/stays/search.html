@@ -1,0 +1,21 @@
+{% extends "base.html" %}{% load i18n platform_tags %}
+{% block title %}{% trans "Short stays" %}{% endblock %}
+{% block shell_class %}{% if active_profile %}shell-wide{% else %}shell-guest{% endif %}{% endblock %}
+{% block rightbar %}{% endblock %}
+{% block content %}
+<section class="stay-hero"><h1>{% trans "Stay in Jolshiri Abashon" %}</h1><p>{% trans "Furnished flats by the lake, hosted by verified owners." %}</p>
+<form method="get" class="stay-bar">
+  <label><small>{% trans "Check-in" %}</small><input type="date" name="check_in" value="{{ ci|date:'Y-m-d' }}"></label>
+  <label><small>{% trans "Check-out" %}</small><input type="date" name="check_out" value="{{ co|date:'Y-m-d' }}"></label>
+  <label><small>{% trans "Guests" %}</small><input type="number" min="1" name="guests" value="{{ guests }}"></label>
+  <label><small>{% trans "Sector" %}</small><select name="sector"><option value="">{% trans "Any" %}</option>{% for s in sectors %}<option value="{{ s.pk }}" {% if request.GET.sector == s.pk|stringformat:"s" %}selected{% endif %}>{{ s.name }}</option>{% endfor %}</select></label>
+  <button class="btn btn-primary"><svg><use href="#i-search"/></svg>{% trans "Search" %}</button>
+</form></section>
+<form method="get" class="chips-filter">
+  <input type="hidden" name="check_in" value="{{ ci|date:'Y-m-d' }}"><input type="hidden" name="check_out" value="{{ co|date:'Y-m-d' }}"><input type="hidden" name="guests" value="{{ guests }}"><input type="hidden" name="sector" value="{{ request.GET.sector }}">
+  {% for a in amenities %}<label class="fchip"><input type="checkbox" name="amenity" value="{{ a.pk }}" {% if a.pk in chosen %}checked{% endif %} onchange="this.form.submit()">{{ a.name }}</label>{% endfor %}
+  <select class="input input-sm" name="bedrooms" onchange="this.form.submit()"><option value="">{% trans "Bedrooms" %}</option>{% for n in "1234" %}<option value="{{ n }}" {% if request.GET.bedrooms == n %}selected{% endif %}>{{ n }}+</option>{% endfor %}</select>
+</form>
+{% if ci and co %}<p class="muted">{% blocktrans with a=ci|date:"j M" b=co|date:"j M" %}Places free from {{ a }} to {{ b }}{% endblocktrans %}</p>{% endif %}
+<div class="stay-grid">{% for s in page %}{% include "stays/_card.html" %}{% empty %}<div class="empty card"><svg><use href="#i-bed"/></svg><h3>{% trans "Nothing free for these dates" %}</h3><p>{% trans "Try other dates or fewer filters." %}</p></div>{% endfor %}</div>
+{% endblock %}

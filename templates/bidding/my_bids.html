@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% load i18n platform_tags %}
+{% block title %}{% trans "My bids" %}{% endblock %}
+{% block content %}
+<div class="page-head"><h1>{% trans "My bids" %}</h1></div>
+<section class="card table-card"><table class="table">
+<thead><tr><th>{% trans "Tender" %}</th><th>{% trans "Your offer" %}</th><th>{% trans "Tender status" %}</th><th>{% trans "Your bid" %}</th></tr></thead>
+<tbody>{% for b in bids %}<tr class="clickable" onclick="location='{{ b.tender.get_absolute_url }}'"><td><a href="{{ b.tender.get_absolute_url }}"><b>{{ b.tender.title }}</b></a><br><small class="muted">{{ b.tender.property.sector }} · v{{ b.version }} · {{ b.submitted_at|date:"j M Y" }}</small></td>
+<td>{% if b.arrangement == 'jv' %}{{ b.owner_share_pct|floatformat:"-1" }}% {% trans "to owner" %}{% elif b.total_price %}৳ {{ b.total_price|taka }}{% endif %}</td>
+<td><span class="pill tone-{{ b.tender.status_tone }}">{{ b.tender.get_status_display }}</span></td><td><span class="pill tone-{{ b.status_tone }}">{{ b.get_status_display }}</span></td></tr>
+{% empty %}<tr><td colspan="4" class="center muted">{% trans "No bids yet." %} <a href="{% url 'bidding:tender_list' %}">{% trans "See open tenders" %}</a></td></tr>{% endfor %}</tbody></table></section>
+{% endblock %}

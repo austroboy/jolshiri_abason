@@ -1,0 +1,23 @@
+{% extends "staff/_base.html" %}{% load i18n platform_tags %}
+{% block title %}{% trans "Record" %}{% endblock %}
+{% block content %}
+<div class="page-head"><div><span class="eyebrow">{% trans "Finance" %}</span><h1>{% trans "Record a transaction" %}</h1><p class="muted">{% trans "Payments, refunds, payouts and penalties post themselves. Use this for everything else." %}</p></div></div>
+<div class="tabs"><a class="tab {% if kind == 'expense' %}is-on{% endif %}" href="{% url 'accounting:record_kind' 'expense' %}">{% trans "Expense" %}</a>
+<a class="tab {% if kind == 'settlement' %}is-on{% endif %}" href="{% url 'accounting:record_kind' 'settlement' %}">{% trans "SSLCommerz settlement" %}</a>
+<a class="tab {% if kind == 'vat' %}is-on{% endif %}" href="{% url 'accounting:record_kind' 'vat' %}">{% trans "VAT deposit" %}</a>
+<a class="tab {% if kind == 'journal' %}is-on{% endif %}" href="{% url 'accounting:record_kind' 'journal' %}">{% trans "Journal entry" %}</a></div>
+<form method="post" class="card pad form">{% csrf_token %}
+{% if kind == 'settlement' %}<p class="muted">{% trans "SSLCommerz is holding" %} <b>৳ {{ clearing|money }}</b>. {% trans "Enter the amount it credited to the bank." %}</p>{% endif %}
+{% if kind == 'vat' %}<p class="muted">{% trans "VAT payable now" %}: <b>৳ {{ vat_due|money }}</b>.</p>{% endif %}
+<div class="grid-2">{% include "partials/form.html" %}</div>
+{% if formset %}{{ formset.management_form }}{% for e in formset.non_form_errors %}<div class="flash flash-error">{{ e }}</div>{% endfor %}
+<table class="table jtable mt"><thead><tr><th>{% trans "Account" %}</th><th class="num">{% trans "Debit" %}</th><th class="num">{% trans "Credit" %}</th><th>{% trans "Line note" %}</th></tr></thead><tbody>
+{% for f in formset %}<tr><td>{{ f.account }}{{ f.account.errors }}</td><td>{{ f.debit }}</td><td>{{ f.credit }}</td><td>{{ f.memo }}</td></tr>{% endfor %}
+<tr class="total-row"><td><b>{% trans "Total" %}</b></td><td class="num" id="jdr">0.00</td><td class="num" id="jcr">0.00</td><td id="jok" class="small"></td></tr></tbody></table>{% endif %}
+<div class="row-between mt"><span class="muted small">{% trans "Closed months cannot take new entries." %}</span><button class="btn btn-primary">{% trans "Post" %}</button></div></form>
+{% endblock %}
+{% block scripts %}{% if formset %}<script>
+(function(){var t=document.querySelector(".jtable");function sum(n){var s=0;t.querySelectorAll("input[name$=-"+n+"]").forEach(function(i){s+=parseFloat(i.value)||0});return s}
+function upd(){var d=sum("debit"),c=sum("credit");document.getElementById("jdr").textContent=d.toFixed(2);document.getElementById("jcr").textContent=c.toFixed(2);
+var ok=document.getElementById("jok");ok.textContent=d&&Math.abs(d-c)<0.005?"Balanced":"Debits must equal credits";ok.className="small "+(d&&Math.abs(d-c)<0.005?"tone-text-ok":"tone-text-bad")}
+t.addEventListener("input",upd);upd()})();</script>{% endif %}{% endblock %}

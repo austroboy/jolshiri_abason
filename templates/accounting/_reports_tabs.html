@@ -1,0 +1,6 @@
+{% load i18n %}<div class="tabs">{% with n=request.resolver_match.url_name %}
+<a class="tab {% if n == 'income_statement' %}is-on{% endif %}" href="{% url 'accounting:income_statement' %}">{% trans "Income statement" %}</a>
+<a class="tab {% if n == 'balance_sheet' %}is-on{% endif %}" href="{% url 'accounting:balance_sheet' %}">{% trans "Balance sheet" %}</a>
+<a class="tab {% if n == 'trial_balance' %}is-on{% endif %}" href="{% url 'accounting:trial_balance' %}">{% trans "Trial balance" %}</a>
+<a class="tab {% if n == 'ledger' %}is-on{% endif %}" href="{% url 'accounting:ledger' %}">{% trans "Account ledger" %}</a>
+<a class="tab {% if n == 'vat' %}is-on{% endif %}" href="{% url 'accounting:vat' %}">{% trans "VAT" %}</a>{% endwith %}</div>

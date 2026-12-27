@@ -1,0 +1,14 @@
+{% extends "staff/_base.html" %}{% load i18n platform_tags %}
+{% block title %}{% trans "Reported content" %}{% endblock %}
+{% block content %}
+<div class="page-head"><div><span class="eyebrow">{% trans "Moderation" %}</span><h1>{% trans "Reported content" %}</h1><p class="muted">{% trans "Reports on the same item are grouped. Every action is told to the owner and to the people who reported, and kept in the audit log." %}</p></div></div>
+<div class="tabs"><a class="tab {% if show == 'open' %}is-on{% endif %}" href="?show=open">{% trans "Open" %}</a><a class="tab {% if show != 'open' %}is-on{% endif %}" href="?show=done">{% trans "Handled" %}</a></div>
+{% for group in items %}{% with r=group.0 %}<section class="card pad mod-card"><div class="row-between"><div><span class="pill tone-muted">{{ r.target_type.name|capfirst }}</span> {% if group|length > 1 %}<span class="pill tone-bad">{{ group|length }} {% trans "reports" %}</span>{% endif %}
+<h3>{% if r.target_url %}<a href="{{ r.target_url }}" target="_blank">{{ r.target_label }}</a>{% else %}{{ r.target_label }}{% endif %}</h3></div>
+{% if r.status != 'open' %}<span class="pill tone-{% if r.status == 'actioned' %}warn{% else %}muted{% endif %}">{{ r.action }}</span>{% endif %}</div>
+{% for x in group %}<div class="mod-report"><b>{{ x.get_reason_display }}</b> <small class="muted">· {{ x.reporter.display_name }} · {{ x.created_at|chat_time }}</small>{% if x.details %}<p>{{ x.details }}</p>{% endif %}</div>{% endfor %}
+{% if r.status == 'open' %}<form method="post" class="mod-actions">{% csrf_token %}<input type="hidden" name="report" value="{{ r.pk }}"><input class="input input-sm" name="note" placeholder="{% trans 'Note to the owner (optional)' %}">
+<button class="btn btn-ghost btn-sm" name="action" value="dismiss">{% trans "No action" %}</button><button class="btn btn-ghost btn-sm" name="action" value="warn">{% trans "Warn owner" %}</button><button class="btn btn-primary btn-sm" name="action" value="hide">{% trans "Hide" %}</button><button class="btn btn-danger btn-sm" name="action" value="suspend" onclick="return confirm('Suspend the owner\'s account?')">{% trans "Suspend account" %}</button></form>
+{% else %}<p class="small muted">{{ r.handled_by.full_name }} · {{ r.handled_at|date:"j M Y" }}{% if r.note %} · {{ r.note }}{% endif %}</p>{% endif %}</section>{% endwith %}
+{% empty %}<div class="card empty"><svg><use href="#i-flag"/></svg><p>{% trans "Nothing reported." %}</p></div>{% endfor %}
+{% endblock %}

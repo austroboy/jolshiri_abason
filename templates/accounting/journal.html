@@ -1,0 +1,14 @@
+{% extends "staff/_base.html" %}{% load i18n platform_tags %}
+{% block title %}{% trans "Journal" %}{% endblock %}
+{% block content %}
+<div class="page-head"><div><span class="eyebrow">{% trans "Finance" %}</span><h1>{% trans "Journal" %}</h1><p class="muted">{% trans "Every posting, newest first. Entries are never edited: a mistake is corrected by a reversal." %}</p></div></div>
+<form class="range-bar" method="get"><input class="input input-sm" name="q" value="{{ q }}" placeholder="{% trans 'Number, description or transaction ID' %}">
+<select class="input input-sm" name="source"><option value="">{% trans "All kinds" %}</option>{% for k, v in sources %}<option value="{{ k }}" {% if k == source %}selected{% endif %}>{{ v }}</option>{% endfor %}</select>
+<input class="input input-sm" type="date" name="from" value="{{ request.GET.from }}"><input class="input input-sm" type="date" name="to" value="{{ request.GET.to }}">
+<button class="btn btn-ghost btn-sm">{% trans "Filter" %}</button><a class="btn btn-ghost btn-sm" href="?{{ request.GET.urlencode }}&format=csv">{% trans "Download CSV" %}</a></form>
+<section class="card table-card"><table class="table"><thead><tr><th>{% trans "Entry" %}</th><th>{% trans "Date" %}</th><th>{% trans "Description" %}</th><th>{% trans "Accounts" %}</th><th class="num">{% trans "Amount" %}</th></tr></thead><tbody>
+{% for e in page %}<tr><td><a href="{% url 'accounting:entry' e.pk %}"><b>{{ e.number }}</b></a><br><span class="pill tone-muted">{{ e.get_source_display }}</span></td><td>{{ e.date|date:"j M Y" }}</td><td>{{ e.memo }}{% if e.reference %}<br><small class="muted">{{ e.reference }}</small>{% endif %}</td>
+<td class="small">{% for l in e.lines.all %}<div class="jl"><span>{% if l.credit %}&emsp;{% endif %}{{ l.account.name }}</span><span class="muted">{% if l.debit %}Dr {{ l.debit|taka }}{% else %}Cr {{ l.credit|taka }}{% endif %}</span></div>{% endfor %}</td>
+<td class="num">৳ {{ e.total|taka }}</td></tr>{% empty %}<tr><td colspan="5" class="center muted">{% trans "No entries." %}</td></tr>{% endfor %}</tbody></table></section>
+{% if page.has_other_pages %}<div class="pager">{% if page.has_previous %}<a class="btn btn-ghost btn-sm" href="?{% query_with request.GET page=page.previous_page_number %}">{% trans "Newer" %}</a>{% endif %}<span class="muted">{{ page.number }} / {{ page.paginator.num_pages }}</span>{% if page.has_next %}<a class="btn btn-ghost btn-sm" href="?{% query_with request.GET page=page.next_page_number %}">{% trans "Older" %}</a>{% endif %}</div>{% endif %}
+{% endblock %}

@@ -1,0 +1,5 @@
+{% load i18n %}
+<div class="cal-month"><b>{{ month|date:"F Y" }}</b>
+<div class="cal-grid"><span>{% trans "Sa" %}</span><span>{% trans "Su" %}</span><span>{% trans "Mo" %}</span><span>{% trans "Tu" %}</span><span>{% trans "We" %}</span><span>{% trans "Th" %}</span><span>{% trans "Fr" %}</span>
+{% for week in grid %}{% for d, st in week %}{% if d %}<button type="button" class="day {{ st }}" data-day="{{ d|date:'Y-m-d' }}" {% if st != 'free' %}disabled{% endif %}>{{ d.day }}</button>{% else %}<i></i>{% endif %}{% endfor %}{% endfor %}
+</div></div>

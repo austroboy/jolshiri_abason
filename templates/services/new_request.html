@@ -1,0 +1,32 @@
+{% extends "base.html" %}{% load i18n platform_tags %}
+{% block title %}{% trans "Request a service" %}{% endblock %}
+{% block rightbar %}{% endblock %}{% block shell_class %}shell-wide{% endblock %}
+{% block content %}
+<div class="page-head"><div><a href="{% url 'services:my_requests' %}">← {% trans "Service requests" %}</a><h1>{% trans "Request a service" %}</h1><p class="muted">{% trans "Shops see your sector and the problem. Your exact address goes only to the shop you choose." %}</p></div></div>
+<form method="post" enctype="multipart/form-data" class="form" id="req-form">{% csrf_token %}
+{% for e in form.non_field_errors %}<div class="flash flash-error">{{ e }}</div>{% endfor %}
+<section class="card pad"><h3>{% trans "What is needed" %}</h3><div class="grid-2">
+{% include "partials/field.html" with field=form.category %}{% include "partials/field.html" with field=form.title %}
+{% include "partials/field.html" with field=form.description %}
+<div class="field"><label>{% trans "Photos of the problem (optional, up to 6)" %}</label><input type="file" name="photos" multiple accept="image/*" class="input"></div>
+{% include "partials/field.html" with field=form.emergency %}</div>
+<p class="small muted" id="fee-note"></p></section>
+<section class="card pad"><h3>{% trans "Where and when" %}</h3><div class="grid-2">
+{% include "partials/field.html" with field=form.property %}{% include "partials/field.html" with field=form.sector %}
+{% include "partials/field.html" with field=form.address %}<div></div>
+{% include "partials/field.html" with field=form.preferred_date %}{% include "partials/field.html" with field=form.preferred_slot %}</div></section>
+<section class="card pad"><h3>{% trans "Send to" %}</h3>
+{% if shops %}<p class="small muted">{% trans "Choose up to 5 shops, or leave all unticked to send to the best-rated matching shops." %}</p>
+<div class="check-grid">{% for p in shops %}<label><input type="checkbox" name="shops" value="{{ p.pk }}" {% if chosen_shop == p.pk|stringformat:'s' %}checked{% endif %}> {{ p.company_name|default:p.display_name }}{% if p.provider_info.rating %} · ★ {{ p.provider_info.rating|floatformat:"-1" }}{% endif %}</label>{% endfor %}</div>
+{% else %}<p class="small muted">{% trans "Choose a service and sector, then press “Show shops”." %}</p>{% endif %}
+<button type="submit" name="preview" value="1" formmethod="get" class="btn btn-ghost btn-sm mt-s">{% trans "Show shops" %}</button></section>
+<div class="actions"><button class="btn btn-primary">{% trans "Pay fee and send request" %}</button></div>
+</form>
+{% endblock %}
+{% block scripts %}{{ fees|json_script:"fees-data" }}<script>
+(function(){var fees=JSON.parse(document.getElementById("fees-data").textContent);
+var f=document.getElementById("req-form"),note=document.getElementById("fee-note");
+function upd(){var c=f.querySelector("[name=category]").value,e=f.querySelector("[name=emergency]").checked;
+note.textContent=fees[c]?("Request fee: BDT "+fees[c][e?1:0]+". Refunded if no shop answers in time. The job price is agreed with the shop and paid to them."):"";}
+f.addEventListener("change",upd);upd();})();
+</script>{% endblock %}

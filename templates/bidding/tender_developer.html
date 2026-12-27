@@ -1,0 +1,58 @@
+{% extends "base.html" %}{% load i18n platform_tags %}
+{% block title %}{{ t.title }}{% endblock %}
+{% block content %}
+<a href="{% url 'bidding:tender_list' %}">← {% trans "Open tenders" %}</a>
+{% include "bidding/_tender_head.html" %}
+<div class="detail-grid">
+<div>
+  {% if bid %}
+  <section class="card pad my-bid">
+    <div class="row-between"><h3>{% trans "Your bid" %} <small class="muted">v{{ bid.version }}</small></h3><span class="pill tone-{{ bid.status_tone }}">{{ bid.get_status_display }}</span></div>
+    <p class="muted small">{% trans "Sent" %} {{ bid.submitted_at|date:"j M Y, g:i a" }}. {% trans "No other company can see it." %}</p>
+    {% if bid.status == 'awarded' %}<a class="btn btn-primary" href="{% url 'bidding:project' t.project.pk %}">{% trans "Open project" %}</a>{% endif %}
+    {% if bid.status == 'shortlisted' and t.status == 'bafo' %}<div class="flash flash-warning">{% trans "You are shortlisted. Send your best and final offer below before" %} {{ t.bafo_deadline|date:"j M, g:i a" }}.</div>{% endif %}
+    {% if t.is_open and bid.status != 'withdrawn' %}<form method="post" action="{% url 'bidding:withdraw' bid.pk %}" data-confirm="{% trans 'Withdraw your bid?' %}">{% csrf_token %}<button class="btn-link danger">{% trans "Withdraw bid" %}</button></form>{% endif %}
+    {% if revisions %}<details><summary>{% trans "Earlier versions" %} ({{ revisions|length }})</summary>{% for r in revisions %}<div class="small muted">v{{ r.version }} · {{ r.created_at|date:"j M, g:i a" }} · {% if r.data.total_price %}৳ {{ r.data.total_price }}{% endif %}{% if r.data.owner_share_pct %} {{ r.data.owner_share_pct }}% {% trans "to owner" %}{% endif %}</div>{% endfor %}</details>{% endif %}
+  </section>
+  {% endif %}
+  {% if reason %}<div class="banner banner-warn"><svg><use href="#i-lock"/></svg><div><p>{{ reason }}</p></div>{% if 'registration' in reason %}<a class="btn btn-primary" href="{% url 'payments:pay_registration' %}">{% trans "Open account" %}</a>{% endif %}</div>{% endif %}
+  {% if form %}
+  <section class="card pad"><h3>{% if bid %}{% if t.status == 'bafo' %}{% trans "Final offer" %}{% else %}{% trans "Revise your bid" %}{% endif %}{% else %}{% trans "Place your bid" %}{% endif %}</h3>
+  <form method="post" enctype="multipart/form-data" class="form bid-form">{% csrf_token %}<input type="hidden" name="form" value="bid">
+    {% for e in form.non_field_errors %}<div class="flash flash-error">{{ e }}</div>{% endfor %}
+    <div class="radio-row">{% for r in form.arrangement %}<label class="seg">{{ r.tag }}<span>{{ r.choice_label }}</span></label>{% endfor %}</div>
+    <div class="grid-2">
+      {% for field in form.visible_fields %}{% if field.name != 'arrangement' %}<div class="bf bf-{{ field.name }}">{% include "partials/field.html" %}</div>{% endif %}{% endfor %}
+    </div>
+    {% if t.kind == 'interior' %}
+    <div class="items"><label class="lbl">{% trans "Itemised quotation (optional)" %}</label>
+      <table class="table item-table"><thead><tr><th>{% trans "Room" %}</th><th>{% trans "Item" %}</th><th>{% trans "Material / brand" %}</th><th>{% trans "Qty" %}</th><th>{% trans "Rate" %}</th></tr></thead>
+      <tbody id="items">{% for it in bid.items %}<tr><td><input class="input" name="item_room" value="{{ it.room }}"></td><td><input class="input" name="item_item" value="{{ it.item }}"></td><td><input class="input" name="item_material" value="{{ it.material }}"></td><td><input class="input" name="item_qty" value="{{ it.qty }}"></td><td><input class="input" name="item_rate" value="{{ it.rate }}"></td></tr>{% endfor %}
+      <tr><td><input class="input" name="item_room"></td><td><input class="input" name="item_item"></td><td><input class="input" name="item_material"></td><td><input class="input" name="item_qty"></td><td><input class="input" name="item_rate"></td></tr></tbody></table>
+      <button type="button" class="btn btn-ghost btn-sm" data-add-row="items">+ {% trans "Add line" %}</button></div>
+    {% endif %}
+    <div class="actions"><button class="btn btn-primary">{% if bid %}{% trans "Send updated bid" %}{% else %}{% trans "Submit sealed bid" %}{% endif %}</button></div>
+  </form></section>
+  {% endif %}
+</div>
+<aside>
+  <section class="card pad"><h3>{% trans "Questions and answers" %}</h3>
+    {% for q in questions %}<div class="qa"><p><b>Q.</b> {{ q.question }}</p><p><b>A.</b> {{ q.answer }}</p></div>{% empty %}<p class="muted small">{% trans "No answers yet." %}</p>{% endfor %}
+    {% for q in my_questions %}<div class="qa muted"><p><b>{% trans "Your question" %}:</b> {{ q.question }}</p><small>{% trans "waiting for answer" %}</small></div>{% endfor %}
+    {% if bid and bid.status != 'withdrawn' %}<p class="small"><a href="{% url 'messaging:start' t.owner.pk %}?about=tender:{{ t.pk }}">{% trans "Message the owner privately" %}</a></p>{% endif %}
+    {% if t.is_open %}<form method="post" class="form">{% csrf_token %}<input type="hidden" name="form" value="question">{{ qform.question }}<button class="btn btn-ghost btn-sm">{% trans "Ask the owner" %}</button></form>{% endif %}
+  </section>
+  <section class="card pad"><h4>{% trans "Sealed bidding" %}</h4><p class="small muted">{% trans "Your price is never shown to other companies. Unsuccessful bidders are told the result without the winning price." %}</p></section>
+</aside>
+</div>
+{% endblock %}
+{% block rightbar %}{% endblock %}{% block shell_class %}shell-wide{% endblock %}
+{% block scripts %}<script>
+(function(){var f=document.querySelector('.bid-form');if(!f)return;
+var groups={construction:["total_price","rate_per_sqft","duration_months","floors_offered","payment_stages","specification","warranty_months","note","attachment"],
+jv:["owner_share_pct","signing_money","flats_to_owner","flat_size_sqft","floors_offered","handover_months","delay_penalty_month","interim_rent","specification","note","attachment"],
+interior:["total_price","duration_months","payment_stages","specification","warranty_months","note","attachment"]};
+function sync(){var v=(f.querySelector('[name=arrangement]:checked')||{}).value||"construction";
+f.querySelectorAll('.bf').forEach(function(el){var n=el.className.replace(/.*bf-/,'');el.style.display=groups[v].indexOf(n)>=0?'':'none';});}
+f.addEventListener('change',sync);sync();})();
+</script>{% endblock %}

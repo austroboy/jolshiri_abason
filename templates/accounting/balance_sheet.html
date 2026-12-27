@@ -1,0 +1,17 @@
+{% extends "staff/_base.html" %}{% load i18n platform_tags %}
+{% block title %}{% trans "Balance sheet" %}{% endblock %}
+{% block content %}
+<div class="page-head"><div><span class="eyebrow">{% trans "Reports" %}</span><h1>{% trans "Balance sheet" %}</h1><p class="muted">{% trans "As of" %} {{ as_of|date:"j F Y" }}</p></div><span class="pill {% if bs.balanced %}tone-ok{% else %}tone-bad{% endif %}">{% if bs.balanced %}{% trans "Balanced" %}{% else %}{% trans "Out of balance" %}{% endif %}</span></div>
+{% include "accounting/_reports_tabs.html" %}
+<form class="range-bar" method="get"><label class="muted small">{% trans "As of" %}</label><input class="input input-sm" type="date" name="as_of" value="{{ as_of|date:'Y-m-d' }}"><button class="btn btn-ghost btn-sm">{% trans "Show" %}</button><a class="btn btn-ghost btn-sm" href="?as_of={{ as_of|date:'Y-m-d' }}&format=csv">{% trans "Download CSV" %}</a></form>
+<div class="grid-2"><section class="card statement"><h3>{% trans "What we have" %}</h3>
+{% for r in bs.rows.asset %}<div class="st-row"><span>{{ r.account.name }}</span><span>{{ r.amount|money }}</span></div>{% endfor %}
+<div class="st-row st-grand"><span>{% trans "Total assets" %}</span><span>{{ bs.totals.asset|money }}</span></div></section>
+<section class="card statement"><h3>{% trans "What we owe" %}</h3>
+{% for r in bs.rows.liability %}<div class="st-row"><span>{{ r.account.name }}</span><span>{{ r.amount|money }}</span></div>{% endfor %}
+<div class="st-row st-sub"><span>{% trans "Total liabilities" %}</span><span>{{ bs.totals.liability|money }}</span></div>
+<h3>{% trans "Authority's funds" %}</h3>
+{% for r in bs.rows.equity %}<div class="st-row"><span>{{ r.account.name }}</span><span>{{ r.amount|money }}</span></div>{% endfor %}
+<div class="st-row"><span>{% trans "Surplus not yet closed" %}</span><span>{{ bs.surplus|money }}</span></div>
+<div class="st-row st-grand"><span>{% trans "Total liabilities and funds" %}</span><span>{{ bs.totals.le|money }}</span></div></section></div>
+{% endblock %}

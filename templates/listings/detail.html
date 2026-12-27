@@ -1,0 +1,76 @@
+{% extends "base.html" %}{% load i18n platform_tags %}
+{% block title %}{{ p.title }}{% endblock %}
+{% block content %}
+{% if is_owner and not p.is_live %}<div class="banner banner-info"><svg><use href="#i-file"/></svg><div><b>{% trans "Preview" %}: {{ p.get_status_display }}</b><p>{{ p.review_note }}</p></div><a class="btn btn-ghost" href="{% url 'listings:edit' p.pk %}">{% trans "Edit" %}</a></div>{% endif %}
+<div class="gallery {% if photos|length > 2 %}multi{% elif photos|length == 2 %}two{% endif %}">
+  {% for ph in photos|slice:":5" %}<a href="{{ ph.image.url }}" target="_blank" class="g{{ forloop.counter }}"><img src="{{ ph.image.url }}" alt=""></a>{% empty %}<div class="no-photo big"><svg><use href="#i-image"/></svg></div>{% endfor %}
+</div>
+<div class="detail-grid">
+  <div>
+    <section class="card pad">
+      <span class="pill tone-info">{{ p.get_kind_display }}</span> {% if p.for_sale %}<span class="pill tone-ok">{% trans "For sale" %}</span>{% endif %} {% if p.for_developer %}<span class="pill tone-warn">{% trans "Open to developers" %}</span>{% endif %}
+      <h1 class="mt-s">{{ p.title }}</h1>
+      <p class="muted"><svg class="inl"><use href="#i-pin"/></svg>{{ p.sector }}{% if show_private %} · {% trans "Road" %} {{ p.road }}{% if p.block %}, {% trans "Block" %} {{ p.block }}{% endif %}, {% trans "Plot" %} {{ p.plot_no }} <span class="pill tone-muted">{% trans "only you and officers see this" %}</span>{% endif %}</p>
+      <div class="chips">{% for c in p.chips %}<span>{{ c }}</span>{% endfor %}</div>
+    </section>
+    {% if full %}
+    <section class="card pad"><h3>{% trans "Description" %}</h3><p>{{ p.description|linebreaksbr|default:"—" }}</p></section>
+    <section class="card pad"><h3>{% trans "Details" %}</h3>
+      <dl class="spec">
+        {% if p.size_katha %}<dt>{% trans "Land" %}</dt><dd>{{ p.size_katha|floatformat:"-2" }} {% trans "katha" %} ({{ p.land_sqft|taka }} sq ft)</dd>{% endif %}
+        {% if p.dimensions %}<dt>{% trans "Dimensions" %}</dt><dd>{{ p.dimensions }}</dd>{% endif %}
+        {% if p.facing %}<dt>{% trans "Facing" %}</dt><dd>{{ p.get_facing_display }}{% if p.is_corner %}, {% trans "corner" %}{% endif %}</dd>{% endif %}
+        {% if p.road_width_ft %}<dt>{% trans "Road width" %}</dt><dd>{{ p.road_width_ft }} ft</dd>{% endif %}
+        {% if p.permitted_floors %}<dt>{% trans "Permitted floors" %}</dt><dd>{{ p.permitted_floors }}</dd>{% endif %}
+        {% if p.floors %}<dt>{% trans "Floors" %}</dt><dd>{{ p.floors }}{% if p.units_per_floor %} · {{ p.units_per_floor }} {% trans "units per floor" %}{% endif %}</dd>{% endif %}
+        {% if p.size_sqft %}<dt>{% trans "Floor area" %}</dt><dd>{{ p.size_sqft|taka }} sq ft</dd>{% endif %}
+        {% if p.floor_no %}<dt>{% trans "Floor" %}</dt><dd>{{ p.floor_no }}</dd>{% endif %}
+        {% if p.bedrooms %}<dt>{% trans "Rooms" %}</dt><dd>{{ p.bedrooms }} {% trans "bed" %} · {{ p.bathrooms|default:"–" }} {% trans "bath" %} · {{ p.balconies|default:"–" }} {% trans "balcony" %}</dd>{% endif %}
+        {% if p.completion != 'na' %}<dt>{% trans "Completion" %}</dt><dd>{{ p.get_completion_display }}{% if p.year_built %} ({{ p.year_built }}){% endif %}</dd>{% endif %}
+        {% if p.kind != 'plot' %}<dt>{% trans "Facilities" %}</dt><dd>{% if p.has_lift %}{% trans "Lift" %} · {% endif %}{% if p.has_generator %}{% trans "Generator" %} · {% endif %}{% if p.parking_spaces %}{{ p.parking_spaces }} {% trans "parking" %} · {% endif %}{% if p.gas %}{{ p.get_gas_display }}{% endif %}</dd>{% endif %}
+        {% if p.furnished %}<dt>{% trans "Furnishing" %}</dt><dd>{{ p.get_furnished_display }}</dd>{% endif %}
+        {% if p.service_charge %}<dt>{% trans "Service charge" %}</dt><dd>৳ {{ p.service_charge|taka }} / {% trans "month" %}</dd>{% endif %}
+        {% if p.occupancy %}<dt>{% trans "Occupancy" %}</dt><dd>{{ p.get_occupancy_display }}</dd>{% endif %}
+        {% if p.approved_plan %}<dt>{% trans "Plan" %}</dt><dd>{% trans "Approved plan available" %}</dd>{% endif %}
+        {% if p.available_from %}<dt>{% trans "Available from" %}</dt><dd>{{ p.available_from|date:"j M Y" }}</dd>{% endif %}
+      </dl>
+      {% if p.video_url or p.tour_url %}<p>{% if p.video_url %}<a href="{{ p.video_url }}" target="_blank" rel="noopener">{% trans "Watch video" %}</a>{% endif %} {% if p.tour_url %}· <a href="{{ p.tour_url }}" target="_blank" rel="noopener">{% trans "360° tour" %}</a>{% endif %}</p>{% endif %}
+    </section>
+    {% else %}
+    <section class="card pad paywall"><svg><use href="#i-lock"/></svg><div><h3>{% trans "Full details need an active registration" %}</h3><p class="muted">{% trans "Description, measurements, facilities and messaging open after your registration fee is paid." %}</p></div>
+      <a class="btn btn-primary" href="{% if active_profile %}{% url 'payments:pay_registration' %}{% else %}{% url 'accounts:choose_profile' %}{% endif %}">{% trans "Open full access" %}</a></section>
+    {% endif %}
+    <section class="card pad notice-box"><svg><use href="#i-shield"/></svg><div>
+      <b>{% trans "Transfer subject to the Authority's approval" %}</b>
+      <p>{{ p.sector.sale_rule|default:_("Check with the estate office who may buy in this sector before you pay any money.") }}</p></div></section>
+  </div>
+  <aside>
+    <section class="card pad price-box">
+      {% if p.asking_price %}<small class="muted">{% trans "Asking price" %}</small><b class="big-price">৳ {{ p.asking_price|taka }}</b>
+      <small>{{ p.asking_price|lakh_crore }}{% if p.negotiable %} · {% trans "negotiable" %}{% endif %}</small>
+      {% if p.price_per_katha %}<small class="muted">৳ {{ p.price_per_katha|taka }} {% trans "per katha" %}</small>{% endif %}
+      {% if p.price_per_sqft %}<small class="muted">৳ {{ p.price_per_sqft|taka }} {% trans "per sq ft" %}</small>{% endif %}
+      {% else %}<b>{% trans "Open to developer offers" %}</b>{% endif %}
+      {% if is_owner %}
+        <a class="btn btn-primary btn-block" href="{% url 'listings:edit' p.pk %}">{% trans "Edit listing" %}</a>
+        <a class="btn btn-ghost btn-block" href="{% url 'listings:photos' p.pk %}">{% trans "Photos and papers" %}</a>
+        {% if p.kind == 'plot' %}<a class="btn btn-ghost btn-block" href="{% url 'bidding:create' 'development' %}?property={{ p.pk }}">{% trans "Invite developer bids" %}</a>
+        {% elif p.completion == 'complete' or p.completion == 'semi' %}<a class="btn btn-ghost btn-block" href="{% url 'bidding:create' 'interior' %}?property={{ p.pk }}">{% trans "Invite interior bids" %}</a>{% endif %}
+      {% elif full %}
+        {% url_or_none 'messaging:start' p.owner.pk as msg_url %}
+        {% if msg_url %}<a class="btn btn-primary btn-block" href="{{ msg_url }}?about=property:{{ p.pk }}">{% trans "Message owner" %}</a>{% else %}<span class="btn btn-primary btn-block is-disabled" title="{% trans 'Messaging arrives in part 5' %}">{% trans "Message owner" %}</span>{% endif %}
+        <a class="btn btn-ghost btn-block" href="{% url 'bidding:visit_request' p.pk %}">{% trans "Request site visit" %}</a>
+        {% if active_profile.kind == 'developer' %}{% for tn in p.tenders.all %}{% if tn.status == 'open' %}<a class="btn btn-ghost btn-block" href="{{ tn.get_absolute_url }}">{% trans "Open tender: bid now" %}</a>{% endif %}{% endfor %}{% endif %}
+        <form method="post" action="{% url 'listings:toggle_save' p.pk %}">{% csrf_token %}<button class="btn btn-ghost btn-block">{% if saved %}{% trans "Saved ✓" %}{% else %}{% trans "Save" %}{% endif %}</button></form>
+        {% if not is_owner and active_profile %}<a class="report-link center" href="{% url 'operations:report' 'listings.property' p.pk %}"><svg><use href="#i-flag"/></svg>{% trans "Report this listing" %}</a>{% endif %}
+        <form method="post" action="{% url 'listings:toggle_compare' p.pk %}">{% csrf_token %}<input type="hidden" name="next" value="{{ request.path }}"><button class="btn btn-ghost btn-block">{% if in_compare %}{% trans "In comparison ✓" %}{% else %}{% trans "Add to compare" %}{% endif %}</button></form>
+      {% endif %}
+      <small class="muted center">{% blocktrans with v=p.views_count %}{{ v }} views{% endblocktrans %} · {% trans "posted" %} {{ p.published_at|date:"j M Y"|default:"—" }}</small>
+    </section>
+    <section class="card pad"><h4>{% trans "Your safety" %}</h4><p class="small muted">{% trans "The exact address and owner's number are shared only through the platform. Never pay money before checking the papers at the estate office." %}</p></section>
+  </aside>
+</div>
+{% if similar %}<h3 class="mt">{% trans "Similar in" %} {{ p.sector }}</h3><div class="mini-grid">{% for s in similar %}<a class="mini card" href="{{ s.get_absolute_url }}">{% with c=s.cover %}{% if c %}<img src="{{ c.image.url }}" alt="">{% endif %}{% endwith %}<b>{{ s.title }}</b><small>{{ s.size_label }}{% if s.asking_price %} · ৳ {{ s.asking_price|lakh_crore }}{% endif %}</small></a>{% endfor %}</div>{% endif %}
+{% endblock %}
+{% block rightbar %}{% endblock %}
+{% block shell_class %}{% if active_profile %}shell-wide{% else %}shell-guest{% endif %}{% endblock %}

@@ -1,0 +1,56 @@
+{% extends "base.html" %}{% load i18n platform_tags %}
+{% block title %}{{ pr.title }}{% endblock %}
+{% block content %}
+<a href="{% url 'bidding:projects' %}">← {% trans "Projects" %}</a>
+<section class="card pad proj-head">
+  <div><span class="pill {% if pr.status == 'completed' %}tone-ok{% else %}tone-info{% endif %}">{{ pr.get_status_display }}</span>
+  <h1>{{ pr.title }}</h1>
+  <p class="muted">{% trans "Owner" %}: {{ pr.owner.display_name }} · {% trans "Company" %}: <a href="{% url 'bidding:company' pr.developer.pk %}">{{ pr.developer.company_name }}</a> · <a href="{% url 'messaging:start' other.pk %}?about=project:{{ pr.pk }}">{% trans "Message" %} {% if is_owner %}{% trans "company" %}{% else %}{% trans "owner" %}{% endif %}</a></p></div>
+  <div class="th-facts"><div><small>{% trans "Started" %}</small><b>{{ pr.start_date|date:"j M Y" }}</b></div><div><small>{% trans "Planned finish" %}</small><b>{{ pr.planned_finish|date:"j M Y" }}</b></div>
+  <div><small>{% trans "Progress" %}</small><b>{{ pr.progress }}%</b></div><div><small>{% trans "Agreed" %}</small><b>{% if pr.bid.arrangement == 'jv' %}{{ pr.bid.owner_share_pct|floatformat:"-1" }}% {% trans "to owner" %}{% else %}৳ {{ pr.bid.total_price|lakh_crore }}{% endif %}</b></div></div>
+  <div class="bar big"><i style="width:{{ pr.progress }}%"></i></div>
+</section>
+<div class="detail-grid">
+<div>
+  <section class="card pad"><h3>{% trans "Milestones" %}</h3>
+  <ol class="ms">{% for m in milestones %}<li class="ms-{{ m.tone }}"><span class="ms-dot"></span><div class="ms-main">
+    <div class="row-between"><b>{{ m.title }}</b><span class="pill tone-{{ m.tone }}">{% if m.is_late %}{% trans "Late" %}{% else %}{{ m.get_status_display }}{% endif %}</span></div>
+    <small class="muted">{% trans "Due" %} {{ m.due_date|date:"j M Y"|default:"–" }}{% if m.payment_due %} · {% trans "Payment" %}: {{ m.payment_due }}{% endif %}{% if m.owner_comment %} · <span class="tone-text-warn">{{ m.owner_comment }}</span>{% endif %}</small>
+    {% if is_owner and m.status == 'submitted' %}<form method="post" class="inline-form mt-s">{% csrf_token %}<input type="hidden" name="form" value="milestone_decision"><input type="hidden" name="milestone" value="{{ m.pk }}">
+      <button class="btn btn-primary btn-sm" name="decision" value="accept">{% trans "Accept" %}</button><input class="input input-sm" name="comment" placeholder="{% trans 'What needs fixing' %}"><button class="btn btn-ghost btn-sm" name="decision" value="query">{% trans "Query" %}</button></form>{% endif %}
+  </div></li>{% endfor %}</ol>
+  {% if pr.status == 'active' %}<details><summary>{% trans "Add a milestone" %}</summary><form method="post" class="form mt-s">{% csrf_token %}<input type="hidden" name="form" value="milestone_add"><div class="grid-2">{% for field in milestone_form.visible_fields %}{% include "partials/field.html" %}{% endfor %}</div><div><button class="btn btn-ghost btn-sm">{% trans "Add" %}</button></div></form></details>{% endif %}
+  </section>
+
+  {% if not is_owner and pr.status == 'active' %}<section class="card pad"><h3>{% trans "Post progress" %}</h3>
+  <form method="post" enctype="multipart/form-data" class="form">{% csrf_token %}<input type="hidden" name="form" value="progress"><div class="grid-2">{% for field in progress_form.visible_fields %}{% include "partials/field.html" %}{% endfor %}</div><div><button class="btn btn-primary">{% trans "Post update" %}</button></div></form>
+  <p class="help">{% trans "Choosing a milestone marks it done and asks the owner to accept it." %}</p></section>{% endif %}
+
+  <section class="card pad"><h3>{% trans "Progress updates" %}</h3>
+  {% for post in posts %}<article class="upd">{% if post.photo %}<a href="{{ post.photo.url }}" target="_blank"><img src="{{ post.photo.url }}" alt=""></a>{% endif %}<div><small class="muted">{{ post.created_at|date:"j M Y, g:i a" }}{% if post.milestone %} · {{ post.milestone.title }}{% endif %}</small><p>{{ post.text|linebreaksbr }}</p></div></article>
+  {% empty %}<p class="muted">{% trans "No updates yet." %}</p>{% endfor %}</section>
+</div>
+<aside>
+  <section class="card pad"><h3>{% trans "Agreement" %}</h3>
+    {% if pr.agreement %}<a class="btn btn-ghost btn-block" href="{% url 'bidding:agreement' pr.pk %}" target="_blank">{% trans "Open signed agreement" %}</a>{% else %}<p class="muted small">{% trans "Upload the signed agreement. Both sides can open it." %}</p>{% endif %}
+    <form method="post" enctype="multipart/form-data" class="upload-row mt-s">{% csrf_token %}<input type="hidden" name="form" value="agreement"><input type="file" name="agreement" class="input" accept=".pdf,image/*"><button class="btn btn-ghost btn-sm">{% trans "Upload" %}</button></form></section>
+
+  <section class="card pad"><h3>{% trans "Changes" %}</h3>
+    {% for v in variations %}<div class="var"><p>{{ v.description }}</p><small class="muted">{% if v.price_change %}৳ {{ v.price_change|taka }} · {% endif %}{% if v.days_change %}{{ v.days_change }} {% trans "days" %} · {% endif %}{{ v.get_status_display }}</small>
+      {% if v.status == 'pending' and v.requested_by_id != active_profile.pk %}<form method="post" class="inline-form">{% csrf_token %}<input type="hidden" name="form" value="variation_decision"><input type="hidden" name="variation" value="{{ v.pk }}"><button class="btn btn-primary btn-sm" name="decision" value="accept">{% trans "Accept" %}</button><button class="btn btn-ghost btn-sm" name="decision" value="decline">{% trans "Decline" %}</button></form>{% endif %}</div>
+    {% empty %}<p class="muted small">{% trans "No changes." %}</p>{% endfor %}
+    {% if pr.status == 'active' %}<details><summary>{% trans "Request a change" %}</summary><form method="post" class="form mt-s">{% csrf_token %}<input type="hidden" name="form" value="variation">{% for field in variation_form.visible_fields %}{% include "partials/field.html" %}{% endfor %}<button class="btn btn-ghost btn-sm">{% trans "Send" %}</button></form></details>{% endif %}</section>
+
+  <section class="card pad"><h3>{% trans "Payments between you" %}</h3><p class="small muted">{% trans "Paid directly, recorded here for reference only." %}</p>
+    {% for o in offline %}<div class="row-between small"><span>{{ o.paid_on|date:"j M Y" }}{% if o.milestone %} · {{ o.milestone.title }}{% endif %}</span><b>৳ {{ o.amount|taka }}</b></div>
+      <small class="muted">{% if o.confirmed_by_other %}✓ {% trans "confirmed by both" %}{% elif o.recorded_by_id != active_profile.pk %}<form method="post" class="inline">{% csrf_token %}<input type="hidden" name="form" value="offline_confirm"><input type="hidden" name="payment" value="{{ o.pk }}"><button class="btn-link">{% trans "Confirm" %}</button></form>{% else %}{% trans "waiting for the other side" %}{% endif %}</small>
+    {% empty %}<p class="muted small">{% trans "None recorded." %}</p>{% endfor %}
+    {% if paid_total %}<div class="row-between"><b>{% trans "Total" %}</b><b>৳ {{ paid_total|taka }}</b></div>{% endif %}
+    <details><summary>{% trans "Record a payment" %}</summary><form method="post" class="form mt-s">{% csrf_token %}<input type="hidden" name="form" value="offline">{% for field in offline_form.visible_fields %}{% include "partials/field.html" %}{% endfor %}<button class="btn btn-ghost btn-sm">{% trans "Record" %}</button></form></details></section>
+
+  {% if is_owner and pr.status == 'active' %}<section class="card pad"><h3>{% trans "Close with handover" %}</h3>
+    <form method="post" class="form">{% csrf_token %}<input type="hidden" name="form" value="close"><div class="field"><label>{% trans "Handover date" %}</label><input type="date" class="input" name="handover_date"></div><div class="field"><label>{% trans "Defects to fix" %}</label><textarea class="input" rows="2" name="defects"></textarea></div><button class="btn btn-primary btn-sm" data-confirm-click="{% trans 'Close this project?' %}">{% trans "Close project" %}</button></form></section>{% endif %}
+  {% if pr.status == 'completed' %}<section class="card pad"><h3>{% trans "Handed over" %}</h3><p>{{ pr.handover_date|date:"j M Y" }}</p>{% if pr.defect_list %}<p class="small">{{ pr.defect_list|linebreaksbr }}</p>{% endif %}</section>{% endif %}
+</aside></div>
+{% endblock %}
+{% block rightbar %}{% endblock %}{% block shell_class %}shell-wide{% endblock %}

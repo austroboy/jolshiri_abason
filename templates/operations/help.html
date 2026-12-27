@@ -1,0 +1,15 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% trans "Help" %}{% endblock %}
+{% block shell_class %}{% if not active_profile %}shell-guest{% endif %}{% endblock %}
+{% block content %}
+<div class="help-hero card"><h1>{% trans "How can we help?" %}</h1>
+<form method="get" class="help-search"><input class="input" name="q" value="{{ q }}" placeholder="{% trans 'Search questions, for example: refund, renewal, gate pass' %}"><button class="btn btn-primary">{% trans "Search" %}</button></form></div>
+<div class="help-grid">
+<section class="card pad"><h3>{% if q %}{% trans "Results" %}{% else %}{% trans "Common questions" %}{% endif %}</h3>
+{% for f in faqs %}<details class="faq"><summary>{{ f.question }}</summary><p>{{ f.answer|linebreaksbr }}</p></details>{% empty %}<p class="muted">{% trans "No question matches. Ask us directly." %}</p>{% endfor %}</section>
+<aside class="stack"><section class="card pad"><h3>{% trans "Still need help?" %}</h3><p class="muted">{% trans "Our team answers within two working days, urgent matters within four hours." %}</p>
+{% if user.is_authenticated %}<a class="btn btn-primary btn-block" href="{% url 'operations:ticket_new' %}">{% trans "Contact support" %}</a><a class="btn btn-ghost btn-block mt-xs" href="{% url 'operations:ticket_new' %}?kind=dispute">{% trans "Raise a dispute" %}</a>
+{% else %}<a class="btn btn-primary btn-block" href="{% url 'accounts:login' %}?next={% url 'operations:ticket_new' %}">{% trans "Log in to contact support" %}</a>{% endif %}
+{% if site.support_phone %}<p class="small mt">{% trans "Phone" %}: <b>{{ site.support_phone }}</b><br>{% trans "E-mail" %}: {{ site.support_email }}</p>{% endif %}</section>
+<section class="card pad"><h3>{% trans "Rules and policies" %}</h3>{% for p in pages %}<a class="row-between line" href="{% if p.slug == 'about' %}{% url 'core:about' %}{% elif p.slug == 'terms' %}{% url 'core:terms' %}{% elif p.slug == 'privacy' %}{% url 'core:privacy' %}{% elif p.slug == 'how-it-works' %}{% url 'core:how_it_works' %}{% else %}{% url 'operations:page' p.slug %}{% endif %}"><span>{{ p.title }}</span><span>›</span></a>{% endfor %}</section></aside></div>
+{% endblock %}

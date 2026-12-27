@@ -1,0 +1,10 @@
+{% load i18n platform_tags %}
+<a class="stay-card" href="{{ s.get_absolute_url }}{% if ci and co %}?check_in={{ ci|date:'Y-m-d' }}&check_out={{ co|date:'Y-m-d' }}&guests={{ guests }}{% endif %}">
+  <div class="sc-img">{% with c=s.cover %}{% if c %}<img src="{{ c.image.url }}" alt="" loading="lazy">{% endif %}{% endwith %}
+    {% if s.instant_book %}<span class="sc-badge">⚡ {% trans "Instant" %}</span>{% endif %}</div>
+  <div class="sc-row"><b>{{ s.sector }}</b>{% if s.rating %}<span>★ {{ s.rating|floatformat:"-2" }} ({{ s.review_count }})</span>{% else %}<span class="muted">{% trans "New" %}</span>{% endif %}</div>
+  <div class="sc-title">{{ s.title }}</div>
+  <small class="muted">{{ s.max_guests }} {% trans "guests" %} · {{ s.bedrooms }} {% trans "bedrooms" %} · {{ s.beds }} {% trans "beds" %}</small>
+  {% if s.quote %}<div class="sc-price"><b>৳ {{ s.quote.stay_total|taka }}</b> {% trans "total for" %} {{ s.quote.nights }} {% trans "nights" %}</div>
+  {% else %}<div class="sc-price"><b>৳ {{ s.base_price|taka }}</b> {% trans "night" %}</div>{% endif %}
+</a>

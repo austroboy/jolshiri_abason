@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% trans "Gate pass" %} {{ gp.code }}{% endblock %}
+{% block rightbar %}{% endblock %}{% block shell_class %}shell-wide{% endblock %}
+{% block content %}
+<div class="page-head"><div><a href="{% url 'operations:passes' %}">← {% trans "Gate passes" %}</a><h1>{{ gp.guest_name }}</h1><p class="muted">{{ gp.get_kind_display }} · {% trans "pass" %} {{ gp.code }}</p></div>
+{% with st=gp.state %}<span class="pill tone-{{ st.0 }}">{{ st.1 }}</span>{% endwith %}</div>
+<div class="dash-grid"><section class="card pad pass-card">{% include "operations/_pass_card.html" %}</section>
+<div class="stack"><section class="card pad"><h3>{% trans "Send to your guest" %}</h3><p class="small muted">{% trans "Anyone with this link can show the pass. Do not post it publicly." %}</p>
+<div class="copy-row"><input class="input" readonly value="{{ share }}" id="share"><button class="btn btn-ghost btn-sm" type="button" onclick="navigator.clipboard&&navigator.clipboard.writeText(document.getElementById('share').value);this.textContent='Copied'">{% trans "Copy" %}</button></div>
+<a class="btn btn-ghost btn-sm mt-xs" href="https://wa.me/?text={{ share|urlencode }}" target="_blank" rel="noopener">{% trans "Share on WhatsApp" %}</a></section>
+<section class="card pad"><h3>{% trans "At the gate" %}</h3>{% for l in logs %}<div class="row-between line"><span>{% if l.direction == 'in' %}{% trans "Entered" %}{% else %}{% trans "Left" %}{% endif %}{% if not l.allowed %} — <span class="tone-text-bad">{% trans "refused" %}: {{ l.reason }}</span>{% endif %}</span><small class="muted">{{ l.at|date:"j M, g:i a" }} · {{ l.gate }}</small></div>{% empty %}<p class="muted">{% trans "Not used yet." %}</p>{% endfor %}</section>
+{% if not gp.cancelled %}<form method="post">{% csrf_token %}<button class="btn btn-danger btn-sm" name="action" value="cancel">{% trans "Cancel this pass" %}</button></form>{% endif %}</div></div>
+{% endblock %}

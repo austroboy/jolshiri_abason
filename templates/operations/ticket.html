@@ -1,0 +1,36 @@
+{% extends base %}{% load i18n platform_tags %}
+{% block title %}{{ t.number }}{% endblock %}
+{% block rightbar %}{% endblock %}{% block shell_class %}shell-wide{% endblock %}
+{% block content %}
+<div class="page-head"><div>{% if staff %}<a href="{% url 'operations:tickets' %}">← {% trans "Support and disputes" %}</a>{% else %}<a href="{% url 'operations:support' %}">← {% trans "Help and support" %}</a>{% endif %}
+<h1>{{ t.subject }}</h1><p class="muted">{{ t.number }} · {{ t.get_kind_display }} · {{ t.get_category_display }} · {% trans "opened" %} {{ t.created_at|date:"j M Y, g:i a" }}</p></div>
+<span class="pill tone-{{ t.tone }}">{{ t.get_status_display }}</span></div>
+<div class="ticket-grid"><div>
+{% if t.kind == 'dispute' %}<section class="card pad dispute-box"><div class="dispute-sides"><div><small class="muted">{% trans "Raised by" %}</small><b>{{ t.raised_by.display_name }}</b></div><span class="vs">↔</span><div><small class="muted">{% trans "Other party" %}</small><b>{{ t.against.display_name }}</b></div></div>
+<p class="small">{% trans "About" %}: {% if t.related_url %}<a href="{{ t.related_url }}">{{ t.related_label }}</a>{% else %}{{ t.related_label }}{% endif %}{% if t.amount_claimed %} · {% trans "asking back" %} <b>৳ {{ t.amount_claimed|taka }}</b>{% endif %}</p></section>{% endif %}
+{% if t.resolution %}<div class="banner banner-info"><svg><use href="#i-check"/></svg><div><b>{% if t.kind == 'dispute' %}{% trans "Decision" %}{% else %}{% trans "Answer" %}{% endif %}</b><p>{{ t.resolution|linebreaksbr }}{% if t.refund_amount %}<br>{% trans "Refund" %}: ৳ {{ t.refund_amount|taka }}{% endif %}</p></div></div>{% endif %}
+<section class="thread">{% for m in msgs %}<div class="tmsg {% if m.from_staff %}is-staff{% elif m.author_id == user.pk %}is-me{% endif %} {% if m.internal %}is-internal{% endif %}">
+<div class="tmsg-head"><span class="avatar sm">{{ m.author.initials }}</span><b>{% if m.from_staff %}{% if staff %}{{ m.author.full_name }}{% else %}{% trans "Jolshiri support" %}{% endif %}{% else %}{{ m.author.full_name }}{% endif %}</b>{% if m.internal %}<span class="pill tone-warn">{% trans "staff note" %}</span>{% endif %}<small class="muted">{{ m.created_at|date:"j M, g:i a" }}</small></div>
+<p>{{ m.body|linebreaksbr }}</p>{% if m.attachment %}<a class="small" href="{% url 'operations:ticket_file' m.pk %}" target="_blank">📎 {% trans "Attachment" %}</a>{% endif %}</div>{% endfor %}</section>
+{% if t.status != 'closed' %}<form method="post" enctype="multipart/form-data" class="card pad form">{% csrf_token %}<input type="hidden" name="action" value="reply">{% include "partials/form.html" %}<div class="row-between"><span></span><button class="btn btn-primary">{% trans "Send" %}</button></div></form>{% endif %}
+{% if t.status == 'resolved' and not staff and role == 'raiser' %}<form method="post" class="card pad mt">{% csrf_token %}<h3>{% trans "Is this settled?" %}</h3><p class="muted small">{% trans "Rate our help and close the case. If you need more, just reply above." %}</p>
+<div class="stars-pick">{% for i in "12345" %}<label><input type="radio" name="rating" value="{{ i }}"><span>★</span></label>{% endfor %}</div><button class="btn btn-primary btn-sm" name="action" value="close">{% trans "Close the case" %}</button></form>{% endif %}
+</div>
+<aside class="stack">
+<section class="card pad"><h3>{% trans "Details" %}</h3>
+<div class="row-between line"><span class="muted">{% trans "Priority" %}</span><span>{{ t.get_priority_display }}</span></div>
+<div class="row-between line"><span class="muted">{% trans "Answer due" %}</span><span class="{% if t.overdue %}tone-text-bad{% endif %}">{{ t.due_at|date:"j M, g:i a" }}</span></div>
+{% if staff %}<div class="row-between line"><span class="muted">{% trans "Member" %}</span><span>{{ t.raised_by.user.full_name }}<br><small class="muted">{{ t.raised_by.get_kind_display }} · {{ t.raised_by.user.mobile }}</small></span></div>{% endif %}
+<div class="row-between line"><span class="muted">{% trans "Handled by" %}</span><span>{% if t.assigned_to %}{% if staff %}{{ t.assigned_to.full_name }}{% else %}{% trans "Assigned" %}{% endif %}{% else %}–{% endif %}</span></div>
+{% if t.payment %}<div class="row-between line"><span class="muted">{% trans "Payment" %}</span><span>{{ t.payment.tran_id }}<br><small class="muted">৳ {{ t.payment.amount|taka }}</small></span></div>{% endif %}
+{% if t.satisfaction %}<div class="row-between line"><span class="muted">{% trans "Rating" %}</span><span>{{ t.satisfaction }} ★</span></div>{% endif %}</section>
+{% if staff and t.status != 'closed' %}<section class="card pad"><h3>{% trans "Handle" %}</h3>
+<form method="post" class="inline-form">{% csrf_token %}<select class="input input-sm" name="user"><option value="">{% trans "Nobody" %}</option>{% for a in agents %}<option value="{{ a.pk }}" {% if a.pk == t.assigned_to_id %}selected{% endif %}>{{ a.full_name }}</option>{% endfor %}</select><button class="btn btn-ghost btn-sm" name="action" value="assign">{% trans "Assign" %}</button></form>
+<form method="post" class="inline-form mt-xs">{% csrf_token %}<select class="input input-sm" name="priority">{% for v, l in priorities %}<option value="{{ v }}" {% if v == t.priority %}selected{% endif %}>{{ l }}</option>{% endfor %}</select><button class="btn btn-ghost btn-sm" name="action" value="priority">{% trans "Set priority" %}</button></form>
+{% if t.kind == 'support' or perms.operations.decide_dispute %}<form method="post" class="form mt">{% csrf_token %}<label class="small"><b>{% if t.kind == 'dispute' %}{% trans "Decision" %}{% else %}{% trans "Final answer" %}{% endif %}</b></label><textarea class="input" name="resolution" rows="4" required>{{ t.resolution }}</textarea>
+{% if t.payment and refundable %}<label class="small">{% trans "Refund to the original payment (BDT)" %} <span class="muted">· {% trans "up to" %} {{ refundable|money }}</span></label><input class="input" name="refund" type="number" step="0.01" min="0" max="{{ refundable }}" value="0">{% endif %}
+<button class="btn btn-primary btn-sm mt-xs" name="action" value="resolve">{% if t.kind == 'dispute' %}{% trans "Decide and tell both sides" %}{% else %}{% trans "Mark resolved" %}{% endif %}</button></form>{% endif %}
+<form method="post" class="mt-xs">{% csrf_token %}<button class="btn-link small" name="action" value="close">{% trans "Close without answer" %}</button></form></section>
+{% if history %}<section class="card pad"><h3>{% trans "Earlier cases from this member" %}</h3>{% for h in history %}<a class="row-between line" href="{{ h.get_absolute_url }}"><span>{{ h.number }} · {{ h.subject|truncatechars:30 }}</span><span class="pill tone-{{ h.tone }}">{{ h.get_status_display }}</span></a>{% endfor %}</section>{% endif %}{% endif %}
+</aside></div>
+{% endblock %}

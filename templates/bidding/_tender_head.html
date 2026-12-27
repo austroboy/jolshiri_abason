@@ -1,0 +1,21 @@
+{% load i18n platform_tags %}
+<section class="card pad tender-head">
+  {% with c=t.property.cover %}{% if c %}<img src="{{ c.image.url }}" alt="">{% endif %}{% endwith %}
+  <div class="th-main">
+    <span class="pill tone-{{ t.status_tone }}">{{ t.get_status_display }}</span> <span class="pill tone-muted">{{ t.get_kind_display }}</span>
+    <h1>{{ t.title }}</h1>
+    <p class="muted">{{ t.property.get_kind_display }} · {{ t.property.sector }} · {{ t.property.size_label }}</p>
+    <div class="th-facts">
+      {% if t.status == 'open' %}<div><small>{% trans "Closes" %}</small><b>{{ t.closes_at|date:"j M, g:i a" }}</b><small>{{ t.closes_at|timeuntil }} {% trans "left" %}</small></div>{% endif %}
+      {% if t.status == 'bafo' %}<div><small>{% trans "Final offers due" %}</small><b>{{ t.bafo_deadline|date:"j M, g:i a" }}</b></div>{% endif %}
+      {% if t.kind == 'development' %}<div><small>{% trans "Arrangement" %}</small><b>{{ t.get_arrangement_display }}</b></div>
+        {% if t.floors_wanted %}<div><small>{% trans "Floors wanted" %}</small><b>{{ t.floors_wanted }}</b></div>{% endif %}
+        {% if t.expected_owner_share %}<div><small>{% trans "Owner share expected" %}</small><b>{{ t.expected_owner_share|floatformat:"-1" }}%</b></div>{% endif %}
+      {% else %}{% if t.area_sqft %}<div><small>{% trans "Area" %}</small><b>{{ t.area_sqft|taka }} sq ft</b></div>{% endif %}
+        {% if t.start_by %}<div><small>{% trans "Start by" %}</small><b>{{ t.start_by|date:"j M Y" }}</b></div>{% endif %}{% endif %}
+      {% if t.expected_amount %}<div><small>{% trans "Expected" %}</small><b>৳ {{ t.expected_amount|lakh_crore }}</b></div>{% endif %}
+    </div>
+  </div>
+</section>
+<section class="card pad"><h3>{% trans "Scope of work" %}</h3><p>{{ t.scope|linebreaksbr }}</p>
+{% if t.rooms %}<p><b>{% trans "Rooms:" %}</b> {{ t.rooms }}{% if t.style %} · <b>{% trans "Style:" %}</b> {{ t.style }}{% endif %}</p>{% endif %}</section>

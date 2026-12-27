@@ -1,0 +1,15 @@
+{% extends "base.html" %}{% load i18n platform_tags %}
+{% block title %}{% trans "Earnings" %}{% endblock %}
+{% block rightbar %}{% endblock %}{% block shell_class %}shell-wide{% endblock %}
+{% block content %}
+<div class="page-head"><div><a href="{% url 'stays:host_dashboard' %}">← {% trans "Hosting" %}</a><h1>{% trans "Earnings" %}</h1></div></div>
+<section class="card table-card"><table class="table"><thead><tr><th>{% trans "Stay" %}</th><th>{% trans "Status" %}</th><th class="num">{% trans "Stay total" %}</th><th class="num">{% trans "Commission" %}</th><th class="num">{% trans "Your share" %}</th><th>{% trans "Payout" %}</th></tr></thead><tbody>
+{% for b in bookings %}<tr><td><a href="{{ b.get_absolute_url }}">{{ b.code }}</a> · {{ b.check_in|date:"j M" }}–{{ b.check_out|date:"j M" }}<br><small class="muted">{{ b.listing.title }}</small></td><td><span class="pill tone-{{ b.tone }}">{{ b.get_status_display }}</span></td>
+<td class="num">৳ {{ b.stay_total|taka }}</td><td class="num">৳ {{ b.commission|taka }}</td><td class="num"><b>৳ {{ b.host_share|taka }}</b></td>
+<td>{% if b.payout %}{{ b.payout.get_status_display }}{% elif b.released_at %}{% trans "Ready" %}{% else %}{% trans "After check-in" %}{% endif %}</td></tr>
+{% empty %}<tr><td colspan="6" class="center muted">{% trans "No stays yet." %}</td></tr>{% endfor %}</tbody></table></section>
+<h3 class="mt">{% trans "Payouts" %}</h3>
+<section class="card table-card"><table class="table"><thead><tr><th>{% trans "Date" %}</th><th class="num">{% trans "Amount" %}</th><th>{% trans "To" %}</th><th>{% trans "Status" %}</th><th>{% trans "Reference" %}</th></tr></thead><tbody>
+{% for p in payouts %}<tr><td>{{ p.created_at|date:"j M Y" }}</td><td class="num">৳ {{ p.amount|taka }}{% if p.penalty_deducted %}<br><small class="muted">{% trans "penalty" %} −৳ {{ p.penalty_deducted|taka }}</small>{% endif %}</td><td>{{ p.account_snapshot.method }} {{ p.account_snapshot.number|slice:"-4:" }}</td><td>{{ p.get_status_display }}</td><td>{{ p.reference|default:"–" }}</td></tr>
+{% empty %}<tr><td colspan="5" class="center muted">{% trans "No payouts yet." %}</td></tr>{% endfor %}</tbody></table></section>
+{% endblock %}

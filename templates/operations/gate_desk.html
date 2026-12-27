@@ -1,0 +1,24 @@
+{% extends "staff/_base.html" %}{% load i18n %}
+{% block title %}{% trans "Gate desk" %}{% endblock %}
+{% block content %}
+<div class="page-head"><div><span class="eyebrow">{% trans "Security" %}</span><h1>{% trans "Gate desk" %}</h1><p class="muted">{% trans "Scan the QR code or type the 8-letter pass code." %}</p></div>
+<form method="post" class="inline-form">{% csrf_token %}<input class="input input-sm" name="gate" value="{{ gate }}" size="10"><button class="btn btn-ghost btn-sm">{% trans "Set gate" %}</button></form></div>
+<div class="gate-grid"><div>
+<form method="post" class="card pad gate-form" id="gate-form">{% csrf_token %}<input class="input gate-input" name="code" id="code" value="{% if result %}{{ result.code }}{% endif %}" placeholder="{% trans 'Pass code' %}" autocomplete="off" autofocus>
+<div class="row-gap"><button class="btn btn-primary" name="direction" value="in">{% trans "Check and let in" %}</button><button class="btn btn-ghost" name="direction" value="out">{% trans "Mark as left" %}</button><button class="btn btn-ghost" type="button" id="scan-btn" hidden><svg><use href="#i-qr"/></svg>{% trans "Scan with camera" %}</button></div>
+<video id="scan-video" playsinline hidden></video></form>
+{% if result %}<section class="card gate-result {% if result.ok %}is-ok{% else %}is-bad{% endif %}"><div class="gate-verdict">{% if result.preview %}{% if result.ok %}{% trans "VALID" %}{% else %}{% trans "NOT VALID" %}{% endif %}{% elif result.direction == 'out' %}{% trans "LEFT" %}{% elif result.ok %}{% trans "LET IN" %}{% else %}{% trans "DO NOT LET IN" %}{% endif %}</div>{% if not result.ok %}<p>{{ result.reason }}</p>{% endif %}
+{% if result.gp %}{% with gp=result.gp %}<dl class="pass-dl"><dt>{% trans "Name" %}</dt><dd><b>{{ gp.guest_name }}</b>{% if gp.persons > 1 %} (+{{ gp.persons|add:"-1" }}){% endif %}</dd><dt>{% trans "Type" %}</dt><dd>{{ gp.get_kind_display }}</dd>
+<dt>{% trans "Going to" %}</dt><dd>{{ gp.destination }}</dd><dt>{% trans "Resident" %}</dt><dd>{{ gp.host.display_name }} · {{ gp.host.user.mobile }}</dd>
+{% if gp.vehicle_no %}<dt>{% trans "Vehicle" %}</dt><dd><b>{{ gp.vehicle_no }}</b></dd>{% endif %}<dt>{% trans "Valid" %}</dt><dd>{{ gp.valid_from|date:"j M g:i a" }} – {{ gp.valid_until|date:"j M g:i a" }}</dd></dl>
+{% if result.preview and result.ok %}<form method="post">{% csrf_token %}<input type="hidden" name="code" value="{{ gp.code }}"><button class="btn btn-primary" name="direction" value="in">{% trans "Let in" %}</button> <button class="btn btn-ghost" name="direction" value="out">{% trans "Mark as left" %}</button></form>{% endif %}{% endwith %}{% endif %}</section>{% endif %}
+<section class="card table-card mt"><h3 class="pad-h">{% trans "Today at the gate" %}</h3><table class="table"><tbody>{% for l in logs %}<tr><td>{{ l.at|time:"g:i a" }}</td><td>{% if l.gate_pass %}{{ l.gate_pass.guest_name }}{% else %}<span class="muted">{{ l.code_entered }}</span>{% endif %}</td><td>{% if l.direction == 'in' %}{% trans "In" %}{% else %}{% trans "Out" %}{% endif %}</td><td>{% if l.allowed %}<span class="pill tone-ok">{% trans "allowed" %}</span>{% else %}<span class="pill tone-bad">{{ l.reason }}</span>{% endif %}</td><td class="muted small">{{ l.gate }}</td></tr>{% empty %}<tr><td class="center muted">{% trans "Nothing yet today." %}</td></tr>{% endfor %}</tbody></table></section></div>
+<section class="card pad"><div class="row-between"><h3>{% trans "Expected today" %}</h3><span class="pill tone-info">{{ inside }} {% trans "inside" %}</span></div>
+{% for g in expected %}<div class="pass-row"><span class="pass-code">{{ g.code }}</span><div><b>{{ g.guest_name }}</b><br><small class="muted">{{ g.get_kind_display }} · {{ g.destination|truncatechars:34 }}{% if g.vehicle_no %} · {{ g.vehicle_no }}{% endif %}</small></div>{% if g.inside %}<span class="pill tone-ok">{% trans "inside" %}</span>{% endif %}</div>{% empty %}<p class="muted">{% trans "No passes for today." %}</p>{% endfor %}</section></div>
+{% endblock %}
+{% block scripts %}<script>
+(function(){if(!("BarcodeDetector" in window)||!navigator.mediaDevices)return;var b=document.getElementById("scan-btn"),v=document.getElementById("scan-video"),f=document.getElementById("gate-form");b.hidden=false;
+b.onclick=function(){var d=new BarcodeDetector({formats:["qr_code"]});navigator.mediaDevices.getUserMedia({video:{facingMode:"environment"}}).then(function(s){v.srcObject=s;v.hidden=false;v.play();
+(function tick(){d.detect(v).then(function(c){if(c.length){var t=c[0].rawValue,m=t.match(/check\/([A-Z0-9]+)/);s.getTracks().forEach(function(x){x.stop()});
+if(m){window.location="{% url 'operations:gate_desk' %}".replace("desk/","check/"+m[1]+"/")}else{document.getElementById("code").value=t}}else requestAnimationFrame(tick)}).catch(function(){requestAnimationFrame(tick)})})()})}})();
+</script>{% endblock %}

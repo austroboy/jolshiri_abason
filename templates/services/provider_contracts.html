@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% load i18n platform_tags %}
+{% block title %}{% trans "Maintenance contracts" %}{% endblock %}
+{% block content %}
+<div class="page-head"><h1>{% trans "Maintenance contracts" %}</h1></div>
+{% for c in contracts %}<section class="card pad"><div class="row-between"><div><b>{{ c.category.name }}</b> · {{ c.owner.display_name }}{% if c.property %} · {{ c.property.title }}{% endif %}<br><small class="muted">{{ c.start|date:"j M Y" }} – {{ c.end|date:"j M Y" }} · {{ c.visits_per_year }} {% trans "visits" %} · ৳ {{ c.yearly_price|taka }}{% if c.next_visit and c.status == 'active' %} · {% trans "next visit" %} {{ c.next_visit|date:"j M" }}{% endif %}</small><p class="small">{{ c.scope }}</p></div>
+{% if c.status == 'proposed' %}<form method="post" class="inline-form">{% csrf_token %}<input type="hidden" name="contract" value="{{ c.pk }}"><button class="btn btn-primary btn-sm" name="decision" value="accept">{% trans "Accept" %}</button><button class="btn btn-ghost btn-sm" name="decision" value="decline">{% trans "Decline" %}</button></form>{% else %}<span class="pill tone-{% if c.status == 'active' %}ok{% else %}muted{% endif %}">{{ c.get_status_display }}</span>{% endif %}</div></section>
+{% empty %}<div class="empty card"><p>{% trans "No contracts yet." %}</p></div>{% endfor %}
+{% endblock %}

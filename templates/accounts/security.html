@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% trans "Password and security" %}{% endblock %}
+{% block content %}
+<div class="page-head"><h1>{% trans "Password and security" %}</h1></div>
+<section class="card pad"><h3>{% trans "Change password" %}</h3>
+  <form method="post" class="form narrow">{% csrf_token %}{% include "partials/form.html" %}<button class="btn btn-primary">{% trans "Change password" %}</button></form>
+</section>
+<section class="card pad"><h3>{% trans "Log out everywhere" %}</h3>
+  <p class="muted">{% trans "Ends your session on every phone and computer, including this one." %}</p>
+  <form method="post" action="{% url 'accounts:logout_everywhere' %}">{% csrf_token %}<button class="btn btn-ghost">{% trans "Log out on all devices" %}</button></form>
+</section>
+{% endblock %}

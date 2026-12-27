@@ -1,0 +1,12 @@
+{% extends "core/_static.html" %}{% load i18n %}
+{% block title %}{% trans "How it works" %}{% endblock %}
+{% block prose %}
+<h1>{% trans "How it works" %}</h1>
+<ol class="steps">
+  <li><b>{% trans "Create your identity" %}</b><span>{% trans "Register with your name, email and mobile, and confirm both with a code." %}</span></li>
+  <li><b>{% trans "Choose an account type" %}</b><span>{% trans "Owner, visitor, developer or service provider. You can add the others later with the same email." %}</span></li>
+  <li><b>{% trans "Pay the registration fee" %}</b><span>{% trans "Pay securely by card, mobile banking or internet banking through SSLCommerz." %}</span></li>
+  <li><b>{% trans "Get verified" %}</b><span>{% trans "Upload your documents. An officer checks them before your posts go public." %}</span></li>
+  <li><b>{% trans "Use your dashboard" %}</b><span>{% trans "Post, bid, book, message and request services until your registration is due for renewal." %}</span></li>
+</ol>
+{% endblock %}

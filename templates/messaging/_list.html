@@ -1,0 +1,11 @@
+{% load i18n platform_tags %}
+{% for c in convs %}
+<a class="cv {% if conv and c.pk == conv.pk %}on{% endif %} {% if c.unread %}unread{% endif %}" href="{% url 'messaging:thread' c.pk %}">
+  <span class="avatar">{% if c.peer.avatar %}<img src="{{ c.peer.avatar.url }}" alt="">{% else %}{{ c.peer.user.initials }}{% endif %}</span>
+  <span class="cv-main">
+    <span class="cv-top"><b>{{ c.peer.company_name|default:c.peer.display_name }}</b><small>{% if c.last %}{{ c.last.created_at|chat_time }}{% endif %}</small></span>
+    <span class="cv-bot"><small>{% if c.me.pinned %}📌 {% endif %}{% if c.last %}{% if c.last.sender_id == active_profile.pk %}{% trans "You" %}: {% endif %}{{ c.last.preview|truncatechars:48 }}{% else %}<i>{{ c.peer.get_kind_display }}</i>{% endif %}</small>
+      {% if c.me.muted %}<span class="muted-ic" title="{% trans 'Muted' %}">🔕</span>{% endif %}{% if c.unread %}<em>{{ c.unread }}</em>{% endif %}</span>
+  </span>
+</a>
+{% empty %}<p class="muted cl-empty">{% if box == 'archived' %}{% trans "No archived chats." %}{% else %}{% trans "No conversations yet." %}{% endif %}</p>{% endfor %}

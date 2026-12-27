@@ -1,0 +1,12 @@
+{% extends "staff/_base.html" %}{% load i18n platform_tags %}
+{% block title %}{% trans "Account ledger" %}{% endblock %}
+{% block content %}
+<div class="page-head"><div><span class="eyebrow">{% trans "Reports" %}</span><h1>{{ acc.name }}</h1><p class="muted">{{ acc.code }} · {{ acc.get_type_display }} · {{ rng.label }}</p></div></div>
+{% include "accounting/_reports_tabs.html" %}
+<form class="range-bar" method="get"><select class="input input-sm" name="account" onchange="this.form.submit()">{% for a in accounts %}<option value="{{ a.pk }}" {% if a.pk == acc.pk %}selected{% endif %}>{{ a.code }} · {{ a.name }}</option>{% endfor %}</select>
+<input class="input input-sm" type="date" name="from" value="{{ rng.start|date:'Y-m-d' }}"><input class="input input-sm" type="date" name="to" value="{{ rng.end|date:'Y-m-d' }}"><button class="btn btn-ghost btn-sm">{% trans "Show" %}</button><a class="btn btn-ghost btn-sm" href="?account={{ acc.pk }}&from={{ rng.start|date:'Y-m-d' }}&to={{ rng.end|date:'Y-m-d' }}&format=csv">{% trans "Download CSV" %}</a></form>
+<section class="card table-card"><table class="table"><thead><tr><th>{% trans "Date" %}</th><th>{% trans "Entry" %}</th><th>{% trans "Description" %}</th><th class="num">{% trans "Debit" %}</th><th class="num">{% trans "Credit" %}</th><th class="num">{% trans "Balance" %}</th></tr></thead><tbody>
+<tr class="sub-row"><td>{{ rng.start|date:"j M Y" }}</td><td></td><td>{% trans "Opening balance" %}</td><td></td><td></td><td class="num">{{ data.opening|money }}</td></tr>
+{% for r in data.rows %}<tr><td>{{ r.line.entry.date|date:"j M Y" }}</td><td><a href="{% url 'accounting:entry' r.line.entry_id %}">{{ r.line.entry.number }}</a></td><td>{{ r.line.entry.memo }}{% if r.line.party %}<br><small class="muted">{{ r.line.party.display_name }}</small>{% endif %}</td><td class="num">{% if r.line.debit %}{{ r.line.debit|money }}{% endif %}</td><td class="num">{% if r.line.credit %}{{ r.line.credit|money }}{% endif %}</td><td class="num">{{ r.balance|money }}</td></tr>{% endfor %}
+<tr class="total-row"><td colspan="3"><b>{% trans "Closing balance" %}</b></td><td class="num">{{ data.debit|money }}</td><td class="num">{{ data.credit|money }}</td><td class="num"><b>{{ data.closing|money }}</b></td></tr></tbody></table></section>
+{% endblock %}

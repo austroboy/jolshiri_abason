@@ -1,0 +1,36 @@
+{% load i18n %}
+<header class="th-head">
+  <a class="icon-btn only-mobile" href="{% url 'messaging:inbox' %}" aria-label="{% trans 'Back' %}">←</a>
+  <span class="avatar">{% if other.avatar %}<img src="{{ other.avatar.url }}" alt="">{% else %}{{ other.user.initials }}{% endif %}</span>
+  <div class="th-who"><b>{{ other.company_name|default:other.display_name }}</b>{% if other.is_verified %} <svg class="vf-ic"><use href="#i-shield"/></svg>{% endif %}
+    <small id="peer-status">{{ status|default:other.get_kind_display }}</small></div>
+  <div class="menu" data-menu><button class="icon-btn" data-menu-btn aria-label="{% trans 'Chat options' %}">⋮</button>
+    <div class="menu-pop"><form method="post" action="{% url 'messaging:conv_action' conv.pk %}">{% csrf_token %}
+      <button class="menu-item" name="action" value="{% if my_member.pinned %}unpin{% else %}pin{% endif %}">{% if my_member.pinned %}{% trans "Unpin chat" %}{% else %}{% trans "Pin chat" %}{% endif %}</button>
+      <button class="menu-item" name="action" value="{% if my_member.muted %}unmute{% else %}mute{% endif %}">{% if my_member.muted %}{% trans "Unmute" %}{% else %}{% trans "Mute notifications" %}{% endif %}</button>
+      <button class="menu-item" name="action" value="{% if my_member.archived %}unarchive{% else %}archive{% endif %}">{% if my_member.archived %}{% trans "Unarchive" %}{% else %}{% trans "Archive chat" %}{% endif %}</button>
+      <button class="menu-item" name="action" value="clear" data-confirm-click="{% trans 'Clear this chat for you?' %}">{% trans "Clear chat" %}</button><hr>
+      <button class="menu-item" name="action" value="{% if i_blocked %}unblock{% else %}block{% endif %}">{% if i_blocked %}{% trans "Unblock" %}{% else %}{% trans "Block" %}{% endif %}</button></form>
+      <button class="menu-item danger" data-open="report-box">{% trans "Report" %}</button></div></div>
+</header>
+<div id="report-box" class="report-box" hidden><form method="post" action="{% url 'messaging:conv_action' conv.pk %}" class="form">{% csrf_token %}<input type="hidden" name="action" value="report">
+  <b>{% trans "Report this conversation" %}</b><p class="small muted">{% trans "Our team will read the recent messages of this chat to decide. The member is not told who reported." %}</p>
+  {% for f in report_form %}{% include "partials/field.html" with field=f %}{% endfor %}<div class="row-actions left"><button class="btn btn-danger btn-sm">{% trans "Send report" %}</button><button type="button" class="btn btn-ghost btn-sm" data-open="report-box">{% trans "Cancel" %}</button></div></form></div>
+{% with ctx=conv.context %}{% if ctx %}<a class="th-context" href="{{ ctx.2 }}"><span class="pill tone-info">{{ ctx.0 }}</span><span>{{ ctx.1 }}</span><b>{% trans "Open" %}</b></a>{% endif %}{% endwith %}
+<div class="th-body" id="msgs" data-poll="{% url 'messaging:poll' conv.pk %}" data-after="{{ last_id }}" data-interval="{{ poll_ms }}">
+  <div class="enc-note"><svg><use href="#i-lock"/></svg>{% trans "Messages are private and stored encrypted. Never pay money before checking papers at the estate office." %}</div>
+  {% for b in bubbles %}{{ b|safe }}{% endfor %}
+</div>
+{% if blocked %}<div class="th-locked">{% if i_blocked %}{% trans "You blocked this member." %}{% else %}{% trans "You cannot reply to this conversation." %}{% endif %}</div>
+{% elif not can_send %}<div class="th-locked">{% trans "Your registration is not active. Renew to send messages." %} <a class="btn btn-primary btn-sm" href="{% url 'payments:pay_registration' %}">{% trans "Renew" %}</a></div>
+{% else %}
+<div class="quick">{% for qr in quick %}<button type="button" class="chip-btn" data-quick="{{ qr }}">{{ qr }}</button>{% endfor %}</div>
+<div class="reply-bar" id="reply-bar" hidden><span id="reply-text"></span><button type="button" data-cancel-reply>✕</button></div>
+<form class="composer-bar" id="composer" method="post" action="{% url 'messaging:send' conv.pk %}" enctype="multipart/form-data" data-typing="{% url 'messaging:typing' conv.pk %}">{% csrf_token %}
+  <input type="hidden" name="reply_to" id="reply-to">
+  <label class="icon-btn" title="{% trans 'Photo or file' %}"><svg><use href="#i-plus"/></svg><input type="file" name="file" hidden id="file-input" accept="image/*,.pdf,.doc,.docx,.xls,.xlsx,.txt"></label>
+  <div class="cb-input"><span id="file-chip" class="file-chip" hidden></span><textarea name="text" rows="1" placeholder="{% trans 'Write a message' %}" id="msg-text"></textarea></div>
+  {% if voice %}<button type="button" class="icon-btn" id="voice-btn" title="{% trans 'Hold to record a voice note' %}">🎙</button>{% endif %}
+  <button class="send-btn" aria-label="{% trans 'Send' %}"><svg viewBox="0 0 24 24"><path d="M4 12 20 4l-4 16-4-7z"/></svg></button>
+</form>
+{% endif %}

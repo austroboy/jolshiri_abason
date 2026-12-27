@@ -1,0 +1,32 @@
+{% extends "base.html" %}{% load i18n platform_tags %}
+{% block title %}{% trans "Payments" %}{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>{% trans "Payments and receipts" %}</h1><p class="muted">{% trans "All payments made from your accounts." %}</p></div>
+{% if active_profile and active_profile.status in 'payment_pending active grace expired' %}<a class="btn btn-primary" href="{% url 'payments:pay_registration' %}">{% if active_profile.memberships.exists %}{% trans "Renew" %}{% else %}{% trans "Pay registration fee" %}{% endif %}</a>{% endif %}</div>
+{% if memberships %}
+<section class="card pad">
+  <h3>{% blocktrans with k=active_profile.get_kind_display %}{{ k }} registration periods{% endblocktrans %}</h3>
+  <div class="periods">{% for m in memberships %}
+    <div class="period {% if forloop.first %}is-current{% endif %}"><b>{{ m.starts_at|date:"j M Y" }} – {{ m.ends_at|date:"j M Y" }}</b><small>{{ m.plan.name }} · {% if m.is_renewal %}{% trans "renewal" %}{% else %}{% trans "first registration" %}{% endif %}</small></div>
+  {% endfor %}</div>
+</section>
+{% endif %}
+<div class="tabs mt">
+  <a class="tab {% if not kind %}is-on{% endif %}" href="?">{% trans "All accounts" %}</a>
+  {% for k, label in kinds %}<a class="tab {% if kind == k %}is-on{% endif %}" href="?account={{ k }}">{{ label }}</a>{% endfor %}
+</div>
+<section class="card table-card">
+  <table class="table">
+    <thead><tr><th>{% trans "Date" %}</th><th>{% trans "For" %}</th><th>{% trans "Method" %}</th><th class="num">{% trans "Amount" %}</th><th>{% trans "Status" %}</th><th></th></tr></thead>
+    <tbody>
+    {% for p in payments %}
+      <tr><td>{{ p.created_at|date:"j M Y" }}<br><small class="muted">{{ p.tran_id }}</small></td>
+        <td>{{ p.description }}<br><small class="muted">{{ p.profile.get_kind_display }}</small></td>
+        <td>{{ p.method|default:"–" }}</td><td class="num">৳ {{ p.amount|taka }}</td>
+        <td><span class="pill tone-{{ p.status_tone }}">{{ p.get_status_display }}</span></td>
+        <td class="num">{% if p.receipt_no %}<a href="{% url 'payments:receipt' p.tran_id %}" target="_blank">{% trans "Receipt" %}</a>{% else %}<a href="{% url 'payments:result' p.tran_id %}">{% trans "Details" %}</a>{% endif %}</td></tr>
+    {% empty %}<tr><td colspan="6" class="muted center">{% trans "No payments yet." %}</td></tr>{% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endblock %}

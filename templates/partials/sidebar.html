@@ -1,0 +1,23 @@
+{% load i18n platform_tags %}
+<aside class="sidebar" id="sidebar">
+  <div class="side-profile">
+    <span class="avatar lg">{% if active_profile.avatar %}<img src="{{ active_profile.avatar.url }}" alt="">{% else %}{{ user.initials }}{% endif %}</span>
+    <div><strong>{{ active_profile.display_name }}</strong>
+      <small>{{ active_profile.get_kind_display }} · <span class="tone-text-{{ active_profile.status_tone }}">{{ active_profile.get_status_display }}</span></small></div>
+  </div>
+  <nav class="side-nav">
+    {% nav_items as items %}
+    {% for it in items %}
+      {% if it.url %}<a href="{{ it.url }}" class="{% if it.active %}is-active{% endif %}"><svg><use href="#i-{{ it.icon }}"/></svg>{{ it.label }}</a>
+      {% else %}<span class="is-soon" title="{% trans 'Coming in a later part' %}"><svg><use href="#i-{{ it.icon }}"/></svg>{{ it.label }}<em>{% trans "soon" %}</em></span>{% endif %}
+    {% endfor %}
+  </nav>
+  <div class="validity">
+    {% if active_profile.is_paid_active %}
+      <small>{% trans "Registration valid for" %}</small><strong>{{ active_profile.days_left }} {% trans "days" %}</strong>
+    {% else %}
+      <small>{% trans "Account status" %}</small><strong>{{ active_profile.get_status_display }}</strong>
+    {% endif %}
+  </div>
+</aside>
+<div class="scrim" data-toggle="sidebar"></div>

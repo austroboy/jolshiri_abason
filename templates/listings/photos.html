@@ -1,0 +1,26 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% trans "Photos and papers" %}{% endblock %}
+{% block content %}
+<div class="page-head"><div><a href="{% url 'listings:my_properties' %}">← {% trans "My properties" %}</a><h1>{{ p.title }}</h1><p class="muted">{% trans "Photos and ownership papers" %} · <span class="pill tone-{{ p.status_tone }}">{{ p.get_status_display }}</span></p></div>
+{% if p.status == 'draft' or p.status == 'rejected' %}<form method="post" action="{% url 'listings:action' p.pk %}">{% csrf_token %}<button class="btn btn-primary" name="action" value="submit">{% trans "Submit for review" %}</button></form>{% endif %}</div>
+<section class="card pad">
+  <h3>{% trans "Photos" %} <small class="muted">({{ photo_list|length }}/{{ max }})</small></h3>
+  <p class="help">{% trans "Location data is removed from every photo. Do not photograph security posts, gates or military vehicles." %}</p>
+  <div class="photo-grid">{% for ph in photo_list %}
+    <figure class="ph {% if ph.is_cover %}is-cover{% endif %}"><img src="{{ ph.image.url }}" alt="">
+      {% if ph.is_cover %}<span class="cover-tag">{% trans "Cover" %}</span>{% endif %}
+      <form method="post">{% csrf_token %}<input type="hidden" name="photo" value="{{ ph.pk }}">
+        <button name="action" value="up" title="{% trans 'Move earlier' %}">←</button><button name="action" value="down" title="{% trans 'Move later' %}">→</button>
+        {% if not ph.is_cover %}<button name="action" value="cover">{% trans "Cover" %}</button>{% endif %}<button name="action" value="delete" class="del">✕</button></form>
+    </figure>{% empty %}<p class="muted">{% trans "No photos yet." %}</p>{% endfor %}</div>
+  <form method="post" enctype="multipart/form-data" class="upload-row">{% csrf_token %}<input type="hidden" name="action" value="upload">
+    {{ form.photos }}<button class="btn btn-ghost">{% trans "Upload photos" %}</button>{% for e in form.photos.errors %}<small class="err">{{ e }}</small>{% endfor %}</form>
+</section>
+<section class="card pad">
+  <h3>{% trans "Ownership papers" %}</h3>
+  <p class="help">{% trans "Required before publishing. Only you and verification officers can open these." %}</p>
+  <ul class="doc-list">{% for d in p.documents.all %}<li class="done"><svg class="tick"><use href="#i-check"/></svg><div class="dl-main"><b>{{ d.get_doc_type_display }}</b><a href="{% url 'listings:document' d.pk %}" target="_blank">{{ d.original_name }}</a></div></li>{% empty %}<li><span class="muted">{% trans "No papers yet." %}</span></li>{% endfor %}</ul>
+  <form method="post" enctype="multipart/form-data" action="{% url 'listings:upload_document' p.pk %}" class="upload-row">{% csrf_token %}{{ doc_form.doc_type }}{{ doc_form.file }}<button class="btn btn-ghost">{% trans "Upload" %}</button></form>
+</section>
+{% endblock %}
+{% block rightbar %}{% endblock %}{% block shell_class %}shell-wide{% endblock %}

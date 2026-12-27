@@ -1,0 +1,26 @@
+{% extends "staff/_base.html" %}{% load i18n platform_tags %}
+{% block title %}{% trans "Review listing" %}{% endblock %}
+{% block content %}
+<div class="page-head"><div><a href="{% url 'listings:review_queue' %}">← {% trans "Queue" %}</a><h1>{{ p.title }}</h1><p class="muted">{{ p.get_kind_display }} · {% trans "owner" %} {{ p.owner.display_name }} ({{ p.owner.user.email }}) · <span class="pill tone-{{ p.status_tone }}">{{ p.get_status_display }}</span></p></div>
+<a class="btn btn-ghost" href="{{ p.get_absolute_url }}" target="_blank">{% trans "Open as members see it" %}</a></div>
+<div class="review-grid">
+<div>
+  {% if p.flags %}<section class="card pad warn-box"><h3>{% trans "Warnings" %}</h3><ul>{% for f in p.flags %}<li>{{ f }}</li>{% endfor %}</ul></section>{% endif %}
+  <section class="card pad"><h3>{% trans "Location and claim" %}</h3>
+    <dl class="kv left"><dt>{% trans "Sector" %}</dt><dd>{{ p.sector }}</dd><dt>{% trans "Road / block" %}</dt><dd>{{ p.road }} {{ p.block }}</dd><dt>{% trans "Plot number" %}</dt><dd>{{ p.plot_no }}</dd>
+    <dt>{% trans "Master record" %}</dt><dd>{% if p.master_plot %}{{ p.master_plot }}{% if p.master_plot.allottee_name %} · {% trans "allottee" %}: {{ p.master_plot.allottee_name }}{% endif %}{% else %}<span class="tone-text-warn">{% trans "not found" %}</span>{% endif %}</dd>
+    <dt>{% trans "Owner verified" %}</dt><dd>{% if p.owner.is_verified %}{% trans "Yes" %}{% else %}<span class="tone-text-warn">{% trans "No" %}</span>{% endif %}</dd></dl></section>
+  <section class="card pad"><h3>{% trans "Ownership papers" %}</h3>
+    <div class="doc-grid">{% for d in docs %}<a class="doc-tile" href="{% url 'listings:document' d.pk %}" target="_blank"><span class="doc-pdf">{{ d.original_name|slice:"-3:"|upper }}</span><b>{{ d.get_doc_type_display }}</b><small>{{ d.original_name }}</small></a>{% empty %}<p class="tone-text-bad">{% trans "No papers uploaded." %}</p>{% endfor %}</div></section>
+  <section class="card pad"><h3>{% trans "Photos" %}</h3><div class="photo-grid">{% for ph in photos %}<figure class="ph"><a href="{{ ph.image.url }}" target="_blank"><img src="{{ ph.image.url }}" alt=""></a></figure>{% endfor %}</div></section>
+  <section class="card pad"><h3>{% trans "Text" %}</h3><p>{{ p.description|linebreaksbr }}</p><p class="muted small">{% if p.asking_price %}৳ {{ p.asking_price|taka }} · {% endif %}{{ p.size_label }}</p></section>
+  {% if changes %}<section class="card pad"><h3>{% trans "Changes" %}</h3>{% for c in changes %}<div class="small">{{ c.at|date:"j M, g:i a" }} · {{ c.field }}: {{ c.old_value }} → <b>{{ c.new_value }}</b></div>{% endfor %}</section>{% endif %}
+</div>
+<aside><section class="card pad"><h3>{% trans "Decision" %}</h3>
+  <form method="post" class="form">{% csrf_token %}
+    <div class="field"><label>{% trans "Note to owner" %}</label><textarea name="note" rows="3" class="input" placeholder="{% trans 'Required when returning' %}"></textarea></div>
+    <button class="btn btn-primary btn-block" name="decision" value="approve">{% trans "Publish" %}</button>
+    <button class="btn btn-ghost btn-block" name="decision" value="reject">{% trans "Return to owner" %}</button>
+  </form></section></aside>
+</div>
+{% endblock %}

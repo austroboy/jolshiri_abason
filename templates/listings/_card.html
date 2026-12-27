@@ -1,0 +1,25 @@
+{% load i18n platform_tags %}
+<article class="post card">
+  <header class="post-head">
+    <span class="avatar">{{ p.owner.user.initials }}</span>
+    <div><b>{% trans "Property owner" %}</b>{% if p.owner.is_verified %} <span class="verified"><svg><use href="#i-shield"/></svg>{% trans "Verified" %}</span>{% endif %}
+      <small>{{ p.sector }} · {% blocktrans with t=p.published_at|timesince %}{{ t }} ago{% endblocktrans %}</small></div>
+    <span class="pill tone-info kind-pill">{{ p.get_kind_display }}</span>
+  </header>
+  <a href="{{ p.get_absolute_url }}" class="post-media">
+    {% with c=p.cover %}{% if c %}<img src="{{ c.image.url }}" alt="{{ p.title }}" loading="lazy">{% else %}<div class="no-photo"><svg><use href="#i-image"/></svg></div>{% endif %}{% endwith %}
+    {% if p.photos.all|length > 1 %}<span class="photo-count"><svg><use href="#i-image"/></svg>{{ p.photos.all|length }}</span>{% endif %}
+  </a>
+  <div class="post-body">
+    <div class="post-title-row"><a href="{{ p.get_absolute_url }}" class="post-title">{{ p.title }}</a>
+      {% if p.asking_price %}<span class="price">৳ {{ p.asking_price|lakh_crore }}</span>{% elif p.for_developer %}<span class="price small">{% trans "Developer offer" %}</span>{% endif %}</div>
+    <div class="chips">{% for c in p.chips %}<span>{{ c }}</span>{% endfor %}</div>
+    <div class="post-actions">
+      {% if user.is_authenticated %}
+      <form method="post" action="{% url 'listings:toggle_save' p.pk %}">{% csrf_token %}<input type="hidden" name="next" value="{{ request.get_full_path }}"><button class="act {% if p.pk in saved_ids %}is-on{% endif %}"><svg><use href="#i-heart"/></svg>{% if p.pk in saved_ids %}{% trans "Saved" %}{% else %}{% trans "Save" %}{% endif %}</button></form>
+      {% endif %}
+      <button class="act" data-share="{{ request.scheme }}://{{ request.get_host }}{{ p.get_absolute_url }}"><svg><use href="#i-swap"/></svg>{% trans "Share" %}</button>
+      <a class="btn btn-primary btn-sm" href="{{ p.get_absolute_url }}">{% trans "View details" %}</a>
+    </div>
+  </div>
+</article>

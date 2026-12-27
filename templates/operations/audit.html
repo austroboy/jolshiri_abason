@@ -1,0 +1,15 @@
+{% extends "staff/_base.html" %}{% load i18n platform_tags %}
+{% block title %}{% trans "Audit log" %}{% endblock %}
+{% block content %}
+<div class="page-head"><div><span class="eyebrow">{% trans "Security" %}</span><h1>{% trans "Audit log" %}</h1><p class="muted">{% trans "Changes to settings, fees, money and decisions, and every sign-in. Entries cannot be changed or deleted." %}</p></div></div>
+<form class="range-bar" method="get"><input class="input input-sm" name="q" value="{{ f.q }}" placeholder="{% trans 'Person, record or IP' %}">
+<select class="input input-sm" name="action"><option value="">{% trans "Any action" %}</option>{% for a in actions %}<option {% if a == f.action %}selected{% endif %}>{{ a }}</option>{% endfor %}</select>
+<select class="input input-sm" name="model"><option value="">{% trans "Any record" %}</option>{% for m in models %}<option {% if m == f.model %}selected{% endif %}>{{ m }}</option>{% endfor %}</select>
+<input class="input input-sm" type="date" name="from" value="{{ f.from }}"><input class="input input-sm" type="date" name="to" value="{{ f.to }}"><button class="btn btn-ghost btn-sm">{% trans "Filter" %}</button><a class="btn btn-ghost btn-sm" href="?{{ request.GET.urlencode }}&format=csv">{% trans "Download CSV" %}</a></form>
+<section class="card table-card"><table class="table audit"><thead><tr><th>{% trans "When" %}</th><th>{% trans "Who" %}</th><th>{% trans "Action" %}</th><th>{% trans "Record" %}</th><th>{% trans "Changes" %}</th></tr></thead><tbody>
+{% for a in page %}<tr><td class="small">{{ a.at|date:"j M Y" }}<br><span class="muted">{{ a.at|time:"g:i:s a" }}</span></td><td>{{ a.actor_label }}<br><small class="muted">{{ a.ip|default:"" }}</small></td>
+<td><span class="pill {% if a.action == 'login_failed' or a.action == 'delete' %}tone-bad{% elif a.action == 'login' or a.action == 'logout' %}tone-muted{% else %}tone-info{% endif %}">{{ a.action }}</span></td><td><b>{{ a.object_repr|truncatechars:50 }}</b><br><small class="muted">{{ a.model }}{% if a.object_id %} #{{ a.object_id }}{% endif %}</small></td>
+<td class="small">{% for k, v in a.changes.items %}<div><span class="muted">{{ k }}:</span> {% if v.0 is not None %}<s>{{ v.0|truncatechars:30 }}</s> → {% endif %}{{ v.1|truncatechars:40 }}</div>{% endfor %}</td></tr>
+{% empty %}<tr><td colspan="5" class="center muted">{% trans "Nothing found." %}</td></tr>{% endfor %}</tbody></table></section>
+{% if page.has_other_pages %}<div class="pager">{% if page.has_previous %}<a class="btn btn-ghost btn-sm" href="?{% query_with request.GET page=page.previous_page_number %}">{% trans "Newer" %}</a>{% endif %}<span class="muted">{{ page.number }} / {{ page.paginator.num_pages }}</span>{% if page.has_next %}<a class="btn btn-ghost btn-sm" href="?{% query_with request.GET page=page.next_page_number %}">{% trans "Older" %}</a>{% endif %}</div>{% endif %}
+{% endblock %}

@@ -1,0 +1,64 @@
+{% extends "base.html" %}{% load i18n platform_tags %}
+{% block title %}{{ t.title }}{% endblock %}
+{% block content %}
+<a href="{% if t.kind == 'interior' %}{% url 'bidding:my_interior' %}{% else %}{% url 'bidding:my_tenders' %}{% endif %}">← {% trans "My tenders" %}</a>
+{% include "bidding/_tender_head.html" %}
+{% if t.status == 'awarded' %}<div class="banner banner-info"><svg><use href="#i-check"/></svg><div><b>{% trans "Awarded to" %} {{ t.awarded_bid.developer.company_name }}</b></div><a class="btn btn-primary" href="{% url 'bidding:project' t.project.pk %}">{% trans "Open project" %}</a></div>{% endif %}
+{% if t.status == 'cancelled' %}<div class="banner banner-bad"><svg><use href="#i-lock"/></svg><div><b>{% trans "Cancelled" %}</b><p>{{ t.cancel_reason }}</p></div></div>{% endif %}
+{% if t.status == 'in_review' %}<div class="banner banner-info"><svg><use href="#i-shield"/></svg><div><b>{% trans "In review" %}</b><p>{% trans "It opens to companies after a quick check." %}</p></div></div>{% endif %}
+
+<section class="card pad">
+  <div class="row-between"><h3>{% blocktrans count n=bids|length %}{{ n }} bid{% plural %}{{ n }} bids{% endblocktrans %}</h3>
+  {% if not show_prices %}<span class="pill tone-info"><svg class="inl"><use href="#i-lock"/></svg>{% trans "Prices sealed until closing" %}</span>{% endif %}</div>
+  {% if bids and show_prices %}
+  <form method="post" action="{% url 'bidding:action' t.pk %}">{% csrf_token %}
+  <div class="table-card"><table class="table cmp-bids">
+    <thead><tr><th></th>{% for b in bids %}<th><label class="pick">{% if t.status == 'closed' or t.status == 'bafo' %}<input type="checkbox" name="bids" value="{{ b.pk }}" {% if b.status == 'shortlisted' %}checked{% endif %}>{% endif %}
+      <a href="{% url 'bidding:company' b.developer.pk %}"><b>{{ b.developer.company_name|default:b.developer.display_name }}</b></a></label>
+      <span class="pill tone-{{ b.status_tone }}">{{ b.get_status_display }}</span> <a class="small" href="{% url 'messaging:start' b.developer.pk %}?about=tender:{{ t.pk }}">{% trans "Message" %}</a>{% if b.is_final_offer %} <span class="pill tone-warn">{% trans "final" %}</span>{% endif %}</th>{% endfor %}</tr></thead>
+    <tbody>
+      <tr><td>{% trans "Verified" %}</td>{% for b in bids %}<td>{% if b.developer.is_verified %}✓{% else %}–{% endif %}</td>{% endfor %}</tr>
+      <tr><td>{% trans "Arrangement" %}</td>{% for b in bids %}<td>{{ b.get_arrangement_display }}</td>{% endfor %}</tr>
+      {% if t.kind == 'development' %}
+      <tr><td>{% trans "Owner : developer" %}</td>{% for b in bids %}<td>{% if b.owner_share_pct %}<b>{{ b.owner_share_pct|floatformat:"-1" }} : {{ b.dev_share|floatformat:"-1" }}</b>{% else %}–{% endif %}</td>{% endfor %}</tr>
+      <tr><td>{% trans "Signing money" %}</td>{% for b in bids %}<td>{% if b.signing_money %}৳ {{ b.signing_money|taka }}{% else %}–{% endif %}</td>{% endfor %}</tr>
+      <tr><td>{% trans "Flats to owner" %}</td>{% for b in bids %}<td>{{ b.flats_to_owner|default:"–" }}{% if b.flat_size_sqft %} × {{ b.flat_size_sqft|taka }} sq ft{% endif %}</td>{% endfor %}</tr>
+      <tr><td>{% trans "Handover" %}</td>{% for b in bids %}<td>{% if b.handover_months %}{{ b.handover_months }} {% trans "months" %}{% else %}–{% endif %}</td>{% endfor %}</tr>
+      <tr><td>{% trans "Delay penalty / month" %}</td>{% for b in bids %}<td>{% if b.delay_penalty_month %}৳ {{ b.delay_penalty_month|taka }}{% else %}–{% endif %}</td>{% endfor %}</tr>
+      <tr><td>{% trans "Interim rent" %}</td>{% for b in bids %}<td>{% if b.arrangement == 'jv' %}{{ b.interim_rent|yesno:_("Included,Not included") }}{% else %}–{% endif %}</td>{% endfor %}</tr>
+      {% endif %}
+      <tr><td>{% trans "Total price" %}</td>{% for b in bids %}<td>{% if b.total_price %}<b>৳ {{ b.total_price|taka }}</b>{% else %}–{% endif %}</td>{% endfor %}</tr>
+      <tr><td>{% trans "Rate per sq ft" %}</td>{% for b in bids %}<td>{% if b.rate_per_sqft %}৳ {{ b.rate_per_sqft|taka }}{% else %}–{% endif %}</td>{% endfor %}</tr>
+      <tr><td>{% trans "Duration" %}</td>{% for b in bids %}<td>{% if b.duration_months %}{{ b.duration_months }} {% trans "months" %}{% else %}–{% endif %}</td>{% endfor %}</tr>
+      <tr><td>{% trans "Warranty" %}</td>{% for b in bids %}<td>{% if b.warranty_months %}{{ b.warranty_months }} {% trans "months" %}{% else %}–{% endif %}</td>{% endfor %}</tr>
+      <tr><td>{% trans "Completed projects" %}</td>{% for b in bids %}<td>{{ b.info.completed_projects|default:"0" }} · {{ b.n_portfolio }} {% trans "in portfolio" %}</td>{% endfor %}</tr>
+      <tr><td>{% trans "Details" %}</td>{% for b in bids %}<td class="small"><details><summary>{% trans "Specification and payment stages" %}</summary><p>{{ b.specification|linebreaksbr }}</p><p>{{ b.payment_stages|linebreaksbr }}</p>
+        {% if b.items %}<table class="mini-t">{% for it in b.items %}<tr><td>{{ it.room }}</td><td>{{ it.item }}</td><td>{{ it.qty }} × {{ it.rate }}</td></tr>{% endfor %}</table>{% endif %}
+        {% if b.note %}<p><i>{{ b.note }}</i></p>{% endif %}{% if b.attachment %}<a href="{% url 'bidding:bid_file' b.pk %}" target="_blank">{% trans "Proposal file" %}</a>{% endif %}</details></td>{% endfor %}</tr>
+      {% if t.status == 'closed' or t.status == 'bafo' %}<tr><td></td>{% for b in bids %}<td><button class="btn btn-primary btn-sm" name="bid" value="{{ b.pk }}" onclick="this.form.action.value='award'" data-confirm-click="{% trans 'Award the work to this company? Other bidders will be told.' %}">{% trans "Award" %}</button></td>{% endfor %}</tr>{% endif %}
+    </tbody></table></div>
+    <input type="hidden" name="action" value="shortlist">
+    {% if t.status == 'closed' or t.status == 'bafo' %}<div class="row-actions left mt"><button class="btn btn-ghost">{% trans "Save shortlist" %}</button></div>{% endif %}
+  </form>
+  {% elif bids %}<p class="muted">{% trans "Bids are sealed until the tender closes. You will be told when it closes." %}</p>
+  <ul class="plain">{% for b in bids %}<li>{{ b.developer.company_name|default:b.developer.display_name }} · {{ b.submitted_at|date:"j M, g:i a" }}</li>{% endfor %}</ul>
+  {% else %}<p class="muted">{% trans "No bids yet." %}</p>{% endif %}
+</section>
+
+{% if t.status == 'closed' %}<section class="card pad"><h3>{% trans "Ask shortlisted companies for a final offer" %}</h3>
+<form method="post" action="{% url 'bidding:action' t.pk %}" class="inline-form">{% csrf_token %}<input type="hidden" name="action" value="final_round">
+<select class="input input-sm" name="hours"><option value="24">24 {% trans "hours" %}</option><option value="48" selected>48 {% trans "hours" %}</option><option value="72">72 {% trans "hours" %}</option></select>
+<button class="btn btn-ghost">{% trans "Start final round" %}</button></form></section>{% endif %}
+
+<section class="card pad"><h3>{% trans "Questions from bidders" %}</h3>
+{% for q in questions %}<div class="qa"><p><b>Q.</b> {{ q.question }}</p>
+  {% if q.answer %}<p><b>A.</b> {{ q.answer }}</p>{% elif t.status == 'open' %}<form method="post" action="{% url 'bidding:action' t.pk %}" class="inline-form">{% csrf_token %}<input type="hidden" name="action" value="answer"><input type="hidden" name="question" value="{{ q.pk }}"><input class="input" name="answer" placeholder="{% trans 'Answer, visible to every bidder' %}" required><button class="btn btn-ghost btn-sm">{% trans "Answer" %}</button></form>{% endif %}</div>
+{% empty %}<p class="muted">{% trans "No questions." %}</p>{% endfor %}</section>
+
+{% if t.status == 'open' or t.status == 'closed' or t.status == 'bafo' %}
+<section class="card pad danger-zone"><div class="row-actions left">
+{% if t.status == 'open' %}<form method="post" action="{% url 'bidding:action' t.pk %}" class="inline-form">{% csrf_token %}<input type="hidden" name="action" value="extend"><select class="input input-sm" name="days"><option value="3">3 {% trans "days" %}</option><option value="7" selected>7 {% trans "days" %}</option><option value="14">14 {% trans "days" %}</option></select><button class="btn btn-ghost btn-sm">{% trans "Extend closing" %}</button></form>{% endif %}
+<form method="post" action="{% url 'bidding:action' t.pk %}" class="inline-form">{% csrf_token %}<input type="hidden" name="action" value="cancel"><input class="input input-sm" name="reason" placeholder="{% trans 'Reason for cancelling' %}" required><button class="btn btn-danger btn-sm">{% trans "Cancel tender" %}</button></form>
+</div></section>{% endif %}
+{% endblock %}
+{% block rightbar %}{% endblock %}{% block shell_class %}shell-wide{% endblock %}

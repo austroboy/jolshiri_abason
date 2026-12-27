@@ -1,0 +1,17 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% if prop %}{% trans "Edit" %}{% else %}{% trans "New" %}{% endif %} {{ kind_label }}{% endblock %}
+{% block content %}
+<div class="page-head"><div><span class="eyebrow">{{ kind_label }}</span><h1>{% if prop %}{{ prop.title }}{% else %}{% blocktrans %}Post a {{ kind_label }}{% endblocktrans %}{% endif %}</h1></div></div>
+{% if prop and prop.status == 'published' %}<div class="banner banner-info"><svg><use href="#i-shield"/></svg><div><p>{% trans "Changing price, size or location sends the listing back for review." %}</p></div></div>{% endif %}
+<form method="post" class="form" novalidate>{% csrf_token %}
+  {% for e in form.non_field_errors %}<div class="flash flash-error">{{ e }}</div>{% endfor %}
+  {% for title, fields in form.sections %}
+  <section class="card pad"><h3>{{ title }}</h3>
+    <div class="grid-2">{% for field in fields %}{% include "partials/field.html" %}{% endfor %}</div>
+    {% if forloop.counter == 2 %}<p class="help">{% trans "Buyers see only the sector. Road and plot number are used to check ownership." %}</p>{% endif %}
+  </section>
+  {% endfor %}
+  <div class="actions"><a class="btn btn-ghost" href="{% url 'listings:my_properties' %}">{% trans "Cancel" %}</a><button class="btn btn-primary">{% if prop %}{% trans "Save" %}{% else %}{% trans "Save and add photos" %}{% endif %}</button></div>
+</form>
+{% endblock %}
+{% block rightbar %}{% endblock %}{% block shell_class %}shell-wide{% endblock %}

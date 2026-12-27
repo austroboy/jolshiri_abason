@@ -1,0 +1,14 @@
+{% extends "staff/_base.html" %}{% load i18n platform_tags %}
+{% block title %}{% trans "Listing review" %}{% endblock %}
+{% block content %}
+<div class="page-head"><div><span class="eyebrow">{% trans "Staff desk" %}</span><h1>{% trans "Listing review" %}</h1></div></div>
+<div class="tabs"><a class="tab {% if status == 'in_review' %}is-on{% endif %}" href="?status=in_review">{% trans "Waiting" %} ({{ counts.in_review }})</a><a class="tab {% if status == 'published' %}is-on{% endif %}" href="?status=published">{% trans "Published" %} ({{ counts.published }})</a><a class="tab {% if status == 'rejected' %}is-on{% endif %}" href="?status=rejected">{% trans "Returned" %} ({{ counts.rejected }})</a></div>
+<section class="card table-card"><table class="table">
+<thead><tr><th></th><th>{% trans "Listing" %}</th><th>{% trans "Owner" %}</th><th>{% trans "Waiting" %}</th><th>{% trans "Warnings" %}</th></tr></thead>
+<tbody>{% for p in items %}<tr class="clickable" onclick="location='{% url 'listings:review' p.pk %}'">
+<td class="thumb-cell">{% with c=p.cover %}{% if c %}<img src="{{ c.image.url }}" alt="">{% endif %}{% endwith %}</td>
+<td><a href="{% url 'listings:review' p.pk %}"><b>{{ p.title }}</b></a><br><small class="muted">{{ p.get_kind_display }} · {{ p.sector }} · {% if p.asking_price %}৳ {{ p.asking_price|lakh_crore }}{% endif %}</small></td>
+<td>{{ p.owner.display_name }}{% if p.owner.is_verified %} ✓{% endif %}</td><td>{{ p.submitted_at|timesince|default:"–" }}</td>
+<td>{% if p.flags %}<span class="pill tone-warn">{{ p.flags|length }}</span>{% else %}–{% endif %}</td></tr>
+{% empty %}<tr><td colspan="5" class="center muted">{% trans "Nothing waiting." %}</td></tr>{% endfor %}</tbody></table></section>
+{% endblock %}

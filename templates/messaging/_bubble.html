@@ -1,0 +1,15 @@
+{% load i18n %}
+<div class="msg {% if mine %}out{% else %}in{% endif %} {% if m.deleted_for_all %}deleted{% endif %} {% if m.is_auto %}auto{% endif %}" id="m{{ m.pk }}" data-id="{{ m.pk }}" data-preview="{{ m.preview|truncatechars:60 }}">
+  {% if m.reply_to and not m.deleted_for_all %}<div class="quote">{{ m.reply_to.preview|truncatechars:80 }}</div>{% endif %}
+  {% if m.deleted_for_all %}<i>{% trans "This message was deleted" %}</i>
+  {% else %}
+    {% if m.kind == 'image' %}<a href="{% url 'messaging:attachment' m.pk %}" target="_blank"><img src="{% url 'messaging:attachment' m.pk %}" alt="" loading="lazy"></a>
+    {% elif m.kind == 'voice' %}<audio controls preload="none" src="{% url 'messaging:attachment' m.pk %}"></audio>
+    {% elif m.kind == 'file' %}<a class="file" href="{% url 'messaging:attachment' m.pk %}" target="_blank"><svg><use href="#i-file"/></svg><span>{{ m.attachment_name }}<small>{{ m.attachment_size|filesizeformat }}</small></span></a>{% endif %}
+    {% if m.body %}<p>{{ m.body|urlize|linebreaksbr }}</p>{% endif %}
+    {% if m.is_auto %}<small class="auto-tag">{% trans "automatic reply" %}</small>{% endif %}
+  {% endif %}
+  <span class="meta">{{ m.created_at|date:"g:i a" }}{% if mine and not m.deleted_for_all %}<span class="tick tick-{{ tick }}" data-tick>{% if tick == 'sent' %}✓{% else %}✓✓{% endif %}</span>{% endif %}</span>
+  {% if not m.deleted_for_all %}<div class="msg-acts"><button type="button" data-reply title="{% trans 'Reply' %}">↩</button><form method="post" action="{% url 'messaging:message_action' m.pk %}">{% csrf_token %}<button name="action" value="delete_me" title="{% trans 'Delete for me' %}">🗑</button>{% if mine %}<button name="action" value="delete_all" title="{% trans 'Delete for everyone' %}">⊘</button>{% endif %}</form></div>{% endif %}
+  {% if m.off_platform_warning and not mine %}<div class="warn-pay">{% trans "Careful: this message mentions paying outside the platform. Do not send advance money before you have seen the papers." %}</div>{% endif %}
+</div>

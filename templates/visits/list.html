@@ -1,0 +1,24 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% trans "Site visits" %}{% endblock %}
+{% block content %}
+<div class="page-head"><h1>{% trans "Site visits" %}</h1></div>
+{% if active_profile.kind == 'owner' %}
+<section class="card pad"><h3>{% trans "Requests for your properties" %}</h3>
+{% for v in incoming %}<div class="visit"><div class="v-when"><b>{{ v.when|date:"j M" }}</b><small>{{ v.when|date:"D, g:i a" }}</small></div>
+<div class="v-main"><b>{{ v.property.title }}</b><small class="muted"><a href="{% url 'messaging:start' v.visitor.pk %}?about=property:{{ v.property.pk }}">{{ v.visitor.user.full_name }}</a> · {{ v.people }} {% trans "people" %}{% if v.note %} · “{{ v.note }}”{% endif %}</small>{% if v.feedback %}<small>{% trans "Feedback" %}: {{ v.feedback }}</small>{% endif %}</div>
+<span class="pill tone-{{ v.tone }}">{{ v.get_status_display }}</span>
+{% if v.status == 'requested' or v.status == 'rescheduled' or v.status == 'accepted' %}<form method="post" action="{% url 'bidding:visit_action' v.pk %}" class="inline-form v-actions">{% csrf_token %}
+{% if v.status == 'requested' %}<input class="input input-sm" name="representative" placeholder="{% trans 'Who will meet them' %}"><button class="btn btn-primary btn-sm" name="action" value="accept">{% trans "Accept" %}</button>{% endif %}
+<input type="datetime-local" class="input input-sm" name="when"><button class="btn btn-ghost btn-sm" name="action" value="reschedule">{% trans "Suggest time" %}</button>
+{% if v.status == 'accepted' %}<button class="btn btn-ghost btn-sm" name="action" value="done">{% trans "Mark done" %}</button>{% endif %}<button class="btn-link danger" name="action" value="decline">{% trans "Decline" %}</button></form>{% endif %}</div>
+{% empty %}<p class="muted">{% trans "No requests." %}</p>{% endfor %}</section>{% endif %}
+<section class="card pad"><h3>{% trans "Visits you asked for" %}</h3>
+{% for v in outgoing %}<div class="visit"><div class="v-when"><b>{{ v.when|date:"j M" }}</b><small>{{ v.when|date:"D, g:i a" }}</small></div>
+<div class="v-main"><a href="{{ v.property.get_absolute_url }}"><b>{{ v.property.title }}</b></a><small class="muted">{{ v.property.sector }} · <a href="{% url 'messaging:start' v.property.owner.pk %}?about=property:{{ v.property.pk }}">{% trans "Message owner" %}</a>{% if v.representative %} · {% trans "met by" %} {{ v.representative }}{% endif %}{% if v.owner_note %} · {{ v.owner_note }}{% endif %}</small></div>
+<span class="pill tone-{{ v.tone }}">{{ v.get_status_display }}</span>
+<form method="post" action="{% url 'bidding:visit_action' v.pk %}" class="inline-form v-actions">{% csrf_token %}
+{% if v.status == 'rescheduled' %}<button class="btn btn-primary btn-sm" name="action" value="confirm_new">{% trans "Accept new time" %}</button>{% endif %}
+{% if v.status == 'done' and not v.feedback %}<input class="input input-sm" name="feedback" placeholder="{% trans 'How was it?' %}"><button class="btn btn-ghost btn-sm" name="action" value="feedback">{% trans "Send" %}</button>{% endif %}
+{% if v.status == 'requested' or v.status == 'accepted' or v.status == 'rescheduled' %}<button class="btn-link danger" name="action" value="cancel">{% trans "Cancel" %}</button>{% endif %}</form></div>
+{% empty %}<p class="muted">{% trans "You have not asked for a visit yet. Open a property and choose Request visit." %}</p>{% endfor %}</section>
+{% endblock %}

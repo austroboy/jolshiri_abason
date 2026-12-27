@@ -1,0 +1,9 @@
+{% extends "staff/_base.html" %}{% load i18n %}
+{% block title %}{% trans "Tender review" %}{% endblock %}
+{% block content %}
+<div class="page-head"><div><span class="eyebrow">{% trans "Staff desk" %}</span><h1>{% trans "Tenders waiting" %}</h1></div></div>
+{% for t in items %}<section class="card pad"><div class="row-between"><div><b>{{ t.title }}</b><br><small class="muted">{{ t.get_kind_display }} · {{ t.property.title }} ({{ t.property.get_status_display }}) · {% trans "owner" %} {{ t.owner.display_name }}{% if not t.owner.is_verified %} · {% trans "not verified" %}{% endif %}</small></div>
+<form method="post" class="inline-form">{% csrf_token %}<input type="hidden" name="tender" value="{{ t.pk }}"><input class="input input-sm" name="note" placeholder="{% trans 'Note if returning' %}"><button class="btn btn-primary btn-sm" name="decision" value="approve">{% trans "Open it" %}</button><button class="btn btn-ghost btn-sm" name="decision" value="return">{% trans "Return" %}</button></form></div>
+<p class="small">{{ t.scope|truncatewords:50 }}</p></section>
+{% empty %}<div class="empty card"><p>{% trans "Nothing waiting." %}</p></div>{% endfor %}
+{% endblock %}

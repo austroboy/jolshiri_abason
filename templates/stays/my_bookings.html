@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% load i18n platform_tags %}
+{% block title %}{% trans "My bookings" %}{% endblock %}
+{% block content %}
+<div class="page-head"><h1>{% trans "My stays" %}</h1><a class="btn btn-primary" href="{% url 'stays:search' %}">{% trans "Find a stay" %}</a></div>
+<h3>{% trans "Upcoming" %}</h3>
+<div class="my-list">{% for b in upcoming %}{% include "stays/_booking_row.html" %}{% empty %}<p class="muted">{% trans "No upcoming stays." %}</p>{% endfor %}</div>
+<h3 class="mt">{% trans "Past and cancelled" %}</h3>
+<div class="my-list">{% for b in past %}{% include "stays/_booking_row.html" %}{% empty %}<p class="muted">{% trans "Nothing yet." %}</p>{% endfor %}</div>
+{% endblock %}

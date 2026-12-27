@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% load i18n platform_tags %}
+{% block title %}{% trans "Requests" %}{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>{% trans "Service requests" %}</h1><p class="muted">{% trans "Quote quickly: owners see how fast you answer." %}</p></div><a class="btn btn-ghost" href="{% url 'services:jobs' %}">{% trans "Job calendar" %}</a></div>
+<div class="tabs"><a class="tab {% if tab == 'new' %}is-on{% endif %}" href="?tab=new">{% trans "New" %} ({{ counts.new }})</a><a class="tab {% if tab == 'quoted' %}is-on{% endif %}" href="?tab=quoted">{% trans "Quoted" %} ({{ counts.quoted }})</a><a class="tab {% if tab == 'jobs' %}is-on{% endif %}" href="?tab=jobs">{% trans "My jobs" %} ({{ counts.jobs }})</a><a class="tab {% if tab == 'past' %}is-on{% endif %}" href="?tab=past">{% trans "Past" %}</a></div>
+<div class="my-list">{% for i in invites %}{% with r=i.request %}<a class="card pad req-row {% if r.emergency %}emergency{% endif %}" href="{{ r.get_absolute_url }}"><span class="kind-ic k-service"><svg><use href="#i-wrench"/></svg></span>
+<div><b>{{ r.title }}</b><small class="muted">{{ r.category.name }} · {{ r.sector }} · {{ r.preferred_date|date:"D j M" }}, {{ r.get_preferred_slot_display }}{% if r.status in 'open quoted' %} · {% trans "answer by" %} {{ r.respond_by|date:"j M, g:i a" }}{% endif %}</small></div>
+{% if r.emergency %}<span class="pill tone-bad">{% trans "Emergency" %}</span>{% endif %}<span class="pill tone-{{ r.tone }}">{% if tab == 'new' %}{{ i.get_status_display }}{% else %}{{ r.get_status_display }}{% endif %}</span></a>{% endwith %}
+{% empty %}<div class="empty card"><svg><use href="#i-inbox"/></svg><h3>{% trans "Nothing here" %}</h3><p>{% trans "List your services and the sectors you serve so requests reach you." %}</p></div>{% endfor %}</div>
+{% endblock %}

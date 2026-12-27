@@ -1,0 +1,54 @@
+{% extends "base.html" %}{% load i18n platform_tags %}
+{% block title %}{% trans "Dashboard" %}{% endblock %}
+{% block content %}
+<section class="greet">
+  <div><span class="eyebrow">{{ profile.get_kind_display }} {% trans "dashboard" %}</span>
+    <h1>{% blocktrans with n=user.get_short_name %}Hello, {{ n }}{% endblocktrans %}</h1>
+    <div class="greet-meta">
+      <span><i class="dot tone-{{ profile.status_tone }}"></i>{{ profile.get_status_display }}</span>
+      {% if profile.is_paid_active and profile.days_left is not None %}<span><svg><use href="#i-calendar"/></svg>{% trans "Registration valid for" %} {{ profile.days_left }} {% trans "days" %}</span>{% endif %}
+      {% if profile.is_verified %}<span><svg><use href="#i-shield"/></svg>{% trans "Verified" %}</span>{% endif %}
+      {% if profile.sector %}<span><svg><use href="#i-pin"/></svg>{{ profile.sector }}</span>{% endif %}
+    </div>
+  </div>
+  <div class="row-gap">{% block head_actions %}{% endblock %}</div>
+</section>
+
+{% url_or_none 'payments:pay_registration' as pay_url %}
+{% if profile.status == 'payment_pending' %}
+<div class="banner banner-warn">
+  <svg><use href="#i-wallet"/></svg>
+  <div><b>{% trans "Pay the registration fee to open this account" %}</b>
+  <p>{% trans "After payment your documents are checked and the account opens. Until then you can complete your profile." %}</p></div>
+  {% if pay_url %}<a class="btn btn-primary" href="{{ pay_url }}">{% trans "Pay now" %}</a>{% else %}{% endif %}
+</div>
+{% elif profile.status == 'active' and profile.days_left is not None and profile.days_left <= 30 %}
+<div class="banner banner-warn"><svg><use href="#i-calendar"/></svg><div><b>{% blocktrans with d=profile.days_left %}Your registration ends in {{ d }} days{% endblocktrans %}</b><p>{% trans "Renew early: the new period is added to the end of the current one." %}</p></div><a class="btn btn-primary" href="{{ pay_url }}">{% trans "Renew" %}</a></div>
+{% elif profile.status == 'under_review' %}
+<div class="banner banner-info"><svg><use href="#i-shield"/></svg><div><b>{% trans "Payment received. Your account is being checked." %}</b><p>{% trans "Upload your documents and submit them. We will notify you by SMS and email when it opens." %}</p></div><a class="btn btn-primary" href="{% url 'verification:mine' %}">{% trans "Documents" %}</a></div>
+{% elif profile.status == 'grace' or profile.status == 'expired' %}
+<div class="banner banner-bad"><svg><use href="#i-calendar"/></svg><div><b>{% trans "Your registration has ended" %}</b><p>{% trans "Renew to show your posts and use messaging again." %}</p></div>{% if pay_url %}<a class="btn btn-primary" href="{{ pay_url }}">{% trans "Renew" %}</a>{% endif %}</div>
+{% elif profile.status == 'suspended' %}
+<div class="banner banner-bad"><svg><use href="#i-lock"/></svg><div><b>{% trans "This account is suspended" %}</b><p>{{ profile.status_note }}</p></div></div>
+{% endif %}
+
+<div class="kpis">{% block kpis %}{% endblock %}</div>
+
+<div class="dash-grid">
+  <section class="card pad">
+    <h3>{% trans "Needs your action" %}</h3>
+    {% block actions %}{% endblock %}
+  </section>
+  <section class="card pad">
+    <h3>{% trans "Get started" %}</h3>
+    <ul class="checklist">
+      <li class="{% if user.is_verified %}done{% endif %}"><svg><use href="#i-check"/></svg>{% trans "Email and mobile confirmed" %}</li>
+      <li class="{% if profile.status != 'payment_pending' and profile.status != 'draft' %}done{% endif %}"><svg><use href="#i-check"/></svg>{% trans "Registration fee paid" %}</li>
+      <li class="{% if profile.is_verified %}done{% endif %}"><svg><use href="#i-check"/></svg><a href="{% url 'verification:mine' %}">{% trans "Documents verified" %}</a></li>
+      <li class="{% if profile.bio and profile.avatar %}done{% endif %}"><svg><use href="#i-check"/></svg><a href="{% url 'accounts:settings' %}">{% trans "Profile photo and description added" %}</a></li>
+      {% block checklist_extra %}{% endblock %}
+    </ul>
+  </section>
+</div>
+{% block more %}{% endblock %}
+{% endblock %}

@@ -1,0 +1,33 @@
+{% extends "base.html" %}{% load i18n platform_tags %}
+{% block title %}{% trans "Confirm and pay" %}{% endblock %}
+{% block rightbar %}{% endblock %}{% block shell_class %}shell-wide{% endblock %}
+{% block content %}
+<div class="page-head"><div><a href="{{ s.get_absolute_url }}">← {{ s.title }}</a><h1>{% if s.instant_book %}{% trans "Confirm and pay" %}{% else %}{% trans "Request to book" %}{% endif %}</h1></div>
+<span class="pill tone-warn" data-countdown="{{ b.hold_expires_at|date:'c' }}">{% trans "Dates held for you" %}</span></div>
+<div class="checkout">
+<section class="card pad">
+  <h3>{% trans "Your stay" %}</h3>
+  <dl class="kv left"><dt>{% trans "Dates" %}</dt><dd>{{ b.check_in|date:"D j M" }} → {{ b.check_out|date:"D j M Y" }} ({{ b.nights }} {% trans "nights" %})</dd><dt>{% trans "Guests" %}</dt><dd>{{ b.guests }}</dd><dt>{% trans "Check-in" %}</dt><dd>{% trans "from" %} {{ s.checkin_time|time:"g:i a" }}</dd></dl>
+  {% if not s.instant_book %}<div class="flash flash-info">{% blocktrans with h=s.approval_hours %}The host answers within {{ h }} hours. If they decline or do not answer, your payment is refunded in full.{% endblocktrans %}</div>{% endif %}
+  <h3 class="mt">{% trans "Cancellation policy" %}: {{ b.get_cancellation_policy_display }}</h3><p>{{ policy }}</p>
+  <h3>{% trans "House rules" %}</h3><p class="small">{{ s.house_rules|linebreaksbr }}</p>
+  <p class="small muted">{% trans "Before arrival you will add the name and ID of every adult guest. Foreign guests need a passport and visa number. This is required by the estate's security." %}</p>
+</section>
+<aside class="card pad summary">
+  {% with c=s.cover %}{% if c %}<img class="sum-img" src="{{ c.image.url }}" alt="">{% endif %}{% endwith %}
+  <b>{{ s.title }}</b><small class="muted">{{ s.sector }}</small>
+  <table class="sum"><tr><td>{{ b.nights }} {% trans "nights" %}</td><td>৳ {{ b.nightly_total|taka }}</td></tr>
+  {% if b.discount %}<tr><td>{% trans "Discount" %}</td><td>− ৳ {{ b.discount|taka }}</td></tr>{% endif %}
+  {% if b.cleaning_fee %}<tr><td>{% trans "Cleaning fee" %}</td><td>৳ {{ b.cleaning_fee|taka }}</td></tr>{% endif %}
+  {% if b.extra_guest_total %}<tr><td>{% trans "Extra guests" %}</td><td>৳ {{ b.extra_guest_total|taka }}</td></tr>{% endif %}
+  <tr><td><b>{% trans "Stay total" %}</b></td><td><b>৳ {{ b.stay_total|taka }}</b></td></tr>
+  {% if b.deposit %}<tr><td>{% trans "Refundable deposit" %}</td><td>৳ {{ b.deposit|taka }}</td></tr>{% endif %}
+  <tr class="tot"><td>{% trans "Pay now" %}</td><td>৳ {{ b.total_paid|taka }}</td></tr></table>
+  <form method="post" class="form">{% csrf_token %}<label class="field-check"><span><input type="checkbox" class="check" name="agree" value="1"> {% trans "I agree to the house rules and the cancellation policy" %}</span></label>
+  <button class="btn btn-primary btn-block">{% trans "Pay with SSLCommerz" %}</button></form>
+</aside></div>
+{% endblock %}
+{% block scripts %}<script>
+(function(){var el=document.querySelector("[data-countdown]");if(!el)return;var end=new Date(el.dataset.countdown);
+setInterval(function(){var s=Math.max(0,Math.floor((end-new Date())/1000));el.textContent="Dates held for "+Math.floor(s/60)+":"+String(s%60).padStart(2,"0");},1000);})();
+</script>{% endblock %}

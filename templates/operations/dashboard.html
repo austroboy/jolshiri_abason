@@ -1,0 +1,19 @@
+{% extends "staff/_base.html" %}{% load i18n platform_tags %}
+{% block title %}{% trans "Overview" %}{% endblock %}
+{% block content %}
+<div class="page-head"><div><span class="eyebrow">{% trans "Operations" %}</span><h1>{% trans "Platform overview" %}</h1><p class="muted">{% now "l, j F Y" %}</p></div>
+<a class="btn btn-primary" href="{% url 'operations:broadcast' %}"><svg><use href="#i-megaphone"/></svg>{% trans "Send announcement" %}</a></div>
+<div class="kpis"><div class="kpi"><small>{% trans "Active accounts" %}</small><b>{{ s.members_total|taka }}</b><span class="muted small">+{{ s.new_7 }} {% trans "people this week" %}, +{{ s.new_30 }} {% trans "in 30 days" %}</span></div>
+<div class="kpi"><small>{% trans "Properties listed" %}</small><b>{{ s.listed|taka }}</b><span class="muted small">{{ s.tenders_open }} {% trans "open tenders" %}</span></div>
+<div class="kpi"><small>{% trans "Stays" %}</small><b>{{ s.stays_live }}</b><span class="muted small">{{ s.guests_today }} {% trans "bookings in house today" %}</span></div>
+<div class="kpi"><small>{% trans "Gate today" %}</small><b>{{ s.gate_today }}</b><span class="small {% if s.gate_denied %}tone-text-bad{% else %}muted{% endif %}">{{ s.gate_denied }} {% trans "refused" %}</span></div></div>
+<div class="dash-grid"><section class="card pad"><div class="row-between"><h3>{% trans "Money received, last 30 days" %}</h3><b>৳ {{ s.paid_30|taka }}</b></div>
+<div class="mini-bars">{% for d in s.series %}<i style="height:{{ d.pct }}%" title="{{ d.d|date:'j M' }}: ৳{{ d.paid|taka }}, {{ d.joins }} new"></i>{% endfor %}</div>
+<div class="row-between small muted"><span>{{ s.series.0.d|date:"j M" }}</span><span>{% trans "Today" %}</span></div>
+<h3 class="mt">{% trans "Accounts by type" %}</h3><div class="kind-bars">{% for label, n, k in s.members %}<div class="row-between line"><span><span class="kind-dot k-{{ k }}"></span>{{ label }}</span><b>{{ n|taka }}</b></div>{% endfor %}</div>
+<p class="small muted">{% trans "Open service jobs" %}: {{ s.jobs_open }}</p></section>
+<section class="card pad"><div class="row-between"><h3>{% trans "Waiting for staff" %}</h3>{% if s.overdue %}<span class="pill tone-bad">{% trans "Overdue" %}: {{ s.overdue }}</span>{% endif %}</div>
+{% for label, n, url, perm in s.queues %}<a class="queue-row {% if n %}has-work{% endif %}" href="{% url url %}"><span>{% trans label %}</span><b>{{ n }}</b></a>{% endfor %}</section></div>
+{% if perms.operations.view_audit %}<section class="card table-card mt"><div class="row-between pad-h"><h3>{% trans "Recent changes" %}</h3><a href="{% url 'operations:audit' %}">{% trans "Audit log" %}</a></div><table class="table"><tbody>
+{% for a in s.audit %}<tr><td class="muted small">{{ a.at|chat_time }}</td><td>{{ a.actor_label }}</td><td><span class="pill tone-muted">{{ a.action }}</span></td><td>{{ a.model }} · {{ a.object_repr|truncatechars:60 }}</td></tr>{% endfor %}</tbody></table></section>{% endif %}
+{% endblock %}

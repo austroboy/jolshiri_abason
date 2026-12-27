@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% trans "Payout account" %}{% endblock %}
+{% block content %}
+<div class="page-head"><div><a href="{% url 'stays:host_dashboard' %}">← {% trans "Hosting" %}</a><h1>{% trans "Where we send your earnings" %}</h1><p class="muted">{% trans "The account must be in your own name, as on your NID. After any change, payouts pause for a short safety period." %}</p></div></div>
+<section class="card pad"><form method="post" class="form narrow">{% csrf_token %}{% include "partials/form.html" %}<button class="btn btn-primary">{% trans "Save" %}</button></form></section>
+{% endblock %}

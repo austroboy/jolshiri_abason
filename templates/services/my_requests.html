@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% load i18n platform_tags %}
+{% block title %}{% trans "Service requests" %}{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>{% trans "Service requests" %}</h1><p class="muted">{% trans "Repairs and work at your property." %}</p></div><div class="row-actions"><a class="btn btn-ghost" href="{% url 'services:directory' %}">{% trans "Browse shops" %}</a><a class="btn btn-primary" href="{% url 'services:new_request' %}"><svg><use href="#i-plus"/></svg>{% trans "New request" %}</a></div></div>
+<div class="my-list">{% for r in reqs %}<a class="card pad req-row" href="{{ r.get_absolute_url }}"><span class="kind-ic k-service"><svg><use href="#i-wrench"/></svg></span>
+<div><b>{{ r.title }}</b><small class="muted">{{ r.category.name }} · {{ r.preferred_date|date:"j M" }}{% if r.chosen %} · {{ r.chosen.company_name }}{% elif r.status == 'quoted' or r.status == 'open' %} · {{ r.quotes.all|length }} {% trans "quotes" %}{% endif %}{% if r.emergency %} · <span class="tone-text-bad">{% trans "emergency" %}</span>{% endif %}</small></div>
+<span class="pill tone-{{ r.tone }}">{{ r.get_status_display }}</span></a>{% empty %}<div class="empty card"><svg><use href="#i-wrench"/></svg><h3>{% trans "No requests yet" %}</h3><p>{% trans "Something broken? Describe it and verified shops send you a price." %}</p></div>{% endfor %}</div>
+{% if contracts %}<h3 class="mt">{% trans "Maintenance contracts" %}</h3>{% for c in contracts %}<div class="card pad row-between"><span><b>{{ c.category.name }}</b> · {{ c.provider.company_name }} · {{ c.visits_per_year }} {% trans "visits a year" %} · ৳ {{ c.yearly_price|taka }}</span><span>{% if c.next_visit and c.status == 'active' %}<small class="muted">{% trans "next" %} {{ c.next_visit|date:"j M" }}</small> {% endif %}<span class="pill tone-{% if c.status == 'active' %}ok{% else %}muted{% endif %}">{{ c.get_status_display }}</span></span></div>{% endfor %}{% endif %}
+{% endblock %}

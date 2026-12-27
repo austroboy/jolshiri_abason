@@ -1,0 +1,14 @@
+{% extends "accounts/_auth.html" %}{% load i18n %}
+{% block title %}{% trans "Confirm codes" %}{% endblock %}
+{% block auth %}
+<h1>{% trans "Confirm your email and mobile" %}</h1>
+<p class="muted">{% blocktrans with e=user.email m=user.mobile %}We sent a six-digit code to {{ e }} and another to {{ m }}.{% endblocktrans %}</p>
+<form method="post" class="form otp-form">{% csrf_token %}
+  {% include "partials/form.html" %}
+  <button class="btn btn-primary btn-block">{% trans "Confirm" %}</button>
+</form>
+<div class="resend">
+  {% if not user.email_verified %}<form method="post" action="{% url 'accounts:resend_code' 'email' %}">{% csrf_token %}<button class="btn btn-link">{% trans "Send email code again" %}</button></form>{% endif %}
+  {% if not user.mobile_verified %}<form method="post" action="{% url 'accounts:resend_code' 'mobile' %}">{% csrf_token %}<button class="btn btn-link">{% trans "Send SMS code again" %}</button></form>{% endif %}
+</div>
+{% endblock %}

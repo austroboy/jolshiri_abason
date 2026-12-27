@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% trans "Portfolio" %}{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>{% trans "Company profile and portfolio" %}</h1><p class="muted">{% trans "Owners see this when they compare bids." %}</p></div><a class="btn btn-ghost" href="{% url 'bidding:company' active_profile.pk %}">{% trans "View as owners see it" %}</a></div>
+<section class="card pad"><h3>{% trans "Company" %}</h3>
+<form method="post" class="form">{% csrf_token %}<input type="hidden" name="form" value="info"><div class="grid-2">{% for field in iform.visible_fields %}{% include "partials/field.html" %}{% endfor %}</div><div><button class="btn btn-primary">{% trans "Save" %}</button></div></form></section>
+<section class="card pad"><h3>{% trans "Completed work" %}</h3>
+<div class="port-grid">{% for p in items %}<div class="port">{% if p.image %}<img src="{{ p.image.url }}" alt="">{% else %}<div class="no-photo"><svg><use href="#i-image"/></svg></div>{% endif %}<b>{{ p.title }}</b><small class="muted">{{ p.get_kind_display }}{% if p.location %} · {{ p.location }}{% endif %}{% if p.year %} · {{ p.year }}{% endif %}</small>
+<form method="post">{% csrf_token %}<input type="hidden" name="form" value="delete"><input type="hidden" name="pk" value="{{ p.pk }}"><button class="btn-link danger">{% trans "Remove" %}</button></form></div>{% empty %}<p class="muted">{% trans "Add your finished projects so owners can judge your work." %}</p>{% endfor %}</div>
+<h4 class="mt">{% trans "Add a project" %}</h4>
+<form method="post" enctype="multipart/form-data" class="form">{% csrf_token %}<input type="hidden" name="form" value="project"><div class="grid-2">{% for field in pform.visible_fields %}{% include "partials/field.html" %}{% endfor %}</div><div><button class="btn btn-ghost">{% trans "Add to portfolio" %}</button></div></form></section>
+{% endblock %}

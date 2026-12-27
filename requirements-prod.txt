@@ -1,0 +1,5 @@
+# Live server: everything in requirements.txt plus the web server, the PostgreSQL driver and Redis.
+-r requirements.txt
+gunicorn>=22
+psycopg[binary]>=3.1
+redis>=5

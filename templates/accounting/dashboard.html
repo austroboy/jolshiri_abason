@@ -1,0 +1,49 @@
+{% extends "staff/_base.html" %}{% load i18n platform_tags %}
+{% block title %}{% trans "Finance dashboard" %}{% endblock %}
+{% block content %}
+<div class="page-head"><div><span class="eyebrow">{% trans "Finance" %}</span><h1>{% trans "Finance dashboard" %}</h1><p class="muted">{{ rng.label }} · {{ rng.start|date:"j M Y" }} – {{ rng.end|date:"j M Y" }}</p></div>
+{% if perms.accounting.post_journal %}<a class="btn btn-primary" href="{% url 'accounting:record' %}"><svg><use href="#i-plus"/></svg>{% trans "Record expense" %}</a>{% endif %}</div>
+{% include "accounting/_range.html" %}
+{% if health.unposted or health.risk_hold or health.unmatched or health.last_month_open %}<div class="banner banner-warn"><svg><use href="#i-bell"/></svg><div><b>{% trans "Needs attention" %}</b><p>
+{% if health.unposted %}{{ health.unposted }} {% trans "paid payments are not in the books yet (they post on the next hourly run)." %} {% endif %}
+{% if health.risk_hold %}<a href="/django-admin/payments/payment/?status__exact=risk_hold">{{ health.risk_hold }} {% trans "payments held for review" %}</a>. {% endif %}
+{% if health.unmatched %}{{ health.unmatched }} {% trans "bank statement lines not matched" %}. {% endif %}
+{% if health.last_month_open %}<a href="{% url 'accounting:periods' %}">{{ health.last_month|date:"F Y" }} {% trans "is not closed yet" %}</a>.{% endif %}</p></div></div>{% endif %}
+
+<div class="kpis kpis-5">
+  <div class="kpi"><small>{% trans "Money collected" %}</small><b>৳ {{ collected.total|taka }}</b><span class="muted small">{{ collected.count }} {% trans "payments, incl. guest money" %}</span></div>
+  <div class="kpi"><small>{% trans "Gross income" %}</small><b>৳ {{ st.gross|taka }}</b><span class="muted small">{% trans "after refunds, without VAT" %}</span></div>
+  <div class="kpi"><small>{% trans "SSLCommerz charges" %}</small><b class="tone-text-bad">−৳ {{ st.group_totals|get_item:"SSLCommerz charges"|taka }}</b><span class="muted small">{% if gw.total.flags %}<a href="{% url 'accounting:gateway' %}?flagged=1&preset={{ rng.key }}">{{ gw.total.flags }} {% trans "differ from rate" %}</a>{% else %}{% trans "all match the rates" %}{% endif %}</span></div>
+  <div class="kpi"><small>{% trans "Bank deductions" %}</small><b class="tone-text-bad">−৳ {{ st.group_totals|get_item:"Bank deductions"|taka }}</b><span class="muted small">{% trans "fees, excise duty" %}</span></div>
+  <div class="kpi kpi-hero"><small>{% trans "Net income" %}</small><b>৳ {{ st.net|taka }}</b><span class="small">{% if st.margin is not None %}{{ st.margin }}% {% trans "of gross" %}{% endif %}</span></div>
+</div>
+
+<div class="dash-grid">
+  <section class="card pad"><div class="row-between"><h3>{% trans "Gross and net income by month" %}</h3><span class="legend"><i class="lg-gross"></i>{% trans "Gross" %} <i class="lg-net"></i>{% trans "Net" %}</span></div>
+    <div class="fin-chart">{% for m in series %}<div class="fc-col" title="{{ m.label }} {{ m.year }}: gross ৳{{ m.gross|taka }}, net ৳{{ m.net|taka }}"><div class="fc-bars"><i class="fc-gross" style="height:{{ m.gross_pct }}%"></i><i class="fc-net {% if m.loss %}is-loss{% endif %}" style="height:{% if m.loss %}3{% else %}{{ m.net_pct }}{% endif %}%"></i></div><small>{{ m.label }}</small></div>{% endfor %}</div>
+    <h3 class="mt">{% trans "From gross to net" %}</h3>
+    <div class="waterfall">
+      <div class="row-between line"><span>{% trans "Gross income" %}</span><b>৳ {{ st.gross|taka }}</b></div>
+      <div class="row-between line"><span>− {% trans "SSLCommerz charges" %}</span><span>৳ {{ st.group_totals|get_item:"SSLCommerz charges"|taka }}</span></div>
+      <div class="row-between line"><span>− {% trans "Bank deductions" %}</span><span>৳ {{ st.group_totals|get_item:"Bank deductions"|taka }}</span></div>
+      <div class="row-between line"><span>− {% trans "Running costs" %}</span><span>৳ {{ st.group_totals|get_item:"Running costs"|taka }}</span></div>
+      <div class="row-between line total"><b>{% trans "Net income" %}</b><b>৳ {{ st.net|taka }}</b></div>
+    </div>
+  </section>
+  <div class="stack">
+    <section class="card pad"><h3>{% trans "Where the money is" %}</h3>
+      {% for b, bal in banks %}<div class="row-between line"><span>{{ b.bank_name }} · {{ b.name }} <small class="muted">{{ b.masked }}</small></span><b>৳ {{ bal|taka }}</b></div>{% endfor %}
+      <div class="row-between line"><span>{% trans "With SSLCommerz, not yet settled" %}</span><b>৳ {{ held.gateway_clearing|taka }}</b></div>
+      <h4 class="mt">{% trans "Of which belongs to others" %}</h4>
+      <div class="row-between line"><a href="{% url 'accounting:held' %}">{% trans "Guest money for stays" %}</a><span>৳ {{ held.guest_funds|taka }}</span></div>
+      <div class="row-between line"><a href="{% url 'accounting:held' %}">{% trans "Owed to hosts" %}</a><span>৳ {{ held.host_payable|taka }}</span></div>
+      <div class="row-between line"><a href="{% url 'accounting:vat' %}">{% trans "VAT to deposit" %}</a><span>৳ {{ held.vat_payable|taka }}</span></div>
+      <div class="row-between line total"><b>{% trans "Platform's own money" %}</b><b>৳ {{ own_money|taka }}</b></div>
+      <p class="small muted">{% trans "Membership fees not yet earned" %}: ৳ {{ held.unearned_membership|taka }}</p>
+    </section>
+    <section class="card pad"><h3>{% trans "Collected by purpose" %}</h3>{% for r in collected.rows %}<div class="row-between line"><span>{{ r.purpose }}</span><b>৳ {{ r.amount|taka }}</b></div>{% empty %}<p class="muted">{% trans "No payments in this period." %}</p>{% endfor %}</section>
+  </div>
+</div>
+<section class="card table-card mt"><div class="row-between pad-h"><h3>{% trans "Latest entries" %}</h3><a href="{% url 'accounting:journal' %}">{% trans "Full journal" %}</a></div>
+<table class="table"><tbody>{% for e in recent %}<tr><td><a href="{% url 'accounting:entry' e.pk %}">{{ e.number }}</a></td><td>{{ e.date|date:"j M Y" }}</td><td>{{ e.memo }}</td><td><span class="pill tone-muted">{{ e.get_source_display }}</span></td><td class="num">৳ {{ e.total|taka }}</td></tr>{% endfor %}</tbody></table></section>
+{% endblock %}

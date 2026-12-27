@@ -1,0 +1,45 @@
+{% extends "base.html" %}{% load i18n platform_tags %}
+{% block page %}
+<div class="shell shell-wide">
+  <aside class="sidebar" id="sidebar">
+    <div class="side-profile"><span class="avatar lg">{{ user.initials }}</span><div><strong>{{ user.full_name }}</strong><small>{% trans "Staff desk" %}</small></div></div>
+    <nav class="side-nav">
+      <span class="side-label">{% trans "Desks" %}</span>
+      {% url_or_none 'verification:queue' as u1 %}{% url_or_none 'listings:review_queue' as u2 %}
+      {% if perms.verification.decide_verification %}<a href="{{ u1 }}" class="{% if request.path == u1 %}is-active{% endif %}"><svg><use href="#i-shield"/></svg>{% trans "Account verification" %}</a>{% endif %}
+      {% if perms.listings.review_property %}<a href="{{ u2 }}" class="{% if request.path == u2 %}is-active{% endif %}"><svg><use href="#i-building"/></svg>{% trans "Listing review" %}</a>{% endif %}
+      {% url_or_none 'bidding:review_queue' as u3 %}{% if perms.bidding.review_tender %}<a href="{{ u3 }}" class="{% if request.path == u3 %}is-active{% endif %}"><svg><use href="#i-hammer"/></svg>{% trans "Tender review" %}</a>{% endif %}
+      {% url_or_none 'messaging:reports' as u4 %}{% if perms.messaging.review_message_reports %}<a href="{{ u4 }}" class="{% if request.path == u4 %}is-active{% endif %}"><svg><use href="#i-chat"/></svg>{% trans "Reported chats" %}</a>{% endif %}
+      {% if perms.stays.review_stay %}<a href="{% url 'stays:staff_review' %}" class="{% if request.resolver_match.url_name == 'staff_review' %}is-active{% endif %}"><svg><use href="#i-bed"/></svg>{% trans "Stay approval" %}</a>{% endif %}
+      {% if perms.stays.manage_payouts %}<a href="{% url 'stays:staff_payouts' %}" class="{% if request.resolver_match.url_name == 'staff_payouts' %}is-active{% endif %}"><svg><use href="#i-wallet"/></svg>{% trans "Host payouts" %}</a>{% endif %}
+      {% if perms.stays.view_guest_register %}<a href="{% url 'stays:guest_register' %}" class="{% if request.resolver_match.url_name == 'guest_register' %}is-active{% endif %}"><svg><use href="#i-user"/></svg>{% trans "Guest register" %}</a>{% endif %}
+      {% if user.is_superuser or perms.operations.view_ops_dashboard or perms.operations.handle_ticket or perms.operations.decide_dispute or perms.operations.moderate_content or perms.operations.view_audit or perms.operations.edit_content or perms.operations.check_gate_pass %}<span class="side-label">{% trans "Operations" %}</span>
+      {% with n=request.resolver_match.url_name ns=request.resolver_match.namespace %}
+      {% if user.is_superuser or perms.operations.view_ops_dashboard %}<a href="{% url 'operations:dashboard' %}" class="{% if ns == 'operations' and n == 'dashboard' %}is-active{% endif %}"><svg><use href="#i-grid"/></svg>{% trans "Overview" %}</a>{% endif %}
+      {% if perms.operations.handle_ticket or perms.operations.decide_dispute %}<a href="{% url 'operations:tickets' %}" class="{% if ns == 'operations' and n in 'tickets ticket' %}is-active{% endif %}"><svg><use href="#i-help"/></svg>{% trans "Support and disputes" %}</a>{% endif %}
+      {% if perms.operations.moderate_content %}<a href="{% url 'operations:moderation' %}" class="{% if ns == 'operations' and n == 'moderation' %}is-active{% endif %}"><svg><use href="#i-flag"/></svg>{% trans "Reported content" %}</a>
+      <a href="{% url 'operations:reviews' %}" class="{% if ns == 'operations' and n == 'reviews' %}is-active{% endif %}"><svg><use href="#i-star"/></svg>{% trans "Reviews" %}</a>{% endif %}
+      {% if perms.operations.check_gate_pass %}<a href="{% url 'operations:gate_desk' %}" class="{% if ns == 'operations' and n in 'gate_desk gate_check' %}is-active{% endif %}"><svg><use href="#i-qr"/></svg>{% trans "Gate desk" %}</a>{% endif %}
+      {% if perms.operations.edit_content %}<a href="{% url 'operations:content' %}" class="{% if ns == 'operations' and n in 'content page_edit page_new faq_edit faq_new notice_edit notice_new' %}is-active{% endif %}"><svg><use href="#i-file"/></svg>{% trans "Pages and help" %}</a>{% endif %}
+      {% if user.is_superuser or perms.operations.view_ops_dashboard %}<a href="{% url 'operations:broadcast' %}" class="{% if ns == 'operations' and n == 'broadcast' %}is-active{% endif %}"><svg><use href="#i-megaphone"/></svg>{% trans "Announcements" %}</a>{% endif %}
+      {% if perms.operations.view_audit %}<a href="{% url 'operations:audit' %}" class="{% if ns == 'operations' and n == 'audit' %}is-active{% endif %}"><svg><use href="#i-lock"/></svg>{% trans "Audit log" %}</a>{% endif %}
+      {% endwith %}{% endif %}
+      {% if perms.accounting.view_finance %}<span class="side-label">{% trans "Finance" %}</span>
+      {% with n=request.resolver_match.url_name ns=request.resolver_match.namespace %}
+      <a href="{% url 'accounting:dashboard' %}" class="{% if ns == 'accounting' and n == 'dashboard' %}is-active{% endif %}"><svg><use href="#i-chart"/></svg>{% trans "Finance dashboard" %}</a>
+      <a href="{% url 'accounting:income_statement' %}" class="{% if ns == 'accounting' and n in 'income_statement balance_sheet trial_balance ledger vat' %}is-active{% endif %}"><svg><use href="#i-file"/></svg>{% trans "Reports" %}</a>
+      <a href="{% url 'accounting:journal' %}" class="{% if ns == 'accounting' and n in 'journal entry' %}is-active{% endif %}"><svg><use href="#i-book"/></svg>{% trans "Journal" %}</a>
+      <a href="{% url 'accounting:gateway' %}" class="{% if ns == 'accounting' and n == 'gateway' %}is-active{% endif %}"><svg><use href="#i-wallet"/></svg>{% trans "SSLCommerz" %}</a>
+      <a href="{% url 'accounting:bank' %}" class="{% if ns == 'accounting' and n in 'bank reconcile' %}is-active{% endif %}"><svg><use href="#i-bank"/></svg>{% trans "Bank" %}</a>
+      <a href="{% url 'accounting:held' %}" class="{% if ns == 'accounting' and n == 'held' %}is-active{% endif %}"><svg><use href="#i-lock"/></svg>{% trans "Money held" %}</a>
+      {% if perms.accounting.post_journal %}<a href="{% url 'accounting:record' %}" class="{% if ns == 'accounting' and n in 'record record_kind' %}is-active{% endif %}"><svg><use href="#i-plus"/></svg>{% trans "Record" %}</a>{% endif %}
+      <a href="{% url 'accounting:periods' %}" class="{% if ns == 'accounting' and n == 'periods' %}is-active{% endif %}"><svg><use href="#i-calendar"/></svg>{% trans "Month close" %}</a>
+      {% endwith %}<span class="side-label">{% trans "More" %}</span>{% endif %}
+      <a href="/django-admin/"><svg><use href="#i-settings"/></svg>{% trans "Administration" %}</a>
+      <a href="{% url 'core:home' %}"><svg><use href="#i-home"/></svg>{% trans "Back to site" %}</a>
+    </nav>
+  </aside>
+  <div class="scrim" data-toggle="sidebar"></div>
+  <main class="main">{% include "partials/messages.html" %}{% block content %}{% endblock %}</main>
+</div>
+{% endblock %}

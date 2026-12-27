@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% trans "Projects" %}{% endblock %}
+{% block content %}
+<div class="page-head"><h1>{% trans "Projects" %}</h1></div>
+<div class="my-list">{% for pr in projects %}
+<a class="card pad proj-row" href="{{ pr.get_absolute_url }}">
+  <div><b>{{ pr.title }}</b><small class="muted">{% if active_profile.pk == pr.owner_id %}{{ pr.developer.company_name }}{% else %}{% trans "Owner" %}: {{ pr.owner.display_name }}{% endif %} · {{ pr.tender.get_kind_display }}</small></div>
+  <div class="bar"><i style="width:{{ pr.progress }}%"></i></div><b>{{ pr.progress }}%</b>
+  <span class="pill {% if pr.status == 'completed' %}tone-ok{% else %}tone-info{% endif %}">{{ pr.get_status_display }}</span></a>
+{% empty %}<div class="empty card"><svg><use href="#i-layers"/></svg><h3>{% trans "No projects yet" %}</h3><p>{% trans "A project starts when a tender is awarded." %}</p></div>{% endfor %}</div>
+{% endblock %}

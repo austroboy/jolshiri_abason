@@ -1,0 +1,46 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% trans "Verification" %}{% endblock %}
+{% block content %}
+<div class="page-head"><div><span class="eyebrow">{{ active_profile.get_kind_display }} {% trans "account" %}</span><h1>{% trans "Documents and verification" %}</h1>
+<p class="muted">{% trans "Only verification officers can see these files, and every view is recorded." %}</p></div>
+<span class="pill tone-{{ req.tone }}">{{ req.get_status_display }}</span></div>
+
+{% if req.status == 'needs_more' %}<div class="banner banner-warn"><svg><use href="#i-file"/></svg><div><b>{% trans "The officer asked for more" %}</b><p>{{ req.officer_note }}</p></div></div>{% endif %}
+{% if req.status == 'submitted' %}<div class="banner banner-info"><svg><use href="#i-shield"/></svg><div><b>{% trans "Waiting for review" %}</b><p>{% trans "Submitted on" %} {{ req.submitted_at|date:"j M Y, g:i a" }}. {% trans "You will be told by SMS and email." %}</p></div></div>{% endif %}
+{% for h in history %}{% if h.status == 'rejected' and forloop.first %}<div class="banner banner-bad"><svg><use href="#i-lock"/></svg><div><b>{% trans "Your last application was not approved" %}</b><p>{{ h.officer_note }}</p></div></div>{% endif %}{% endfor %}
+
+<section class="card pad">
+  <h3>{% trans "Required papers" %}</h3>
+  <ul class="doc-list">
+  {% for t, docs in checklist %}
+    <li class="{% if docs %}done{% endif %}">
+      <svg class="tick"><use href="#i-check"/></svg>
+      <div class="dl-main"><b>{{ t.name }}{% if not t.required %} <small class="muted">({% trans "optional" %})</small>{% endif %}</b>
+        {% if t.help_text %}<small class="muted">{{ t.help_text }}</small>{% endif %}
+        {% for d in docs %}<div class="dl-file"><a href="{% url 'verification:document' d.pk %}" target="_blank">{{ d.original_name|default:"file" }}</a>{% if d.number %} · {{ d.number }}{% endif %}{% if d.expires_on %} · {% trans "expires" %} {{ d.expires_on|date:"j M Y" }}{% endif %}
+          {% if editable %}<form method="post" action="{% url 'verification:delete_document' d.pk %}" class="inline">{% csrf_token %}<button class="btn-link danger">{% trans "Remove" %}</button></form>{% endif %}</div>{% endfor %}
+      </div>
+    </li>
+  {% empty %}<li>{% trans "No papers are required for this account type." %}</li>{% endfor %}
+  </ul>
+</section>
+
+{% if editable %}
+<section class="card pad">
+  <h3>{% trans "Upload a document" %}</h3>
+  <form method="post" enctype="multipart/form-data" class="form">{% csrf_token %}
+    <div class="grid-2">{% for field in form.visible_fields %}{% include "partials/field.html" %}{% endfor %}</div>
+    <small class="help">{% trans "PDF, JPG or PNG, up to 10 MB." %}</small>
+    <div><button class="btn btn-ghost">{% trans "Upload" %}</button></div>
+  </form>
+</section>
+<section class="card pad">
+  <form method="post" action="{% url 'verification:submit' %}" class="form">{% csrf_token %}
+    <h3>{% trans "Submit for review" %}</h3>
+    {% if missing %}<p class="muted">{% trans "Still needed:" %} {% for m in missing %}{{ m.name }}{% if not forloop.last %}, {% endif %}{% endfor %}</p>{% endif %}
+    <div class="field"><label>{% trans "Note to the officer (optional)" %}</label><textarea name="note" rows="2" class="input"></textarea></div>
+    <div><button class="btn btn-primary" {% if missing %}disabled{% endif %}>{% trans "Submit documents" %}</button></div>
+  </form>
+</section>
+{% endif %}
+{% endblock %}

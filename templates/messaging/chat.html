@@ -1,0 +1,27 @@
+{% extends "base.html" %}{% load i18n static %}
+{% block title %}{% trans "Messages" %}{% endblock %}
+{% block body_class %}chat-body{% endblock %}
+{% block shell_class %}shell-chat{% endblock %}
+{% block rightbar %}{% endblock %}
+{% block scripts %}<script src="{% static 'js/chat.js' %}" defer></script>{% endblock %}
+{% block content %}
+<div class="chat {% if conv %}has-thread{% endif %}">
+  <aside class="chat-list">
+    <div class="cl-head"><h2>{% trans "Messages" %}</h2>
+      <a class="icon-btn" href="{% url 'messaging:search' %}" title="{% trans 'Search messages' %}"><svg><use href="#i-search"/></svg></a>
+      <a class="icon-btn" href="{% url 'messaging:preferences' %}" title="{% trans 'Chat settings' %}"><svg><use href="#i-settings"/></svg></a></div>
+    <form class="cl-search" method="get" action="{% url 'messaging:inbox' %}"><svg><use href="#i-search"/></svg><input name="q" value="{{ q }}" placeholder="{% trans 'Search chats' %}"><input type="hidden" name="box" value="{{ box }}"></form>
+    <div class="cl-tabs"><a href="?box=all" class="{% if box == 'all' %}on{% endif %}">{% trans "All" %}</a><a href="?box=unread" class="{% if box == 'unread' %}on{% endif %}">{% trans "Unread" %}</a><a href="?box=archived" class="{% if box == 'archived' %}on{% endif %}">{% trans "Archived" %}</a></div>
+    <div id="conv-list" data-src="{% url 'messaging:inbox_list' %}?box={{ box }}&q={{ q|urlencode }}{% if conv %}&current={{ conv.pk }}{% endif %}">{% include "messaging/_list.html" %}</div>
+  </aside>
+  <section class="chat-pane">
+  {% if conv %}{% include "messaging/_thread.html" %}
+  {% else %}
+    <div class="chat-empty"><svg><use href="#i-chat"/></svg><h3>{% trans "Your messages" %}</h3>
+    <p class="muted">{% trans "Start a chat from any property, tender, stay or service. Messages are private and encrypted." %}</p>
+    {% if not can_send %}<a class="btn btn-primary" href="{% url 'payments:pay_registration' %}">{% trans "Open messaging" %}</a>{% endif %}
+    <p class="small muted">{% trans "Text, photos, files and voice notes only. There are no voice or video calls." %}</p></div>
+  {% endif %}
+  </section>
+</div>
+{% endblock %}

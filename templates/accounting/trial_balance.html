@@ -1,0 +1,10 @@
+{% extends "staff/_base.html" %}{% load i18n platform_tags %}
+{% block title %}{% trans "Trial balance" %}{% endblock %}
+{% block content %}
+<div class="page-head"><div><span class="eyebrow">{% trans "Reports" %}</span><h1>{% trans "Trial balance" %}</h1><p class="muted">{% trans "As of" %} {{ as_of|date:"j F Y" }}</p></div><span class="pill {% if tb.balanced %}tone-ok{% else %}tone-bad{% endif %}">{% if tb.balanced %}{% trans "Debits equal credits" %}{% else %}{% trans "Out of balance" %}{% endif %}</span></div>
+{% include "accounting/_reports_tabs.html" %}
+<form class="range-bar" method="get"><label class="muted small">{% trans "As of" %}</label><input class="input input-sm" type="date" name="as_of" value="{{ as_of|date:'Y-m-d' }}"><button class="btn btn-ghost btn-sm">{% trans "Show" %}</button><a class="btn btn-ghost btn-sm" href="?as_of={{ as_of|date:'Y-m-d' }}&format=csv">{% trans "Download CSV" %}</a></form>
+<section class="card table-card"><table class="table"><thead><tr><th>{% trans "Code" %}</th><th>{% trans "Account" %}</th><th>{% trans "Type" %}</th><th class="num">{% trans "Debit" %}</th><th class="num">{% trans "Credit" %}</th></tr></thead><tbody>
+{% for r in tb.rows %}<tr><td>{{ r.account.code }}</td><td><a href="{% url 'accounting:ledger' %}?account={{ r.account.pk }}&preset=fy">{{ r.account.name }}</a></td><td class="muted">{{ r.account.get_type_display }}</td><td class="num">{% if r.debit %}{{ r.debit|money }}{% endif %}</td><td class="num">{% if r.credit %}{{ r.credit|money }}{% endif %}</td></tr>{% endfor %}
+<tr class="total-row"><td colspan="3"><b>{% trans "Total" %}</b></td><td class="num"><b>{{ tb.debit|money }}</b></td><td class="num"><b>{{ tb.credit|money }}</b></td></tr></tbody></table></section>
+{% endblock %}

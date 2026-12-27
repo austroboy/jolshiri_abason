@@ -1,0 +1,17 @@
+{% load i18n platform_tags %}
+<article class="result-card">
+  <a href="{{ p.get_absolute_url }}" class="rc-media">
+    {% with c=p.cover %}{% if c %}<img src="{{ c.image.url }}" alt="{{ p.title }}" loading="lazy">{% else %}<div class="no-photo"><svg><use href="#i-image"/></svg></div>{% endif %}{% endwith %}
+    <span class="rc-kind">{{ p.get_kind_display }}</span>
+    {% if p.photos.all|length > 1 %}<span class="photo-count"><svg><use href="#i-image"/></svg>{{ p.photos.all|length }}</span>{% endif %}
+  </a>
+  <div class="rc-body">
+    <div class="rc-top"><span class="rc-sector"><svg><use href="#i-pin"/></svg>{{ p.sector }}</span>{% if p.owner.is_verified %}<span class="verified"><svg><use href="#i-shield"/></svg>{% trans "Verified" %}</span>{% endif %}</div>
+    <a href="{{ p.get_absolute_url }}" class="rc-title">{{ p.title }}</a>
+    <div class="chips">{% for c in p.chips %}<span>{{ c }}</span>{% endfor %}</div>
+    <div class="rc-foot">
+      {% if p.asking_price %}<span class="price">৳ {{ p.asking_price|lakh_crore }}</span>{% elif p.for_developer %}<span class="price small">{% trans "Developer offer" %}</span>{% else %}<span></span>{% endif %}
+      {% if user.is_authenticated %}<form method="post" action="{% url 'listings:toggle_save' p.pk %}">{% csrf_token %}<input type="hidden" name="next" value="{{ request.get_full_path }}"><button class="act {% if p.pk in saved_ids %}is-on{% endif %}" aria-label="{% trans 'Save' %}"><svg><use href="#i-heart"/></svg></button></form>{% endif %}
+    </div>
+  </div>
+</article>

@@ -1,0 +1,50 @@
+{% extends "staff/_base.html" %}{% load i18n platform_tags %}
+{% block title %}{% trans "Review" %}{% endblock %}
+{% block content %}
+<div class="page-head"><div><a href="{% url 'verification:queue' %}">← {% trans "Queue" %}</a><h1>{{ p.company_name|default:p.display_name }}</h1>
+<p class="muted">{{ p.get_kind_display }} · {% trans "submitted" %} {{ req.submitted_at|date:"j M Y, g:i a"|default:"–" }}</p></div>
+<div class="row-actions"><span class="pill tone-{{ req.tone }}">{{ req.get_status_display }}</span>
+{% if req.assigned_to_id != user.id %}<form method="post">{% csrf_token %}<button name="assign" value="1" class="btn btn-ghost">{% trans "Assign to me" %}</button></form>{% endif %}</div></div>
+<div class="review-grid">
+  <div>
+    <section class="card pad"><h3>{% trans "Applicant" %}</h3>
+      <dl class="kv left">
+        <dt>{% trans "Name" %}</dt><dd>{{ p.user.full_name }}</dd>
+        <dt>{% trans "Email" %}</dt><dd>{{ p.user.email }} {% if p.user.email_verified %}✓{% endif %}</dd>
+        <dt>{% trans "Mobile" %}</dt><dd>{{ p.user.mobile }} {% if p.user.mobile_verified %}✓{% endif %}</dd>
+        <dt>{% trans "NID" %}</dt><dd>{{ p.user.nid_number|default:"–" }}</dd>
+        {% if p.company_name %}<dt>{% trans "Company" %}</dt><dd>{{ p.company_name }}</dd><dt>{% trans "Trade licence" %}</dt><dd>{{ p.trade_licence_no }}</dd><dt>TIN / BIN</dt><dd>{{ p.tin|default:"–" }} / {{ p.bin_number|default:"–" }}</dd>{% endif %}
+        <dt>{% trans "Sector" %}</dt><dd>{{ p.sector|default:"–" }}</dd>
+        <dt>{% trans "Other accounts" %}</dt><dd>{% for o in others %}{{ o.get_kind_display }} ({{ o.get_status_display }}){% if not forloop.last %}, {% endif %}{% empty %}–{% endfor %}</dd>
+      </dl>
+      {% if same_nid %}<div class="flash flash-error">{% trans "Same NID number is used by another identity." %}</div>{% endif %}
+      {% if req.applicant_note %}<p><b>{% trans "Note from applicant:" %}</b> {{ req.applicant_note }}</p>{% endif %}
+    </section>
+    <section class="card pad"><h3>{% trans "Documents" %}</h3>
+      {% if missing %}<div class="flash flash-warning">{% trans "Missing:" %} {% for m in missing %}{{ m.name }}{% if not forloop.last %}, {% endif %}{% endfor %}</div>{% endif %}
+      <div class="doc-grid">{% for d in docs %}
+        <a class="doc-tile" href="{% url 'verification:document' d.pk %}" target="_blank">
+          {% if d.is_image %}<img src="{% url 'verification:document' d.pk %}" alt="">{% else %}<span class="doc-pdf">PDF</span>{% endif %}
+          <b>{{ d.doc_type.name }}</b><small>{{ d.number|default:"" }}{% if d.expires_on %} · {% trans "exp." %} {{ d.expires_on|date:"j M Y" }}{% if d.is_expired %} <span class="tone-text-bad">{% trans "expired" %}</span>{% endif %}{% endif %}</small>
+        </a>{% empty %}<p class="muted">{% trans "No documents uploaded." %}</p>{% endfor %}</div>
+      <small class="help">{% trans "Opening a document is recorded in the access log." %}</small>
+    </section>
+  </div>
+  <aside>
+    <section class="card pad"><h3>{% trans "Decision" %}</h3>
+      {% if req.status == 'submitted' or req.status == 'needs_more' %}
+      <form method="post" class="form">{% csrf_token %}
+        <div class="radio-stack">{% for r in form.decision %}<label>{{ r.tag }} {{ r.choice_label }}</label>{% endfor %}</div>
+        {% for e in form.decision.errors %}<small class="err">{{ e }}</small>{% endfor %}
+        {% include "partials/field.html" with field=form.message %}
+        {% include "partials/field.html" with field=form.internal_note %}
+        <button class="btn btn-primary btn-block">{% trans "Save decision" %}</button>
+      </form>
+      {% else %}<p>{{ req.get_status_display }} {% trans "by" %} {{ req.decided_by.full_name|default:"–" }}, {{ req.decided_at|date:"j M Y" }}</p><p class="muted">{{ req.officer_note }}</p>{% endif %}
+    </section>
+    <section class="card pad"><h3>{% trans "Payments" %}</h3>
+      {% for pay in payments %}<div class="row-between"><span>{{ pay.created_at|date:"j M Y" }} · {{ pay.get_purpose_display }}</span><b>৳ {{ pay.amount|taka }}</b></div><small class="muted">{{ pay.get_status_display }}</small>{% empty %}<p class="muted">{% trans "No payment yet." %}</p>{% endfor %}
+    </section>
+  </aside>
+</div>
+{% endblock %}

@@ -1,0 +1,56 @@
+{% extends "base.html" %}{% load i18n platform_tags %}
+{% block title %}{{ req.title }}{% endblock %}
+{% block rightbar %}{% endblock %}{% block shell_class %}shell-wide{% endblock %}
+{% block content %}
+<div class="page-head"><div><a href="{% if role == 'owner' %}{% url 'services:my_requests' %}{% else %}{% url 'services:provider_requests' %}{% endif %}">← {% if role == 'owner' %}{% trans "Service requests" %}{% else %}{% trans "Requests" %}{% endif %}</a>
+<h1>{{ req.title }}</h1><p class="muted">#{{ req.pk }} · {{ req.category.name }} · {{ req.sector }} · {{ req.preferred_date|date:"D j M" }}, {{ req.get_preferred_slot_display }}{% if req.emergency %} · <b class="tone-text-bad">{% trans "EMERGENCY" %}</b>{% endif %}{% if req.revisit_of %} · {% trans "warranty revisit" %}{% endif %}{% if req.contract %} · {% trans "maintenance contract" %}{% endif %}</p></div>
+<span class="pill tone-{{ req.tone }}">{{ req.get_status_display }}</span></div>
+
+{% if req.step >= 0 %}<ol class="track">{% for code, label in flow %}<li class="{% if forloop.counter0 < req.step %}done{% elif forloop.counter0 == req.step %}now{% endif %}"><span></span>{{ label }}</li>{% endfor %}</ol>{% endif %}
+
+{% if role == 'owner' and req.status == 'draft' %}<div class="banner banner-warn"><svg><use href="#i-wallet"/></svg><div><b>{% trans "Pay the request fee to send it" %}</b><p>৳ {{ req.fee|taka }}</p></div><form method="post">{% csrf_token %}<button class="btn btn-primary" name="form" value="pay">{% trans "Pay now" %}</button></form></div>{% endif %}
+{% if role == 'owner' and req.status in 'accepted on_the_way in_progress' %}<div class="banner banner-info code-banner"><svg><use href="#i-lock"/></svg><div><b>{% trans "Your completion code" %}: <span class="code">{{ req.completion_code }}</span></b><p>{% trans "Give this code to the technician only when the work is done to your satisfaction." %}</p></div></div>{% endif %}
+{% if role == 'owner' and req.status == 'done' %}<div class="banner banner-warn"><svg><use href="#i-check"/></svg><div><b>{% trans "The shop says the job is done" %}</b><p>{% trans "Check the work, then confirm." %}</p></div><form method="post">{% csrf_token %}<button class="btn btn-primary" name="form" value="confirm">{% trans "Confirm completed" %}</button></form></div>{% endif %}
+
+<div class="detail-grid"><div>
+<section class="card pad"><h3>{% trans "The problem" %}</h3><p>{{ req.description|linebreaksbr|default:"—" }}</p>
+{% if photos %}<div class="photo-grid">{% for ph in photos %}<figure class="ph"><a href="{{ ph.image.url }}" target="_blank"><img src="{{ ph.image.url }}" alt=""></a></figure>{% endfor %}</div>{% endif %}
+{% if show_address %}<p><b>{% trans "Address" %}:</b> {{ req.address }}, {{ req.sector }}{% if role == 'shop' %} · {{ req.owner.user.full_name }}, {{ req.owner.user.mobile }}{% endif %}</p>{% else %}<p class="small muted">{% trans "The exact address is shared if your quotation is chosen." %}</p>{% endif %}</section>
+
+{% if role == 'owner' %}
+<section class="card pad"><h3>{% trans "Quotations" %}</h3>
+{% for q in quotes %}<div class="quote {% if q.status == 'accepted' %}won{% endif %}"><div class="q-main"><a href="{% url 'services:shop' q.provider.pk %}"><b>{{ q.provider.company_name|default:q.provider.display_name }}</b></a>
+<small class="muted">{% if q.provider.provider_info.rating %}★ {{ q.provider.provider_info.rating|floatformat:"-1" }} · {% endif %}{{ q.provider.provider_info.jobs_done|default:0 }} {% trans "jobs" %} · {% trans "arrives" %}: {{ q.arrival }} · {{ q.warranty_days }} {% trans "days warranty" %}{% if q.visit_charge %} · {% trans "visit charge" %} ৳ {{ q.visit_charge|taka }}{% endif %}</small>
+{% if q.details %}<p class="small">{{ q.details }}</p>{% endif %}</div><b class="q-price">৳ {{ q.amount|taka }}</b>
+{% if req.status == 'quoted' or req.status == 'open' %}<form method="post">{% csrf_token %}<input type="hidden" name="quote" value="{{ q.pk }}"><button class="btn btn-primary btn-sm" name="form" value="accept">{% trans "Choose" %}</button></form>{% elif q.status == 'accepted' %}<span class="pill tone-ok">{% trans "Chosen" %}</span>{% endif %}</div>
+{% empty %}<p class="muted">{% if req.status == 'open' %}{% trans "Waiting for shops. If none answers by" %} {{ req.respond_by|date:"j M, g:i a" }}{% trans ", your fee is refunded." %}{% else %}{% trans "No quotations." %}{% endif %}</p>{% endfor %}
+<p class="small muted">{% trans "Sent to" %}: {% for i in invites %}{{ i.provider.company_name|default:i.provider.display_name }} ({{ i.get_status_display|lower }}){% if not forloop.last %}, {% endif %}{% endfor %}</p></section>
+{% else %}
+{% if req.status in 'open quoted' and inv.status in 'sent quoted' %}<section class="card pad"><h3>{% if inv.status == 'quoted' %}{% trans "Update your quotation" %}{% else %}{% trans "Send a quotation" %}{% endif %}</h3>
+<p class="small muted">{% trans "Answer by" %} {{ req.respond_by|date:"j M, g:i a" }}.</p>
+<form method="post" class="form">{% csrf_token %}<input type="hidden" name="form" value="quote"><div class="grid-2">{% for field in qform.visible_fields %}{% include "partials/field.html" %}{% endfor %}</div>
+<div class="row-actions left"><button class="btn btn-primary">{% trans "Send quotation" %}</button>{% if inv.status == 'sent' %}<button class="btn btn-ghost" name="form" value="decline" formnovalidate>{% trans "Decline" %}</button>{% endif %}</div></form></section>{% endif %}
+{% if req.chosen_id == active_profile.pk and req.status in 'accepted on_the_way in_progress' %}<section class="card pad"><h3>{% trans "Update the job" %}</h3>
+<form method="post" class="form">{% csrf_token %}<input type="hidden" name="form" value="advance"><div class="grid-2">
+<div class="field"><label>{% trans "Technician" %}</label><select class="input" name="technician"><option value="">—</option>{% for t in techs %}<option value="{{ t.pk }}" {% if req.technician_id == t.pk %}selected{% endif %}>{{ t.name }} · {{ t.phone }}</option>{% endfor %}</select></div>
+<div class="field"><label>{% trans "Note to owner" %}</label><input class="input" name="note"></div>
+{% if req.status == 'in_progress' %}<div class="field"><label>{% trans "Owner's completion code (confirms at once)" %}</label><input class="input" name="code" inputmode="numeric" maxlength="4"></div>{% endif %}</div>
+<div class="row-actions left">{% if req.status == 'accepted' %}<button class="btn btn-ghost" name="status" value="on_the_way">{% trans "On the way" %}</button>{% endif %}{% if req.status != 'in_progress' %}<button class="btn btn-ghost" name="status" value="in_progress">{% trans "Work started" %}</button>{% endif %}{% if req.status == 'in_progress' %}<button class="btn btn-primary" name="status" value="done">{% trans "Job done" %}</button>{% endif %}</div></form></section>{% endif %}
+{% endif %}
+
+{% if review_form %}<section class="card pad"><h3>{% trans "Rate the shop" %}</h3><form method="post" class="form">{% csrf_token %}<input type="hidden" name="form" value="review"><div class="grid-2">{% for field in review_form.visible_fields %}{% include "partials/field.html" %}{% endfor %}</div><div><button class="btn btn-primary btn-sm">{% trans "Submit review" %}</button></div></form></section>{% endif %}
+{% if req.review %}<section class="card pad"><h3>{% trans "Review" %}</h3><span class="stars">{% for i in "12345"|make_list %}{% if forloop.counter <= req.review.overall %}★{% else %}☆{% endif %}{% endfor %}</span><p>{{ req.review.text }}</p>
+{% if req.review.reply %}<p class="small muted">{% trans "Shop" %}: {{ req.review.reply }}</p>{% elif role == 'shop' %}<form method="post" class="inline-form">{% csrf_token %}<input type="hidden" name="form" value="reply"><input class="input" name="reply" placeholder="{% trans 'Reply once, in public' %}"><button class="btn btn-ghost btn-sm">{% trans "Reply" %}</button></form>{% endif %}</section>{% endif %}
+</div>
+<aside>
+{% if req.chosen %}<section class="card pad"><h3>{% trans "Shop" %}</h3><a href="{% url 'services:shop' req.chosen.pk %}"><b>{{ req.chosen.company_name|default:req.chosen.display_name }}</b></a>
+{% if req.accepted_quote %}<p>{% trans "Agreed price" %}: <b>৳ {{ req.accepted_quote.amount|taka }}</b><br><small class="muted">{% trans "Paid directly to the shop" %}</small></p>{% endif %}
+{% if req.technician %}<p>{% trans "Technician" %}: <b>{{ req.technician.name }}</b><br>{{ req.technician.phone }}</p>{% endif %}
+<a class="small" href="{% url 'messaging:start' req.chosen.pk %}?about=service:{{ req.pk }}">{% if role == 'owner' %}{% trans "Message the shop" %}{% endif %}</a>{% if role == 'shop' %}<a class="small" href="{% url 'messaging:start' req.owner.pk %}?about=service:{{ req.pk }}">{% trans "Message the owner" %}</a>{% endif %}</section>{% endif %}
+{% if req.warranty_until %}<section class="card pad"><h3>{% trans "Warranty" %}</h3><p>{% trans "Until" %} {{ req.warranty_until|date:"j M Y" }}</p>
+{% if role == 'owner' and req.in_warranty %}<form method="post" class="form">{% csrf_token %}<input type="hidden" name="form" value="revisit"><textarea class="input" name="text" rows="2" required placeholder="{% trans 'What went wrong again?' %}"></textarea><button class="btn btn-ghost btn-sm">{% trans "Ask for a free revisit" %}</button></form>{% endif %}</section>{% endif %}
+<section class="card pad"><h3>{% trans "History" %}</h3><ul class="timeline">{% for e in events %}<li><b>{{ e.status_label }}</b>{% if e.note %}<span>{{ e.note }}</span>{% endif %}<small class="muted">{{ e.at|date:"j M, g:i a" }}</small></li>{% endfor %}</ul></section>
+{% if role == 'owner' and req.status in 'draft open quoted accepted' %}<section class="card pad"><form method="post" class="form">{% csrf_token %}<input type="hidden" name="form" value="cancel"><input class="input" name="reason" placeholder="{% trans 'Reason (optional)' %}"><button class="btn btn-ghost btn-block" data-confirm-click="{% trans 'Cancel this request?' %}">{% trans "Cancel request" %}</button><small class="muted">{% trans "The fee is refunded if no shop has quoted yet." %}</small></form></section>{% endif %}
+</aside></div>
+<p class="small muted mt">{% trans "A problem with this?" %} <a href="{% url 'operations:ticket_new' %}?kind=dispute&related=services.servicerequest:{{ req.pk }}">{% trans "Raise a dispute" %}</a> · <a href="{% url 'operations:ticket_new' %}?category=service">{% trans "Contact support" %}</a></p>
+{% endblock %}

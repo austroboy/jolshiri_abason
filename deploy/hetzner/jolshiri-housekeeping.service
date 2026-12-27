@@ -1,0 +1,11 @@
+[Unit]
+Description=jolshiri - scheduled jobs (renewals, expiries, payouts, accounting)
+After=network.target postgresql.service redis-server.service
+
+[Service]
+Type=oneshot
+User=root
+WorkingDirectory=/root/jolshiri
+Environment=LC_ALL=C.UTF-8
+ExecStart=/root/jolshiri/.venv/bin/python manage.py housekeeping
+Nice=10

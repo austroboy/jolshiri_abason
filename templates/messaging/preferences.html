@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% trans "Chat settings" %}{% endblock %}
+{% block content %}
+<div class="page-head"><div><a href="{% url 'messaging:inbox' %}">← {% trans "Messages" %}</a><h1>{% trans "Chat settings" %}</h1></div></div>
+<section class="card pad"><form method="post" class="form narrow">{% csrf_token %}{% include "partials/form.html" %}<button class="btn btn-primary">{% trans "Save" %}</button></form></section>
+<section class="card pad"><h3>{% trans "Blocked" %}</h3>{% for b in blocked %}<div class="row-between line"><span>{{ b.blocked.company_name|default:b.blocked.display_name }}</span><small class="muted">{{ b.created_at|date:"j M Y" }}</small></div>{% empty %}<p class="muted">{% trans "Nobody blocked." %}</p>{% endfor %}</section>
+{% endblock %}

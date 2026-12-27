@@ -1,0 +1,15 @@
+{% extends "staff/_base.html" %}{% load i18n %}
+{% block title %}{% trans "Report" %}{% endblock %}
+{% block content %}
+<div class="page-head"><div><a href="{% url 'messaging:reports' %}">← {% trans "Reports" %}</a><h1>{{ r.get_reason_display }}</h1><p class="muted">{% trans "Reported" %}: {{ r.reported.company_name|default:r.reported.display_name }} ({{ r.reported.user.email }}) · {% trans "by" %} {{ r.reporter.display_name }} · {{ r.created_at|date:"j M Y, g:i a" }}</p></div></div>
+<div class="review-grid"><div>
+<section class="card pad"><h3>{% trans "Details" %}</h3><p>{{ r.details|default:"—" }}</p></section>
+<section class="card pad"><h3>{% trans "Conversation" %}</h3>
+{% if opened %}<div class="staff-chat">{% for m in msgs %}<div class="sm {% if m.sender_id == r.reported_id %}rep{% endif %}"><small>{{ m.created_at|date:"j M, g:i a" }} · <b>{{ m.sender.display_name }}</b></small><p>{% if m.deleted_for_all %}<i>deleted</i>{% else %}{{ m.preview }}{% if m.attachment %} · <a href="{% url 'messaging:attachment' m.pk %}" target="_blank">{% trans "attachment" %}</a>{% endif %}{% endif %}</p></div>{% endfor %}</div>
+{% else %}<form method="get" class="inline-form"><input class="input" name="open" required placeholder="{% trans 'Reason for reading (recorded)' %}"><button class="btn btn-ghost">{% trans "Open the conversation" %}</button></form>
+<p class="help">{% trans "Reading a private conversation is allowed only for a report, and is written to the access log." %}</p>{% endif %}</section></div>
+<aside><section class="card pad"><h3>{% trans "Decision" %}</h3>
+{% if r.status == 'open' %}<form method="post" class="form">{% csrf_token %}<div class="field"><label>{% trans "Note (sent to the member on warning or suspension)" %}</label><textarea class="input" name="note" rows="3"></textarea></div>
+<button class="btn btn-ghost btn-block" name="action" value="dismiss">{% trans "No action" %}</button><button class="btn btn-ghost btn-block" name="action" value="warn">{% trans "Warn member" %}</button><button class="btn btn-danger btn-block" name="action" value="suspend">{% trans "Suspend account" %}</button></form>
+{% else %}<p>{{ r.get_status_display }} · {{ r.handled_by.full_name }}</p><p class="muted">{{ r.staff_note }}</p>{% endif %}</section></aside></div>
+{% endblock %}

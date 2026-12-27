@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% trans "Home services" %}{% endblock %}
+{% block shell_class %}{% if active_profile %}shell-wide{% else %}shell-guest{% endif %}{% endblock %}
+{% block rightbar %}{% endblock %}
+{% block content %}
+<section class="svc-hero"><div><h1>{% trans "Trusted home services" %}</h1><p>{% trans "Electricians, plumbers, painters and more, verified and rated by residents." %}</p></div>
+{% if active_profile.kind == 'owner' %}<a class="btn btn-primary btn-lg" href="{% url 'services:new_request' %}">{% trans "Request a service" %}</a>{% endif %}</section>
+<div class="cat-groups">{% for g, cats in groups.items %}<div class="cat-group"><small>{{ g }}</small><div class="chips">{% for c in cats %}<a class="{% if cat == c.pk|stringformat:'s' %}on{% endif %}" href="?category={{ c.pk }}{% if sector %}&sector={{ sector }}{% endif %}">{{ c.name }}</a>{% endfor %}</div></div>{% endfor %}</div>
+<form class="tabs" method="get">{% if cat %}<input type="hidden" name="category" value="{{ cat }}">{% endif %}
+<select class="input input-sm" name="sector" onchange="this.form.submit()"><option value="">{% trans "Any sector" %}</option>{% for s in sectors %}<option value="{{ s.pk }}" {% if sector == s.pk|stringformat:'s' %}selected{% endif %}>{{ s.name }}</option>{% endfor %}</select>
+<label class="fchip"><input type="checkbox" name="emergency" value="1" {% if request.GET.emergency %}checked{% endif %} onchange="this.form.submit()">{% trans "Takes emergencies" %}</label>
+{% if cat or sector %}<a class="tab tab-link" href="?">{% trans "Clear" %}</a>{% endif %}</form>
+<div class="shop-grid">{% for p in shops %}{% include "services/_shop_card.html" %}{% empty %}<div class="empty card"><svg><use href="#i-wrench"/></svg><h3>{% trans "No shop for this yet" %}</h3></div>{% endfor %}</div>
+{% endblock %}

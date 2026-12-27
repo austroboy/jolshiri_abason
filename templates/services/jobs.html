@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% trans "Job calendar" %}{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>{% trans "Job calendar" %}</h1><p class="muted">{% trans "Next two weeks" %}</p></div><a class="btn btn-ghost" href="{% url 'services:provider_contracts' %}">{% trans "Maintenance contracts" %}</a></div>
+{% if overdue %}<section class="card pad warn-box"><h3>{% trans "Past the preferred date" %}</h3>{% for r in overdue %}<div class="row-between line"><a href="{{ r.get_absolute_url }}">{{ r.title }} · {{ r.sector }}</a><span class="pill tone-{{ r.tone }}">{{ r.get_status_display }}</span></div>{% endfor %}</section>{% endif %}
+<div class="days">{% for d, items in days %}<div class="card day-col {% if forloop.first %}today{% endif %}"><b>{{ d|date:"D j M" }}</b>
+{% for r in items %}<a class="job" href="{{ r.get_absolute_url }}"><span>{{ r.get_preferred_slot_display }}</span><b>{{ r.title|truncatechars:40 }}</b><small>{{ r.sector }}{% if r.technician %} · {{ r.technician.name }}{% endif %}</small></a>{% empty %}<small class="muted">—</small>{% endfor %}</div>{% endfor %}</div>
+{% endblock %}

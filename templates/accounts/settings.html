@@ -1,0 +1,24 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% trans "Settings" %}{% endblock %}
+{% block content %}
+<div class="page-head"><h1>{% trans "Settings" %}</h1><p class="muted">{% blocktrans with k=active_profile.get_kind_display %}Details of your {{ k }} account and your identity.{% endblocktrans %}</p></div>
+<form method="post" enctype="multipart/form-data" class="form">{% csrf_token %}
+  <section class="card pad"><h3>{% blocktrans with k=active_profile.get_kind_display %}{{ k }} account{% endblocktrans %}</h3>
+    <div class="grid-2">{% for field in pform.visible_fields %}{% include "partials/field.html" %}{% endfor %}</div>
+  </section>
+  <section class="card pad"><h3>{% trans "Identity" %}</h3>
+    <p class="muted">{% trans "Shared by all your accounts. Email and mobile number are changed through support." %}</p>
+    <div class="grid-2">
+      <div class="field"><label>{% trans "Email" %}</label><input class="input" value="{{ user.email }}" disabled></div>
+      <div class="field"><label>{% trans "Mobile" %}</label><input class="input" value="{{ user.mobile }}" disabled></div>
+      {% for field in iform.visible_fields %}{% include "partials/field.html" %}{% endfor %}
+    </div>
+  </section>
+  <div class="actions"><button class="btn btn-primary">{% trans "Save changes" %}</button></div>
+</form>
+<section class="card pad danger-zone">
+  <h3>{% trans "Close this account" %}</h3>
+  <p class="muted">{% trans "Only this account type is closed. Your other accounts and financial records stay." %}</p>
+  <form method="post" action="{% url 'accounts:close_profile' %}" data-confirm="{% trans 'Close this account? This cannot be undone from here.' %}">{% csrf_token %}<button class="btn btn-danger">{% trans "Close account" %}</button></form>
+</section>
+{% endblock %}

@@ -1,0 +1,59 @@
+{% extends "base.html" %}{% load i18n platform_tags %}
+{% block title %}{{ b.code }}{% endblock %}
+{% block rightbar %}{% endblock %}{% block shell_class %}shell-wide{% endblock %}
+{% block content %}
+<div class="page-head"><div><a href="{% if is_host %}{% url 'stays:host_dashboard' %}{% else %}{% url 'stays:my_bookings' %}{% endif %}">← {% if is_host %}{% trans "Hosting" %}{% else %}{% trans "My bookings" %}{% endif %}</a>
+<h1>{{ s.title }}</h1><p class="muted">{% trans "Booking" %} {{ b.code }} · {{ b.check_in|date:"D j M" }} → {{ b.check_out|date:"D j M Y" }} · {{ b.guests }} {% trans "guests" %}</p></div>
+<span class="pill tone-{{ b.tone }}">{{ b.get_status_display }}</span></div>
+{% if b.status == 'requested' and is_host %}<div class="banner banner-warn"><svg><use href="#i-bed"/></svg><div><b>{% trans "Booking request" %}</b><p>{{ b.guest.user.full_name }} · {% trans "answer by" %} {{ b.respond_by|date:"j M, g:i a" }}{% if b.message %} · “{{ b.message }}”{% endif %}</p></div>
+<form method="post" class="inline-form">{% csrf_token %}<input type="hidden" name="form" value="answer"><button class="btn btn-primary" name="decision" value="accept">{% trans "Accept" %}</button><button class="btn btn-ghost" name="decision" value="decline">{% trans "Decline" %}</button></form></div>{% endif %}
+{% if b.status == 'requested' and not is_host %}<div class="banner banner-info"><svg><use href="#i-calendar"/></svg><div><b>{% trans "Waiting for the host" %}</b><p>{% trans "They answer by" %} {{ b.respond_by|date:"j M, g:i a" }}. {% trans "If not, you get a full refund." %}</p></div></div>{% endif %}
+{% if b.status == 'held' %}<div class="banner banner-warn"><svg><use href="#i-wallet"/></svg><div><b>{% trans "Not paid yet" %}</b></div><a class="btn btn-primary" href="{% url 'stays:checkout' b.pk %}">{% trans "Pay now" %}</a></div>{% endif %}
+<div class="detail-grid"><div>
+  {% if show_address %}<section class="card pad"><h3>{% trans "Address and arrival" %}</h3>
+    <dl class="kv left"><dt>{% trans "Address" %}</dt><dd>{{ s.property.sector }}, {% trans "Road" %} {{ s.property.road }}{% if s.property.block %}, {% trans "Block" %} {{ s.property.block }}{% endif %}, {% trans "Plot" %} {{ s.property.plot_no }}{% if s.property.floor_no %}, {% trans "floor" %} {{ s.property.floor_no }}{% endif %}</dd>
+    <dt>{% trans "Check-in" %}</dt><dd>{{ b.check_in|date:"D j M" }} {% trans "from" %} {{ s.checkin_time|time:"g:i a" }}</dd><dt>{% trans "Check-out" %}</dt><dd>{{ b.check_out|date:"D j M" }} {% trans "by" %} {{ s.checkout_time|time:"g:i a" }}</dd>
+    <dt>{% if is_host %}{% trans "Guest" %}{% else %}{% trans "Host" %}{% endif %}</dt><dd>{{ other.user.full_name }} · {{ other.user.mobile }} · <a href="{% url 'messaging:start' other.pk %}?about=booking:{{ b.pk }}">{% trans "Message" %}</a></dd></dl>
+    <p class="small muted">{% trans "Show this booking code at the gate:" %} <b>{{ b.code }}</b></p></section>{% endif %}
+
+  <section class="card pad"><h3>{% trans "Guests staying" %} <small class="muted">({{ b.guest_list.count }}/{{ b.guests }})</small></h3>
+    {% for g in b.guest_list.all %}<div class="row-between line"><span><b>{{ g.full_name }}</b> · {{ g.get_id_type_display }} {{ g.id_number }} · {{ g.nationality }}{% if g.visa_number %} · {% trans "visa" %} {{ g.visa_number }}{% endif %}</span>
+      {% if not is_host and b.status != 'completed' %}<form method="post">{% csrf_token %}<input type="hidden" name="form" value="remove_guest"><input type="hidden" name="guest" value="{{ g.pk }}"><button class="btn-link danger">{% trans "Remove" %}</button></form>{% endif %}</div>
+    {% empty %}<p class="muted">{% trans "No guest details yet." %}</p>{% endfor %}
+    {% if not is_host and b.status in 'confirmed requested checked_in' %}<details {% if not b.guest_list.exists %}open{% endif %}><summary>{% trans "Add a guest" %}</summary>
+      <form method="post" class="form mt-s">{% csrf_token %}<input type="hidden" name="form" value="guest"><div class="grid-2">{% for field in guest_form.visible_fields %}{% include "partials/field.html" %}{% endfor %}</div><div><button class="btn btn-ghost btn-sm">{% trans "Add guest" %}</button></div></form></details>{% endif %}</section>
+
+  {% if b.status in 'confirmed checked_in' %}<section class="card pad"><h3>{% trans "Report a problem" %}</h3>
+    <form method="post" class="form">{% csrf_token %}<input type="hidden" name="form" value="issue"><textarea class="input" name="text" rows="2" required placeholder="{% trans 'What is wrong?' %}"></textarea><label class="field-check"><span><input type="checkbox" class="check" name="urgent"> {% trans "Urgent (safety, water, power, lock)" %}</span></label><div><button class="btn btn-ghost btn-sm">{% trans "Send" %}</button></div></form>
+    <p class="small muted">{% trans "In an emergency call 999 first." %}</p></section>{% endif %}
+
+  {% if can_claim %}<section class="card pad"><h3>{% trans "Damage claim on the deposit" %}</h3><p class="small muted">{% trans "Only for real damage, with a photo. Our team decides." %}</p>
+    <form method="post" enctype="multipart/form-data" class="form">{% csrf_token %}<input type="hidden" name="form" value="claim"><div class="grid-2">{% for field in claim_form.visible_fields %}{% include "partials/field.html" %}{% endfor %}</div><div><button class="btn btn-ghost btn-sm">{% trans "Send claim" %}</button></div></form></section>{% endif %}
+
+  {% if review_form %}<section class="card pad"><h3>{% if is_host %}{% trans "Review your guest" %}{% else %}{% trans "Review your stay" %}{% endif %}</h3>
+    <form method="post" class="form">{% csrf_token %}<input type="hidden" name="form" value="review"><div class="grid-2">{% for field in review_form.visible_fields %}{% include "partials/field.html" %}{% endfor %}</div><p class="small muted">{% trans "Reviews are shown when both sides have written one, or after 14 days." %}</p><div><button class="btn btn-primary btn-sm">{% trans "Submit review" %}</button></div></form></section>{% endif %}
+  {% for r in reviews %}<section class="card pad"><b>{{ r.author.display_name }}</b> {% for i in "12345"|make_list %}{% if forloop.counter <= r.overall %}★{% else %}☆{% endif %}{% endfor %}<p>{{ r.text }}</p></section>{% endfor %}
+</div>
+<aside>
+  <section class="card pad"><h3>{% trans "Payment" %}</h3>
+    <table class="sum"><tr><td>{{ b.nights }} {% trans "nights" %}</td><td>৳ {{ b.nightly_total|taka }}</td></tr>
+    {% if b.discount %}<tr><td>{% trans "Discount" %}</td><td>− ৳ {{ b.discount|taka }}</td></tr>{% endif %}
+    {% if b.cleaning_fee %}<tr><td>{% trans "Cleaning" %}</td><td>৳ {{ b.cleaning_fee|taka }}</td></tr>{% endif %}
+    {% if b.extra_guest_total %}<tr><td>{% trans "Extra guests" %}</td><td>৳ {{ b.extra_guest_total|taka }}</td></tr>{% endif %}
+    {% if b.deposit %}<tr><td>{% trans "Deposit" %} <small class="muted">({{ b.get_deposit_status_display|lower }})</small></td><td>৳ {{ b.deposit|taka }}</td></tr>{% endif %}
+    <tr class="tot"><td>{% trans "Paid" %}</td><td>৳ {{ b.total_paid|taka }}</td></tr>
+    {% if b.refund_amount %}<tr><td>{% trans "Refunded" %}</td><td>৳ {{ b.refund_amount|taka }}</td></tr>{% endif %}
+    {% if is_host %}<tr><td>{% trans "Commission" %} ({{ b.commission_pct|floatformat:"-1" }}%)</td><td>− ৳ {{ b.commission|taka }}</td></tr><tr class="tot"><td>{% trans "Your earning" %}</td><td>৳ {{ b.host_share|taka }}</td></tr>{% endif %}</table>
+    {% if is_host %}<p class="small muted">{% if b.released_at %}{% trans "Released for payout." %}{% else %}{% trans "Released 24 hours after check-in." %}{% endif %}</p>{% endif %}
+    {% if b.payment.receipt_no and not is_host %}<a href="{% url 'payments:receipt' b.payment.tran_id %}" target="_blank">{% trans "Receipt" %}</a>{% endif %}
+  </section>
+  {% if refund_preview %}<section class="card pad"><h3>{% trans "Change or cancel" %}</h3><p class="small">{{ policy }}</p>
+    <a class="btn btn-ghost btn-block" href="{% url 'stays:change' b.pk %}">{% trans "Change dates or guests" %}</a>
+    <form method="post" class="form mt-s">{% csrf_token %}<input type="hidden" name="form" value="cancel"><p class="small">{% blocktrans with r=refund_preview.total|taka p=refund_preview.pct %}If you cancel now you get back ৳ {{ r }} ({{ p }}% of the nights, plus cleaning and deposit).{% endblocktrans %}</p>
+    <input class="input" name="reason" placeholder="{% trans 'Reason (optional)' %}"><button class="btn btn-danger btn-block" data-confirm-click="{% trans 'Cancel this booking?' %}">{% trans "Cancel booking" %}</button></form></section>{% endif %}
+  {% if is_host and b.status in 'confirmed requested' %}<section class="card pad"><h3>{% trans "Cancel as host" %}</h3><p class="small muted">{% trans "The guest is refunded in full, the dates are blocked and a penalty is taken from your next payout." %}</p>
+    <form method="post" class="form">{% csrf_token %}<input type="hidden" name="form" value="cancel"><input class="input" name="reason" required placeholder="{% trans 'Reason for the guest' %}"><button class="btn btn-danger btn-block" data-confirm-click="{% trans 'Cancel this guest booking?' %}">{% trans "Cancel booking" %}</button></form></section>{% endif %}
+  {% if b.status == 'requested' and not is_host %}<section class="card pad"><form method="post">{% csrf_token %}<input type="hidden" name="form" value="cancel"><button class="btn btn-ghost btn-block">{% trans "Withdraw request (full refund)" %}</button></form></section>{% endif %}
+</aside></div>
+<p class="small muted mt">{% trans "A problem with this?" %} <a href="{% url 'operations:ticket_new' %}?kind=dispute&related=stays.booking:{{ b.pk }}">{% trans "Raise a dispute" %}</a> · <a href="{% url 'operations:ticket_new' %}?category=stay">{% trans "Contact support" %}</a></p>
+{% endblock %}

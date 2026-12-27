@@ -1,0 +1,27 @@
+{% extends "base.html" %}{% load i18n %}
+{% block body_class %}auth-body{% endblock %}
+{% block page %}
+<div class="auth-wrap">
+  <div class="auth-card card">
+    {% if step %}
+    <ol class="stepper">
+      <li class="{% if step >= 1 %}done{% endif %} {% if step == 1 %}now{% endif %}">{% trans "Identity" %}</li>
+      <li class="{% if step >= 2 %}done{% endif %} {% if step == 2 %}now{% endif %}">{% trans "Confirm codes" %}</li>
+      <li class="{% if step >= 3 %}done{% endif %} {% if step == 3 %}now{% endif %}">{% trans "Account type" %}</li>
+      <li>{% trans "Payment" %}</li>
+    </ol>
+    {% endif %}
+    {% include "partials/messages.html" %}
+    {% block auth %}{% endblock %}
+  </div>
+  <aside class="auth-side">{% block side %}
+    <h3>{% trans "Why register?" %}</h3>
+    <ul class="ticks">
+      <li><svg><use href="#i-check"/></svg>{% trans "Full details of every verified plot, building and flat" %}</li>
+      <li><svg><use href="#i-check"/></svg>{% trans "Private messaging with owners, developers and shops" %}</li>
+      <li><svg><use href="#i-check"/></svg>{% trans "Secure payment through SSLCommerz" %}</li>
+      <li><svg><use href="#i-check"/></svg>{% trans "Your own dashboard for each account type" %}</li>
+    </ul>
+  {% endblock %}<p class="as-foot"><i></i>{{ site.site_name }}</p></aside>
+</div>
+{% endblock %}

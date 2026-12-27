@@ -1,0 +1,15 @@
+{% extends "base.html" %}{% load i18n platform_tags %}
+{% block title %}{% trans "Fees" %}{% endblock %}
+{% block shell_class %}{% if not active_profile %}shell-guest{% endif %}{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>{% trans "Registration fees" %}</h1><p class="muted">{% trans "Fees are set by the Authority and may change. The price shown at payment applies." %}</p></div></div>
+{% for kind, label, plans in groups %}
+<section class="card pad fee-group">
+  <h3><span class="kind-ic k-{{ kind }}"><svg><use href="{% if kind == 'owner' %}#i-building{% elif kind == 'visitor' %}#i-search{% elif kind == 'developer' %}#i-hammer{% else %}#i-wrench{% endif %}"/></svg></span>{{ label }}</h3>
+  <table class="table">
+    <thead><tr><th>{% trans "Plan" %}</th><th>{% trans "Valid for" %}</th><th class="num">{% trans "Registration" %}</th><th class="num">{% trans "Renewal" %}</th></tr></thead>
+    <tbody>{% for p in plans %}<tr><td><b>{{ p.name }}</b><br><small class="muted">{{ p.description }}</small></td><td>{{ p.validity_days }} {% trans "days" %}</td><td class="num">৳ {{ p.registration_fee|taka }}</td><td class="num">৳ {{ p.renewal_fee|taka }}</td></tr>{% endfor %}</tbody>
+  </table>
+</section>
+{% empty %}<div class="empty card"><p>{% trans "Fees have not been published yet." %}</p></div>{% endfor %}
+{% endblock %}

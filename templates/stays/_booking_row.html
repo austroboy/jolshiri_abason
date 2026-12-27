@@ -1,0 +1,5 @@
+{% load i18n platform_tags %}
+<a class="card bk-row" href="{{ b.get_absolute_url }}">{% with c=b.listing.cover %}{% if c %}<img src="{{ c.image.url }}" alt="">{% endif %}{% endwith %}
+<div><b>{{ b.listing.title }}</b><small class="muted">{{ b.check_in|date:"D j M" }} → {{ b.check_out|date:"D j M Y" }} · {{ b.guests }} {% trans "guests" %} · {{ b.code }}</small>
+{% if host_view %}<small>{{ b.guest.user.full_name }}</small>{% endif %}</div>
+<span class="pill tone-{{ b.tone }}">{{ b.get_status_display }}</span><b class="num">৳ {{ b.total_paid|taka }}</b></a>

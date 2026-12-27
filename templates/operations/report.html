@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% trans "Report" %}{% endblock %}
+{% block content %}
+<div class="page-head"><div>{% if back %}<a href="{{ back }}">← {% trans "Back" %}</a>{% endif %}<h1>{% trans "Report a problem" %}</h1><p class="muted">{{ label }}</p></div></div>
+<form method="post" class="card pad form narrow">{% csrf_token %}
+<fieldset class="radio-list">{% for r in form.reason %}<label class="radio-row">{{ r.tag }} <span>{{ r.choice_label }}</span></label>{% endfor %}</fieldset>
+{% include "partials/field.html" with field=form.details %}
+<p class="small muted">{% trans "The owner will not see who reported. False reports may lead to action on your account." %}</p>
+<button class="btn btn-primary">{% trans "Send report" %}</button></form>
+{% endblock %}

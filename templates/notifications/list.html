@@ -1,0 +1,16 @@
+{% extends "base.html" %}{% load i18n platform_tags %}
+{% block title %}{% trans "Notifications" %}{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>{% trans "Notifications" %}</h1><p class="muted">{% trans "Everything the platform has told you, for all your account types." %}</p></div>
+<form method="post">{% csrf_token %}<button class="btn btn-ghost" name="action" value="read_all">{% trans "Mark all as read" %}</button></form></div>
+<div class="tabs"><a class="tab {% if not only_unread %}is-on{% endif %}" href="?">{% trans "All" %}</a><a class="tab {% if only_unread %}is-on{% endif %}" href="?unread=1">{% trans "Unread" %}{% if unread_notifications %} ({{ unread_notifications }}){% endif %}</a></div>
+<section class="card notif-list">{% for n in page %}<a class="notif {% if not n.read_at %}is-unread{% endif %}" href="{% url 'notifications:open' n.pk %}">
+<span class="notif-dot"></span><div><b>{{ n.subject }}</b><p>{{ n.body|truncatechars:220 }}</p><small class="muted">{{ n.created_at|chat_time }}{% if n.profile %} · {{ n.profile.get_kind_display }}{% endif %}{% if n.is_broadcast %} · {% trans "Announcement" %}{% endif %}</small></div></a>
+{% empty %}<div class="empty"><svg><use href="#i-bell"/></svg><p>{% trans "Nothing here yet." %}</p></div>{% endfor %}</section>
+{% if page.has_other_pages %}<div class="pager">{% if page.has_previous %}<a class="btn btn-ghost btn-sm" href="?{% query_with request.GET page=page.previous_page_number %}">{% trans "Newer" %}</a>{% endif %}<span class="muted">{{ page.number }} / {{ page.paginator.num_pages }}</span>{% if page.has_next %}<a class="btn btn-ghost btn-sm" href="?{% query_with request.GET page=page.next_page_number %}">{% trans "Older" %}</a>{% endif %}</div>{% endif %}
+<form method="post" class="card pad mt">{% csrf_token %}<h3>{% trans "How to reach you" %}</h3>
+<label class="check-row"><input type="checkbox" name="email" {% if setting.email %}checked{% endif %}> {% trans "Also send each notification by e-mail" %}</label>
+<label class="check-row"><input type="checkbox" name="announcements" {% if setting.announcements %}checked{% endif %}> {% trans "Announcements from the Authority" %}</label>
+<p class="small muted">{% trans "Security messages, payment receipts and codes are always sent." %}</p>
+<button class="btn btn-primary btn-sm" name="action" value="settings">{% trans "Save" %}</button></form>
+{% endblock %}

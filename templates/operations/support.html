@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% load i18n platform_tags %}
+{% block title %}{% trans "Help and support" %}{% endblock %}
+{% block rightbar %}{% endblock %}{% block shell_class %}shell-wide{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>{% trans "Help and support" %}</h1><p class="muted">{% trans "Ask a question, report a problem, or raise a dispute about a stay, job or project." %}</p></div>
+<div class="row-gap"><a class="btn btn-ghost" href="{% url 'operations:ticket_new' %}?kind=dispute">{% trans "Raise a dispute" %}</a><a class="btn btn-primary" href="{% url 'operations:ticket_new' %}"><svg><use href="#i-plus"/></svg>{% trans "New request" %}</a></div></div>
+<a class="banner banner-info" href="{% url 'operations:help' %}"><svg><use href="#i-help"/></svg><div><b>{% trans "Answers to common questions" %}</b><p>{% trans "Renewal, refunds, gate passes, verification and more." %}</p></div></a>
+<section class="card table-card"><table class="table"><thead><tr><th>{% trans "Case" %}</th><th>{% trans "Subject" %}</th><th>{% trans "Status" %}</th><th>{% trans "Updated" %}</th></tr></thead><tbody>
+{% for t in tickets %}<tr><td><a href="{{ t.get_absolute_url }}"><b>{{ t.number }}</b></a><br><small class="muted">{{ t.get_kind_display }}{% if t.against and t.against.user_id == user.pk %} · {% trans "raised by" %} {{ t.raised_by.display_name }}{% endif %}</small></td>
+<td>{{ t.subject }}<br><small class="muted">{{ t.get_category_display }}</small></td><td><span class="pill tone-{{ t.tone }}">{{ t.get_status_display }}</span></td><td class="muted">{{ t.updated_at|chat_time }}</td></tr>
+{% empty %}<tr><td colspan="4"><div class="empty"><svg><use href="#i-help"/></svg><p>{% trans "You have not contacted us yet." %}</p></div></td></tr>{% endfor %}</tbody></table></section>
+{% endblock %}

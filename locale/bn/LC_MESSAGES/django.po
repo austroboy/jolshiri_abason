@@ -1,0 +1,7645 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Jolshiri Abashon 1.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-26 19:35+0600\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: bn\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Date"
+msgstr "তারিখ"
+
+msgid "Expense type"
+msgstr "খরচের ধরন"
+
+msgid "Paid from"
+msgstr "যে অ্যাকাউন্ট থেকে পরিশোধ"
+
+msgid "Amount (BDT)"
+msgstr "পরিমাণ (টাকা)"
+
+msgid "Paid to"
+msgstr "যাকে পরিশোধ"
+
+msgid "Voucher or cheque number"
+msgstr "ভাউচার বা চেক নম্বর"
+
+msgid "What for"
+msgstr "কিসের জন্য"
+
+msgid "Received in"
+msgstr "যে অ্যাকাউন্টে জমা"
+
+msgid "Amount credited by SSLCommerz (BDT)"
+msgstr "SSLCommerz যে পরিমাণ জমা দিয়েছে (টাকা)"
+
+msgid "Settlement reference"
+msgstr "সেটেলমেন্ট রেফারেন্স"
+
+msgid "Note"
+msgstr "নোট"
+
+msgid "VAT deposited (BDT)"
+msgstr "জমা দেওয়া ভ্যাট (টাকা)"
+
+msgid "Treasury challan number"
+msgstr "ট্রেজারি চালান নম্বর"
+
+msgid "For tax period"
+msgstr "কর মেয়াদ"
+
+msgid "For example: November 2026"
+msgstr "যেমন: নভেম্বর ২০২৬"
+
+msgid "Description"
+msgstr "বিবরণ"
+
+msgid "Reference"
+msgstr "রেফারেন্স"
+
+msgid "Account"
+msgstr "হিসাব"
+
+msgid "Debit"
+msgstr "ডেবিট"
+
+msgid "Credit"
+msgstr "ক্রেডিট"
+
+msgid "Line note"
+msgstr "লাইনের নোট"
+
+msgid "Bank statement (CSV)"
+msgstr "ব্যাংক স্টেটমেন্ট (CSV)"
+
+msgid ""
+"Columns: date, description, amount (or debit and credit), reference, "
+"balance. Dates as 2026-12-31 or 31/12/2026."
+msgstr ""
+"কলাম: date, description, amount (অথবা debit ও credit), reference, balance। "
+"তারিখ 2026-12-31 অথবা 31/12/2026 আকারে।"
+
+msgid "Record as"
+msgstr "যে হিসাবে লিখবেন"
+
+msgid "Asset"
+msgstr "সম্পদ"
+
+msgid "Liability"
+msgstr "দায়"
+
+msgid "Equity"
+msgstr "মূলধন"
+
+msgid "Income"
+msgstr "আয়"
+
+msgid "Expense"
+msgstr "খরচ"
+
+msgid "code"
+msgstr "কোড"
+
+msgid "name"
+msgstr "নাম"
+
+msgid "type"
+msgstr "ধরন"
+
+msgid "Used by automatic posting. System accounts cannot be deleted."
+msgstr "স্বয়ংক্রিয় পোস্টিংয়ে ব্যবহৃত হয়। সিস্টেম হিসাব মুছে ফেলা যায় না।"
+
+msgid "description"
+msgstr "বিবরণ"
+
+msgid "in use"
+msgstr "ব্যবহারে আছে"
+
+msgid "ledger account"
+msgstr "লেজার হিসাব"
+
+msgid "chart of accounts"
+msgstr "হিসাবের তালিকা"
+
+msgid "VAT rate (%)"
+msgstr "ভ্যাটের হার (%)"
+
+msgid "Fees are treated as including VAT at this rate."
+msgstr "ফি-তে এই হারে ভ্যাট ধরা আছে বলে গণ্য হবে।"
+
+msgid "VAT on registration and renewal fees"
+msgstr "নিবন্ধন ও নবায়ন ফি-তে ভ্যাট"
+
+msgid "VAT on service request fees"
+msgstr "সার্ভিস অনুরোধ ফি-তে ভ্যাট"
+
+msgid "VAT on stay commission"
+msgstr "স্টে কমিশনে ভ্যাট"
+
+msgid "VAT on featured listing fees"
+msgstr "ফিচার্ড লিস্টিং ফি-তে ভ্যাট"
+
+msgid "spread registration income over the validity period"
+msgstr "নিবন্ধনের আয় মেয়াদজুড়ে ভাগ করে ধরুন"
+
+msgid ""
+"If on, a yearly fee is earned day by day. If off, it is income on the day it"
+" is paid."
+msgstr ""
+"চালু থাকলে বার্ষিক ফি দিনে দিনে আয় হিসেবে ধরা হয়। বন্ধ থাকলে যেদিন পরিশোধ "
+"হয় সেদিনই আয়।"
+
+msgid "fiscal year starts in month"
+msgstr "অর্থবছর শুরুর মাস"
+
+msgid "7 means July to June, as in Bangladesh."
+msgstr "৭ মানে জুলাই থেকে জুন, বাংলাদেশের মতো।"
+
+msgid "flag charge differences above (BDT)"
+msgstr "এর বেশি চার্জের পার্থক্য হলে চিহ্নিত করুন (টাকা)"
+
+msgid "post expected bank deductions automatically"
+msgstr "প্রত্যাশিত ব্যাংক কর্তন স্বয়ংক্রিয়ভাবে পোস্ট করুন"
+
+msgid "finance settings"
+msgstr "আর্থিক সেটিংস"
+
+msgid "method group"
+msgstr "পদ্ধতির গ্রুপ"
+
+msgid "For example: Local cards, bKash"
+msgstr "যেমন: স্থানীয় কার্ড, bKash"
+
+msgid "matches payment methods containing"
+msgstr "যে পেমেন্ট পদ্ধতিতে এই শব্দ থাকলে মিলবে"
+
+msgid ""
+"Comma separated, matched against the card type SSLCommerz sends, for "
+"example: bkash  or  visa,master"
+msgstr ""
+"কমা দিয়ে আলাদা করুন; SSLCommerz যে কার্ডের ধরন পাঠায় তার সাথে মেলানো হয়, "
+"যেমন: bkash  অথবা  visa,master"
+
+msgid "charge (%)"
+msgstr "চার্জ (%)"
+
+msgid "fixed charge per payment (BDT)"
+msgstr "প্রতি পেমেন্টে নির্দিষ্ট চার্জ (টাকা)"
+
+msgid "effective from"
+msgstr "কার্যকর হওয়ার তারিখ"
+
+msgid "use when nothing else matches"
+msgstr "অন্য কিছু না মিললে এটি ব্যবহার করুন"
+
+msgid "active"
+msgstr "সক্রিয়"
+
+msgid "SSLCommerz charge rate"
+msgstr "SSLCommerz চার্জের হার"
+
+msgid "SSLCommerz charge rates"
+msgstr "SSLCommerz চার্জের হার"
+
+msgid "For example: Operating account"
+msgstr "যেমন: পরিচালন অ্যাকাউন্ট"
+
+msgid "bank"
+msgstr "ব্যাংক"
+
+msgid "branch"
+msgstr "শাখা"
+
+msgid "account number"
+msgstr "অ্যাকাউন্ট নম্বর"
+
+msgid "opened on"
+msgstr "খোলার তারিখ"
+
+msgid "main account for payments and payouts"
+msgstr "পেমেন্ট ও পেআউটের প্রধান অ্যাকাউন্ট"
+
+msgid "bank account"
+msgstr "ব্যাংক অ্যাকাউন্ট"
+
+msgid "Charge taken by the bank"
+msgstr "ব্যাংক যে চার্জ কাটে"
+
+msgid "Interest paid by the bank"
+msgstr "ব্যাংক যে সুদ দেয়"
+
+msgid "Fixed amount"
+msgstr "নির্দিষ্ট পরিমাণ"
+
+msgid "Percent of balance"
+msgstr "ব্যালান্সের শতাংশ"
+
+msgid "Slab by balance"
+msgstr "ব্যালান্স অনুযায়ী স্ল্যাব"
+
+msgid "Balance on the deduction date"
+msgstr "কর্তনের দিনের ব্যালান্স"
+
+msgid "Highest balance in the period"
+msgstr "মেয়াদের সর্বোচ্চ ব্যালান্স"
+
+msgid "Average daily balance in the period"
+msgstr "মেয়াদের গড় দৈনিক ব্যালান্স"
+
+msgid "Yearly"
+msgstr "বার্ষিক"
+
+msgid "Every 6 months"
+msgstr "প্রতি ৬ মাসে"
+
+msgid "Every 3 months"
+msgstr "প্রতি ৩ মাসে"
+
+msgid "Monthly"
+msgstr "মাসিক"
+
+msgid "For example: Excise duty, Account maintenance fee"
+msgstr "যেমন: আবগারি শুল্ক, অ্যাকাউন্ট রক্ষণাবেক্ষণ ফি"
+
+msgid "kind"
+msgstr "ধরন"
+
+msgid "record charge as"
+msgstr "চার্জটি যে হিসাবে লিখবেন"
+
+msgid "how it is worked out"
+msgstr "কীভাবে হিসাব হয়"
+
+msgid "fixed amount (BDT)"
+msgstr "নির্দিষ্ট পরিমাণ (টাকা)"
+
+msgid "percent"
+msgstr "শতাংশ"
+
+msgid "slabs"
+msgstr "স্ল্যাব"
+
+msgid ""
+"One line per slab: balance up to, then amount. Use * for the last line. Example:\n"
+"100000 0\n"
+"500000 150\n"
+"* 40000"
+msgstr ""
+"প্রতি স্ল্যাবে এক লাইন: যত টাকা ব্যালান্স পর্যন্ত, তারপর পরিমাণ। শেষ লাইনে * দিন। উদাহরণ:\n"
+"100000 0\n"
+"500000 150\n"
+"* 40000"
+
+msgid "balance used"
+msgstr "যে ব্যালান্স ধরা হবে"
+
+msgid "how often"
+msgstr "কত দিন পরপর"
+
+msgid "month of first deduction"
+msgstr "প্রথম কর্তনের মাস"
+
+msgid "day of month"
+msgstr "মাসের দিন"
+
+msgid "31 means the last day."
+msgstr "৩১ মানে মাসের শেষ দিন।"
+
+msgid "VAT on the charge (%)"
+msgstr "চার্জের উপর ভ্যাট (%)"
+
+msgid "tax deducted from interest (%)"
+msgstr "সুদ থেকে কাটা কর (%)"
+
+msgid "start from"
+msgstr "শুরুর তারিখ"
+
+msgid "notes"
+msgstr "নোট"
+
+msgid "bank deduction rule"
+msgstr "ব্যাংক কর্তনের নিয়ম"
+
+msgid "Payment received"
+msgstr "পেমেন্ট গৃহীত"
+
+msgid "Refund"
+msgstr "রিফান্ড"
+
+msgid "Stay settlement"
+msgstr "স্টে নিষ্পত্তি"
+
+msgid "Host payout"
+msgstr "হোস্ট পেআউট"
+
+msgid "Host penalty"
+msgstr "হোস্ট জরিমানা"
+
+msgid "SSLCommerz settlement"
+msgstr "SSLCommerz সেটেলমেন্ট"
+
+msgid "Bank deduction or interest"
+msgstr "ব্যাংক কর্তন বা সুদ"
+
+msgid "Income earned over time"
+msgstr "সময়ের সাথে অর্জিত আয়"
+
+msgid "VAT deposit"
+msgstr "ভ্যাট জমা"
+
+msgid "Manual journal"
+msgstr "ম্যানুয়াল জার্নাল"
+
+msgid "Opening balance"
+msgstr "প্রারম্ভিক ব্যালান্স"
+
+msgid "Year-end closing"
+msgstr "বছর শেষের সমাপনী"
+
+msgid "Reversal"
+msgstr "রিভার্সাল"
+
+msgid "Stops the same event being posted twice."
+msgstr "একই ঘটনা দুবার পোস্ট হওয়া ঠেকায়।"
+
+msgid "journal entry"
+msgstr "জার্নাল এন্ট্রি"
+
+msgid "journal entries"
+msgstr "জার্নাল এন্ট্রিসমূহ"
+
+msgid "date received"
+msgstr "প্রাপ্তির তারিখ"
+
+msgid "amount received"
+msgstr "প্রাপ্ত পরিমাণ"
+
+msgid "settlement reference"
+msgstr "সেটেলমেন্ট রেফারেন্স"
+
+msgid "note"
+msgstr "নোট"
+
+msgid "This month"
+msgstr "এই মাস"
+
+msgid "Last month"
+msgstr "গত মাস"
+
+#, python-format
+msgid "Reversed with %(n)s."
+msgstr "%(n)s দিয়ে রিভার্স করা হয়েছে।"
+
+msgid "Saved."
+msgstr "সংরক্ষিত হয়েছে।"
+
+#, python-format
+msgid "%(c)s lines imported, %(s)s already there, %(m)s matched."
+msgstr "%(c)sটি লাইন আমদানি হয়েছে, %(s)sটি আগে থেকেই ছিল, %(m)sটি মিলেছে।"
+
+#, python-format
+msgid "%(m)s lines matched."
+msgstr "%(m)sটি লাইন মিলেছে।"
+
+msgid "The amounts are different."
+msgstr "পরিমাণ দুটি আলাদা।"
+
+msgid "Choose an account."
+msgstr "একটি হিসাব বেছে নিন।"
+
+#, python-format
+msgid "Posted as %(n)s."
+msgstr "%(n)s হিসেবে পোস্ট হয়েছে।"
+
+msgid "You cannot close periods."
+msgstr "আপনি মেয়াদ বন্ধ করতে পারবেন না।"
+
+#, python-format
+msgid "Year closed with %(n)s."
+msgstr "%(n)s দিয়ে বছর বন্ধ হয়েছে।"
+
+#, python-format
+msgid "%(p)s closed."
+msgstr "%(p)s বন্ধ হয়েছে।"
+
+#, python-format
+msgid "%(p)s reopened."
+msgstr "%(p)s আবার খোলা হয়েছে।"
+
+msgid "Upload and submit your documents"
+msgstr "আপনার কাগজপত্র আপলোড করে জমা দিন"
+
+#, python-format
+msgid "Finish and submit: %(t)s"
+msgstr "শেষ করে জমা দিন: %(t)s"
+
+#, python-format
+msgid "Confirm still available: %(t)s"
+msgstr "এখনও খালি আছে কিনা নিশ্চিত করুন: %(t)s"
+
+#, python-format
+msgid "Tender closed: compare bids and award: %(t)s"
+msgstr "টেন্ডার বন্ধ: বিড তুলনা করে কার্যাদেশ দিন: %(t)s"
+
+#, python-format
+msgid "Accept milestone: %(m)s"
+msgstr "মাইলফলক গ্রহণ করুন: %(m)s"
+
+#, python-format
+msgid "%(n)s site visit request(s) to answer"
+msgstr "%(n)sটি সাইট ভিজিটের অনুরোধের উত্তর দিতে হবে"
+
+#, python-format
+msgid "Send final offer: %(t)s"
+msgstr "চূড়ান্ত প্রস্তাব পাঠান: %(t)s"
+
+#, python-format
+msgid "Owner queried: %(m)s"
+msgstr "মালিকের প্রশ্ন: %(m)s"
+
+#, python-format
+msgid "Answer booking request %(c)s"
+msgstr "বুকিং অনুরোধের উত্তর দিন %(c)s"
+
+#, python-format
+msgid "Add guest IDs for stay %(c)s"
+msgstr "স্টে %(c)s-এর অতিথিদের আইডি দিন"
+
+#, python-format
+msgid "Review your stay %(c)s"
+msgstr "আপনার স্টে %(c)s-এর রিভিউ দিন"
+
+#, python-format
+msgid "Quotes received: %(t)s"
+msgstr "কোটেশন এসেছে: %(t)s"
+
+#, python-format
+msgid "Confirm the job is done: %(t)s"
+msgstr "কাজ শেষ হয়েছে নিশ্চিত করুন: %(t)s"
+
+#, python-format
+msgid "%(n)s new request(s) to quote"
+msgstr "%(n)sটি নতুন অনুরোধে কোটেশন দিতে হবে"
+
+msgid "Add your services and guide prices"
+msgstr "আপনার সেবা ও আনুমানিক দাম যোগ করুন"
+
+msgid "Owner suggested a new visit time"
+msgstr "মালিক নতুন ভিজিট সময় প্রস্তাব করেছেন"
+
+msgid "This page belongs to another account type. Switch profile to open it."
+msgstr "এই পাতাটি অন্য অ্যাকাউন্ট ধরনের। খুলতে প্রোফাইল বদলান।"
+
+msgid "This needs an active, paid registration."
+msgstr "এর জন্য সক্রিয়, পরিশোধিত নিবন্ধন দরকার।"
+
+msgid "Password"
+msgstr "পাসওয়ার্ড"
+
+msgid "Confirm password"
+msgstr "পাসওয়ার্ড নিশ্চিত করুন"
+
+msgid "I accept the terms of use and the privacy policy"
+msgstr "আমি ব্যবহারের শর্তাবলি ও গোপনীয়তা নীতি মেনে নিচ্ছি"
+
+msgid ""
+"This email already has an identity. Log in and add a new account type "
+"instead."
+msgstr ""
+"এই ইমেইলে আগে থেকেই একটি পরিচয় আছে। লগ ইন করে নতুন অ্যাকাউন্ট ধরন যোগ করুন।"
+
+msgid "This mobile number is already registered."
+msgstr "এই মোবাইল নম্বর আগে থেকেই নিবন্ধিত।"
+
+msgid "The two passwords do not match."
+msgstr "দুটি পাসওয়ার্ড মেলেনি।"
+
+msgid "Email or mobile number"
+msgstr "ইমেইল বা মোবাইল নম্বর"
+
+msgid "Email, mobile number or password is not correct."
+msgstr "ইমেইল, মোবাইল নম্বর বা পাসওয়ার্ড সঠিক নয়।"
+
+msgid "Code sent to your email"
+msgstr "আপনার ইমেইলে পাঠানো কোড"
+
+msgid "Code sent to your mobile"
+msgstr "আপনার মোবাইলে পাঠানো কোড"
+
+msgid "Sector or area (optional)"
+msgstr "সেক্টর বা এলাকা (ঐচ্ছিক)"
+
+msgid "Contact person"
+msgstr "যোগাযোগের ব্যক্তি"
+
+msgid "This NID number is linked to another identity."
+msgstr "এই এনআইডি নম্বর অন্য একটি পরিচয়ের সাথে যুক্ত।"
+
+msgid "Six-digit code"
+msgstr "ছয় অঙ্কের কোড"
+
+msgid "New password"
+msgstr "নতুন পাসওয়ার্ড"
+
+msgid "Confirm new password"
+msgstr "নতুন পাসওয়ার্ড নিশ্চিত করুন"
+
+msgid "email"
+msgstr "ইমেইল"
+
+msgid "mobile number"
+msgstr "মোবাইল নম্বর"
+
+msgid "full name"
+msgstr "পূর্ণ নাম"
+
+msgid "NID number"
+msgstr "এনআইডি নম্বর"
+
+msgid "email verified"
+msgstr "ইমেইল যাচাই হয়েছে"
+
+msgid "mobile verified"
+msgstr "মোবাইল যাচাই হয়েছে"
+
+msgid "language"
+msgstr "ভাষা"
+
+msgid "staff"
+msgstr "স্টাফ"
+
+msgid "joined"
+msgstr "যোগদান"
+
+msgid "user"
+msgstr "ব্যবহারকারী"
+
+msgid "users"
+msgstr "ব্যবহারকারীরা"
+
+msgid "Owner"
+msgstr "মালিক"
+
+msgid "Visitor"
+msgstr "ভিজিটর"
+
+msgid "Developer"
+msgstr "ডেভেলপার"
+
+msgid "Service provider"
+msgstr "সেবাদাতা"
+
+msgid "Draft"
+msgstr "খসড়া"
+
+msgid "Payment pending"
+msgstr "পেমেন্ট বাকি"
+
+msgid "Under review"
+msgstr "পর্যালোচনাধীন"
+
+msgid "Active"
+msgstr "সক্রিয়"
+
+msgid "Grace period"
+msgstr "গ্রেস পিরিয়ড"
+
+msgid "Expired"
+msgstr "মেয়াদোত্তীর্ণ"
+
+msgid "Suspended"
+msgstr "স্থগিত"
+
+msgid "Closed"
+msgstr "বন্ধ"
+
+msgid ""
+"Post plots, buildings and flats, invite developer and interior bids, host "
+"stays and request services."
+msgstr ""
+"প্লট, ভবন ও ফ্ল্যাট পোস্ট করুন, ডেভেলপার ও ইন্টেরিয়রের বিড আহ্বান করুন, "
+"স্টে হোস্ট করুন এবং সেবার অনুরোধ করুন।"
+
+msgid ""
+"See full listings, save and compare, message owners, book stays and request "
+"site visits."
+msgstr ""
+"পূর্ণ লিস্টিং দেখুন, সংরক্ষণ ও তুলনা করুন, মালিককে বার্তা পাঠান, স্টে বুক "
+"করুন এবং সাইট ভিজিটের অনুরোধ করুন।"
+
+msgid ""
+"Bid on plots for construction or joint venture and on interior work, and "
+"show your portfolio."
+msgstr ""
+"নির্মাণ বা যৌথ উদ্যোগের প্লটে এবং ইন্টেরিয়র কাজে বিড করুন, আর আপনার "
+"পোর্টফোলিও দেখান।"
+
+msgid ""
+"Offer electrical, sanitary and other household services and receive requests"
+" from owners."
+msgstr ""
+"ইলেকট্রিক্যাল, স্যানিটারি ও অন্যান্য গৃহস্থালি সেবা দিন এবং মালিকদের কাছ "
+"থেকে অনুরোধ পান।"
+
+msgid "account type"
+msgstr "অ্যাকাউন্টের ধরন"
+
+msgid "status"
+msgstr "অবস্থা"
+
+msgid "display name"
+msgstr "প্রদর্শিত নাম"
+
+msgid "about"
+msgstr "পরিচিতি"
+
+msgid "photo or logo"
+msgstr "ছবি বা লোগো"
+
+msgid "sector or area"
+msgstr "সেক্টর বা এলাকা"
+
+msgid "company or shop name"
+msgstr "কোম্পানি বা দোকানের নাম"
+
+msgid "trade licence number"
+msgstr "ট্রেড লাইসেন্স নম্বর"
+
+msgid "TIN"
+msgstr "টিআইএন"
+
+msgid "BIN"
+msgstr "বিআইএন"
+
+msgid "website"
+msgstr "ওয়েবসাইট"
+
+msgid "valid from"
+msgstr "কার্যকর শুরু"
+
+msgid "valid until"
+msgstr "কার্যকর পর্যন্ত"
+
+msgid "verified"
+msgstr "যাচাইকৃত"
+
+msgid "status note"
+msgstr "অবস্থার নোট"
+
+msgid "profile"
+msgstr "প্রোফাইল"
+
+msgid "profiles"
+msgstr "প্রোফাইলসমূহ"
+
+msgid "Verify email"
+msgstr "ইমেইল যাচাই"
+
+msgid "Verify mobile"
+msgstr "মোবাইল যাচাই"
+
+msgid "Password reset"
+msgstr "পাসওয়ার্ড রিসেট"
+
+#, python-format
+msgid "Your Jolshiri Abashon code is %(code)s. It expires in %(m)s minutes."
+msgstr ""
+"আপনার জলসিঁড়ি আবাসন কোড %(code)s। এটি %(m)s মিনিটে মেয়াদোত্তীর্ণ হবে।"
+
+msgid "Your verification code"
+msgstr "আপনার যাচাই কোড"
+
+#, python-format
+msgid "Development mode: code for %(t)s is %(c)s"
+msgstr "ডেভেলপমেন্ট মোড: %(t)s-এর কোড %(c)s"
+
+msgid ""
+"Enter a Bangladeshi mobile number such as 01712345678, or an overseas number"
+" starting with +."
+msgstr ""
+"বাংলাদেশি মোবাইল নম্বর দিন, যেমন 01712345678, অথবা + দিয়ে শুরু বিদেশি "
+"নম্বর।"
+
+msgid "NID number must have 10, 13 or 17 digits."
+msgstr "এনআইডি নম্বরে ১০, ১৩ বা ১৭টি অঙ্ক থাকতে হবে।"
+
+msgid "Identity created. Enter the two codes we sent you."
+msgstr "পরিচয় তৈরি হয়েছে। আমাদের পাঠানো দুটি কোড দিন।"
+
+msgid "Wrong or expired code."
+msgstr "কোড ভুল বা মেয়াদোত্তীর্ণ।"
+
+msgid "Email and mobile confirmed."
+msgstr "ইমেইল ও মোবাইল নিশ্চিত হয়েছে।"
+
+msgid "A new code has been sent."
+msgstr "নতুন কোড পাঠানো হয়েছে।"
+
+msgid "You have logged out."
+msgstr "আপনি লগ আউট করেছেন।"
+
+#, python-format
+msgid "You are now using your %(kind)s account."
+msgstr "আপনি এখন আপনার %(kind)s অ্যাকাউন্ট ব্যবহার করছেন।"
+
+msgid ""
+"You already have an account of this type. One email can hold only one of "
+"each type."
+msgstr ""
+"এই ধরনের একটি অ্যাকাউন্ট আপনার আগে থেকেই আছে। একটি ইমেইলে প্রতিটি ধরনের "
+"একটিই রাখা যায়।"
+
+#, python-format
+msgid "%(kind)s account created. Pay the registration fee to open it."
+msgstr "%(kind)s অ্যাকাউন্ট তৈরি হয়েছে। খুলতে নিবন্ধন ফি পরিশোধ করুন।"
+
+msgid "Profile saved."
+msgstr "প্রোফাইল সংরক্ষিত হয়েছে।"
+
+msgid "Password changed."
+msgstr "পাসওয়ার্ড বদলানো হয়েছে।"
+
+msgid "You have been logged out on every device."
+msgstr "সব ডিভাইস থেকে আপনাকে লগ আউট করা হয়েছে।"
+
+msgid "If the account exists, a code has been sent to its email."
+msgstr "অ্যাকাউন্ট থাকলে তার ইমেইলে একটি কোড পাঠানো হয়েছে।"
+
+msgid "Password changed. You can log in now."
+msgstr "পাসওয়ার্ড বদলানো হয়েছে। এখন লগ ইন করতে পারেন।"
+
+#, python-format
+msgid "The %(kind)s account has been closed."
+msgstr "%(kind)s অ্যাকাউন্ট বন্ধ করা হয়েছে।"
+
+msgid "Plot"
+msgstr "প্লট"
+
+msgid "Building or flat"
+msgstr "ভবন বা ফ্ল্যাট"
+
+msgid "Invite companies (for an invited-only tender)"
+msgstr "কোম্পানিদের আমন্ত্রণ জানান (শুধু আমন্ত্রিতদের টেন্ডারে)"
+
+msgid "Expected budget (BDT)"
+msgstr "প্রত্যাশিত বাজেট (টাকা)"
+
+msgid "Give companies at least 24 hours to bid."
+msgstr "কোম্পানিগুলোকে বিড করতে অন্তত ২৪ ঘণ্টা সময় দিন।"
+
+msgid "Choose at least one company to invite."
+msgstr "আমন্ত্রণের জন্য অন্তত একটি কোম্পানি বেছে নিন।"
+
+msgid "Interior"
+msgstr "ইন্টেরিয়র"
+
+msgid "Construction contract"
+msgstr "নির্মাণ চুক্তি"
+
+msgid "Joint venture"
+msgstr "যৌথ উদ্যোগ"
+
+msgid "Required for this arrangement."
+msgstr "এই ব্যবস্থার জন্য আবশ্যক।"
+
+msgid "Enter a share between 0 and 100."
+msgstr "০ থেকে ১০০-এর মধ্যে একটি অংশ দিন।"
+
+msgid "Quantity and rate must be numbers."
+msgstr "পরিমাণ ও দর অবশ্যই সংখ্যা হতে হবে।"
+
+msgid "Choose a time at least two hours from now."
+msgstr "এখন থেকে অন্তত দুই ঘণ্টা পরের সময় বেছে নিন।"
+
+msgid "Visits are between 8 am and 7 pm."
+msgstr "ভিজিটের সময় সকাল ৮টা থেকে সন্ধ্যা ৭টা।"
+
+msgid "construction and joint venture"
+msgstr "নির্মাণ ও যৌথ উদ্যোগ"
+
+msgid "interior work"
+msgstr "ইন্টেরিয়র কাজ"
+
+msgid "established"
+msgstr "প্রতিষ্ঠাকাল"
+
+msgid "team size"
+msgstr "কর্মীর সংখ্যা"
+
+msgid "completed projects"
+msgstr "সম্পন্ন প্রকল্প"
+
+msgid "machinery and equipment"
+msgstr "যন্ত্রপাতি ও সরঞ্জাম"
+
+msgid "memberships"
+msgstr "সদস্যপদ"
+
+msgid "For example REHAB, RAJUK"
+msgstr "যেমন REHAB, RAJUK"
+
+msgid "project name"
+msgstr "প্রকল্পের নাম"
+
+msgid "Construction"
+msgstr "নির্মাণ"
+
+msgid "location"
+msgstr "অবস্থান"
+
+msgid "year completed"
+msgstr "সম্পন্ন হওয়ার বছর"
+
+msgid "floors"
+msgstr "তলা"
+
+msgid "area (sq ft)"
+msgstr "আয়তন (বর্গফুট)"
+
+msgid "photo"
+msgstr "ছবি"
+
+msgid "Construction or joint venture"
+msgstr "নির্মাণ বা যৌথ উদ্যোগ"
+
+msgid "Interior work"
+msgstr "ইন্টেরিয়র কাজ"
+
+msgid "Either"
+msgstr "যেকোনোটি"
+
+msgid "In review"
+msgstr "পর্যালোচনাধীন"
+
+msgid "Open for bids"
+msgstr "বিডের জন্য খোলা"
+
+msgid "Best and final offers"
+msgstr "সেরা ও চূড়ান্ত প্রস্তাব"
+
+msgid "Awarded"
+msgstr "কার্যাদেশ দেওয়া হয়েছে"
+
+msgid "Cancelled"
+msgstr "বাতিল"
+
+msgid "tender type"
+msgstr "টেন্ডারের ধরন"
+
+msgid "title"
+msgstr "শিরোনাম"
+
+msgid "scope of work"
+msgstr "কাজের পরিধি"
+
+msgid "What you want built or done, and any conditions."
+msgstr "আপনি কী নির্মাণ বা করাতে চান, এবং কোনো শর্ত থাকলে।"
+
+msgid "arrangement wanted"
+msgstr "কাঙ্ক্ষিত ব্যবস্থা"
+
+msgid "expected amount or budget (BDT)"
+msgstr "প্রত্যাশিত পরিমাণ বা বাজেট (টাকা)"
+
+msgid "expected owner share (%)"
+msgstr "মালিকের প্রত্যাশিত অংশ (%)"
+
+msgid "floors wanted"
+msgstr "কাঙ্ক্ষিত তলা"
+
+msgid "rooms"
+msgstr "কক্ষ"
+
+msgid "For example living, dining, 3 bedrooms, kitchen"
+msgstr "যেমন বসার ঘর, খাবার ঘর, ৩টি শোবার ঘর, রান্নাঘর"
+
+msgid "style"
+msgstr "স্টাইল"
+
+msgid "maximum budget (BDT)"
+msgstr "সর্বোচ্চ বাজেট (টাকা)"
+
+msgid "work to start by"
+msgstr "কাজ শুরুর শেষ তারিখ"
+
+msgid "opens"
+msgstr "খোলার সময়"
+
+msgid "closes"
+msgstr "বন্ধের সময়"
+
+msgid "hide prices from me until closing"
+msgstr "বন্ধ হওয়া পর্যন্ত দাম আমার কাছে লুকানো থাকবে"
+
+msgid ""
+"Recommended. You see how many bids arrived, but not the prices, until the "
+"tender closes."
+msgstr ""
+"সুপারিশকৃত। টেন্ডার বন্ধ হওয়া পর্যন্ত আপনি কয়টি বিড এসেছে দেখবেন, কিন্তু "
+"দাম দেখবেন না।"
+
+msgid "invited companies only"
+msgstr "শুধু আমন্ত্রিত কোম্পানি"
+
+msgid "final offers due"
+msgstr "চূড়ান্ত প্রস্তাবের শেষ সময়"
+
+msgid "reason for cancelling"
+msgstr "বাতিলের কারণ"
+
+msgid "question"
+msgstr "প্রশ্ন"
+
+msgid "answer"
+msgstr "উত্তর"
+
+msgid "Submitted"
+msgstr "জমা দেওয়া হয়েছে"
+
+msgid "Shortlisted"
+msgstr "সংক্ষিপ্ত তালিকাভুক্ত"
+
+msgid "Not selected"
+msgstr "নির্বাচিত হয়নি"
+
+msgid "Withdrawn"
+msgstr "প্রত্যাহার করা হয়েছে"
+
+msgid "best and final offer"
+msgstr "সেরা ও চূড়ান্ত প্রস্তাব"
+
+msgid "arrangement"
+msgstr "ব্যবস্থা"
+
+msgid "total price (BDT)"
+msgstr "মোট দাম (টাকা)"
+
+msgid "rate per sq ft (BDT)"
+msgstr "প্রতি বর্গফুটের দর (টাকা)"
+
+msgid "duration (months)"
+msgstr "সময়কাল (মাস)"
+
+msgid "payment stages"
+msgstr "পেমেন্টের ধাপ"
+
+msgid "One stage per line, e.g. 20% on signing"
+msgstr "প্রতি লাইনে একটি ধাপ, যেমন চুক্তি সইয়ের সময় ২০%"
+
+msgid "specification and materials"
+msgstr "স্পেসিফিকেশন ও উপকরণ"
+
+msgid "warranty (months)"
+msgstr "ওয়ারেন্টি (মাস)"
+
+msgid "owner's share (%)"
+msgstr "মালিকের অংশ (%)"
+
+msgid "signing money (BDT)"
+msgstr "সাইনিং মানি (টাকা)"
+
+msgid "flats to owner"
+msgstr "মালিক যত ফ্ল্যাট পাবেন"
+
+msgid "flat size (sq ft)"
+msgstr "ফ্ল্যাটের আয়তন (বর্গফুট)"
+
+msgid "floors to build"
+msgstr "যত তলা নির্মাণ হবে"
+
+msgid "handover in (months)"
+msgstr "হস্তান্তর (মাসের মধ্যে)"
+
+msgid "delay penalty per month (BDT)"
+msgstr "মাসপ্রতি বিলম্ব জরিমানা (টাকা)"
+
+msgid "rent paid to owner during construction"
+msgstr "নির্মাণকালে মালিককে দেওয়া ভাড়া"
+
+msgid "itemised quotation"
+msgstr "বিস্তারিত কোটেশন"
+
+msgid "cover note"
+msgstr "সংযুক্ত নোট"
+
+msgid "proposal file (PDF)"
+msgstr "প্রস্তাবনার ফাইল (PDF)"
+
+msgid "In progress"
+msgstr "চলমান"
+
+msgid "Completed"
+msgstr "সম্পন্ন"
+
+msgid "start date"
+msgstr "শুরুর তারিখ"
+
+msgid "planned finish"
+msgstr "পরিকল্পিত সমাপ্তি"
+
+msgid "handover date"
+msgstr "হস্তান্তরের তারিখ"
+
+msgid "defects at handover"
+msgstr "হস্তান্তরের সময় ত্রুটি"
+
+msgid "signed agreement"
+msgstr "স্বাক্ষরিত চুক্তি"
+
+msgid "Not started"
+msgstr "শুরু হয়নি"
+
+msgid "Done, waiting for owner"
+msgstr "সম্পন্ন, মালিকের অপেক্ষায়"
+
+msgid "Accepted"
+msgstr "গৃহীত"
+
+msgid "Queried by owner"
+msgstr "মালিক প্রশ্ন তুলেছেন"
+
+msgid "milestone"
+msgstr "মাইলফলক"
+
+msgid "due"
+msgstr "নির্ধারিত সময়"
+
+msgid "payment due at this stage"
+msgstr "এই ধাপে প্রাপ্য পেমেন্ট"
+
+msgid "update"
+msgstr "হালনাগাদ"
+
+msgid "Waiting"
+msgstr "অপেক্ষমাণ"
+
+msgid "Declined"
+msgstr "প্রত্যাখ্যাত"
+
+msgid "what changes"
+msgstr "কী পরিবর্তন"
+
+msgid "price change (BDT, + or −)"
+msgstr "দামের পরিবর্তন (টাকা, + বা −)"
+
+msgid "time change (days, + or −)"
+msgstr "সময়ের পরিবর্তন (দিন, + বা −)"
+
+msgid "amount (BDT)"
+msgstr "পরিমাণ (টাকা)"
+
+msgid "date"
+msgstr "তারিখ"
+
+msgid "cheque or transfer reference"
+msgstr "চেক বা ট্রান্সফার রেফারেন্স"
+
+msgid "Requested"
+msgstr "অনুরোধ করা হয়েছে"
+
+msgid "New time proposed"
+msgstr "নতুন সময় প্রস্তাবিত"
+
+msgid "Done"
+msgstr "সম্পন্ন"
+
+msgid "date and time"
+msgstr "তারিখ ও সময়"
+
+msgid "number of people"
+msgstr "লোকসংখ্যা"
+
+msgid "owner's note"
+msgstr "মালিকের নোট"
+
+msgid "who will meet the visitor"
+msgstr "কে ভিজিটরের সাথে দেখা করবেন"
+
+msgid "visitor feedback"
+msgstr "ভিজিটরের মতামত"
+
+msgid "a plot"
+msgstr "একটি প্লট"
+
+msgid "a complete or semi-complete building or flat"
+msgstr "একটি সম্পূর্ণ বা আংশিক সম্পূর্ণ ভবন বা ফ্ল্যাট"
+
+#, python-format
+msgid "First post %(w)s under My properties."
+msgstr "প্রথমে আমার প্রপার্টি থেকে %(w)s পোস্ট করুন।"
+
+msgid "Your owner registration must be active to publish a tender."
+msgstr "টেন্ডার প্রকাশ করতে আপনার মালিক নিবন্ধন সক্রিয় থাকতে হবে।"
+
+msgid "Your tender is open. Registered companies have been told."
+msgstr "আপনার টেন্ডার খোলা হয়েছে। নিবন্ধিত কোম্পানিগুলোকে জানানো হয়েছে।"
+
+msgid ""
+"Your tender will open after a quick review, because the property is not yet "
+"verified."
+msgstr ""
+"প্রপার্টিটি এখনও যাচাই হয়নি, তাই দ্রুত একটি পর্যালোচনার পর আপনার টেন্ডার "
+"খুলবে।"
+
+msgid "Your bid has been submitted. Other companies cannot see it."
+msgstr "আপনার বিড জমা হয়েছে। অন্য কোম্পানিগুলো এটি দেখতে পাবে না।"
+
+msgid "Question sent. The answer will be visible to every bidder."
+msgstr "প্রশ্ন পাঠানো হয়েছে। উত্তর প্রত্যেক বিডারই দেখতে পাবেন।"
+
+msgid "Shortlist saved."
+msgstr "সংক্ষিপ্ত তালিকা সংরক্ষিত হয়েছে।"
+
+msgid "Shortlisted companies have been asked for final offers."
+msgstr "সংক্ষিপ্ত তালিকার কোম্পানিগুলোর কাছে চূড়ান্ত প্রস্তাব চাওয়া হয়েছে।"
+
+msgid "Awarded. A project page has been created."
+msgstr "কার্যাদেশ দেওয়া হয়েছে। একটি প্রকল্প পাতা তৈরি হয়েছে।"
+
+msgid "Give a reason for cancelling."
+msgstr "বাতিলের কারণ লিখুন।"
+
+msgid "Tender cancelled. Bidders have been told."
+msgstr "টেন্ডার বাতিল হয়েছে। বিডারদের জানানো হয়েছে।"
+
+msgid "Closing date extended."
+msgstr "বন্ধের তারিখ বাড়ানো হয়েছে।"
+
+msgid "Answer published to all bidders."
+msgstr "উত্তর সব বিডারের জন্য প্রকাশ করা হয়েছে।"
+
+msgid "Bid withdrawn. You may bid again before closing."
+msgstr "বিড প্রত্যাহার করা হয়েছে। বন্ধের আগে আবার বিড করতে পারেন।"
+
+msgid "Company details saved."
+msgstr "কোম্পানির তথ্য সংরক্ষিত হয়েছে।"
+
+msgid "Project added to your portfolio."
+msgstr "প্রকল্পটি আপনার পোর্টফোলিওতে যোগ হয়েছে।"
+
+msgid "The other side must answer this change."
+msgstr "এই পরিবর্তনে অন্য পক্ষকে উত্তর দিতে হবে।"
+
+msgid "Site visits need an active registration."
+msgstr "সাইট ভিজিটের জন্য সক্রিয় নিবন্ধন দরকার।"
+
+msgid "Request sent. The owner will accept or suggest another time."
+msgstr ""
+"অনুরোধ পাঠানো হয়েছে। মালিক গ্রহণ করবেন অথবা অন্য সময় প্রস্তাব করবেন।"
+
+msgid "Choose a new date and time."
+msgstr "নতুন তারিখ ও সময় বেছে নিন।"
+
+msgid "site name"
+msgstr "সাইটের নাম"
+
+msgid "tagline"
+msgstr "ট্যাগলাইন"
+
+msgid "support phone"
+msgstr "সহায়তা ফোন"
+
+msgid "support email"
+msgstr "সহায়তা ইমেইল"
+
+msgid "office address"
+msgstr "অফিসের ঠিকানা"
+
+msgid "maintenance mode"
+msgstr "রক্ষণাবেক্ষণ মোড"
+
+msgid "site setting"
+msgstr "সাইট সেটিং"
+
+msgid "site settings"
+msgstr "সাইট সেটিংস"
+
+msgid "Everyone"
+msgstr "সবাই"
+
+msgid "Owners"
+msgstr "মালিকগণ"
+
+msgid "Visitors"
+msgstr "ভিজিটরগণ"
+
+msgid "Developers"
+msgstr "ডেভেলপারগণ"
+
+msgid "Service providers"
+msgstr "সেবাদাতাগণ"
+
+msgid "body"
+msgstr "মূল লেখা"
+
+msgid "audience"
+msgstr "যাদের জন্য"
+
+msgid "published"
+msgstr "প্রকাশিত"
+
+msgid "pinned"
+msgstr "উপরে পিন করা"
+
+msgid "notice"
+msgstr "নোটিশ"
+
+msgid "notices"
+msgstr "নোটিশসমূহ"
+
+msgid "civilian purchase allowed"
+msgstr "বেসামরিক ক্রয় অনুমোদিত"
+
+msgid "who may buy"
+msgstr "কে কিনতে পারবেন"
+
+msgid "Shown on every listing in this sector."
+msgstr "এই সেক্টরের প্রতিটি লিস্টিংয়ে দেখানো হয়।"
+
+msgid "short stays allowed"
+msgstr "স্বল্পমেয়াদি থাকা অনুমোদিত"
+
+msgid "sector"
+msgstr "সেক্টর"
+
+msgid "sectors"
+msgstr "সেক্টরসমূহ"
+
+msgid "road"
+msgstr "রোড"
+
+msgid "plot number"
+msgstr "প্লট নম্বর"
+
+msgid "size (katha)"
+msgstr "আয়তন (কাঠা)"
+
+msgid "allottee on record"
+msgstr "রেকর্ডভুক্ত বরাদ্দপ্রাপক"
+
+msgid "Home feed"
+msgstr "হোম ফিড"
+
+msgid "Dashboard"
+msgstr "ড্যাশবোর্ড"
+
+msgid "My properties"
+msgstr "আমার প্রপার্টি"
+
+msgid "Find property"
+msgstr "প্রপার্টি খুঁজুন"
+
+msgid "Developer tenders"
+msgstr "ডেভেলপার টেন্ডার"
+
+msgid "Projects"
+msgstr "প্রকল্পসমূহ"
+
+msgid "Site visits"
+msgstr "সাইট ভিজিট"
+
+msgid "Hosting"
+msgstr "হোস্টিং"
+
+msgid "My stays"
+msgstr "আমার স্টে"
+
+msgid "Service requests"
+msgstr "সেবার অনুরোধ"
+
+msgid "Home services"
+msgstr "গৃহসেবা"
+
+msgid "Gate passes"
+msgstr "গেট পাস"
+
+msgid "Saved"
+msgstr "সংরক্ষিত"
+
+msgid "Compare"
+msgstr "তুলনা"
+
+msgid "Short stays"
+msgstr "স্বল্পমেয়াদি থাকা"
+
+msgid "My bookings"
+msgstr "আমার বুকিং"
+
+msgid "Open tenders"
+msgstr "খোলা টেন্ডার"
+
+msgid "My bids"
+msgstr "আমার বিড"
+
+msgid "Portfolio"
+msgstr "পোর্টফোলিও"
+
+msgid "Requests"
+msgstr "অনুরোধসমূহ"
+
+msgid "My services"
+msgstr "আমার সেবা"
+
+msgid "Job calendar"
+msgstr "কাজের ক্যালেন্ডার"
+
+msgid "Contracts"
+msgstr "চুক্তিসমূহ"
+
+msgid "Messages"
+msgstr "বার্তা"
+
+msgid "Payments"
+msgstr "পেমেন্ট"
+
+msgid "Documents"
+msgstr "কাগজপত্র"
+
+msgid "Help and support"
+msgstr "সাহায্য ও সহায়তা"
+
+msgid "Settings"
+msgstr "সেটিংস"
+
+msgid "Yesterday"
+msgstr "গতকাল"
+
+#, python-format
+msgid "File is larger than %(n)s MB."
+msgstr "ফাইলটি %(n)s MB-এর চেয়ে বড়।"
+
+msgid "Photo is larger than 15 MB."
+msgstr "ছবিটি ১৫ MB-এর চেয়ে বড়।"
+
+msgid "About the property"
+msgstr "প্রপার্টি সম্পর্কে"
+
+msgid "Location"
+msgstr "অবস্থান"
+
+msgid "Land"
+msgstr "জমি"
+
+msgid "Building"
+msgstr "ভবন"
+
+msgid "Offer"
+msgstr "প্রস্তাব"
+
+msgid "Media links"
+msgstr "মিডিয়া লিংক"
+
+msgid "Never shown publicly. Used to check ownership."
+msgstr "কখনো প্রকাশ্যে দেখানো হয় না। মালিকানা যাচাইয়ে ব্যবহৃত হয়।"
+
+msgid "Only the sector is shown publicly."
+msgstr "প্রকাশ্যে শুধু সেক্টর দেখানো হয়।"
+
+msgid "Flat size (sq ft)"
+msgstr "ফ্ল্যাটের আয়তন (বর্গফুট)"
+
+msgid ""
+"Please remove phone numbers, email addresses and links. Buyers contact you "
+"through the platform's messages."
+msgstr ""
+"দয়া করে ফোন নম্বর, ইমেইল ঠিকানা ও লিংক সরিয়ে দিন। ক্রেতারা প্ল্যাটফর্মের "
+"বার্তার মাধ্যমে আপনার সাথে যোগাযোগ করবেন।"
+
+msgid "Choose at least one: for sale, or offered to developers."
+msgstr "অন্তত একটি বেছে নিন: বিক্রির জন্য, অথবা ডেভেলপারদের জন্য প্রস্তাবিত।"
+
+msgid "Enter the asking price for a sale."
+msgstr "বিক্রির জন্য চাওয়া দাম লিখুন।"
+
+msgid "Add photos"
+msgstr "ছবি যোগ করুন"
+
+msgid "Only photos can be uploaded here."
+msgstr "এখানে শুধু ছবি আপলোড করা যায়।"
+
+msgid "Newest"
+msgstr "সবচেয়ে নতুন"
+
+msgid "Price: low to high"
+msgstr "দাম: কম থেকে বেশি"
+
+msgid "Price: high to low"
+msgstr "দাম: বেশি থেকে কম"
+
+msgid "Largest first"
+msgstr "বড়টি আগে"
+
+msgid "Keywords"
+msgstr "শব্দ দিয়ে খুঁজুন"
+
+msgid "Any type"
+msgstr "যেকোনো ধরন"
+
+msgid "Type"
+msgstr "ধরন"
+
+msgid "Any sector"
+msgstr "যেকোনো সেক্টর"
+
+msgid "Sector"
+msgstr "সেক্টর"
+
+msgid "Any"
+msgstr "যেকোনো"
+
+msgid "For sale"
+msgstr "বিক্রির জন্য"
+
+msgid "For developers"
+msgstr "ডেভেলপারদের জন্য"
+
+msgid "Min price"
+msgstr "সর্বনিম্ন দাম"
+
+msgid "Max price"
+msgstr "সর্বোচ্চ দাম"
+
+msgid "Min katha"
+msgstr "সর্বনিম্ন কাঠা"
+
+msgid "Min sq ft"
+msgstr "সর্বনিম্ন বর্গফুট"
+
+msgid "Bedrooms (min)"
+msgstr "শোবার ঘর (কমপক্ষে)"
+
+msgid "Floors (min)"
+msgstr "তলা (কমপক্ষে)"
+
+msgid "Completion"
+msgstr "নির্মাণের অবস্থা"
+
+msgid "Facing"
+msgstr "মুখ"
+
+msgid "Corner only"
+msgstr "শুধু কর্নার"
+
+msgid "With lift"
+msgstr "লিফটসহ"
+
+msgid "Sort"
+msgstr "সাজান"
+
+msgid "Flat"
+msgstr "ফ্ল্যাট"
+
+msgid "Published"
+msgstr "প্রকাশিত"
+
+msgid "Paused"
+msgstr "স্থগিত"
+
+msgid "Under negotiation"
+msgstr "আলোচনাধীন"
+
+msgid "Sold"
+msgstr "বিক্রি হয়েছে"
+
+msgid "Rejected"
+msgstr "প্রত্যাখ্যাত"
+
+msgid "Not applicable"
+msgstr "প্রযোজ্য নয়"
+
+msgid "Complete"
+msgstr "সম্পূর্ণ"
+
+msgid "Semi-complete"
+msgstr "আংশিক সম্পূর্ণ"
+
+msgid "Under construction"
+msgstr "নির্মাণাধীন"
+
+msgid "North"
+msgstr "উত্তর"
+
+msgid "South"
+msgstr "দক্ষিণ"
+
+msgid "East"
+msgstr "পূর্ব"
+
+msgid "West"
+msgstr "পশ্চিম"
+
+msgid "North-east"
+msgstr "উত্তর-পূর্ব"
+
+msgid "North-west"
+msgstr "উত্তর-পশ্চিম"
+
+msgid "South-east"
+msgstr "দক্ষিণ-পূর্ব"
+
+msgid "South-west"
+msgstr "দক্ষিণ-পশ্চিম"
+
+msgid "Line gas"
+msgstr "লাইনের গ্যাস"
+
+msgid "Cylinder"
+msgstr "সিলিন্ডার"
+
+msgid "None"
+msgstr "নেই"
+
+msgid "Unfurnished"
+msgstr "আসবাবহীন"
+
+msgid "Semi-furnished"
+msgstr "আংশিক আসবাবসহ"
+
+msgid "Furnished"
+msgstr "আসবাবসহ"
+
+msgid "Vacant"
+msgstr "খালি"
+
+msgid "Owner occupied"
+msgstr "মালিক বসবাস করছেন"
+
+msgid "Tenanted"
+msgstr "ভাড়াটে আছে"
+
+msgid "Sold through the platform"
+msgstr "প্ল্যাটফর্মের মাধ্যমে বিক্রি হয়েছে"
+
+msgid "Sold elsewhere"
+msgstr "অন্য কোথাও বিক্রি হয়েছে"
+
+msgid "property type"
+msgstr "প্রপার্টির ধরন"
+
+msgid "block"
+msgstr "ব্লক"
+
+msgid "land size (katha)"
+msgstr "জমির আয়তন (কাঠা)"
+
+msgid "dimensions"
+msgstr "মাপ"
+
+msgid "For example 40 ft × 90 ft"
+msgstr "যেমন ৪০ ফুট × ৯০ ফুট"
+
+msgid "facing"
+msgstr "মুখ"
+
+msgid "corner plot"
+msgstr "কর্নার প্লট"
+
+msgid "road width (ft)"
+msgstr "রাস্তার প্রস্থ (ফুট)"
+
+msgid "permitted floors"
+msgstr "অনুমোদিত তলা"
+
+msgid "soil test done"
+msgstr "মাটি পরীক্ষা হয়েছে"
+
+msgid "number of floors"
+msgstr "তলার সংখ্যা"
+
+msgid "units per floor"
+msgstr "প্রতি তলায় ইউনিট"
+
+msgid "floor area (sq ft)"
+msgstr "মেঝের আয়তন (বর্গফুট)"
+
+msgid "Flat size, or total built area of a building"
+msgstr "ফ্ল্যাটের আয়তন, অথবা ভবনের মোট নির্মিত আয়তন"
+
+msgid "completion"
+msgstr "নির্মাণের অবস্থা"
+
+msgid "lift"
+msgstr "লিফট"
+
+msgid "generator"
+msgstr "জেনারেটর"
+
+msgid "parking spaces"
+msgstr "পার্কিংয়ের জায়গা"
+
+msgid "approved plan"
+msgstr "অনুমোদিত নকশা"
+
+msgid "occupancy"
+msgstr "বসবাসের অবস্থা"
+
+msgid "floor"
+msgstr "তলা"
+
+msgid "bedrooms"
+msgstr "শোবার ঘর"
+
+msgid "bathrooms"
+msgstr "বাথরুম"
+
+msgid "balconies"
+msgstr "বারান্দা"
+
+msgid "gas"
+msgstr "গ্যাস"
+
+msgid "service charge per month (BDT)"
+msgstr "মাসিক সার্ভিস চার্জ (টাকা)"
+
+msgid "furnishing"
+msgstr "আসবাব"
+
+msgid "for sale"
+msgstr "বিক্রির জন্য"
+
+msgid "offered to developers (construction or joint venture)"
+msgstr "ডেভেলপারদের জন্য প্রস্তাবিত (নির্মাণ বা যৌথ উদ্যোগ)"
+
+msgid "asking price (BDT)"
+msgstr "চাওয়া দাম (টাকা)"
+
+msgid "negotiable"
+msgstr "আলোচনাসাপেক্ষ"
+
+msgid "available from"
+msgstr "যেদিন থেকে পাওয়া যাবে"
+
+msgid "video link"
+msgstr "ভিডিও লিংক"
+
+msgid "360° tour link"
+msgstr "৩৬০° ট্যুর লিংক"
+
+msgid "review note"
+msgstr "পর্যালোচনার নোট"
+
+msgid "outcome"
+msgstr "ফলাফল"
+
+msgid "property"
+msgstr "প্রপার্টি"
+
+msgid "properties"
+msgstr "প্রপার্টিসমূহ"
+
+#, python-format
+msgid "%(n)s sq ft"
+msgstr "%(n)s বর্গফুট"
+
+#, python-format
+msgid "%(n)s katha"
+msgstr "%(n)s কাঠা"
+
+#, python-format
+msgid "%(n)s floors"
+msgstr "%(n)s তলা"
+
+#, python-format
+msgid "%(n)s beds"
+msgstr "%(n)sটি শোবার ঘর"
+
+#, python-format
+msgid "%(d)s facing"
+msgstr "%(d)sমুখী"
+
+msgid "Corner"
+msgstr "কর্নার"
+
+msgid "Developer offer"
+msgstr "ডেভেলপার প্রস্তাব"
+
+msgid "Allotment letter"
+msgstr "বরাদ্দপত্র"
+
+msgid "Deed or transfer paper"
+msgstr "দলিল বা হস্তান্তরের কাগজ"
+
+msgid "Mutation or khatian"
+msgstr "নামজারি বা খতিয়ান"
+
+msgid "Holding tax or utility receipt"
+msgstr "হোল্ডিং ট্যাক্স বা ইউটিলিটি রসিদ"
+
+msgid "Power of attorney"
+msgstr "আমমোক্তারনামা"
+
+msgid "Approved building plan"
+msgstr "অনুমোদিত ভবন নকশা"
+
+msgid "Other"
+msgstr "অন্যান্য"
+
+msgid "document"
+msgstr "কাগজ"
+
+msgid "file"
+msgstr "ফাইল"
+
+msgid "Register to see the full details of this property."
+msgstr "এই প্রপার্টির পূর্ণ বিবরণ দেখতে নিবন্ধন করুন।"
+
+msgid "Saving needs an active registration."
+msgstr "সংরক্ষণের জন্য সক্রিয় নিবন্ধন দরকার।"
+
+msgid "Removed from saved."
+msgstr "সংরক্ষিত তালিকা থেকে সরানো হয়েছে।"
+
+msgid "My search"
+msgstr "আমার অনুসন্ধান"
+
+msgid "Search saved. We will email you when a new match is posted."
+msgstr "অনুসন্ধান সংরক্ষিত হয়েছে। নতুন মিল পোস্ট হলে আমরা আপনাকে ইমেইল করব।"
+
+msgid "You can compare up to four properties."
+msgstr "আপনি সর্বোচ্চ চারটি প্রপার্টি তুলনা করতে পারবেন।"
+
+msgid "Size"
+msgstr "আয়তন"
+
+msgid "Price (BDT)"
+msgstr "দাম (টাকা)"
+
+msgid "Price per katha"
+msgstr "প্রতি কাঠার দাম"
+
+msgid "Price per sq ft"
+msgstr "প্রতি বর্গফুটের দাম"
+
+msgid "Floors"
+msgstr "তলা"
+
+msgid "Bedrooms"
+msgstr "শোবার ঘর"
+
+msgid "Lift"
+msgstr "লিফট"
+
+msgid "Parking"
+msgstr "পার্কিং"
+
+msgid "Saved as a draft. Now add photos and ownership papers."
+msgstr "খসড়া হিসেবে সংরক্ষিত হয়েছে। এখন ছবি ও মালিকানার কাগজ যোগ করুন।"
+
+msgid "A sold property cannot be edited."
+msgstr "বিক্রি হয়ে যাওয়া প্রপার্টি সম্পাদনা করা যায় না।"
+
+msgid ""
+"Saved. Because price, size or location changed, the listing is reviewed "
+"again."
+msgstr ""
+"সংরক্ষিত হয়েছে। দাম, আয়তন বা অবস্থান বদলেছে, তাই লিস্টিং আবার পর্যালোচনা "
+"হবে।"
+
+#, python-format
+msgid "%(n)s photo(s) added."
+msgstr "%(n)sটি ছবি যোগ হয়েছে।"
+
+msgid "Ownership document uploaded."
+msgstr "মালিকানার কাগজ আপলোড হয়েছে।"
+
+msgid ""
+"Your owner registration must be active before a listing can be published."
+msgstr "লিস্টিং প্রকাশের আগে আপনার মালিক নিবন্ধন সক্রিয় থাকতে হবে।"
+
+msgid "Add at least one photo first."
+msgstr "আগে অন্তত একটি ছবি যোগ করুন।"
+
+msgid "Upload at least one ownership document first."
+msgstr "আগে অন্তত একটি মালিকানার কাগজ আপলোড করুন।"
+
+msgid "Sent for review. Usually done within one working day."
+msgstr "পর্যালোচনার জন্য পাঠানো হয়েছে। সাধারণত এক কর্মদিবসের মধ্যে শেষ হয়।"
+
+msgid "Thank you. The listing stays live."
+msgstr "ধন্যবাদ। লিস্টিং চালু থাকছে।"
+
+msgid "Outcome recorded."
+msgstr "ফলাফল লিখে রাখা হয়েছে।"
+
+msgid "Draft deleted."
+msgstr "খসড়া মুছে ফেলা হয়েছে।"
+
+msgid "Published."
+msgstr "প্রকাশিত হয়েছে।"
+
+msgid "Returned to the owner."
+msgstr "মালিকের কাছে ফেরত পাঠানো হয়েছে।"
+
+msgid "Give the owner a reason."
+msgstr "মালিককে একটি কারণ জানান।"
+
+msgid "General"
+msgstr "সাধারণ"
+
+msgid "Property"
+msgstr "প্রপার্টি"
+
+msgid "Tender"
+msgstr "টেন্ডার"
+
+msgid "Project"
+msgstr "প্রকল্প"
+
+msgid "Stay booking"
+msgstr "স্টে বুকিং"
+
+msgid "Stay"
+msgstr "স্টে"
+
+msgid "Service request"
+msgstr "সেবার অনুরোধ"
+
+msgid "Text"
+msgstr "লেখা"
+
+msgid "Photo"
+msgstr "ছবি"
+
+msgid "File"
+msgstr "ফাইল"
+
+msgid "Voice note"
+msgstr "ভয়েস নোট"
+
+msgid "Notice"
+msgstr "নোটিশ"
+
+msgid "This message was deleted"
+msgstr "এই বার্তাটি মুছে ফেলা হয়েছে"
+
+msgid "hide my last seen"
+msgstr "আমার শেষ সক্রিয় সময় লুকান"
+
+msgid "send an automatic away reply"
+msgstr "স্বয়ংক্রিয় অনুপস্থিতির উত্তর পাঠান"
+
+msgid "away message"
+msgstr "অনুপস্থিতির বার্তা"
+
+msgid "quick replies"
+msgstr "দ্রুত উত্তর"
+
+msgid "One per line"
+msgstr "প্রতি লাইনে একটি"
+
+msgid "Open"
+msgstr "খোলা"
+
+msgid "No action"
+msgstr "কোনো ব্যবস্থা নয়"
+
+msgid "Action taken"
+msgstr "ব্যবস্থা নেওয়া হয়েছে"
+
+msgid "reason"
+msgstr "কারণ"
+
+msgid "Spam or advertising"
+msgstr "স্প্যাম বা বিজ্ঞাপন"
+
+msgid "Asking for money or fraud"
+msgstr "টাকা চাওয়া বা প্রতারণা"
+
+msgid "Abuse or threats"
+msgstr "গালিগালাজ বা হুমকি"
+
+msgid "Fake listing or identity"
+msgstr "ভুয়া লিস্টিং বা পরিচয়"
+
+msgid "details"
+msgstr "বিস্তারিত"
+
+msgid "typing…"
+msgstr "লিখছেন…"
+
+msgid "online"
+msgstr "অনলাইন"
+
+#, python-format
+msgid "last seen %(t)s ago"
+msgstr "%(t)s আগে সক্রিয় ছিলেন"
+
+#, python-format
+msgid ""
+"You can delete for everyone only your own messages, within %(m)s minutes."
+msgstr "শুধু নিজের বার্তা, %(m)s মিনিটের মধ্যে, সবার জন্য মুছতে পারবেন।"
+
+msgid "Blocked. They can no longer message you."
+msgstr "ব্লক করা হয়েছে। তিনি আর আপনাকে বার্তা পাঠাতে পারবেন না।"
+
+msgid "Thank you. Our team will look at this conversation."
+msgstr "ধন্যবাদ। আমাদের দল এই কথোপকথনটি দেখবে।"
+
+msgid "also send by e-mail"
+msgstr "ইমেইলেও পাঠান"
+
+msgid "announcements from the Authority"
+msgstr "কর্তৃপক্ষের ঘোষণা"
+
+#, python-format
+msgid "The file is larger than %(n)s MB."
+msgstr "ফাইলটি %(n)s MB-এর চেয়ে বড়।"
+
+msgid "Attach a photo or a PDF."
+msgstr "একটি ছবি বা PDF সংযুক্ত করুন।"
+
+msgid "Topic"
+msgstr "বিষয়"
+
+msgid "What is it about"
+msgstr "কোনটি নিয়ে"
+
+msgid "Subject"
+msgstr "বিষয়"
+
+msgid "Tell us what happened"
+msgstr "কী হয়েছে বলুন"
+
+msgid "Amount you are asking back (BDT)"
+msgstr "যে পরিমাণ ফেরত চাইছেন (টাকা)"
+
+msgid "How urgent"
+msgstr "কতটা জরুরি"
+
+msgid "Photo or PDF (optional)"
+msgstr "ছবি বা PDF (ঐচ্ছিক)"
+
+msgid "Choose…"
+msgstr "বেছে নিন…"
+
+msgid "Short title of the dispute"
+msgstr "বিরোধের সংক্ষিপ্ত শিরোনাম"
+
+msgid "Your side of the story"
+msgstr "আপনার বক্তব্য"
+
+msgid "Your reply"
+msgstr "আপনার উত্তর"
+
+msgid "Staff note only"
+msgstr "শুধু স্টাফের নোট"
+
+msgid "What is wrong"
+msgstr "সমস্যা কী"
+
+msgid "More details (optional)"
+msgstr "আরও বিস্তারিত (ঐচ্ছিক)"
+
+msgid "Date of visit"
+msgstr "ভিজিটের তারিখ"
+
+msgid "For how many days"
+msgstr "কত দিনের জন্য"
+
+msgid "Choose today or a later date."
+msgstr "আজ বা পরের কোনো তারিখ বেছে নিন।"
+
+msgid "Passes can be made up to 60 days ahead."
+msgstr "সর্বোচ্চ ৬০ দিন আগে পর্যন্ত পাস বানানো যায়।"
+
+msgid "Send to"
+msgstr "যাদের পাঠাবেন"
+
+msgid "Message"
+msgstr "বার্তা"
+
+msgid "Link (optional)"
+msgstr "লিংক (ঐচ্ছিক)"
+
+msgid "A page on this site, for example /stays/"
+msgstr "এই সাইটের একটি পাতা, যেমন /stays/"
+
+msgid "Also post on the home page notice board"
+msgstr "হোম পেজের নোটিশ বোর্ডেও দিন"
+
+msgid "Use a link on this site, starting with /"
+msgstr "এই সাইটের লিংক দিন, / দিয়ে শুরু"
+
+msgid "Account verification"
+msgstr "অ্যাকাউন্ট যাচাই"
+
+msgid "Listings to review"
+msgstr "পর্যালোচনার অপেক্ষায় লিস্টিং"
+
+msgid "Tenders to review"
+msgstr "পর্যালোচনার অপেক্ষায় টেন্ডার"
+
+msgid "Stays to approve"
+msgstr "অনুমোদনের অপেক্ষায় স্টে"
+
+msgid "Payouts waiting"
+msgstr "অপেক্ষমাণ পেআউট"
+
+msgid "Open support tickets"
+msgstr "খোলা সহায়তার অনুরোধ"
+
+msgid "Open disputes"
+msgstr "খোলা বিরোধ"
+
+msgid "Reported content"
+msgstr "রিপোর্ট করা কনটেন্ট"
+
+msgid "Payments held for review"
+msgstr "পর্যালোচনার জন্য আটকে থাকা পেমেন্ট"
+
+msgid "Support request"
+msgstr "সহায়তার অনুরোধ"
+
+msgid "Dispute"
+msgstr "বিরোধ"
+
+msgid "Account and verification"
+msgstr "অ্যাকাউন্ট ও যাচাই"
+
+msgid "Payment or refund"
+msgstr "পেমেন্ট বা রিফান্ড"
+
+msgid "Property listing"
+msgstr "প্রপার্টি লিস্টিং"
+
+msgid "Tender or project"
+msgstr "টেন্ডার বা প্রকল্প"
+
+msgid "Short stay"
+msgstr "স্বল্পমেয়াদি থাকা"
+
+msgid "Home service"
+msgstr "গৃহসেবা"
+
+msgid "Gate and security"
+msgstr "গেট ও নিরাপত্তা"
+
+msgid "Website problem"
+msgstr "ওয়েবসাইটের সমস্যা"
+
+msgid "Low"
+msgstr "কম"
+
+msgid "Normal"
+msgstr "সাধারণ"
+
+msgid "High"
+msgstr "বেশি"
+
+msgid "Urgent"
+msgstr "জরুরি"
+
+msgid "Being handled"
+msgstr "কাজ চলছে"
+
+msgid "Waiting for your reply"
+msgstr "আপনার উত্তরের অপেক্ষায়"
+
+msgid "Resolved"
+msgstr "সমাধান হয়েছে"
+
+msgid "topic"
+msgstr "বিষয়"
+
+msgid "subject"
+msgstr "বিষয়"
+
+msgid "other party"
+msgstr "অন্য পক্ষ"
+
+msgid "amount claimed (BDT)"
+msgstr "দাবিকৃত পরিমাণ (টাকা)"
+
+msgid "priority"
+msgstr "অগ্রাধিকার"
+
+msgid "decision or answer"
+msgstr "সিদ্ধান্ত বা উত্তর"
+
+msgid "refund given (BDT)"
+msgstr "দেওয়া রিফান্ড (টাকা)"
+
+msgid "staff note, not shown to members"
+msgstr "স্টাফের নোট, সদস্যরা দেখবেন না"
+
+msgid "message"
+msgstr "বার্তা"
+
+msgid "attachment"
+msgstr "সংযুক্তি"
+
+msgid "False or misleading information"
+msgstr "মিথ্যা বা বিভ্রান্তিকর তথ্য"
+
+msgid "Looks like a scam"
+msgstr "প্রতারণা মনে হচ্ছে"
+
+msgid "Posted by someone who is not the owner"
+msgstr "মালিক নন এমন কেউ পোস্ট করেছেন"
+
+msgid "Offensive or abusive"
+msgstr "আপত্তিকর বা অপমানজনক"
+
+msgid "Phone numbers or links in public text"
+msgstr "প্রকাশ্য লেখায় ফোন নম্বর বা লিংক"
+
+msgid "Shows security installations"
+msgstr "নিরাপত্তা স্থাপনা দেখানো হয়েছে"
+
+msgid "Duplicate"
+msgstr "একই জিনিস দুবার"
+
+msgid "Something else"
+msgstr "অন্য কিছু"
+
+msgid "No action needed"
+msgstr "কোনো ব্যবস্থার দরকার নেই"
+
+msgid "note to the reporter"
+msgstr "রিপোর্টকারীর জন্য নোট"
+
+msgid "Guest or visitor"
+msgstr "অতিথি বা দর্শনার্থী"
+
+msgid "Worker or contractor"
+msgstr "শ্রমিক বা ঠিকাদার"
+
+msgid "Delivery"
+msgstr "ডেলিভারি"
+
+msgid "Short-stay guest"
+msgstr "স্বল্পমেয়াদি অতিথি"
+
+msgid "Service technician"
+msgstr "সেবা টেকনিশিয়ান"
+
+msgid "invited by"
+msgstr "আমন্ত্রণকারী"
+
+msgid "name of the person"
+msgstr "ব্যক্তির নাম"
+
+msgid "their mobile"
+msgstr "তাঁর মোবাইল"
+
+msgid "vehicle number"
+msgstr "গাড়ির নম্বর"
+
+msgid "purpose"
+msgstr "উদ্দেশ্য"
+
+msgid "going to (sector, road, house)"
+msgstr "যেখানে যাবেন (সেক্টর, রোড, বাড়ি)"
+
+msgid "may enter more than once"
+msgstr "একাধিকবার প্রবেশ করতে পারবেন"
+
+msgid "Cancelled by the resident"
+msgstr "বাসিন্দা বাতিল করেছেন"
+
+msgid "Not valid yet"
+msgstr "এখনও বৈধ নয়"
+
+msgid "The resident's account is not active"
+msgstr "বাসিন্দার অ্যাকাউন্ট সক্রিয় নয়"
+
+msgid "Already used"
+msgstr "আগেই ব্যবহার হয়েছে"
+
+msgid "Valid"
+msgstr "বৈধ"
+
+msgid "In"
+msgstr "প্রবেশ"
+
+msgid "Out"
+msgstr "প্রস্থান"
+
+msgid "short summary"
+msgstr "সংক্ষিপ্ত সারাংশ"
+
+msgid "text"
+msgstr "লেখা"
+
+msgid ""
+"Plain text. A line starting with ## is a heading, - starts a list item, "
+"**words** are bold. Leave an empty line between paragraphs."
+msgstr ""
+"সাধারণ লেখা। ## দিয়ে শুরু লাইন শিরোনাম, - দিয়ে তালিকার আইটেম, **শব্দ** "
+"গাঢ় হবে। অনুচ্ছেদের মাঝে একটি ফাঁকা লাইন রাখুন।"
+
+msgid "link in the footer"
+msgstr "ফুটারে লিংক"
+
+msgid "for"
+msgstr "যাদের জন্য"
+
+#, python-format
+msgid "Sent. Your case number is %(n)s."
+msgstr "পাঠানো হয়েছে। আপনার কেস নম্বর %(n)s।"
+
+msgid "Sent."
+msgstr "পাঠানো হয়েছে।"
+
+msgid "Resolved and both sides told."
+msgstr "সমাধান হয়েছে এবং দুই পক্ষকেই জানানো হয়েছে।"
+
+msgid "Closed. Thank you."
+msgstr "বন্ধ হয়েছে। ধন্যবাদ।"
+
+msgid "Thank you. Our team will look at it and tell you the result."
+msgstr "ধন্যবাদ। আমাদের দল এটি দেখে আপনাকে ফলাফল জানাবে।"
+
+msgid "Your registration must be active to make gate passes."
+msgstr "গেট পাস বানাতে আপনার নিবন্ধন সক্রিয় থাকতে হবে।"
+
+#, python-format
+msgid "Pass %(c)s is ready. Send the link to your guest."
+msgstr "পাস %(c)s তৈরি। আপনার অতিথিকে লিংকটি পাঠান।"
+
+msgid "Pass cancelled."
+msgstr "পাস বাতিল হয়েছে।"
+
+msgid "Unknown code"
+msgstr "অজানা কোড"
+
+#, python-format
+msgid "Sent to %(n)s people."
+msgstr "%(n)s জনকে পাঠানো হয়েছে।"
+
+msgid "Done. The owner and the reporters have been told."
+msgstr "সম্পন্ন। মালিক ও রিপোর্টকারীদের জানানো হয়েছে।"
+
+msgid "Updated."
+msgstr "হালনাগাদ হয়েছে।"
+
+msgid "Deleted."
+msgstr "মুছে ফেলা হয়েছে।"
+
+msgid "Page"
+msgstr "পাতা"
+
+msgid "Help question"
+msgstr "সাহায্যের প্রশ্ন"
+
+msgid "Plan"
+msgstr "প্ল্যান"
+
+msgid "Coupon or waiver code"
+msgstr "কুপন বা মওকুফ কোড"
+
+msgid "Optional"
+msgstr "ঐচ্ছিক"
+
+msgid "I have read the refund policy shown above"
+msgstr "উপরে দেখানো রিফান্ড নীতি আমি পড়েছি"
+
+msgid "This code is not valid for this payment."
+msgstr "এই পেমেন্টের জন্য কোডটি বৈধ নয়।"
+
+msgid "plan name"
+msgstr "প্ল্যানের নাম"
+
+msgid "short description"
+msgstr "সংক্ষিপ্ত বিবরণ"
+
+msgid "registration fee (BDT)"
+msgstr "নিবন্ধন ফি (টাকা)"
+
+msgid "renewal fee (BDT)"
+msgstr "নবায়ন ফি (টাকা)"
+
+msgid "validity (days)"
+msgstr "মেয়াদ (দিন)"
+
+msgid "grace period (days)"
+msgstr "গ্রেস পিরিয়ড (দিন)"
+
+msgid "reminder days before expiry"
+msgstr "মেয়াদ শেষের কত দিন আগে মনে করাবে"
+
+msgid "Comma separated, for example 30,15,7,1,0"
+msgstr "কমা দিয়ে আলাদা করুন, যেমন 30,15,7,1,0"
+
+msgid "documents checked before opening"
+msgstr "খোলার আগে কাগজপত্র যাচাই"
+
+msgid "If off, the account opens as soon as payment is validated."
+msgstr "বন্ধ থাকলে পেমেন্ট যাচাই হওয়ামাত্র অ্যাকাউন্ট খুলে যাবে।"
+
+msgid "refund if rejected"
+msgstr "প্রত্যাখ্যাত হলে রিফান্ড"
+
+msgid "Full refund"
+msgstr "পুরো রিফান্ড"
+
+msgid "Refund less gateway charge"
+msgstr "গেটওয়ে চার্জ বাদে রিফান্ড"
+
+msgid "No refund"
+msgstr "রিফান্ড নেই"
+
+msgid "offered"
+msgstr "চালু"
+
+msgid "default plan for this type"
+msgstr "এই ধরনের ডিফল্ট প্ল্যান"
+
+msgid "plan"
+msgstr "প্ল্যান"
+
+msgid "plans and fees"
+msgstr "প্ল্যান ও ফি"
+
+msgid "Percent"
+msgstr "শতাংশ"
+
+msgid "Fixed BDT"
+msgstr "নির্দিষ্ট টাকা"
+
+msgid "value"
+msgstr "মান"
+
+msgid "account types"
+msgstr "অ্যাকাউন্টের ধরন"
+
+msgid "Comma separated (owner,visitor,developer,service). Empty means all."
+msgstr ""
+"কমা দিয়ে আলাদা করুন (owner,visitor,developer,service)। খালি রাখলে সবার "
+"জন্য।"
+
+msgid "applies to"
+msgstr "যেখানে প্রযোজ্য"
+
+msgid "Registration"
+msgstr "নিবন্ধন"
+
+msgid "Renewal"
+msgstr "নবায়ন"
+
+msgid "Both"
+msgstr "দুটোই"
+
+msgid "maximum uses"
+msgstr "সর্বোচ্চ ব্যবহার"
+
+msgid "0 means no limit"
+msgstr "০ মানে কোনো সীমা নেই"
+
+msgid "used"
+msgstr "ব্যবহৃত"
+
+msgid "Demo (no real payment)"
+msgstr "ডেমো (আসল পেমেন্ট নয়)"
+
+msgid "SSLCommerz sandbox"
+msgstr "SSLCommerz স্যান্ডবক্স"
+
+msgid "SSLCommerz live"
+msgstr "SSLCommerz লাইভ"
+
+msgid "mode"
+msgstr "মোড"
+
+msgid "store ID"
+msgstr "স্টোর আইডি"
+
+msgid "store password"
+msgstr "স্টোর পাসওয়ার্ড"
+
+msgid "public site address"
+msgstr "সাইটের পাবলিক ঠিকানা"
+
+msgid ""
+"Used for the IPN address, for example https://jolshiri.example.bd. Leave "
+"empty to use the address of the current request."
+msgstr ""
+"IPN ঠিকানার জন্য ব্যবহৃত হয়, যেমন https://jolshiri.example.bd। খালি রাখলে "
+"বর্তমান অনুরোধের ঠিকানা ব্যবহার হবে।"
+
+msgid "minimum per transaction"
+msgstr "প্রতি লেনদেনে সর্বনিম্ন"
+
+msgid "maximum per transaction"
+msgstr "প্রতি লেনদেনে সর্বোচ্চ"
+
+msgid "payment gateway setting"
+msgstr "পেমেন্ট গেটওয়ে সেটিং"
+
+msgid "Registration fee"
+msgstr "নিবন্ধন ফি"
+
+msgid "Renewal fee"
+msgstr "নবায়ন ফি"
+
+msgid "Service request fee"
+msgstr "সেবা অনুরোধ ফি"
+
+msgid "Featured listing"
+msgstr "ফিচার্ড লিস্টিং"
+
+msgid "Started"
+msgstr "শুরু হয়েছে"
+
+msgid "Waiting for confirmation"
+msgstr "নিশ্চিতকরণের অপেক্ষায়"
+
+msgid "Paid"
+msgstr "পরিশোধিত"
+
+msgid "Held for review"
+msgstr "পর্যালোচনার জন্য আটকে আছে"
+
+msgid "Failed"
+msgstr "ব্যর্থ"
+
+msgid "Refunded"
+msgstr "রিফান্ড হয়েছে"
+
+msgid "Partly refunded"
+msgstr "আংশিক রিফান্ড হয়েছে"
+
+msgid "transaction ID"
+msgstr "লেনদেন আইডি"
+
+msgid "price before discount"
+msgstr "ছাড়ের আগের দাম"
+
+msgid "discount"
+msgstr "ছাড়"
+
+msgid "amount"
+msgstr "পরিমাণ"
+
+msgid "validation ID"
+msgstr "যাচাই আইডি"
+
+msgid "bank transaction ID"
+msgstr "ব্যাংক লেনদেন আইডি"
+
+msgid "payment method"
+msgstr "পেমেন্ট পদ্ধতি"
+
+msgid "amount after gateway charge"
+msgstr "গেটওয়ে চার্জের পরের পরিমাণ"
+
+msgid "paid at"
+msgstr "পরিশোধের সময়"
+
+msgid "receipt number"
+msgstr "রসিদ নম্বর"
+
+msgid "effect applied"
+msgstr "প্রভাব প্রয়োগ হয়েছে"
+
+msgid "True once the account, booking or request has been updated."
+msgstr "অ্যাকাউন্ট, বুকিং বা অনুরোধ হালনাগাদ হলে সত্য।"
+
+msgid "payment"
+msgstr "পেমেন্ট"
+
+msgid "payments"
+msgstr "পেমেন্টসমূহ"
+
+msgid "Approved"
+msgstr "অনুমোদিত"
+
+msgid "Sent to gateway"
+msgstr "গেটওয়েতে পাঠানো হয়েছে"
+
+msgid "our reference"
+msgstr "আমাদের রেফারেন্স"
+
+msgid "gateway refund ID"
+msgstr "গেটওয়ের রিফান্ড আইডি"
+
+msgid "This account cannot be paid for at the moment."
+msgstr "এই মুহূর্তে এই অ্যাকাউন্টের জন্য পেমেন্ট করা যাচ্ছে না।"
+
+msgid ""
+"No plan is set for this account type yet. Please contact the help desk."
+msgstr ""
+"এই অ্যাকাউন্ট ধরনের জন্য এখনও কোনো প্ল্যান ঠিক করা হয়নি। হেল্প ডেস্কে "
+"যোগাযোগ করুন।"
+
+msgid ""
+"The payment gateway could not be reached. Please try again in a few minutes."
+msgstr "পেমেন্ট গেটওয়েতে পৌঁছানো যায়নি। কয়েক মিনিট পর আবার চেষ্টা করুন।"
+
+msgid ""
+"Demo: you closed the payment window. The server notification still confirmed"
+" the payment."
+msgstr ""
+"ডেমো: আপনি পেমেন্ট উইন্ডো বন্ধ করেছেন। সার্ভারের নোটিফিকেশন তবুও পেমেন্ট "
+"নিশ্চিত করেছে।"
+
+msgid "Emergency (higher fee, faster answer)"
+msgstr "জরুরি (ফি বেশি, দ্রুত উত্তর)"
+
+msgid "Leave empty to serve every sector"
+msgstr "সব সেক্টরে সেবা দিতে খালি রাখুন"
+
+msgid "Overall"
+msgstr "সার্বিক"
+
+msgid "Quality of work"
+msgstr "কাজের মান"
+
+msgid "On time"
+msgstr "সময়মতো"
+
+msgid "Fair price"
+msgstr "ন্যায্য দাম"
+
+msgid "Behaviour"
+msgstr "আচরণ"
+
+msgid "Electrical"
+msgstr "ইলেকট্রিক্যাল"
+
+msgid "Sanitary and plumbing"
+msgstr "স্যানিটারি ও প্লাম্বিং"
+
+msgid "Building work"
+msgstr "নির্মাণ কাজ"
+
+msgid "Appliance"
+msgstr "গৃহস্থালি যন্ত্র"
+
+msgid "Home care"
+msgstr "ঘরের যত্ন"
+
+msgid "Building management"
+msgstr "ভবন ব্যবস্থাপনা"
+
+msgid "group"
+msgstr "গ্রুপ"
+
+msgid "request fee (BDT)"
+msgstr "অনুরোধ ফি (টাকা)"
+
+msgid "emergency request fee (BDT)"
+msgstr "জরুরি অনুরোধ ফি (টাকা)"
+
+msgid "hours for shops to respond"
+msgstr "দোকানগুলোর উত্তর দেওয়ার সময় (ঘণ্টা)"
+
+msgid "hours to respond to an emergency"
+msgstr "জরুরি অনুরোধে উত্তর দেওয়ার সময় (ঘণ্টা)"
+
+msgid "service categories and fees"
+msgstr "সেবার ধরন ও ফি"
+
+msgid "sectors served"
+msgstr "যেসব সেক্টরে সেবা দেয়"
+
+msgid "working hours"
+msgstr "কাজের সময়"
+
+msgid "takes emergency jobs"
+msgstr "জরুরি কাজ নেয়"
+
+msgid "years in business"
+msgstr "ব্যবসার বয়স (বছর)"
+
+msgid "shop photo"
+msgstr "দোকানের ছবি"
+
+msgid "per job"
+msgstr "প্রতি কাজে"
+
+msgid "per hour"
+msgstr "প্রতি ঘণ্টায়"
+
+msgid "per item"
+msgstr "প্রতি পিস"
+
+msgid "per sq ft"
+msgstr "প্রতি বর্গফুট"
+
+msgid "per visit"
+msgstr "প্রতি ভিজিটে"
+
+msgid "service"
+msgstr "সেবা"
+
+msgid "guide price from (BDT)"
+msgstr "আনুমানিক দাম শুরু (টাকা)"
+
+msgid "to (BDT)"
+msgstr "পর্যন্ত (টাকা)"
+
+msgid "unit"
+msgstr "একক"
+
+msgid "phone"
+msgstr "ফোন"
+
+msgid "licence number"
+msgstr "লাইসেন্স নম্বর"
+
+msgid "skills"
+msgstr "দক্ষতা"
+
+msgid "Proposed"
+msgstr "প্রস্তাবিত"
+
+msgid "Ended"
+msgstr "শেষ হয়েছে"
+
+msgid "what is covered"
+msgstr "কী কী অন্তর্ভুক্ত"
+
+msgid "visits per year"
+msgstr "বছরে ভিজিট"
+
+msgid "yearly price (BDT, paid to the shop)"
+msgstr "বার্ষিক দাম (টাকা, দোকানকে পরিশোধ)"
+
+msgid "start"
+msgstr "শুরু"
+
+msgid "end"
+msgstr "শেষ"
+
+msgid "Waiting for fee"
+msgstr "ফি-এর অপেক্ষায়"
+
+msgid "Sent to shops"
+msgstr "দোকানগুলোতে পাঠানো হয়েছে"
+
+msgid "Quotes received"
+msgstr "কোটেশন এসেছে"
+
+msgid "Shop chosen"
+msgstr "দোকান বাছাই হয়েছে"
+
+msgid "Technician on the way"
+msgstr "টেকনিশিয়ান আসছেন"
+
+msgid "Work started"
+msgstr "কাজ শুরু হয়েছে"
+
+msgid "Done, waiting for you"
+msgstr "সম্পন্ন, আপনার অপেক্ষায়"
+
+msgid "No response, fee refunded"
+msgstr "সাড়া মেলেনি, ফি ফেরত দেওয়া হয়েছে"
+
+msgid "Morning (8–12)"
+msgstr "সকাল (৮–১২)"
+
+msgid "Afternoon (12–4)"
+msgstr "দুপুর (১২–৪)"
+
+msgid "Evening (4–8)"
+msgstr "সন্ধ্যা (৪–৮)"
+
+msgid "Any time"
+msgstr "যেকোনো সময়"
+
+msgid "road, house and floor"
+msgstr "রোড, বাড়ি ও তলা"
+
+msgid "Shown only to the shop you choose"
+msgstr "শুধু আপনার বাছাই করা দোকান দেখবে"
+
+msgid "what is the problem"
+msgstr "সমস্যা কী"
+
+msgid "preferred date"
+msgstr "পছন্দের তারিখ"
+
+msgid "preferred time"
+msgstr "পছন্দের সময়"
+
+msgid "emergency"
+msgstr "জরুরি"
+
+msgid "request fee"
+msgstr "অনুরোধ ফি"
+
+msgid "New"
+msgstr "নতুন"
+
+msgid "Quote sent"
+msgstr "কোটেশন পাঠানো হয়েছে"
+
+msgid "Chosen"
+msgstr "বাছাই হয়েছে"
+
+msgid "Not chosen"
+msgstr "বাছাই হয়নি"
+
+msgid "price for the job (BDT)"
+msgstr "কাজের দাম (টাকা)"
+
+msgid "visit charge if not done (BDT)"
+msgstr "কাজ না হলে ভিজিট চার্জ (টাকা)"
+
+msgid "what is included"
+msgstr "কী কী অন্তর্ভুক্ত"
+
+msgid "when you can come"
+msgstr "কখন আসতে পারবেন"
+
+msgid "warranty (days)"
+msgstr "ওয়ারেন্টি (দিন)"
+
+msgid "Sent"
+msgstr "পাঠানো হয়েছে"
+
+msgid "hidden by moderator"
+msgstr "মডারেটর লুকিয়েছেন"
+
+msgid "Your owner registration must be active to request a service."
+msgstr "সেবার অনুরোধ করতে আপনার মালিক নিবন্ধন সক্রিয় থাকতে হবে।"
+
+#, python-format
+msgid "Shop chosen. Give them your code %(c)s when the job is done."
+msgstr "দোকান বাছাই হয়েছে। কাজ শেষ হলে তাদের আপনার কোড %(c)s দিন।"
+
+msgid "Thank you. Please rate the shop."
+msgstr "ধন্যবাদ। দয়া করে দোকানটিকে রেটিং দিন।"
+
+msgid "Cancelled."
+msgstr "বাতিল হয়েছে।"
+
+msgid "Thank you for your review."
+msgstr "আপনার রিভিউয়ের জন্য ধন্যবাদ।"
+
+msgid "Quotation sent."
+msgstr "কোটেশন পাঠানো হয়েছে।"
+
+msgid "Declined."
+msgstr "প্রত্যাখ্যাত।"
+
+msgid "On the way"
+msgstr "পথে আছেন"
+
+msgid "Working"
+msgstr "কাজ চলছে"
+
+msgid "Confirmed"
+msgstr "নিশ্চিত"
+
+msgid "Proposal sent to the shop."
+msgstr "প্রস্তাব দোকানে পাঠানো হয়েছে।"
+
+msgid "The place"
+msgstr "জায়গা"
+
+msgid "Facilities"
+msgstr "সুবিধা"
+
+msgid "Rules and arrival"
+msgstr "নিয়ম ও আগমন"
+
+msgid "Price"
+msgstr "দাম"
+
+msgid "Availability and booking"
+msgstr "প্রাপ্যতা ও বুকিং"
+
+msgid "Tell guests honestly about lift, gas, noise and construction hours."
+msgstr ""
+"লিফট, গ্যাস, শব্দ ও নির্মাণকাজের সময় সম্পর্কে অতিথিদের সঠিক তথ্য দিন।"
+
+msgid "Must be at least the minimum."
+msgstr "অন্তত সর্বনিম্ন সংখ্যা হতে হবে।"
+
+msgid "Must be after the start."
+msgstr "শুরুর পরে হতে হবে।"
+
+msgid "Check-in"
+msgstr "চেক-ইন"
+
+msgid "Check-out"
+msgstr "চেক-আউট"
+
+msgid "Guests"
+msgstr "অতিথি"
+
+msgid "Message to host (optional)"
+msgstr "হোস্টকে বার্তা (ঐচ্ছিক)"
+
+msgid "Foreign guests must give a passport."
+msgstr "বিদেশি অতিথিদের পাসপোর্ট দিতে হবে।"
+
+msgid "Required for foreign guests."
+msgstr "বিদেশি অতিথিদের জন্য আবশ্যক।"
+
+msgid "Amount to keep from the deposit (BDT)"
+msgstr "জামানত থেকে যে পরিমাণ রাখবেন (টাকা)"
+
+msgid "What was damaged"
+msgstr "কী ক্ষতিগ্রস্ত হয়েছে"
+
+msgid "Photo of the damage"
+msgstr "ক্ষতির ছবি"
+
+msgid "platform commission (%)"
+msgstr "প্ল্যাটফর্ম কমিশন (%)"
+
+msgid "who bears the gateway charge"
+msgstr "গেটওয়ে চার্জ কে বহন করবে"
+
+msgid "Platform"
+msgstr "প্ল্যাটফর্ম"
+
+msgid "Host"
+msgstr "হোস্ট"
+
+msgid "dates held during payment (minutes)"
+msgstr "পেমেন্টের সময় তারিখ আটকে রাখা (মিনিট)"
+
+msgid "host share released after check-in (hours)"
+msgstr "চেক-ইনের পর হোস্টের অংশ ছাড় (ঘণ্টা)"
+
+msgid "days for a damage claim after check-out"
+msgstr "চেক-আউটের পর ক্ষতির দাবির সময় (দিন)"
+
+msgid "days to write a review"
+msgstr "রিভিউ লেখার সময় (দিন)"
+
+msgid "host cancellation penalty (% of stay)"
+msgstr "হোস্ট বাতিলের জরিমানা (স্টে-র %)"
+
+msgid "hold payouts after a bank change (hours)"
+msgstr "ব্যাংক তথ্য বদলের পর পেআউট আটকে রাখা (ঘণ্টা)"
+
+msgid "Basics"
+msgstr "মৌলিক"
+
+msgid "Comfort"
+msgstr "আরাম"
+
+msgid "Kitchen"
+msgstr "রান্নাঘর"
+
+msgid "Safety"
+msgstr "নিরাপত্তা"
+
+msgid "Flexible"
+msgstr "নমনীয়"
+
+msgid "Moderate"
+msgstr "মাঝারি"
+
+msgid "Strict"
+msgstr "কঠোর"
+
+msgid "Full refund up to 1 day before arrival; 50% after that."
+msgstr "আগমনের ১ দিন আগ পর্যন্ত পুরো রিফান্ড; এরপর ৫০%।"
+
+msgid ""
+"Full refund up to 5 days before arrival; 50% up to 1 day before; no refund "
+"after that."
+msgstr ""
+"আগমনের ৫ দিন আগ পর্যন্ত পুরো রিফান্ড; ১ দিন আগ পর্যন্ত ৫০%; এরপর রিফান্ড "
+"নেই।"
+
+msgid "50% refund up to 7 days before arrival; no refund after that."
+msgstr "আগমনের ৭ দিন আগ পর্যন্ত ৫০% রিফান্ড; এরপর রিফান্ড নেই।"
+
+msgid "Listed"
+msgstr "তালিকাভুক্ত"
+
+msgid "Entire flat"
+msgstr "পুরো ফ্ল্যাট"
+
+msgid "Private room"
+msgstr "আলাদা কক্ষ"
+
+msgid "co-host or caretaker"
+msgstr "সহ-হোস্ট বা তত্ত্বাবধায়ক"
+
+msgid "what guests get"
+msgstr "অতিথিরা কী পাবেন"
+
+msgid "identical units"
+msgstr "একই রকম ইউনিট"
+
+msgid "For several flats of the same type in one building"
+msgstr "একই ভবনে একই ধরনের একাধিক ফ্ল্যাটের জন্য"
+
+msgid "maximum guests"
+msgstr "সর্বোচ্চ অতিথি"
+
+msgid "beds"
+msgstr "বিছানা"
+
+msgid "facilities"
+msgstr "সুবিধা"
+
+msgid "house rules"
+msgstr "বাড়ির নিয়ম"
+
+msgid "nearby"
+msgstr "কাছাকাছি"
+
+msgid "notice for a semi-complete building"
+msgstr "আংশিক সম্পূর্ণ ভবনের জন্য নোটিশ"
+
+msgid "Lift, gas, noise or construction hours guests should know about"
+msgstr "লিফট, গ্যাস, শব্দ বা নির্মাণকাজের সময় যা অতিথিদের জানা দরকার"
+
+msgid "check-in from"
+msgstr "চেক-ইন শুরু"
+
+msgid "check-out by"
+msgstr "চেক-আউটের শেষ সময়"
+
+msgid "price per night (BDT)"
+msgstr "প্রতি রাতের দাম (টাকা)"
+
+msgid "Friday and Saturday price (BDT)"
+msgstr "শুক্র ও শনিবারের দাম (টাকা)"
+
+msgid "weekly discount (%), 7+ nights"
+msgstr "সাপ্তাহিক ছাড় (%), ৭+ রাত"
+
+msgid "monthly discount (%), 28+ nights"
+msgstr "মাসিক ছাড় (%), ২৮+ রাত"
+
+msgid "cleaning fee (BDT)"
+msgstr "পরিচ্ছন্নতা ফি (টাকা)"
+
+msgid "extra guest fee per night (BDT)"
+msgstr "অতিরিক্ত অতিথি ফি, প্রতি রাতে (টাকা)"
+
+msgid "extra fee after this many guests"
+msgstr "এতজন অতিথির পর অতিরিক্ত ফি"
+
+msgid "refundable security deposit (BDT)"
+msgstr "ফেরতযোগ্য জামানত (টাকা)"
+
+msgid "minimum nights"
+msgstr "সর্বনিম্ন রাত"
+
+msgid "maximum nights"
+msgstr "সর্বোচ্চ রাত"
+
+msgid "book at least this many days ahead"
+msgstr "অন্তত এত দিন আগে বুক করতে হবে"
+
+msgid "days kept free between stays for cleaning"
+msgstr "পরিচ্ছন্নতার জন্য দুই স্টে-র মাঝে খালি দিন"
+
+msgid "instant booking"
+msgstr "তাৎক্ষণিক বুকিং"
+
+msgid "If off, you accept each request within the time below"
+msgstr "বন্ধ থাকলে নিচের সময়ের মধ্যে প্রতিটি অনুরোধ আপনাকে গ্রহণ করতে হবে"
+
+msgid "hours to answer a request"
+msgstr "অনুরোধের উত্তর দেওয়ার সময় (ঘণ্টা)"
+
+msgid "cancellation policy"
+msgstr "বাতিলের নীতি"
+
+msgid "calendar link from another site (iCal)"
+msgstr "অন্য সাইটের ক্যালেন্ডার লিংক (iCal)"
+
+msgid "For example Eid holidays"
+msgstr "যেমন ঈদের ছুটি"
+
+msgid "from"
+msgstr "থেকে"
+
+msgid "to (inclusive)"
+msgstr "পর্যন্ত (সহ)"
+
+msgid "until (not included)"
+msgstr "পর্যন্ত (বাদে)"
+
+msgid "Waiting for payment"
+msgstr "পেমেন্টের অপেক্ষায়"
+
+msgid "Waiting for host"
+msgstr "হোস্টের অপেক্ষায়"
+
+msgid "Checked in"
+msgstr "চেক-ইন হয়েছে"
+
+msgid "Cancelled by guest"
+msgstr "অতিথি বাতিল করেছেন"
+
+msgid "Cancelled by host"
+msgstr "হোস্ট বাতিল করেছেন"
+
+msgid "check-in"
+msgstr "চেক-ইন"
+
+msgid "check-out"
+msgstr "চেক-আউট"
+
+msgid "guests"
+msgstr "অতিথি"
+
+msgid "message to host"
+msgstr "হোস্টকে বার্তা"
+
+msgid "stay total"
+msgstr "স্টে-র মোট"
+
+msgid "security deposit"
+msgstr "জামানত"
+
+msgid "paid now"
+msgstr "এখন পরিশোধ"
+
+msgid "stay amount kept after cancellation"
+msgstr "বাতিলের পর রাখা স্টে-র পরিমাণ"
+
+msgid "host share released"
+msgstr "হোস্টের অংশ ছাড় হয়েছে"
+
+msgid "National ID"
+msgstr "জাতীয় পরিচয়পত্র"
+
+msgid "Passport"
+msgstr "পাসপোর্ট"
+
+msgid "Birth certificate (under 18)"
+msgstr "জন্ম নিবন্ধন (১৮ বছরের নিচে)"
+
+msgid "ID type"
+msgstr "আইডির ধরন"
+
+msgid "ID number"
+msgstr "আইডি নম্বর"
+
+msgid "nationality"
+msgstr "জাতীয়তা"
+
+msgid "visa number (foreign guests)"
+msgstr "ভিসা নম্বর (বিদেশি অতিথি)"
+
+msgid "Bank account"
+msgstr "ব্যাংক অ্যাকাউন্ট"
+
+msgid "paid to"
+msgstr "যেখানে পাঠানো হবে"
+
+msgid "account name"
+msgstr "অ্যাকাউন্টের নাম"
+
+msgid "account or wallet number"
+msgstr "অ্যাকাউন্ট বা ওয়ালেট নম্বর"
+
+msgid "routing number"
+msgstr "রাউটিং নম্বর"
+
+msgid "name checked against identity"
+msgstr "পরিচয়ের সাথে নাম মেলানো হয়েছে"
+
+msgid "Waiting for approval"
+msgstr "অনুমোদনের অপেক্ষায়"
+
+msgid "Approved, to be paid"
+msgstr "অনুমোদিত, পরিশোধ বাকি"
+
+msgid "transfer reference"
+msgstr "ট্রান্সফার রেফারেন্স"
+
+msgid "Choose dates."
+msgstr "তারিখ বেছে নিন।"
+
+msgid "These dates are not available."
+msgstr "এই তারিখগুলো খালি নেই।"
+
+msgid "Choose valid dates and number of guests."
+msgstr "সঠিক তারিখ ও অতিথির সংখ্যা বেছে নিন।"
+
+msgid "Your hold ended and the dates were taken."
+msgstr "আপনার হোল্ডের সময় শেষ হয়েছে এবং তারিখগুলো অন্য কেউ নিয়েছেন।"
+
+msgid "Please accept the house rules and cancellation policy."
+msgstr "দয়া করে বাড়ির নিয়ম ও বাতিলের নীতি মেনে নিন।"
+
+msgid "Guest added."
+msgstr "অতিথি যোগ হয়েছে।"
+
+#, python-format
+msgid "Cancelled. Refund: BDT %(r)s"
+msgstr "বাতিল হয়েছে। রিফান্ড: %(r)s টাকা"
+
+msgid "Give the guest a reason."
+msgstr "অতিথিকে একটি কারণ জানান।"
+
+msgid "Cancelled. The guest is refunded in full and a penalty is recorded."
+msgstr ""
+"বাতিল হয়েছে। অতিথিকে পুরো টাকা ফেরত দেওয়া হয়েছে এবং একটি জরিমানা লিখে "
+"রাখা হয়েছে।"
+
+msgid "Reported. The other side and our support team have been told."
+msgstr "জানানো হয়েছে। অন্য পক্ষ ও আমাদের সহায়তা দলকে জানানো হয়েছে।"
+
+msgid "A damage claim is possible only within the set days after check-out."
+msgstr "চেক-আউটের পর নির্ধারিত দিনের মধ্যেই কেবল ক্ষতির দাবি করা যায়।"
+
+msgid "Claim sent to our team."
+msgstr "দাবি আমাদের দলের কাছে পাঠানো হয়েছে।"
+
+msgid "You can review once, after the stay."
+msgstr "স্টে শেষে একবারই রিভিউ দিতে পারবেন।"
+
+msgid "Dates changed."
+msgstr "তারিখ বদলানো হয়েছে।"
+
+msgid ""
+"First post a complete or semi-complete flat or building under My properties."
+msgstr ""
+"প্রথমে আমার প্রপার্টি থেকে একটি সম্পূর্ণ বা আংশিক সম্পূর্ণ ফ্ল্যাট বা ভবন "
+"পোস্ট করুন।"
+
+msgid "Saved. Add photos, then send it for approval."
+msgstr "সংরক্ষিত হয়েছে। ছবি যোগ করে অনুমোদনের জন্য পাঠান।"
+
+#, python-format
+msgid ""
+"Short stays are not allowed in %(s)s yet. The Authority decides which "
+"sectors."
+msgstr ""
+"%(s)s-এ এখনও স্বল্পমেয়াদি থাকা অনুমোদিত নয়। কোন সেক্টরে অনুমতি থাকবে তা "
+"কর্তৃপক্ষ ঠিক করে।"
+
+msgid "Add photos first."
+msgstr "আগে ছবি যোগ করুন।"
+
+msgid "Sent for approval."
+msgstr "অনুমোদনের জন্য পাঠানো হয়েছে।"
+
+#, python-format
+msgid "%(n)s booking(s) imported from the other calendar."
+msgstr "অন্য ক্যালেন্ডার থেকে %(n)sটি বুকিং আমদানি হয়েছে।"
+
+#, python-format
+msgid ""
+"Saved. For your safety, payouts to a new account start after %(h)s hours."
+msgstr ""
+"সংরক্ষিত হয়েছে। আপনার নিরাপত্তার জন্য নতুন অ্যাকাউন্টে পেআউট %(h)s ঘণ্টা পর"
+" শুরু হবে।"
+
+msgid "Payout prepared. A second person must approve it."
+msgstr "পেআউট প্রস্তুত। দ্বিতীয় একজনকে অনুমোদন করতে হবে।"
+
+msgid "You cannot approve payouts."
+msgstr "আপনি পেআউট অনুমোদন করতে পারবেন না।"
+
+msgid "From"
+msgstr "থেকে"
+
+msgid "To"
+msgstr "পর্যন্ত"
+
+msgid "Show"
+msgstr "দেখান"
+
+msgid "Download CSV"
+msgstr "CSV ডাউনলোড"
+
+msgid "Income statement"
+msgstr "আয় বিবরণী"
+
+msgid "Balance sheet"
+msgstr "স্থিতিপত্র"
+
+msgid "Trial balance"
+msgstr "রেওয়ামিল"
+
+msgid "Account ledger"
+msgstr "হিসাবের খতিয়ান"
+
+msgid "VAT"
+msgstr "ভ্যাট"
+
+msgid "Reports"
+msgstr "রিপোর্ট"
+
+msgid "As of"
+msgstr "তারিখ অনুযায়ী"
+
+msgid "Balanced"
+msgstr "মিলেছে"
+
+msgid "Out of balance"
+msgstr "মিলছে না"
+
+msgid "What we have"
+msgstr "আমাদের যা আছে"
+
+msgid "Total assets"
+msgstr "মোট সম্পদ"
+
+msgid "What we owe"
+msgstr "আমাদের যা দেনা"
+
+msgid "Total liabilities"
+msgstr "মোট দায়"
+
+msgid "Authority's funds"
+msgstr "কর্তৃপক্ষের তহবিল"
+
+msgid "Surplus not yet closed"
+msgstr "এখনও সমাপনী না হওয়া উদ্বৃত্ত"
+
+msgid "Total liabilities and funds"
+msgstr "মোট দায় ও তহবিল"
+
+msgid "Bank"
+msgstr "ব্যাংক"
+
+msgid "Finance"
+msgstr "অর্থ"
+
+msgid "Bank accounts and deductions"
+msgstr "ব্যাংক অ্যাকাউন্ট ও কর্তন"
+
+msgid ""
+"Charges, excise duty and interest are worked out from the rules set by the "
+"admin, posted on their due date, then checked against the statement."
+msgstr ""
+"অ্যাডমিনের ঠিক করা নিয়ম অনুযায়ী চার্জ, আবগারি শুল্ক ও সুদ হিসাব হয়, "
+"নির্ধারিত তারিখে পোস্ট হয়, তারপর স্টেটমেন্টের সাথে মেলানো হয়।"
+
+msgid "Edit accounts and rules"
+msgstr "অ্যাকাউন্ট ও নিয়ম সম্পাদনা"
+
+msgid "main"
+msgstr "প্রধান"
+
+msgid "Reconcile"
+msgstr "মেলান"
+
+msgid "unmatched"
+msgstr "মেলেনি"
+
+msgid "Ledger"
+msgstr "খতিয়ান"
+
+msgid "Rule"
+msgstr "নিয়ম"
+
+msgid "How"
+msgstr "কীভাবে"
+
+msgid "When"
+msgstr "কখন"
+
+msgid "Balance used"
+msgstr "যে ব্যালান্স ধরা হয়"
+
+msgid "Slabs"
+msgstr "স্ল্যাব"
+
+msgid "above"
+msgstr "এর বেশি"
+
+msgid "tax at source"
+msgstr "উৎসে কর"
+
+msgid "No rules for this account."
+msgstr "এই অ্যাকাউন্টের কোনো নিয়ম নেই।"
+
+msgid "Coming up"
+msgstr "সামনে আসছে"
+
+msgid "Nothing scheduled."
+msgstr "কিছু নির্ধারিত নেই।"
+
+msgid "Estimates use today's balance."
+msgstr "অনুমান আজকের ব্যালান্স ধরে করা।"
+
+msgid "Applied in the last year"
+msgstr "গত এক বছরে প্রয়োগ হয়েছে"
+
+msgid "Expected"
+msgstr "প্রত্যাশিত"
+
+msgid "On statement"
+msgstr "স্টেটমেন্টে"
+
+msgid "balance"
+msgstr "ব্যালান্স"
+
+msgid "adjusted"
+msgstr "সমন্বিত"
+
+msgid "matches"
+msgstr "মিলেছে"
+
+msgid "Confirm"
+msgstr "নিশ্চিত করুন"
+
+msgid "None yet."
+msgstr "এখনও নেই।"
+
+msgid "Finance dashboard"
+msgstr "অর্থ ড্যাশবোর্ড"
+
+msgid "Record expense"
+msgstr "খরচ লিখুন"
+
+msgid "Needs attention"
+msgstr "মনোযোগ দরকার"
+
+msgid ""
+"paid payments are not in the books yet (they post on the next hourly run)."
+msgstr "পরিশোধিত পেমেন্ট এখনও খাতায় ওঠেনি (পরের ঘণ্টার রানে উঠবে)।"
+
+msgid "payments held for review"
+msgstr "পেমেন্ট পর্যালোচনার জন্য আটকে আছে"
+
+msgid "bank statement lines not matched"
+msgstr "ব্যাংক স্টেটমেন্টের লাইন মেলেনি"
+
+msgid "is not closed yet"
+msgstr "এখনও বন্ধ হয়নি"
+
+msgid "Money collected"
+msgstr "মোট সংগ্রহ"
+
+msgid "payments, incl. guest money"
+msgstr "পেমেন্ট, অতিথির টাকাসহ"
+
+msgid "Gross income"
+msgstr "মোট আয়"
+
+msgid "after refunds, without VAT"
+msgstr "রিফান্ডের পরে, ভ্যাট ছাড়া"
+
+msgid "SSLCommerz charges"
+msgstr "SSLCommerz চার্জ"
+
+msgid "differ from rate"
+msgstr "হারের সাথে মেলেনি"
+
+msgid "all match the rates"
+msgstr "সবই হারের সাথে মিলেছে"
+
+msgid "Bank deductions"
+msgstr "ব্যাংক কর্তন"
+
+msgid "fees, excise duty"
+msgstr "ফি, আবগারি শুল্ক"
+
+msgid "Net income"
+msgstr "নিট আয়"
+
+msgid "of gross"
+msgstr "মোট আয়ের"
+
+msgid "Gross and net income by month"
+msgstr "মাস অনুযায়ী মোট ও নিট আয়"
+
+msgid "Gross"
+msgstr "মোট"
+
+msgid "Net"
+msgstr "নিট"
+
+msgid "From gross to net"
+msgstr "মোট থেকে নিট"
+
+msgid "Running costs"
+msgstr "পরিচালন খরচ"
+
+msgid "Where the money is"
+msgstr "টাকা কোথায় আছে"
+
+msgid "With SSLCommerz, not yet settled"
+msgstr "SSLCommerz-এর কাছে, এখনও সেটেল হয়নি"
+
+msgid "Of which belongs to others"
+msgstr "এর মধ্যে অন্যদের টাকা"
+
+msgid "Guest money for stays"
+msgstr "স্টে-র জন্য অতিথিদের টাকা"
+
+msgid "Owed to hosts"
+msgstr "হোস্টদের পাওনা"
+
+msgid "VAT to deposit"
+msgstr "জমা দেওয়ার ভ্যাট"
+
+msgid "Platform's own money"
+msgstr "প্ল্যাটফর্মের নিজস্ব টাকা"
+
+msgid "Membership fees not yet earned"
+msgstr "এখনও অর্জিত না হওয়া সদস্য ফি"
+
+msgid "Collected by purpose"
+msgstr "উদ্দেশ্য অনুযায়ী সংগ্রহ"
+
+msgid "No payments in this period."
+msgstr "এই সময়ে কোনো পেমেন্ট নেই।"
+
+msgid "Latest entries"
+msgstr "সর্বশেষ এন্ট্রি"
+
+msgid "Full journal"
+msgstr "পুরো জার্নাল"
+
+msgid "Journal"
+msgstr "জার্নাল"
+
+msgid "This entry reverses"
+msgstr "এই এন্ট্রিটি রিভার্স করছে"
+
+msgid "Reversed by"
+msgstr "যেটি দিয়ে রিভার্স হয়েছে"
+
+msgid "Member"
+msgstr "সদস্য"
+
+msgid "Total"
+msgstr "মোট"
+
+msgid "Recorded"
+msgstr "লেখা হয়েছে"
+
+msgid "by"
+msgstr "যিনি লিখেছেন"
+
+msgid "automatically"
+msgstr "স্বয়ংক্রিয়ভাবে"
+
+msgid "Why is this being reversed?"
+msgstr "কেন এটি রিভার্স করা হচ্ছে?"
+
+msgid "Reverse this entry"
+msgstr "এই এন্ট্রি রিভার্স করুন"
+
+msgid ""
+"The charge expected from our agreed rates, next to what SSLCommerz actually "
+"kept."
+msgstr ""
+"আমাদের চুক্তির হার অনুযায়ী প্রত্যাশিত চার্জ, আর SSLCommerz আসলে যা কেটেছে, "
+"পাশাপাশি।"
+
+msgid "Record settlement"
+msgstr "সেটেলমেন্ট লিখুন"
+
+msgid "Paid through SSLCommerz"
+msgstr "SSLCommerz-এর মাধ্যমে পরিশোধিত"
+
+msgid "Expected charge"
+msgstr "প্রত্যাশিত চার্জ"
+
+msgid "Actual charge"
+msgstr "প্রকৃত চার্জ"
+
+msgid "against rates"
+msgstr "হারের তুলনায়"
+
+msgid "Waiting for settlement"
+msgstr "সেটেলমেন্টের অপেক্ষায়"
+
+msgid "held by SSLCommerz"
+msgstr "SSLCommerz-এর কাছে আছে"
+
+msgid "By method"
+msgstr "পদ্ধতি অনুযায়ী"
+
+msgid "Method group"
+msgstr "পদ্ধতির গ্রুপ"
+
+msgid "Agreed rate"
+msgstr "চুক্তির হার"
+
+msgid "Amount"
+msgstr "পরিমাণ"
+
+msgid "Actual"
+msgstr "প্রকৃত"
+
+msgid "Effective rate"
+msgstr "কার্যকর হার"
+
+msgid "No gateway payments in this period."
+msgstr "এই সময়ে গেটওয়েতে কোনো পেমেন্ট নেই।"
+
+msgid "All"
+msgstr "সব"
+
+msgid "Differences only"
+msgstr "শুধু পার্থক্য"
+
+msgid "Transaction"
+msgstr "লেনদেন"
+
+msgid "Purpose"
+msgstr "উদ্দেশ্য"
+
+msgid "Method"
+msgstr "পদ্ধতি"
+
+msgid "Difference"
+msgstr "পার্থক্য"
+
+msgid "Nothing to show."
+msgstr "দেখানোর মতো কিছু নেই।"
+
+#, python-format
+msgid "%(more)s older payments not shown. Download the CSV for the full list."
+msgstr ""
+"আরও %(more)sটি পুরোনো পেমেন্ট দেখানো হয়নি। পুরো তালিকার জন্য CSV ডাউনলোড "
+"করুন।"
+
+msgid "Agreed rates"
+msgstr "চুক্তির হার"
+
+msgid "Change rates"
+msgstr "হার বদলান"
+
+msgid "default"
+msgstr "ডিফল্ট"
+
+msgid "off"
+msgstr "বন্ধ"
+
+msgid "Settlements received"
+msgstr "প্রাপ্ত সেটেলমেন্ট"
+
+msgid "Money held"
+msgstr "রাখা টাকা"
+
+msgid "Money held for others"
+msgstr "অন্যদের জন্য রাখা টাকা"
+
+msgid "Money in our accounts that is not our income yet."
+msgstr "আমাদের অ্যাকাউন্টে থাকা টাকা যা এখনও আমাদের আয় নয়।"
+
+msgid "stay payments and deposits"
+msgstr "স্টে-র পেমেন্ট ও জামানত"
+
+msgid "Host payouts"
+msgstr "হোস্ট পেআউট"
+
+msgid "earned day by day"
+msgstr "দিনে দিনে অর্জিত"
+
+msgid "Guest money by guest"
+msgstr "অতিথি অনুযায়ী টাকা"
+
+msgid "Nothing held."
+msgstr "কিছু রাখা নেই।"
+
+msgid "Owed to each host"
+msgstr "প্রত্যেক হোস্টের পাওনা"
+
+msgid "Nothing owed."
+msgstr "কিছু পাওনা নেই।"
+
+msgid "Registration fees being earned"
+msgstr "অর্জিত হচ্ছে এমন নিবন্ধন ফি"
+
+msgid "Period"
+msgstr "মেয়াদ"
+
+msgid "Fee without VAT"
+msgstr "ভ্যাট ছাড়া ফি"
+
+msgid "Earned"
+msgstr "অর্জিত"
+
+msgid "Progress"
+msgstr "অগ্রগতি"
+
+msgid "Still to earn"
+msgstr "বাকি অর্জন"
+
+msgid "Nothing to earn."
+msgstr "অর্জনের কিছু নেই।"
+
+msgid "Print"
+msgstr "প্রিন্ট"
+
+msgid "Less: fee refunds"
+msgstr "বাদ: ফি রিফান্ড"
+
+msgid "Less"
+msgstr "বাদ"
+
+msgid "Income after SSLCommerz charges"
+msgstr "SSLCommerz চার্জের পরের আয়"
+
+msgid "Income after bank deductions"
+msgstr "ব্যাংক কর্তনের পরের আয়"
+
+msgid "Net loss"
+msgstr "নিট লোকসান"
+
+msgid ""
+"Amounts in BDT. Income is shown without VAT. Guest money for stays is not "
+"income; only the commission is. Registration fees are earned day by day over"
+" the validity period."
+msgstr ""
+"অঙ্ক টাকায়। আয় ভ্যাট ছাড়া দেখানো হয়েছে। স্টে-র জন্য অতিথির টাকা আয় নয়;"
+" শুধু কমিশন আয়। নিবন্ধন ফি মেয়াদজুড়ে দিনে দিনে অর্জিত হয়।"
+
+msgid ""
+"Every posting, newest first. Entries are never edited: a mistake is "
+"corrected by a reversal."
+msgstr ""
+"প্রতিটি পোস্টিং, নতুনটি আগে। এন্ট্রি কখনো সম্পাদনা হয় না: ভুল সংশোধন হয় "
+"রিভার্সাল দিয়ে।"
+
+msgid "Number, description or transaction ID"
+msgstr "নম্বর, বিবরণ বা লেনদেন আইডি"
+
+msgid "All kinds"
+msgstr "সব ধরন"
+
+msgid "Filter"
+msgstr "ছাঁকুন"
+
+msgid "Entry"
+msgstr "এন্ট্রি"
+
+msgid "Accounts"
+msgstr "হিসাবসমূহ"
+
+msgid "No entries."
+msgstr "কোনো এন্ট্রি নেই।"
+
+msgid "Newer"
+msgstr "নতুনগুলো"
+
+msgid "Older"
+msgstr "পুরোনোগুলো"
+
+msgid "Balance"
+msgstr "ব্যালান্স"
+
+msgid "Closing balance"
+msgstr "সমাপনী ব্যালান্স"
+
+msgid "Month close"
+msgstr "মাস সমাপনী"
+
+msgid "Month and year close"
+msgstr "মাস ও বছর সমাপনী"
+
+msgid ""
+"A closed month takes no new entries. Automatic postings that arrive late go "
+"into the next open month and say so. When all twelve months are closed, the "
+"year's result moves to retained surplus."
+msgstr ""
+"বন্ধ মাসে নতুন এন্ট্রি নেওয়া হয় না। দেরিতে আসা স্বয়ংক্রিয় পোস্টিং পরের "
+"খোলা মাসে যায় এবং তা উল্লেখ থাকে। বারো মাসই বন্ধ হলে বছরের ফলাফল সংরক্ষিত "
+"উদ্বৃত্তে যায়।"
+
+msgid "Year closed"
+msgstr "বছর বন্ধ"
+
+msgid "Close the year"
+msgstr "বছর বন্ধ করুন"
+
+msgid "entries"
+msgstr "এন্ট্রি"
+
+msgid "Reason"
+msgstr "কারণ"
+
+msgid "Reopen"
+msgstr "আবার খুলুন"
+
+msgid "Close"
+msgstr "বন্ধ করুন"
+
+msgid "Current or future"
+msgstr "চলতি বা ভবিষ্যৎ"
+
+msgid "Bank reconciliation"
+msgstr "ব্যাংক মিলকরণ"
+
+msgid "Reconciled"
+msgstr "মিলেছে"
+
+msgid "Statement side"
+msgstr "স্টেটমেন্টের দিক"
+
+msgid "Balance on the bank statement"
+msgstr "ব্যাংক স্টেটমেন্টের ব্যালান্স"
+
+msgid "Add: money in our books, not yet on the statement"
+msgstr "যোগ: আমাদের খাতায় আসা টাকা, স্টেটমেন্টে এখনও নেই"
+
+msgid "Less: money out in our books, not yet on the statement"
+msgstr "বাদ: আমাদের খাতায় যাওয়া টাকা, স্টেটমেন্টে এখনও নেই"
+
+msgid "Adjusted statement balance"
+msgstr "সমন্বিত স্টেটমেন্ট ব্যালান্স"
+
+msgid "Book side"
+msgstr "খাতার দিক"
+
+msgid "Balance in our books"
+msgstr "আমাদের খাতার ব্যালান্স"
+
+msgid "Add or less: on the statement, not yet in our books"
+msgstr "যোগ বা বাদ: স্টেটমেন্টে আছে, আমাদের খাতায় এখনও নেই"
+
+msgid "Adjusted book balance"
+msgstr "সমন্বিত খাতার ব্যালান্স"
+
+msgid "Import statement"
+msgstr "স্টেটমেন্ট আমদানি"
+
+msgid "Match automatically"
+msgstr "স্বয়ংক্রিয়ভাবে মেলান"
+
+msgid "Statement lines"
+msgstr "স্টেটমেন্টের লাইন"
+
+msgid "In our books"
+msgstr "আমাদের খাতায়"
+
+msgid "matched"
+msgstr "মিলেছে"
+
+msgid "undo"
+msgstr "ফিরিয়ে নিন"
+
+msgid "ignored"
+msgstr "উপেক্ষিত"
+
+msgid "Match with…"
+msgstr "এর সাথে মেলান…"
+
+msgid "Match"
+msgstr "মেলান"
+
+msgid "Add to books"
+msgstr "খাতায় যোগ করুন"
+
+msgid "ignore"
+msgstr "উপেক্ষা করুন"
+
+msgid "No statement imported yet."
+msgstr "এখনও কোনো স্টেটমেন্ট আমদানি হয়নি।"
+
+msgid "In our books, not yet on the statement"
+msgstr "আমাদের খাতায় আছে, স্টেটমেন্টে এখনও নেই"
+
+msgid "Record"
+msgstr "লিখুন"
+
+msgid "Record a transaction"
+msgstr "একটি লেনদেন লিখুন"
+
+msgid ""
+"Payments, refunds, payouts and penalties post themselves. Use this for "
+"everything else."
+msgstr ""
+"পেমেন্ট, রিফান্ড, পেআউট ও জরিমানা নিজে থেকেই পোস্ট হয়। বাকি সবকিছুর জন্য "
+"এটি ব্যবহার করুন।"
+
+msgid "Journal entry"
+msgstr "জার্নাল এন্ট্রি"
+
+msgid "SSLCommerz is holding"
+msgstr "SSLCommerz-এর কাছে আছে"
+
+msgid "Enter the amount it credited to the bank."
+msgstr "ব্যাংকে যে পরিমাণ জমা দিয়েছে তা লিখুন।"
+
+msgid "VAT payable now"
+msgstr "এখন দেয় ভ্যাট"
+
+msgid "Closed months cannot take new entries."
+msgstr "বন্ধ মাসে নতুন এন্ট্রি নেওয়া যায় না।"
+
+msgid "Post"
+msgstr "পোস্ট করুন"
+
+msgid "Debits equal credits"
+msgstr "ডেবিট ও ক্রেডিট সমান"
+
+msgid "Code"
+msgstr "কোড"
+
+#, python-format
+msgid ""
+"Fees include VAT at %(p)s%%. This shows VAT collected, returned in refunds "
+"and deposited."
+msgstr ""
+"ফি-তে %(p)s%% হারে ভ্যাট ধরা আছে। এখানে সংগৃহীত, রিফান্ডে ফেরত দেওয়া ও জমা "
+"দেওয়া ভ্যাট দেখানো হয়েছে।"
+
+msgid "Record VAT deposit"
+msgstr "ভ্যাট জমা লিখুন"
+
+msgid "Month"
+msgstr "মাস"
+
+msgid "Collected"
+msgstr "সংগৃহীত"
+
+msgid "Returned in refunds"
+msgstr "রিফান্ডে ফেরত"
+
+msgid "Net VAT"
+msgstr "নিট ভ্যাট"
+
+msgid "Deposited"
+msgstr "জমা দেওয়া"
+
+msgid "VAT still to deposit"
+msgstr "জমা দেওয়ার বাকি ভ্যাট"
+
+msgid "Balance of the VAT payable account at the end of the period."
+msgstr "মেয়াদ শেষে দেয় ভ্যাট হিসাবের ব্যালান্স।"
+
+msgid "Identity"
+msgstr "পরিচয়"
+
+msgid "Confirm codes"
+msgstr "কোড নিশ্চিত করুন"
+
+msgid "Account type"
+msgstr "অ্যাকাউন্টের ধরন"
+
+msgid "Payment"
+msgstr "পেমেন্ট"
+
+msgid "Why register?"
+msgstr "কেন নিবন্ধন করবেন?"
+
+msgid "Full details of every verified plot, building and flat"
+msgstr "যাচাই করা প্রতিটি প্লট, ভবন ও ফ্ল্যাটের পূর্ণ বিবরণ"
+
+msgid "Private messaging with owners, developers and shops"
+msgstr "মালিক, ডেভেলপার ও দোকানের সাথে ব্যক্তিগত বার্তা"
+
+msgid "Secure payment through SSLCommerz"
+msgstr "SSLCommerz-এর মাধ্যমে নিরাপদ পেমেন্ট"
+
+msgid "Your own dashboard for each account type"
+msgstr "প্রতিটি অ্যাকাউন্ট ধরনের নিজস্ব ড্যাশবোর্ড"
+
+#, python-format
+msgid "New %(kind_label)s account"
+msgstr "নতুন %(kind_label)s অ্যাকাউন্ট"
+
+msgid "Create account and continue to payment"
+msgstr "অ্যাকাউন্ট তৈরি করে পেমেন্টে যান"
+
+msgid "Choose a different type"
+msgstr "অন্য ধরন বেছে নিন"
+
+msgid "Choose account"
+msgstr "অ্যাকাউন্ট বেছে নিন"
+
+msgid "Which account do you want to use?"
+msgstr "কোন অ্যাকাউন্ট ব্যবহার করতে চান?"
+
+msgid "Choose your first account type"
+msgstr "আপনার প্রথম অ্যাকাউন্টের ধরন বেছে নিন"
+
+msgid "Add another account type"
+msgstr "আরেকটি অ্যাকাউন্ট ধরন যোগ করুন"
+
+msgid "Account types"
+msgstr "অ্যাকাউন্টের ধরন"
+
+msgid "One email, several accounts"
+msgstr "এক ইমেইল, একাধিক অ্যাকাউন্ট"
+
+msgid ""
+"You can hold one account of each type with the same email. Each has its own "
+"dashboard, messages and registration fee. Switch any time from the profile "
+"menu."
+msgstr ""
+"একই ইমেইলে প্রতিটি ধরনের একটি করে অ্যাকাউন্ট রাখতে পারেন। প্রত্যেকটির আলাদা "
+"ড্যাশবোর্ড, বার্তা ও নিবন্ধন ফি আছে। প্রোফাইল মেনু থেকে যেকোনো সময় বদলাতে "
+"পারেন।"
+
+msgid "Log in"
+msgstr "লগ ইন"
+
+msgid "Welcome back"
+msgstr "আবার স্বাগতম"
+
+msgid "Log in with your email or mobile number."
+msgstr "আপনার ইমেইল বা মোবাইল নম্বর দিয়ে লগ ইন করুন।"
+
+msgid "Forgot password?"
+msgstr "পাসওয়ার্ড ভুলে গেছেন?"
+
+msgid "New here?"
+msgstr "নতুন?"
+
+msgid "Create an account"
+msgstr "অ্যাকাউন্ট তৈরি করুন"
+
+msgid "Reset password"
+msgstr "পাসওয়ার্ড রিসেট"
+
+msgid "Reset your password"
+msgstr "আপনার পাসওয়ার্ড রিসেট করুন"
+
+msgid "We will send a code to the email of your account."
+msgstr "আপনার অ্যাকাউন্টের ইমেইলে আমরা একটি কোড পাঠাব।"
+
+msgid "Send code"
+msgstr "কোড পাঠান"
+
+msgid "Back to log in"
+msgstr "লগ ইনে ফিরে যান"
+
+msgid "Choose a new password"
+msgstr "নতুন পাসওয়ার্ড বেছে নিন"
+
+msgid "Save password"
+msgstr "পাসওয়ার্ড সংরক্ষণ"
+
+msgid "Verified"
+msgstr "যাচাইকৃত"
+
+msgid "Member since"
+msgstr "সদস্য হয়েছেন"
+
+msgid "Register"
+msgstr "নিবন্ধন"
+
+msgid "Create your identity"
+msgstr "আপনার পরিচয় তৈরি করুন"
+
+msgid ""
+"One identity can hold an owner, visitor, developer and service account. You "
+"choose the type in the next step."
+msgstr ""
+"একটি পরিচয়ে মালিক, ভিজিটর, ডেভেলপার ও সেবাদাতা অ্যাকাউন্ট রাখা যায়। পরের "
+"ধাপে ধরন বেছে নেবেন।"
+
+msgid "Continue"
+msgstr "এগিয়ে যান"
+
+msgid "Already registered?"
+msgstr "আগেই নিবন্ধন করেছেন?"
+
+msgid "Password and security"
+msgstr "পাসওয়ার্ড ও নিরাপত্তা"
+
+msgid "Change password"
+msgstr "পাসওয়ার্ড বদলান"
+
+msgid "Log out everywhere"
+msgstr "সব জায়গা থেকে লগ আউট"
+
+msgid "Ends your session on every phone and computer, including this one."
+msgstr "এটিসহ প্রতিটি ফোন ও কম্পিউটারে আপনার সেশন শেষ করে।"
+
+msgid "Log out on all devices"
+msgstr "সব ডিভাইস থেকে লগ আউট"
+
+#, python-format
+msgid "Details of your %(k)s account and your identity."
+msgstr "আপনার %(k)s অ্যাকাউন্ট ও পরিচয়ের বিবরণ।"
+
+#, python-format
+msgid "%(k)s account"
+msgstr "%(k)s অ্যাকাউন্ট"
+
+msgid ""
+"Shared by all your accounts. Email and mobile number are changed through "
+"support."
+msgstr ""
+"আপনার সব অ্যাকাউন্টে একই। ইমেইল ও মোবাইল নম্বর সহায়তার মাধ্যমে বদলানো হয়।"
+
+msgid "Email"
+msgstr "ইমেইল"
+
+msgid "Mobile"
+msgstr "মোবাইল"
+
+msgid "Save changes"
+msgstr "পরিবর্তন সংরক্ষণ"
+
+msgid "Close this account"
+msgstr "এই অ্যাকাউন্ট বন্ধ করুন"
+
+msgid ""
+"Only this account type is closed. Your other accounts and financial records "
+"stay."
+msgstr ""
+"শুধু এই অ্যাকাউন্ট ধরনটি বন্ধ হবে। আপনার অন্য অ্যাকাউন্ট ও আর্থিক রেকর্ড "
+"থাকবে।"
+
+msgid "Close this account? This cannot be undone from here."
+msgstr "এই অ্যাকাউন্ট বন্ধ করবেন? এখান থেকে আর ফেরানো যাবে না।"
+
+msgid "Close account"
+msgstr "অ্যাকাউন্ট বন্ধ করুন"
+
+msgid "Confirm your email and mobile"
+msgstr "আপনার ইমেইল ও মোবাইল নিশ্চিত করুন"
+
+#, python-format
+msgid "We sent a six-digit code to %(e)s and another to %(m)s."
+msgstr "আমরা %(e)s-এ একটি ছয় অঙ্কের কোড এবং %(m)s-এ আরেকটি কোড পাঠিয়েছি।"
+
+msgid "Send email code again"
+msgstr "ইমেইল কোড আবার পাঠান"
+
+msgid "Send SMS code again"
+msgstr "SMS কোড আবার পাঠান"
+
+msgid "About"
+msgstr "পরিচিতি"
+
+msgid "How it works"
+msgstr "কীভাবে কাজ করে"
+
+msgid "Fees"
+msgstr "ফি"
+
+msgid "Terms"
+msgstr "শর্তাবলি"
+
+msgid "Privacy"
+msgstr "গোপনীয়তা"
+
+msgid "Help"
+msgstr "সাহায্য"
+
+msgid "Closes"
+msgstr "বন্ধ হবে"
+
+msgid "left"
+msgstr "বাকি"
+
+msgid "Final offers due"
+msgstr "চূড়ান্ত প্রস্তাবের শেষ সময়"
+
+msgid "Arrangement"
+msgstr "ব্যবস্থা"
+
+msgid "Floors wanted"
+msgstr "কাঙ্ক্ষিত তলা"
+
+msgid "Owner share expected"
+msgstr "মালিকের প্রত্যাশিত অংশ"
+
+msgid "Area"
+msgstr "আয়তন"
+
+msgid "Start by"
+msgstr "শুরু করতে হবে"
+
+msgid "Scope of work"
+msgstr "কাজের পরিধি"
+
+msgid "Rooms:"
+msgstr "কক্ষ:"
+
+msgid "Style:"
+msgstr "স্টাইল:"
+
+msgid "Construction and joint venture"
+msgstr "নির্মাণ ও যৌথ উদ্যোগ"
+
+msgid "since"
+msgstr "থেকে"
+
+msgid "people"
+msgstr "জন"
+
+msgid "Message company"
+msgstr "কোম্পানিকে বার্তা"
+
+msgid "Completed projects"
+msgstr "সম্পন্ন প্রকল্প"
+
+msgid "Handed over here"
+msgstr "এখানে হস্তান্তর করেছে"
+
+msgid "Memberships"
+msgstr "সদস্যপদ"
+
+msgid "No portfolio yet."
+msgstr "এখনও কোনো পোর্টফোলিও নেই।"
+
+msgid "Your offer"
+msgstr "আপনার প্রস্তাব"
+
+msgid "Tender status"
+msgstr "টেন্ডারের অবস্থা"
+
+msgid "Your bid"
+msgstr "আপনার বিড"
+
+msgid "to owner"
+msgstr "মালিককে"
+
+msgid "No bids yet."
+msgstr "এখনও কোনো বিড নেই।"
+
+msgid "See open tenders"
+msgstr "খোলা টেন্ডার দেখুন"
+
+msgid ""
+"Invite interior companies to quote for a completed or semi-complete building"
+" or flat."
+msgstr ""
+"সম্পূর্ণ বা আংশিক সম্পূর্ণ ভবন বা ফ্ল্যাটের জন্য ইন্টেরিয়র কোম্পানিগুলোকে "
+"কোটেশন দিতে আমন্ত্রণ জানান।"
+
+msgid ""
+"Invite developer companies to build on your plot, by contract or joint "
+"venture."
+msgstr ""
+"চুক্তি বা যৌথ উদ্যোগে আপনার প্লটে নির্মাণের জন্য ডেভেলপার কোম্পানিগুলোকে "
+"আমন্ত্রণ জানান।"
+
+msgid "New tender"
+msgstr "নতুন টেন্ডার"
+
+msgid "Post a complete or semi-complete building or flat first."
+msgstr "প্রথমে একটি সম্পূর্ণ বা আংশিক সম্পূর্ণ ভবন বা ফ্ল্যাট পোস্ট করুন।"
+
+msgid "Post your plot first."
+msgstr "প্রথমে আপনার প্লট পোস্ট করুন।"
+
+msgid "Post property"
+msgstr "প্রপার্টি পোস্ট করুন"
+
+msgid "Bids"
+msgstr "বিড"
+
+msgid "Status"
+msgstr "অবস্থা"
+
+msgid "No tenders yet."
+msgstr "এখনও কোনো টেন্ডার নেই।"
+
+msgid "Company profile and portfolio"
+msgstr "কোম্পানি প্রোফাইল ও পোর্টফোলিও"
+
+msgid "Owners see this when they compare bids."
+msgstr "বিড তুলনার সময় মালিকেরা এটি দেখেন।"
+
+msgid "View as owners see it"
+msgstr "মালিকেরা যেভাবে দেখেন"
+
+msgid "Company"
+msgstr "কোম্পানি"
+
+msgid "Save"
+msgstr "সংরক্ষণ"
+
+msgid "Completed work"
+msgstr "সম্পন্ন কাজ"
+
+msgid "Remove"
+msgstr "সরান"
+
+msgid "Add your finished projects so owners can judge your work."
+msgstr ""
+"মালিকেরা যেন আপনার কাজ বিচার করতে পারেন, তাই সম্পন্ন প্রকল্পগুলো যোগ করুন।"
+
+msgid "Add a project"
+msgstr "একটি প্রকল্প যোগ করুন"
+
+msgid "Add to portfolio"
+msgstr "পোর্টফোলিওতে যোগ করুন"
+
+msgid "company"
+msgstr "কোম্পানি"
+
+msgid "owner"
+msgstr "মালিক"
+
+msgid "Planned finish"
+msgstr "পরিকল্পিত সমাপ্তি"
+
+msgid "Agreed"
+msgstr "সম্মত"
+
+msgid "Milestones"
+msgstr "মাইলফলক"
+
+msgid "Late"
+msgstr "দেরি"
+
+msgid "Due"
+msgstr "নির্ধারিত"
+
+msgid "Accept"
+msgstr "গ্রহণ করুন"
+
+msgid "What needs fixing"
+msgstr "কী ঠিক করতে হবে"
+
+msgid "Query"
+msgstr "প্রশ্ন তুলুন"
+
+msgid "Add a milestone"
+msgstr "একটি মাইলফলক যোগ করুন"
+
+msgid "Add"
+msgstr "যোগ করুন"
+
+msgid "Post progress"
+msgstr "অগ্রগতি জানান"
+
+msgid "Post update"
+msgstr "হালনাগাদ পোস্ট করুন"
+
+msgid "Choosing a milestone marks it done and asks the owner to accept it."
+msgstr ""
+"মাইলফলক বেছে নিলে তা সম্পন্ন হিসেবে চিহ্নিত হবে এবং মালিককে গ্রহণ করতে বলা "
+"হবে।"
+
+msgid "Progress updates"
+msgstr "অগ্রগতির হালনাগাদ"
+
+msgid "No updates yet."
+msgstr "এখনও কোনো হালনাগাদ নেই।"
+
+msgid "Agreement"
+msgstr "চুক্তি"
+
+msgid "Open signed agreement"
+msgstr "স্বাক্ষরিত চুক্তি খুলুন"
+
+msgid "Upload the signed agreement. Both sides can open it."
+msgstr "স্বাক্ষরিত চুক্তি আপলোড করুন। দুই পক্ষই এটি খুলতে পারবে।"
+
+msgid "Upload"
+msgstr "আপলোড"
+
+msgid "Changes"
+msgstr "পরিবর্তন"
+
+msgid "days"
+msgstr "দিন"
+
+msgid "Decline"
+msgstr "প্রত্যাখ্যান করুন"
+
+msgid "No changes."
+msgstr "কোনো পরিবর্তন নেই।"
+
+msgid "Request a change"
+msgstr "পরিবর্তনের অনুরোধ"
+
+msgid "Send"
+msgstr "পাঠান"
+
+msgid "Payments between you"
+msgstr "আপনাদের মধ্যে পেমেন্ট"
+
+msgid "Paid directly, recorded here for reference only."
+msgstr "সরাসরি পরিশোধিত, এখানে শুধু রেকর্ডের জন্য লেখা।"
+
+msgid "confirmed by both"
+msgstr "দুই পক্ষই নিশ্চিত করেছে"
+
+msgid "waiting for the other side"
+msgstr "অন্য পক্ষের অপেক্ষায়"
+
+msgid "None recorded."
+msgstr "কিছু লেখা নেই।"
+
+msgid "Record a payment"
+msgstr "একটি পেমেন্ট লিখুন"
+
+msgid "Close with handover"
+msgstr "হস্তান্তর করে বন্ধ করুন"
+
+msgid "Handover date"
+msgstr "হস্তান্তরের তারিখ"
+
+msgid "Defects to fix"
+msgstr "যে ত্রুটি ঠিক করতে হবে"
+
+msgid "Close this project?"
+msgstr "এই প্রকল্প বন্ধ করবেন?"
+
+msgid "Close project"
+msgstr "প্রকল্প বন্ধ করুন"
+
+msgid "Handed over"
+msgstr "হস্তান্তরিত"
+
+msgid "No projects yet"
+msgstr "এখনও কোনো প্রকল্প নেই"
+
+msgid "A project starts when a tender is awarded."
+msgstr "টেন্ডারে কার্যাদেশ দিলে প্রকল্প শুরু হয়।"
+
+msgid "Tender review"
+msgstr "টেন্ডার পর্যালোচনা"
+
+msgid "Staff desk"
+msgstr "স্টাফ ডেস্ক"
+
+msgid "Tenders waiting"
+msgstr "অপেক্ষমাণ টেন্ডার"
+
+msgid "not verified"
+msgstr "যাচাই হয়নি"
+
+msgid "Note if returning"
+msgstr "ফেরত দিলে নোট"
+
+msgid "Open it"
+msgstr "খুলে দিন"
+
+msgid "Return"
+msgstr "ফেরত দিন"
+
+msgid "Nothing waiting."
+msgstr "কিছু অপেক্ষায় নেই।"
+
+msgid "No other company can see it."
+msgstr "অন্য কোনো কোম্পানি এটি দেখতে পারবে না।"
+
+msgid "Open project"
+msgstr "প্রকল্প খুলুন"
+
+msgid "You are shortlisted. Send your best and final offer below before"
+msgstr ""
+"আপনি সংক্ষিপ্ত তালিকায় আছেন। নিচে আপনার সেরা ও চূড়ান্ত প্রস্তাব পাঠান, শেষ"
+" সময়"
+
+msgid "Withdraw your bid?"
+msgstr "আপনার বিড প্রত্যাহার করবেন?"
+
+msgid "Withdraw bid"
+msgstr "বিড প্রত্যাহার"
+
+msgid "Earlier versions"
+msgstr "আগের সংস্করণ"
+
+msgid "Open account"
+msgstr "অ্যাকাউন্ট খুলুন"
+
+msgid "Final offer"
+msgstr "চূড়ান্ত প্রস্তাব"
+
+msgid "Revise your bid"
+msgstr "আপনার বিড সংশোধন করুন"
+
+msgid "Place your bid"
+msgstr "আপনার বিড দিন"
+
+msgid "Itemised quotation (optional)"
+msgstr "বিস্তারিত কোটেশন (ঐচ্ছিক)"
+
+msgid "Room"
+msgstr "কক্ষ"
+
+msgid "Item"
+msgstr "আইটেম"
+
+msgid "Material / brand"
+msgstr "উপকরণ / ব্র্যান্ড"
+
+msgid "Qty"
+msgstr "পরিমাণ"
+
+msgid "Rate"
+msgstr "দর"
+
+msgid "Add line"
+msgstr "লাইন যোগ করুন"
+
+msgid "Send updated bid"
+msgstr "হালনাগাদ বিড পাঠান"
+
+msgid "Submit sealed bid"
+msgstr "সিলবদ্ধ বিড জমা দিন"
+
+msgid "Questions and answers"
+msgstr "প্রশ্ন ও উত্তর"
+
+msgid "No answers yet."
+msgstr "এখনও কোনো উত্তর নেই।"
+
+msgid "Your question"
+msgstr "আপনার প্রশ্ন"
+
+msgid "waiting for answer"
+msgstr "উত্তরের অপেক্ষায়"
+
+msgid "Message the owner privately"
+msgstr "মালিককে ব্যক্তিগতভাবে বার্তা দিন"
+
+msgid "Ask the owner"
+msgstr "মালিককে জিজ্ঞাসা করুন"
+
+msgid "Sealed bidding"
+msgstr "সিলবদ্ধ বিডিং"
+
+msgid ""
+"Your price is never shown to other companies. Unsuccessful bidders are told "
+"the result without the winning price."
+msgstr ""
+"আপনার দাম কখনো অন্য কোম্পানিকে দেখানো হয় না। যারা পান না, তাঁদের বিজয়ী দাম"
+" ছাড়া ফলাফল জানানো হয়।"
+
+msgid "Bids are sealed: a company never sees another company's offer."
+msgstr "বিড সিলবদ্ধ: কোনো কোম্পানি অন্য কোম্পানির প্রস্তাব দেখে না।"
+
+msgid "What you want"
+msgstr "আপনি কী চান"
+
+msgid "Timing and rules"
+msgstr "সময় ও নিয়ম"
+
+msgid "No verified companies yet."
+msgstr "এখনও কোনো যাচাইকৃত কোম্পানি নেই।"
+
+msgid "Publish tender"
+msgstr "টেন্ডার প্রকাশ করুন"
+
+msgid "Plots and interior work open for your company's bid."
+msgstr "আপনার কোম্পানির বিডের জন্য খোলা প্লট ও ইন্টেরিয়র কাজ।"
+
+msgid "Company profile"
+msgstr "কোম্পানি প্রোফাইল"
+
+msgid "You can look, but bidding needs a paid and verified company account."
+msgstr ""
+"দেখতে পারবেন, কিন্তু বিড করতে পরিশোধিত ও যাচাইকৃত কোম্পানি অ্যাকাউন্ট লাগবে।"
+
+msgid "You bid"
+msgstr "আপনি বিড করেছেন"
+
+msgid "Invited"
+msgstr "আমন্ত্রিত"
+
+msgid "No open tenders right now"
+msgstr "এই মুহূর্তে কোনো খোলা টেন্ডার নেই"
+
+msgid "You will get an email when a new one opens."
+msgstr "নতুন টেন্ডার খুললে আপনাকে ইমেইল করা হবে।"
+
+msgid "My tenders"
+msgstr "আমার টেন্ডার"
+
+msgid "Awarded to"
+msgstr "কার্যাদেশ পেয়েছে"
+
+msgid "It opens to companies after a quick check."
+msgstr "দ্রুত একটি যাচাইয়ের পর কোম্পানিগুলোর জন্য খুলবে।"
+
+#, python-format
+msgid "%(n)s bid"
+msgid_plural "%(n)s bids"
+msgstr[0] "%(n)sটি বিড"
+msgstr[1] "%(n)sটি বিড"
+
+msgid "Prices sealed until closing"
+msgstr "বন্ধ হওয়া পর্যন্ত দাম সিলবদ্ধ"
+
+msgid "final"
+msgstr "চূড়ান্ত"
+
+msgid "Owner : developer"
+msgstr "মালিক : ডেভেলপার"
+
+msgid "Signing money"
+msgstr "সাইনিং মানি"
+
+msgid "Flats to owner"
+msgstr "মালিককে ফ্ল্যাট"
+
+msgid "Handover"
+msgstr "হস্তান্তর"
+
+msgid "months"
+msgstr "মাস"
+
+msgid "Delay penalty / month"
+msgstr "বিলম্ব জরিমানা / মাস"
+
+msgid "Interim rent"
+msgstr "অন্তর্বর্তী ভাড়া"
+
+msgid "Included,Not included"
+msgstr "অন্তর্ভুক্ত,অন্তর্ভুক্ত নয়"
+
+msgid "Total price"
+msgstr "মোট দাম"
+
+msgid "Rate per sq ft"
+msgstr "প্রতি বর্গফুটের দর"
+
+msgid "Duration"
+msgstr "সময়কাল"
+
+msgid "Warranty"
+msgstr "ওয়ারেন্টি"
+
+msgid "in portfolio"
+msgstr "পোর্টফোলিওতে"
+
+msgid "Details"
+msgstr "বিস্তারিত"
+
+msgid "Specification and payment stages"
+msgstr "স্পেসিফিকেশন ও পেমেন্টের ধাপ"
+
+msgid "Proposal file"
+msgstr "প্রস্তাবনার ফাইল"
+
+msgid "Award the work to this company? Other bidders will be told."
+msgstr "কাজটি এই কোম্পানিকে দেবেন? অন্য বিডারদের জানানো হবে।"
+
+msgid "Award"
+msgstr "কার্যাদেশ দিন"
+
+msgid "Save shortlist"
+msgstr "সংক্ষিপ্ত তালিকা সংরক্ষণ"
+
+msgid ""
+"Bids are sealed until the tender closes. You will be told when it closes."
+msgstr "টেন্ডার বন্ধ হওয়া পর্যন্ত বিড সিলবদ্ধ। বন্ধ হলে আপনাকে জানানো হবে।"
+
+msgid "Ask shortlisted companies for a final offer"
+msgstr "সংক্ষিপ্ত তালিকার কোম্পানিগুলোর কাছে চূড়ান্ত প্রস্তাব চান"
+
+msgid "hours"
+msgstr "ঘণ্টা"
+
+msgid "Start final round"
+msgstr "চূড়ান্ত পর্ব শুরু করুন"
+
+msgid "Questions from bidders"
+msgstr "বিডারদের প্রশ্ন"
+
+msgid "Answer, visible to every bidder"
+msgstr "উত্তর, প্রত্যেক বিডার দেখবেন"
+
+msgid "Answer"
+msgstr "উত্তর দিন"
+
+msgid "No questions."
+msgstr "কোনো প্রশ্ন নেই।"
+
+msgid "Extend closing"
+msgstr "বন্ধের সময় বাড়ান"
+
+msgid "Reason for cancelling"
+msgstr "বাতিলের কারণ"
+
+msgid "Cancel tender"
+msgstr "টেন্ডার বাতিল করুন"
+
+msgid "About the platform"
+msgstr "প্ল্যাটফর্ম সম্পর্কে"
+
+msgid ""
+"The Jolshiri Abashon Digital Platform brings owners, buyers, developer "
+"companies, interior firms, short-stay guests and household service shops of "
+"the project together in one secure place."
+msgstr ""
+"জলসিঁড়ি আবাসন ডিজিটাল প্ল্যাটফর্ম প্রকল্পের মালিক, ক্রেতা, ডেভেলপার "
+"কোম্পানি, ইন্টেরিয়র প্রতিষ্ঠান, স্বল্পমেয়াদি অতিথি ও গৃহসেবার দোকানগুলোকে "
+"এক নিরাপদ জায়গায় একত্র করে।"
+
+msgid ""
+"Every account is verified, every fee is paid online through SSLCommerz, and "
+"every payment is recorded in the Authority's accounts."
+msgstr ""
+"প্রতিটি অ্যাকাউন্ট যাচাই করা হয়, প্রতিটি ফি SSLCommerz-এর মাধ্যমে অনলাইনে "
+"পরিশোধ হয়, এবং প্রতিটি পেমেন্ট কর্তৃপক্ষের হিসাবে লেখা থাকে।"
+
+msgid "Home"
+msgstr "হোম"
+
+msgid "Jolshiri Abashon digital platform"
+msgstr "জলসিঁড়ি আবাসন ডিজিটাল প্ল্যাটফর্ম"
+
+msgid "Sell, build, stay and maintain, all in one place."
+msgstr "বিক্রি, নির্মাণ, থাকা ও রক্ষণাবেক্ষণ — সব এক জায়গায়।"
+
+msgid ""
+"Owners post plots, buildings and flats. Developers bid. Furnished flats are "
+"booked by the night. Trusted shops take service requests. Every payment is "
+"secure through SSLCommerz."
+msgstr ""
+"মালিকেরা প্লট, ভবন ও ফ্ল্যাট পোস্ট করেন। ডেভেলপাররা বিড করেন। আসবাবসহ "
+"ফ্ল্যাট রাত হিসেবে বুক হয়। বিশ্বস্ত দোকান সেবার অনুরোধ নেয়। প্রতিটি "
+"পেমেন্ট SSLCommerz-এর মাধ্যমে নিরাপদ।"
+
+msgid "Create your account"
+msgstr "আপনার অ্যাকাউন্ট তৈরি করুন"
+
+msgid "See fees"
+msgstr "ফি দেখুন"
+
+msgid "Plots and flats"
+msgstr "প্লট ও ফ্ল্যাট"
+
+msgid "Verified owners"
+msgstr "যাচাইকৃত মালিক"
+
+msgid "Sealed bids"
+msgstr "সিলবদ্ধ বিড"
+
+msgid "Developers and interiors"
+msgstr "ডেভেলপার ও ইন্টেরিয়র"
+
+msgid "Book by the night"
+msgstr "রাত হিসেবে বুক করুন"
+
+msgid "Electric, sanitary, more"
+msgstr "ইলেকট্রিক, স্যানিটারি ও আরও"
+
+msgid "Choose how you will use the platform"
+msgstr "প্ল্যাটফর্ম কীভাবে ব্যবহার করবেন বেছে নিন"
+
+msgid ""
+"One email can hold one account of each type. Each type has its own "
+"dashboard."
+msgstr ""
+"একটি ইমেইলে প্রতিটি ধরনের একটি করে অ্যাকাউন্ট রাখা যায়। প্রত্যেক ধরনের "
+"নিজস্ব ড্যাশবোর্ড আছে।"
+
+msgid ""
+"Post plots, buildings and flats, find developers, host stays and request "
+"services."
+msgstr ""
+"প্লট, ভবন ও ফ্ল্যাট পোস্ট করুন, ডেভেলপার খুঁজুন, স্টে হোস্ট করুন এবং সেবার "
+"অনুরোধ করুন।"
+
+msgid "Register as owner"
+msgstr "মালিক হিসেবে নিবন্ধন"
+
+msgid ""
+"See full details of every listing, message owners, visit and book stays."
+msgstr ""
+"প্রতিটি লিস্টিংয়ের পূর্ণ বিবরণ দেখুন, মালিককে বার্তা দিন, ভিজিট করুন ও স্টে"
+" বুক করুন।"
+
+msgid "Register as visitor"
+msgstr "ভিজিটর হিসেবে নিবন্ধন"
+
+msgid ""
+"Bid for construction, joint venture and interior work on verified plots."
+msgstr "যাচাইকৃত প্লটে নির্মাণ, যৌথ উদ্যোগ ও ইন্টেরিয়র কাজের জন্য বিড করুন।"
+
+msgid "Register your company"
+msgstr "আপনার কোম্পানি নিবন্ধন করুন"
+
+msgid ""
+"Electric, sanitary and other shops receive service requests from residents."
+msgstr ""
+"ইলেকট্রিক, স্যানিটারি ও অন্যান্য দোকান বাসিন্দাদের কাছ থেকে সেবার অনুরোধ "
+"পায়।"
+
+msgid "Register your shop"
+msgstr "আপনার দোকান নিবন্ধন করুন"
+
+msgid "Today's posts"
+msgstr "আজকের পোস্ট"
+
+msgid "What would you like to post today?"
+msgstr "আজ কী পোস্ট করতে চান?"
+
+msgid "Find open tenders that match your company."
+msgstr "আপনার কোম্পানির সাথে মেলে এমন খোলা টেন্ডার খুঁজুন।"
+
+msgid "New service requests appear on your dashboard."
+msgstr "নতুন সেবার অনুরোধ আপনার ড্যাশবোর্ডে আসবে।"
+
+msgid "Search plots, buildings, flats and stays."
+msgstr "প্লট, ভবন, ফ্ল্যাট ও স্টে খুঁজুন।"
+
+msgid "Search"
+msgstr "খুঁজুন"
+
+msgid "Plots"
+msgstr "প্লট"
+
+msgid "Buildings"
+msgstr "ভবন"
+
+msgid "Flats"
+msgstr "ফ্ল্যাট"
+
+msgid "Stays"
+msgstr "স্টে"
+
+msgid "Tenders"
+msgstr "টেন্ডার"
+
+msgid "Advanced search"
+msgstr "বিস্তারিত অনুসন্ধান"
+
+msgid "closes in"
+msgstr "বন্ধ হবে"
+
+msgid "No posts yet today"
+msgstr "আজ এখনও কোনো পোস্ট নেই"
+
+msgid ""
+"Verified owners' plots, buildings and flats will appear here as soon as they"
+" are posted."
+msgstr ""
+"যাচাইকৃত মালিকদের প্লট, ভবন ও ফ্ল্যাট পোস্ট হওয়ামাত্র এখানে দেখা যাবে।"
+
+msgid ""
+"Register with your name, email and mobile, and confirm both with a code."
+msgstr ""
+"নাম, ইমেইল ও মোবাইল দিয়ে নিবন্ধন করুন এবং দুটোই কোড দিয়ে নিশ্চিত করুন।"
+
+msgid "Choose an account type"
+msgstr "অ্যাকাউন্টের ধরন বেছে নিন"
+
+msgid ""
+"Owner, visitor, developer or service provider. You can add the others later "
+"with the same email."
+msgstr ""
+"মালিক, ভিজিটর, ডেভেলপার বা সেবাদাতা। একই ইমেইলে পরে অন্যগুলোও যোগ করতে "
+"পারবেন।"
+
+msgid "Pay the registration fee"
+msgstr "নিবন্ধন ফি পরিশোধ করুন"
+
+msgid ""
+"Pay securely by card, mobile banking or internet banking through SSLCommerz."
+msgstr ""
+"SSLCommerz-এর মাধ্যমে কার্ড, মোবাইল ব্যাংকিং বা ইন্টারনেট ব্যাংকিংয়ে "
+"নিরাপদে পরিশোধ করুন।"
+
+msgid "Get verified"
+msgstr "যাচাই করিয়ে নিন"
+
+msgid ""
+"Upload your documents. An officer checks them before your posts go public."
+msgstr ""
+"আপনার কাগজপত্র আপলোড করুন। আপনার পোস্ট প্রকাশের আগে একজন কর্মকর্তা সেগুলো "
+"যাচাই করবেন।"
+
+msgid "Use your dashboard"
+msgstr "আপনার ড্যাশবোর্ড ব্যবহার করুন"
+
+msgid ""
+"Post, bid, book, message and request services until your registration is due"
+" for renewal."
+msgstr ""
+"নবায়নের সময় না আসা পর্যন্ত পোস্ট, বিড, বুকিং, বার্তা ও সেবার অনুরোধ করুন।"
+
+msgid "Privacy policy"
+msgstr "গোপনীয়তা নীতি"
+
+msgid "Draft text, to be confirmed against the Personal Data Protection Act."
+msgstr ""
+"খসড়া লেখা, ব্যক্তিগত উপাত্ত সুরক্ষা আইনের সাথে মিলিয়ে নিশ্চিত করা হবে।"
+
+msgid ""
+"We collect what each account type needs: your name, email, mobile number, "
+"identity and ownership documents, and payment records. Exact plot numbers, "
+"phone numbers and ranks are never shown publicly."
+msgstr ""
+"প্রতিটি অ্যাকাউন্ট ধরনের যা দরকার আমরা তা-ই সংগ্রহ করি: আপনার নাম, ইমেইল, "
+"মোবাইল নম্বর, পরিচয় ও মালিকানার কাগজ এবং পেমেন্টের রেকর্ড। সঠিক প্লট নম্বর,"
+" ফোন নম্বর ও পদবি কখনো প্রকাশ্যে দেখানো হয় না।"
+
+msgid ""
+"Identity documents are seen only by verification officers, and every view is"
+" recorded. You may see, correct, download or ask us to delete your data, "
+"except records the law requires us to keep."
+msgstr ""
+"পরিচয়ের কাগজ শুধু যাচাই কর্মকর্তারা দেখেন, এবং প্রতিবার দেখা লিখে রাখা হয়।"
+" আইনে রাখতে হয় এমন রেকর্ড ছাড়া আপনি আপনার তথ্য দেখতে, সংশোধন করতে, ডাউনলোড"
+" করতে বা মুছে ফেলতে বলতে পারেন।"
+
+msgid "Terms of use"
+msgstr "ব্যবহারের শর্তাবলি"
+
+msgid "Draft text. The Authority's counsel will supply the final terms."
+msgstr "খসড়া লেখা। চূড়ান্ত শর্তাবলি কর্তৃপক্ষের আইন উপদেষ্টা দেবেন।"
+
+msgid ""
+"One person may hold one account of each type. Information you give must be "
+"true. Registration fees are valid for the period shown at payment."
+msgstr ""
+"একজন ব্যক্তি প্রতিটি ধরনের একটি করে অ্যাকাউন্ট রাখতে পারেন। আপনার দেওয়া "
+"তথ্য সত্য হতে হবে। নিবন্ধন ফি পেমেন্টের সময় দেখানো মেয়াদ পর্যন্ত বৈধ।"
+
+msgid "Listings"
+msgstr "লিস্টিং"
+
+msgid ""
+"Only the verified owner, or a person authorised in writing, may post a "
+"property. Transfer of any plot is subject to the Authority's approval."
+msgstr ""
+"শুধু যাচাইকৃত মালিক, অথবা লিখিতভাবে ক্ষমতাপ্রাপ্ত ব্যক্তি, প্রপার্টি পোস্ট "
+"করতে পারবেন। যেকোনো প্লট হস্তান্তর কর্তৃপক্ষের অনুমোদনসাপেক্ষ।"
+
+msgid "Payments and refunds"
+msgstr "পেমেন্ট ও রিফান্ড"
+
+msgid ""
+"Payments are processed by SSLCommerz. Refunds follow the policy shown before"
+" payment and return to the original payment method."
+msgstr ""
+"পেমেন্ট SSLCommerz প্রক্রিয়া করে। রিফান্ড পেমেন্টের আগে দেখানো নীতি "
+"অনুযায়ী হয় এবং মূল পেমেন্ট পদ্ধতিতেই ফেরত যায়।"
+
+msgid "Conduct"
+msgstr "আচরণ"
+
+msgid ""
+"Do not post false information, contact details in public text, or "
+"photographs of security installations."
+msgstr ""
+"মিথ্যা তথ্য, প্রকাশ্য লেখায় যোগাযোগের তথ্য, বা নিরাপত্তা স্থাপনার ছবি পোস্ট"
+" করবেন না।"
+
+msgid "Nothing waiting. New activity will appear here."
+msgstr "কিছু অপেক্ষায় নেই। নতুন কার্যক্রম এখানে আসবে।"
+
+msgid "dashboard"
+msgstr "ড্যাশবোর্ড"
+
+#, python-format
+msgid "Hello, %(n)s"
+msgstr "স্বাগতম, %(n)s"
+
+msgid "Pay the registration fee to open this account"
+msgstr "এই অ্যাকাউন্ট খুলতে নিবন্ধন ফি পরিশোধ করুন"
+
+msgid ""
+"After payment your documents are checked and the account opens. Until then "
+"you can complete your profile."
+msgstr ""
+"পেমেন্টের পর আপনার কাগজপত্র যাচাই হয়ে অ্যাকাউন্ট খুলবে। ততক্ষণ প্রোফাইল "
+"পূরণ করতে পারেন।"
+
+msgid "Pay now"
+msgstr "এখনই পরিশোধ করুন"
+
+#, python-format
+msgid "Your registration ends in %(d)s days"
+msgstr "আপনার নিবন্ধন %(d)s দিনে শেষ হবে"
+
+msgid "Renew early: the new period is added to the end of the current one."
+msgstr "আগেই নবায়ন করুন: নতুন মেয়াদ বর্তমান মেয়াদের শেষে যোগ হবে।"
+
+msgid "Renew"
+msgstr "নবায়ন করুন"
+
+msgid "Payment received. Your account is being checked."
+msgstr "পেমেন্ট পাওয়া গেছে। আপনার অ্যাকাউন্ট যাচাই হচ্ছে।"
+
+msgid ""
+"Upload your documents and submit them. We will notify you by SMS and email "
+"when it opens."
+msgstr ""
+"আপনার কাগজপত্র আপলোড করে জমা দিন। অ্যাকাউন্ট খুললে আমরা SMS ও ইমেইলে জানাব।"
+
+msgid "Your registration has ended"
+msgstr "আপনার নিবন্ধনের মেয়াদ শেষ হয়েছে"
+
+msgid "Renew to show your posts and use messaging again."
+msgstr "আপনার পোস্ট দেখাতে ও আবার বার্তা ব্যবহার করতে নবায়ন করুন।"
+
+msgid "This account is suspended"
+msgstr "এই অ্যাকাউন্ট স্থগিত"
+
+msgid "Needs your action"
+msgstr "আপনার করণীয়"
+
+msgid "Get started"
+msgstr "শুরু করুন"
+
+msgid "Email and mobile confirmed"
+msgstr "ইমেইল ও মোবাইল নিশ্চিত"
+
+msgid "Registration fee paid"
+msgstr "নিবন্ধন ফি পরিশোধিত"
+
+msgid "Documents verified"
+msgstr "কাগজপত্র যাচাইকৃত"
+
+msgid "Profile photo and description added"
+msgstr "প্রোফাইল ছবি ও বিবরণ যোগ হয়েছে"
+
+msgid "Matching open tenders"
+msgstr "মেলে এমন খোলা টেন্ডার"
+
+msgid "Bids submitted"
+msgstr "জমা দেওয়া বিড"
+
+msgid "Won"
+msgstr "জিতেছেন"
+
+msgid "Trade licence added"
+msgstr "ট্রেড লাইসেন্স যোগ হয়েছে"
+
+msgid "Portfolio project added"
+msgstr "পোর্টফোলিওতে প্রকল্প যোগ হয়েছে"
+
+msgid "Live listings"
+msgstr "চালু লিস্টিং"
+
+msgid "Bids on open tenders"
+msgstr "খোলা টেন্ডারে বিড"
+
+msgid "Stay earnings this month"
+msgstr "এ মাসে স্টে থেকে আয়"
+
+msgid "Open service requests"
+msgstr "খোলা সেবার অনুরোধ"
+
+msgid "First property posted"
+msgstr "প্রথম প্রপার্টি পোস্ট হয়েছে"
+
+msgid "New requests"
+msgstr "নতুন অনুরোধ"
+
+msgid "Jobs today"
+msgstr "আজকের কাজ"
+
+msgid "Rating"
+msgstr "রেটিং"
+
+msgid "Completion rate"
+msgstr "কাজ শেষ করার হার"
+
+msgid "Services and guide prices listed"
+msgstr "সেবা ও আনুমানিক দাম দেওয়া আছে"
+
+msgid "Saved properties"
+msgstr "সংরক্ষিত প্রপার্টি"
+
+msgid "Unread chats"
+msgstr "না পড়া চ্যাট"
+
+msgid "Upcoming stays"
+msgstr "আসন্ন স্টে"
+
+msgid "Days of validity left"
+msgstr "মেয়াদের বাকি দিন"
+
+msgid "Property owner"
+msgstr "প্রপার্টি মালিক"
+
+#, python-format
+msgid "%(t)s ago"
+msgstr "%(t)s আগে"
+
+msgid "Share"
+msgstr "শেয়ার"
+
+msgid "View details"
+msgstr "বিস্তারিত দেখুন"
+
+msgid "Post a property"
+msgstr "প্রপার্টি পোস্ট করুন"
+
+msgid "What are you posting?"
+msgstr "কী পোস্ট করছেন?"
+
+msgid ""
+"Land for sale, or offered to developers for construction or joint venture."
+msgstr ""
+"বিক্রির জন্য জমি, অথবা নির্মাণ বা যৌথ উদ্যোগের জন্য ডেভেলপারদের প্রস্তাব।"
+
+msgid "A whole building, complete or under construction."
+msgstr "একটি পুরো ভবন, সম্পূর্ণ বা নির্মাণাধীন।"
+
+msgid "One apartment in a building."
+msgstr "একটি ভবনের একটি অ্যাপার্টমেন্ট।"
+
+msgid "Compare properties"
+msgstr "প্রপার্টি তুলনা"
+
+msgid "Nothing to compare yet"
+msgstr "এখনও তুলনার কিছু নেই"
+
+msgid "Open a property and choose Add to compare. Up to four."
+msgstr "একটি প্রপার্টি খুলে তুলনায় যোগ করুন বেছে নিন। সর্বোচ্চ চারটি।"
+
+msgid "Preview"
+msgstr "প্রিভিউ"
+
+msgid "Edit"
+msgstr "সম্পাদনা"
+
+msgid "Open to developers"
+msgstr "ডেভেলপারদের জন্য খোলা"
+
+msgid "Road"
+msgstr "রোড"
+
+msgid "Block"
+msgstr "ব্লক"
+
+msgid "only you and officers see this"
+msgstr "শুধু আপনি ও কর্মকর্তারা দেখেন"
+
+msgid "katha"
+msgstr "কাঠা"
+
+msgid "Dimensions"
+msgstr "মাপ"
+
+msgid "corner"
+msgstr "কর্নার"
+
+msgid "Road width"
+msgstr "রাস্তার প্রস্থ"
+
+msgid "Permitted floors"
+msgstr "অনুমোদিত তলা"
+
+msgid "Floor area"
+msgstr "মেঝের আয়তন"
+
+msgid "Floor"
+msgstr "তলা"
+
+msgid "Rooms"
+msgstr "কক্ষ"
+
+msgid "bed"
+msgstr "শোবার ঘর"
+
+msgid "bath"
+msgstr "বাথরুম"
+
+msgid "balcony"
+msgstr "বারান্দা"
+
+msgid "Generator"
+msgstr "জেনারেটর"
+
+msgid "parking"
+msgstr "পার্কিং"
+
+msgid "Furnishing"
+msgstr "আসবাব"
+
+msgid "Service charge"
+msgstr "সার্ভিস চার্জ"
+
+msgid "month"
+msgstr "মাস"
+
+msgid "Occupancy"
+msgstr "বসবাসের অবস্থা"
+
+msgid "Approved plan available"
+msgstr "অনুমোদিত নকশা আছে"
+
+msgid "Available from"
+msgstr "যেদিন থেকে পাওয়া যাবে"
+
+msgid "Watch video"
+msgstr "ভিডিও দেখুন"
+
+msgid "360° tour"
+msgstr "৩৬০° ট্যুর"
+
+msgid "Full details need an active registration"
+msgstr "পূর্ণ বিবরণের জন্য সক্রিয় নিবন্ধন দরকার"
+
+msgid ""
+"Description, measurements, facilities and messaging open after your "
+"registration fee is paid."
+msgstr "নিবন্ধন ফি পরিশোধের পর বিবরণ, মাপ, সুবিধা ও বার্তা খুলে যাবে।"
+
+msgid "Open full access"
+msgstr "পূর্ণ সুবিধা চালু করুন"
+
+msgid "Transfer subject to the Authority's approval"
+msgstr "হস্তান্তর কর্তৃপক্ষের অনুমোদনসাপেক্ষ"
+
+msgid ""
+"Check with the estate office who may buy in this sector before you pay any "
+"money."
+msgstr ""
+"কোনো টাকা দেওয়ার আগে এস্টেট অফিসে জেনে নিন এই সেক্টরে কে কিনতে পারবেন।"
+
+msgid "Asking price"
+msgstr "চাওয়া দাম"
+
+msgid "per katha"
+msgstr "প্রতি কাঠা"
+
+msgid "Open to developer offers"
+msgstr "ডেভেলপারদের প্রস্তাবের জন্য খোলা"
+
+msgid "Edit listing"
+msgstr "লিস্টিং সম্পাদনা"
+
+msgid "Photos and papers"
+msgstr "ছবি ও কাগজপত্র"
+
+msgid "Invite developer bids"
+msgstr "ডেভেলপারদের বিড আহ্বান"
+
+msgid "Invite interior bids"
+msgstr "ইন্টেরিয়র বিড আহ্বান"
+
+msgid "Message owner"
+msgstr "মালিককে বার্তা"
+
+msgid "Messaging arrives in part 5"
+msgstr "বার্তা আসবে পার্ট ৫-এ"
+
+msgid "Request site visit"
+msgstr "সাইট ভিজিটের অনুরোধ"
+
+msgid "Open tender: bid now"
+msgstr "খোলা টেন্ডার: এখনই বিড করুন"
+
+msgid "Saved ✓"
+msgstr "সংরক্ষিত ✓"
+
+msgid "Report this listing"
+msgstr "এই লিস্টিং রিপোর্ট করুন"
+
+msgid "In comparison ✓"
+msgstr "তুলনায় আছে ✓"
+
+msgid "Add to compare"
+msgstr "তুলনায় যোগ করুন"
+
+#, python-format
+msgid "%(v)s views"
+msgstr "%(v)s বার দেখা হয়েছে"
+
+msgid "posted"
+msgstr "পোস্ট হয়েছে"
+
+msgid "Your safety"
+msgstr "আপনার নিরাপত্তা"
+
+msgid ""
+"The exact address and owner's number are shared only through the platform. "
+"Never pay money before checking the papers at the estate office."
+msgstr ""
+"সঠিক ঠিকানা ও মালিকের নম্বর শুধু প্ল্যাটফর্মের মাধ্যমে দেওয়া হয়। এস্টেট "
+"অফিসে কাগজ যাচাইয়ের আগে কখনো টাকা দেবেন না।"
+
+msgid "Similar in"
+msgstr "একই রকম, এখানে"
+
+#, python-format
+msgid "Post a %(kind_label)s"
+msgstr "একটি %(kind_label)s পোস্ট করুন"
+
+msgid "Changing price, size or location sends the listing back for review."
+msgstr "দাম, আয়তন বা অবস্থান বদলালে লিস্টিং আবার পর্যালোচনায় যাবে।"
+
+msgid ""
+"Buyers see only the sector. Road and plot number are used to check "
+"ownership."
+msgstr ""
+"ক্রেতারা শুধু সেক্টর দেখেন। রোড ও প্লট নম্বর মালিকানা যাচাইয়ে ব্যবহৃত হয়।"
+
+msgid "Cancel"
+msgstr "বাতিল"
+
+msgid "Save and add photos"
+msgstr "সংরক্ষণ করে ছবি যোগ করুন"
+
+msgid "Plots, buildings and flats you have posted."
+msgstr "আপনার পোস্ট করা প্লট, ভবন ও ফ্ল্যাট।"
+
+msgid "You can prepare drafts now"
+msgstr "এখনই খসড়া তৈরি করতে পারেন"
+
+msgid "Listings are published after your registration is paid and verified."
+msgstr "নিবন্ধন পরিশোধ ও যাচাইয়ের পর লিস্টিং প্রকাশিত হবে।"
+
+msgid "Verify your identity"
+msgstr "আপনার পরিচয় যাচাই করুন"
+
+msgid ""
+"Upload your NID and ownership papers so an officer can approve your account."
+msgstr ""
+"একজন কর্মকর্তা যেন আপনার অ্যাকাউন্ট অনুমোদন করতে পারেন, তাই আপনার এনআইডি ও "
+"মালিকানার কাগজ আপলোড করুন।"
+
+msgid "Reviewer:"
+msgstr "পর্যালোচক:"
+
+msgid "Please confirm this property is still available."
+msgstr "দয়া করে নিশ্চিত করুন প্রপার্টিটি এখনও পাওয়া যাচ্ছে।"
+
+msgid "views"
+msgstr "বার দেখা"
+
+msgid "saves"
+msgstr "বার সংরক্ষণ"
+
+msgid "photos"
+msgstr "ছবি"
+
+msgid "Submit for review"
+msgstr "পর্যালোচনায় পাঠান"
+
+msgid "Still available"
+msgstr "এখনও পাওয়া যাচ্ছে"
+
+msgid "Pause"
+msgstr "বিরতি"
+
+msgid "Resume"
+msgstr "আবার চালু"
+
+msgid "Close…"
+msgstr "বন্ধ…"
+
+msgid "Withdraw"
+msgstr "প্রত্যাহার"
+
+msgid "Delete this draft?"
+msgstr "এই খসড়া মুছবেন?"
+
+msgid "Delete"
+msgstr "মুছুন"
+
+msgid "No property posted yet"
+msgstr "এখনও কোনো প্রপার্টি পোস্ট হয়নি"
+
+msgid "Post a plot, building or flat. It takes about five minutes."
+msgstr "একটি প্লট, ভবন বা ফ্ল্যাট পোস্ট করুন। প্রায় পাঁচ মিনিট লাগে।"
+
+msgid "Photos and ownership papers"
+msgstr "ছবি ও মালিকানার কাগজ"
+
+msgid "Photos"
+msgstr "ছবি"
+
+msgid ""
+"Location data is removed from every photo. Do not photograph security posts,"
+" gates or military vehicles."
+msgstr ""
+"প্রতিটি ছবি থেকে অবস্থানের তথ্য মুছে ফেলা হয়। নিরাপত্তা চৌকি, গেট বা সামরিক"
+" যানের ছবি তুলবেন না।"
+
+msgid "Cover"
+msgstr "প্রচ্ছদ"
+
+msgid "Move earlier"
+msgstr "আগে সরান"
+
+msgid "Move later"
+msgstr "পরে সরান"
+
+msgid "No photos yet."
+msgstr "এখনও কোনো ছবি নেই।"
+
+msgid "Upload photos"
+msgstr "ছবি আপলোড করুন"
+
+msgid "Ownership papers"
+msgstr "মালিকানার কাগজ"
+
+msgid ""
+"Required before publishing. Only you and verification officers can open "
+"these."
+msgstr ""
+"প্রকাশের আগে আবশ্যক। শুধু আপনি ও যাচাই কর্মকর্তারা এগুলো খুলতে পারবেন।"
+
+msgid "No papers yet."
+msgstr "এখনও কোনো কাগজ নেই।"
+
+msgid "Review listing"
+msgstr "লিস্টিং পর্যালোচনা"
+
+msgid "Queue"
+msgstr "সারি"
+
+msgid "Open as members see it"
+msgstr "সদস্যরা যেভাবে দেখেন সেভাবে খুলুন"
+
+msgid "Warnings"
+msgstr "সতর্কতা"
+
+msgid "Location and claim"
+msgstr "অবস্থান ও দাবি"
+
+msgid "Road / block"
+msgstr "রোড / ব্লক"
+
+msgid "Plot number"
+msgstr "প্লট নম্বর"
+
+msgid "Master record"
+msgstr "মূল রেকর্ড"
+
+msgid "allottee"
+msgstr "বরাদ্দপ্রাপক"
+
+msgid "not found"
+msgstr "পাওয়া যায়নি"
+
+msgid "Owner verified"
+msgstr "মালিক যাচাইকৃত"
+
+msgid "Yes"
+msgstr "হ্যাঁ"
+
+msgid "No"
+msgstr "না"
+
+msgid "No papers uploaded."
+msgstr "কোনো কাগজ আপলোড হয়নি।"
+
+msgid "Decision"
+msgstr "সিদ্ধান্ত"
+
+msgid "Note to owner"
+msgstr "মালিকের জন্য নোট"
+
+msgid "Required when returning"
+msgstr "ফেরত দিলে আবশ্যক"
+
+msgid "Publish"
+msgstr "প্রকাশ করুন"
+
+msgid "Return to owner"
+msgstr "মালিকের কাছে ফেরত"
+
+msgid "Listing review"
+msgstr "লিস্টিং পর্যালোচনা"
+
+msgid "Returned"
+msgstr "ফেরত দেওয়া"
+
+msgid "Listing"
+msgstr "লিস্টিং"
+
+msgid "Saved searches"
+msgstr "সংরক্ষিত অনুসন্ধান"
+
+msgid "Email alerts on"
+msgstr "ইমেইল সতর্কবার্তা চালু"
+
+msgid "last match"
+msgstr "সর্বশেষ মিল"
+
+msgid "Nothing saved yet"
+msgstr "এখনও কিছু সংরক্ষিত নেই"
+
+msgid "Tap Save on any property to keep it here."
+msgstr "যেকোনো প্রপার্টিতে সংরক্ষণ চাপলে এখানে থাকবে।"
+
+#, python-format
+msgid "%(n)s listing"
+msgid_plural "%(n)s listings"
+msgstr[0] "%(n)sটি লিস্টিং"
+msgstr[1] "%(n)sটি লিস্টিং"
+
+msgid "More filters"
+msgstr "আরও ফিল্টার"
+
+msgid "Clear"
+msgstr "মুছুন"
+
+msgid "Name this search"
+msgstr "এই অনুসন্ধানের নাম দিন"
+
+msgid "Save search and alert me"
+msgstr "অনুসন্ধান সংরক্ষণ করে আমাকে জানান"
+
+msgid "No property matches"
+msgstr "কোনো প্রপার্টি মেলেনি"
+
+msgid "Try fewer filters, or save the search to be told when one is posted."
+msgstr ""
+"কম ফিল্টার দিয়ে চেষ্টা করুন, অথবা অনুসন্ধান সংরক্ষণ করুন, নতুন পোস্ট হলে "
+"জানানো হবে।"
+
+msgid "Previous"
+msgstr "আগের"
+
+#, python-format
+msgid "Page %(a)s of %(b)s"
+msgstr "পাতা %(a)s / %(b)s"
+
+msgid "Next"
+msgstr "পরের"
+
+msgid "automatic reply"
+msgstr "স্বয়ংক্রিয় উত্তর"
+
+msgid "Reply"
+msgstr "উত্তর দিন"
+
+msgid "Delete for me"
+msgstr "আমার জন্য মুছুন"
+
+msgid "Delete for everyone"
+msgstr "সবার জন্য মুছুন"
+
+msgid ""
+"Careful: this message mentions paying outside the platform. Do not send "
+"advance money before you have seen the papers."
+msgstr ""
+"সাবধান: এই বার্তায় প্ল্যাটফর্মের বাইরে টাকা দেওয়ার কথা আছে। কাগজ দেখার আগে"
+" অগ্রিম টাকা পাঠাবেন না।"
+
+msgid "You"
+msgstr "আপনি"
+
+msgid "Muted"
+msgstr "নীরব"
+
+msgid "No archived chats."
+msgstr "কোনো আর্কাইভ করা চ্যাট নেই।"
+
+msgid "No conversations yet."
+msgstr "এখনও কোনো কথোপকথন নেই।"
+
+msgid "Back"
+msgstr "ফিরে যান"
+
+msgid "Chat options"
+msgstr "চ্যাটের অপশন"
+
+msgid "Unpin chat"
+msgstr "চ্যাট আনপিন করুন"
+
+msgid "Pin chat"
+msgstr "চ্যাট পিন করুন"
+
+msgid "Unmute"
+msgstr "নীরবতা তুলুন"
+
+msgid "Mute notifications"
+msgstr "নোটিফিকেশন নীরব করুন"
+
+msgid "Unarchive"
+msgstr "আর্কাইভ থেকে ফেরান"
+
+msgid "Archive chat"
+msgstr "চ্যাট আর্কাইভ করুন"
+
+msgid "Clear this chat for you?"
+msgstr "আপনার জন্য এই চ্যাট মুছবেন?"
+
+msgid "Clear chat"
+msgstr "চ্যাট মুছুন"
+
+msgid "Unblock"
+msgstr "আনব্লক"
+
+msgid "Report"
+msgstr "রিপোর্ট"
+
+msgid "Report this conversation"
+msgstr "এই কথোপকথন রিপোর্ট করুন"
+
+msgid ""
+"Our team will read the recent messages of this chat to decide. The member is"
+" not told who reported."
+msgstr ""
+"সিদ্ধান্ত নিতে আমাদের দল এই চ্যাটের সাম্প্রতিক বার্তাগুলো পড়বে। কে রিপোর্ট "
+"করেছেন তা সদস্যকে জানানো হয় না।"
+
+msgid "Send report"
+msgstr "রিপোর্ট পাঠান"
+
+msgid ""
+"Messages are private and stored encrypted. Never pay money before checking "
+"papers at the estate office."
+msgstr ""
+"বার্তা ব্যক্তিগত ও এনক্রিপ্ট করে রাখা হয়। এস্টেট অফিসে কাগজ যাচাইয়ের আগে "
+"কখনো টাকা দেবেন না।"
+
+msgid "You blocked this member."
+msgstr "আপনি এই সদস্যকে ব্লক করেছেন।"
+
+msgid "You cannot reply to this conversation."
+msgstr "আপনি এই কথোপকথনে উত্তর দিতে পারবেন না।"
+
+msgid "Your registration is not active. Renew to send messages."
+msgstr "আপনার নিবন্ধন সক্রিয় নয়। বার্তা পাঠাতে নবায়ন করুন।"
+
+msgid "Photo or file"
+msgstr "ছবি বা ফাইল"
+
+msgid "Write a message"
+msgstr "একটি বার্তা লিখুন"
+
+msgid "Hold to record a voice note"
+msgstr "ভয়েস নোট রেকর্ড করতে চেপে ধরুন"
+
+msgid "Search messages"
+msgstr "বার্তায় খুঁজুন"
+
+msgid "Chat settings"
+msgstr "চ্যাট সেটিংস"
+
+msgid "Search chats"
+msgstr "চ্যাট খুঁজুন"
+
+msgid "Unread"
+msgstr "না পড়া"
+
+msgid "Archived"
+msgstr "আর্কাইভ"
+
+msgid "Your messages"
+msgstr "আপনার বার্তা"
+
+msgid ""
+"Start a chat from any property, tender, stay or service. Messages are "
+"private and encrypted."
+msgstr ""
+"যেকোনো প্রপার্টি, টেন্ডার, স্টে বা সেবা থেকে চ্যাট শুরু করুন। বার্তা "
+"ব্যক্তিগত ও এনক্রিপ্টেড।"
+
+msgid "Open messaging"
+msgstr "বার্তা খুলুন"
+
+msgid ""
+"Text, photos, files and voice notes only. There are no voice or video calls."
+msgstr "শুধু লেখা, ছবি, ফাইল ও ভয়েস নোট। কোনো অডিও বা ভিডিও কল নেই।"
+
+msgid "Blocked"
+msgstr "ব্লক করা"
+
+msgid "Nobody blocked."
+msgstr "কেউ ব্লক নেই।"
+
+msgid "Reported"
+msgstr "রিপোর্ট করা"
+
+msgid "Conversation"
+msgstr "কথোপকথন"
+
+msgid "Reason for reading (recorded)"
+msgstr "পড়ার কারণ (লিখে রাখা হয়)"
+
+msgid "Open the conversation"
+msgstr "কথোপকথন খুলুন"
+
+msgid ""
+"Reading a private conversation is allowed only for a report, and is written "
+"to the access log."
+msgstr ""
+"ব্যক্তিগত কথোপকথন শুধু রিপোর্টের জন্য পড়া যায়, এবং তা অ্যাক্সেস লগে লেখা "
+"থাকে।"
+
+msgid "Note (sent to the member on warning or suspension)"
+msgstr "নোট (সতর্কতা বা স্থগিতের সময় সদস্যকে পাঠানো হয়)"
+
+msgid "Warn member"
+msgstr "সদস্যকে সতর্ক করুন"
+
+msgid "Suspend account"
+msgstr "অ্যাকাউন্ট স্থগিত করুন"
+
+msgid "Reported chats"
+msgstr "রিপোর্ট করা চ্যাট"
+
+msgid "Reported conversations"
+msgstr "রিপোর্ট করা কথোপকথন"
+
+msgid "Reported member"
+msgstr "রিপোর্ট করা সদস্য"
+
+msgid "By"
+msgstr "যিনি"
+
+msgid "Nothing here."
+msgstr "এখানে কিছু নেই।"
+
+msgid "Words in a message"
+msgstr "বার্তার শব্দ"
+
+msgid "No messages found."
+msgstr "কোনো বার্তা পাওয়া যায়নি।"
+
+msgid "Notifications"
+msgstr "নোটিফিকেশন"
+
+msgid "Everything the platform has told you, for all your account types."
+msgstr "আপনার সব অ্যাকাউন্ট ধরনের জন্য প্ল্যাটফর্ম আপনাকে যা জানিয়েছে।"
+
+msgid "Mark all as read"
+msgstr "সব পড়া হয়েছে চিহ্নিত করুন"
+
+msgid "Announcement"
+msgstr "ঘোষণা"
+
+msgid "Nothing here yet."
+msgstr "এখানে এখনও কিছু নেই।"
+
+msgid "How to reach you"
+msgstr "আপনার সাথে যোগাযোগের উপায়"
+
+msgid "Also send each notification by e-mail"
+msgstr "প্রতিটি নোটিফিকেশন ইমেইলেও পাঠান"
+
+msgid "Announcements from the Authority"
+msgstr "কর্তৃপক্ষের ঘোষণা"
+
+msgid "Security messages, payment receipts and codes are always sent."
+msgstr "নিরাপত্তা বার্তা, পেমেন্টের রসিদ ও কোড সবসময় পাঠানো হয়।"
+
+msgid "Gate pass"
+msgstr "গেট পাস"
+
+msgid "Name"
+msgstr "নাম"
+
+#, python-format
+msgid "+ %(n)s person"
+msgid_plural "+ %(n)s people"
+msgstr[0] "+ %(n)s জন"
+msgstr[1] "+ %(n)s জন"
+
+msgid "Going to"
+msgstr "যাচ্ছেন"
+
+msgid "Invited by"
+msgstr "আমন্ত্রণকারী"
+
+msgid "Vehicle"
+msgstr "গাড়ি"
+
+msgid "Show this at the gate with a photo ID."
+msgstr "গেটে ছবিসহ পরিচয়পত্রের সাথে এটি দেখান।"
+
+msgid "Audit log"
+msgstr "অডিট লগ"
+
+msgid "Security"
+msgstr "নিরাপত্তা"
+
+msgid ""
+"Changes to settings, fees, money and decisions, and every sign-in. Entries "
+"cannot be changed or deleted."
+msgstr ""
+"সেটিংস, ফি, টাকা ও সিদ্ধান্তের পরিবর্তন, এবং প্রতিটি লগ ইন। এন্ট্রি বদলানো "
+"বা মোছা যায় না।"
+
+msgid "Person, record or IP"
+msgstr "ব্যক্তি, রেকর্ড বা IP"
+
+msgid "Any action"
+msgstr "যেকোনো কাজ"
+
+msgid "Any record"
+msgstr "যেকোনো রেকর্ড"
+
+msgid "Who"
+msgstr "কে"
+
+msgid "Action"
+msgstr "কাজ"
+
+msgid "Nothing found."
+msgstr "কিছু পাওয়া যায়নি।"
+
+msgid "Announcements"
+msgstr "ঘোষণা"
+
+msgid "Operations"
+msgstr "পরিচালনা"
+
+msgid "Send an announcement"
+msgstr "একটি ঘোষণা পাঠান"
+
+msgid ""
+"Goes to the notification bell of every active account of the chosen type, "
+"and by e-mail to those who allow it."
+msgstr ""
+"বেছে নেওয়া ধরনের প্রতিটি সক্রিয় অ্যাকাউন্টের নোটিফিকেশন বেলে যায়, আর "
+"যাঁরা অনুমতি দিয়েছেন তাঁদের ইমেইলে।"
+
+msgid "Send now"
+msgstr "এখনই পাঠান"
+
+msgid "Sent before"
+msgstr "আগে পাঠানো"
+
+msgid "Pages and help"
+msgstr "পাতা ও সাহায্য"
+
+msgid "Content"
+msgstr "কনটেন্ট"
+
+msgid "Pages, help and notices"
+msgstr "পাতা, সাহায্য ও নোটিশ"
+
+msgid ""
+"Edit the public pages, the help questions and the notice board without a "
+"developer."
+msgstr ""
+"ডেভেলপার ছাড়াই পাবলিক পাতা, সাহায্যের প্রশ্ন ও নোটিশ বোর্ড সম্পাদনা করুন।"
+
+msgid "Pages"
+msgstr "পাতা"
+
+msgid "New page"
+msgstr "নতুন পাতা"
+
+msgid "draft"
+msgstr "খসড়া"
+
+msgid "footer"
+msgstr "ফুটার"
+
+msgid "Help questions"
+msgstr "সাহায্যের প্রশ্ন"
+
+msgid "hidden"
+msgstr "লুকানো"
+
+msgid "Notice board"
+msgstr "নোটিশ বোর্ড"
+
+msgid "Preview of the saved text"
+msgstr "সংরক্ষিত লেখার প্রিভিউ"
+
+msgid "Overview"
+msgstr "সারসংক্ষেপ"
+
+msgid "Platform overview"
+msgstr "প্ল্যাটফর্মের সারসংক্ষেপ"
+
+msgid "Send announcement"
+msgstr "ঘোষণা পাঠান"
+
+msgid "Active accounts"
+msgstr "সক্রিয় অ্যাকাউন্ট"
+
+msgid "people this week"
+msgstr "জন এ সপ্তাহে"
+
+msgid "in 30 days"
+msgstr "৩০ দিনে"
+
+msgid "Properties listed"
+msgstr "তালিকাভুক্ত প্রপার্টি"
+
+msgid "open tenders"
+msgstr "খোলা টেন্ডার"
+
+msgid "bookings in house today"
+msgstr "আজ বাসায় থাকা বুকিং"
+
+msgid "Gate today"
+msgstr "আজ গেটে"
+
+msgid "refused"
+msgstr "ফেরানো হয়েছে"
+
+msgid "Money received, last 30 days"
+msgstr "গত ৩০ দিনে প্রাপ্ত টাকা"
+
+msgid "Today"
+msgstr "আজ"
+
+msgid "Accounts by type"
+msgstr "ধরন অনুযায়ী অ্যাকাউন্ট"
+
+msgid "Open service jobs"
+msgstr "চলমান সেবার কাজ"
+
+msgid "Waiting for staff"
+msgstr "স্টাফের অপেক্ষায়"
+
+msgid "Overdue"
+msgstr "সময় পেরিয়ে গেছে"
+
+msgid "Recent changes"
+msgstr "সাম্প্রতিক পরিবর্তন"
+
+msgid "Gate desk"
+msgstr "গেট ডেস্ক"
+
+msgid "Scan the QR code or type the 8-letter pass code."
+msgstr "QR কোড স্ক্যান করুন অথবা ৮ অক্ষরের পাস কোড লিখুন।"
+
+msgid "Set gate"
+msgstr "গেট ঠিক করুন"
+
+msgid "Pass code"
+msgstr "পাস কোড"
+
+msgid "Check and let in"
+msgstr "যাচাই করে ঢুকতে দিন"
+
+msgid "Mark as left"
+msgstr "বেরিয়ে গেছেন চিহ্নিত করুন"
+
+msgid "Scan with camera"
+msgstr "ক্যামেরা দিয়ে স্ক্যান"
+
+msgid "VALID"
+msgstr "বৈধ"
+
+msgid "NOT VALID"
+msgstr "বৈধ নয়"
+
+msgid "LEFT"
+msgstr "বেরিয়ে গেছেন"
+
+msgid "LET IN"
+msgstr "ঢুকতে দিন"
+
+msgid "DO NOT LET IN"
+msgstr "ঢুকতে দেবেন না"
+
+msgid "Resident"
+msgstr "বাসিন্দা"
+
+msgid "Let in"
+msgstr "ঢুকতে দিন"
+
+msgid "Today at the gate"
+msgstr "আজ গেটে"
+
+msgid "allowed"
+msgstr "অনুমতি পেয়েছেন"
+
+msgid "Nothing yet today."
+msgstr "আজ এখনও কিছু নেই।"
+
+msgid "Expected today"
+msgstr "আজ যাঁরা আসবেন"
+
+msgid "inside"
+msgstr "ভেতরে"
+
+msgid "No passes for today."
+msgstr "আজকের জন্য কোনো পাস নেই।"
+
+msgid "How can we help?"
+msgstr "আমরা কীভাবে সাহায্য করতে পারি?"
+
+msgid "Search questions, for example: refund, renewal, gate pass"
+msgstr "প্রশ্ন খুঁজুন, যেমন: রিফান্ড, নবায়ন, গেট পাস"
+
+msgid "Results"
+msgstr "ফলাফল"
+
+msgid "Common questions"
+msgstr "সাধারণ প্রশ্ন"
+
+msgid "No question matches. Ask us directly."
+msgstr "কোনো প্রশ্ন মেলেনি। সরাসরি আমাদের জিজ্ঞাসা করুন।"
+
+msgid "Still need help?"
+msgstr "আরও সাহায্য দরকার?"
+
+msgid ""
+"Our team answers within two working days, urgent matters within four hours."
+msgstr ""
+"আমাদের দল দুই কর্মদিবসের মধ্যে উত্তর দেয়, জরুরি বিষয়ে চার ঘণ্টার মধ্যে।"
+
+msgid "Contact support"
+msgstr "সহায়তায় যোগাযোগ"
+
+msgid "Raise a dispute"
+msgstr "বিরোধ উত্থাপন করুন"
+
+msgid "Log in to contact support"
+msgstr "সহায়তায় যোগাযোগ করতে লগ ইন করুন"
+
+msgid "Phone"
+msgstr "ফোন"
+
+msgid "E-mail"
+msgstr "ইমেইল"
+
+msgid "Rules and policies"
+msgstr "নিয়ম ও নীতি"
+
+msgid "Moderation"
+msgstr "মডারেশন"
+
+msgid ""
+"Reports on the same item are grouped. Every action is told to the owner and "
+"to the people who reported, and kept in the audit log."
+msgstr ""
+"একই জিনিসের রিপোর্ট একসাথে রাখা হয়। প্রতিটি ব্যবস্থা মালিক ও রিপোর্টকারীদের"
+" জানানো হয় এবং অডিট লগে থাকে।"
+
+msgid "Handled"
+msgstr "নিষ্পন্ন"
+
+msgid "reports"
+msgstr "রিপোর্ট"
+
+msgid "Note to the owner (optional)"
+msgstr "মালিকের জন্য নোট (ঐচ্ছিক)"
+
+msgid "Warn owner"
+msgstr "মালিককে সতর্ক করুন"
+
+msgid "Hide"
+msgstr "লুকান"
+
+msgid "Nothing reported."
+msgstr "কিছু রিপোর্ট হয়নি।"
+
+msgid "Last updated"
+msgstr "সর্বশেষ হালনাগাদ"
+
+msgid "pass"
+msgstr "পাস"
+
+msgid "Send to your guest"
+msgstr "আপনার অতিথিকে পাঠান"
+
+msgid "Anyone with this link can show the pass. Do not post it publicly."
+msgstr ""
+"এই লিংক যার কাছে থাকবে তিনিই পাস দেখাতে পারবেন। প্রকাশ্যে পোস্ট করবেন না।"
+
+msgid "Copy"
+msgstr "কপি"
+
+msgid "Share on WhatsApp"
+msgstr "WhatsApp-এ শেয়ার"
+
+msgid "At the gate"
+msgstr "গেটে"
+
+msgid "Entered"
+msgstr "প্রবেশ করেছেন"
+
+msgid "Left"
+msgstr "বেরিয়ে গেছেন"
+
+msgid "Not used yet."
+msgstr "এখনও ব্যবহার হয়নি।"
+
+msgid "Cancel this pass"
+msgstr "এই পাস বাতিল করুন"
+
+msgid ""
+"Make a pass for a guest, worker or delivery. Send them the link; the guard "
+"scans the QR code at the gate and you are told when they arrive. Passes for "
+"your stay guests and service technicians are made for you."
+msgstr ""
+"অতিথি, শ্রমিক বা ডেলিভারির জন্য পাস বানান। তাঁদের লিংকটি পাঠান; গার্ড গেটে "
+"QR কোড স্ক্যান করবেন এবং তাঁরা পৌঁছালে আপনাকে জানানো হবে। আপনার স্টে-অতিথি ও"
+" সেবা টেকনিশিয়ানদের পাস নিজে থেকেই তৈরি হয়।"
+
+msgid "New pass"
+msgstr "নতুন পাস"
+
+msgid "Make the pass"
+msgstr "পাস তৈরি করুন"
+
+msgid "Current and upcoming"
+msgstr "চলতি ও আসন্ন"
+
+msgid "visited"
+msgstr "এসেছিলেন"
+
+msgid "No passes yet."
+msgstr "এখনও কোনো পাস নেই।"
+
+msgid "Earlier"
+msgstr "আগের"
+
+msgid "cancelled"
+msgstr "বাতিল"
+
+msgid "Report a problem"
+msgstr "সমস্যা জানান"
+
+msgid ""
+"The owner will not see who reported. False reports may lead to action on "
+"your account."
+msgstr ""
+"কে রিপোর্ট করেছেন মালিক দেখবেন না। মিথ্যা রিপোর্টের জন্য আপনার অ্যাকাউন্টে "
+"ব্যবস্থা নেওয়া হতে পারে।"
+
+msgid "Reviews"
+msgstr "রিভিউ"
+
+msgid ""
+"Stay and service reviews in one place. Hiding a review removes it from the "
+"page and from the rating."
+msgstr ""
+"স্টে ও সেবার রিভিউ এক জায়গায়। কোনো রিভিউ লুকালে তা পাতা ও রেটিং থেকে সরে "
+"যায়।"
+
+msgid "Services"
+msgstr "সেবা"
+
+msgid "1–2 stars"
+msgstr "১–২ তারা"
+
+msgid "Hidden"
+msgstr "লুকানো"
+
+msgid "on"
+msgstr "উপর"
+
+msgid "reported"
+msgstr "রিপোর্ট করা"
+
+msgid "Show again"
+msgstr "আবার দেখান"
+
+msgid "No reviews."
+msgstr "কোনো রিভিউ নেই।"
+
+msgid ""
+"Ask a question, report a problem, or raise a dispute about a stay, job or "
+"project."
+msgstr ""
+"প্রশ্ন করুন, সমস্যা জানান, অথবা কোনো স্টে, কাজ বা প্রকল্প নিয়ে বিরোধ "
+"উত্থাপন করুন।"
+
+msgid "New request"
+msgstr "নতুন অনুরোধ"
+
+msgid "Answers to common questions"
+msgstr "সাধারণ প্রশ্নের উত্তর"
+
+msgid "Renewal, refunds, gate passes, verification and more."
+msgstr "নবায়ন, রিফান্ড, গেট পাস, যাচাই ও আরও।"
+
+msgid "Case"
+msgstr "কেস"
+
+msgid "Updated"
+msgstr "হালনাগাদ"
+
+msgid "raised by"
+msgstr "উত্থাপন করেছেন"
+
+msgid "You have not contacted us yet."
+msgstr "আপনি এখনও আমাদের সাথে যোগাযোগ করেননি।"
+
+msgid "Support and disputes"
+msgstr "সহায়তা ও বিরোধ"
+
+msgid "opened"
+msgstr "খোলা হয়েছে"
+
+msgid "Raised by"
+msgstr "উত্থাপনকারী"
+
+msgid "Other party"
+msgstr "অন্য পক্ষ"
+
+msgid "asking back"
+msgstr "ফেরত চাইছেন"
+
+msgid "Jolshiri support"
+msgstr "জলসিঁড়ি সহায়তা"
+
+msgid "staff note"
+msgstr "স্টাফের নোট"
+
+msgid "Attachment"
+msgstr "সংযুক্তি"
+
+msgid "Is this settled?"
+msgstr "বিষয়টি কি মিটেছে?"
+
+msgid "Rate our help and close the case. If you need more, just reply above."
+msgstr ""
+"আমাদের সাহায্যকে রেটিং দিয়ে কেসটি বন্ধ করুন। আরও দরকার হলে উপরে উত্তর দিন।"
+
+msgid "Close the case"
+msgstr "কেস বন্ধ করুন"
+
+msgid "Priority"
+msgstr "অগ্রাধিকার"
+
+msgid "Answer due"
+msgstr "উত্তরের শেষ সময়"
+
+msgid "Handled by"
+msgstr "দায়িত্বে"
+
+msgid "Assigned"
+msgstr "দায়িত্ব দেওয়া হয়েছে"
+
+msgid "Handle"
+msgstr "পরিচালনা"
+
+msgid "Nobody"
+msgstr "কেউ নয়"
+
+msgid "Assign"
+msgstr "দায়িত্ব দিন"
+
+msgid "Set priority"
+msgstr "অগ্রাধিকার ঠিক করুন"
+
+msgid "Final answer"
+msgstr "চূড়ান্ত উত্তর"
+
+msgid "Refund to the original payment (BDT)"
+msgstr "মূল পেমেন্টে রিফান্ড (টাকা)"
+
+msgid "up to"
+msgstr "সর্বোচ্চ"
+
+msgid "Decide and tell both sides"
+msgstr "সিদ্ধান্ত দিয়ে দুই পক্ষকে জানান"
+
+msgid "Mark resolved"
+msgstr "সমাধান হয়েছে চিহ্নিত করুন"
+
+msgid "Close without answer"
+msgstr "উত্তর ছাড়াই বন্ধ করুন"
+
+msgid "Earlier cases from this member"
+msgstr "এই সদস্যের আগের কেস"
+
+msgid ""
+"For a disagreement with another member about a stay, a service job or a "
+"project. The other side can reply, and a dispute officer decides. A refund, "
+"if any, goes back to the original payment."
+msgstr ""
+"কোনো স্টে, সেবার কাজ বা প্রকল্প নিয়ে অন্য সদস্যের সাথে মতবিরোধের জন্য। অন্য"
+" পক্ষ উত্তর দিতে পারবেন, এবং একজন বিরোধ কর্মকর্তা সিদ্ধান্ত দেবেন। রিফান্ড "
+"হলে তা মূল পেমেন্টে ফেরত যাবে।"
+
+msgid ""
+"Tell us what you need. You will get a case number and an answer here and by "
+"e-mail."
+msgstr ""
+"আপনার কী দরকার বলুন। আপনি একটি কেস নম্বর পাবেন, আর উত্তর এখানে ও ইমেইলে "
+"পাবেন।"
+
+msgid "Nothing to dispute yet"
+msgstr "এখনও বিরোধের কিছু নেই"
+
+msgid ""
+"A dispute must be about a stay, service job or project you took part in."
+msgstr ""
+"বিরোধ অবশ্যই এমন কোনো স্টে, সেবার কাজ বা প্রকল্প নিয়ে হতে হবে যাতে আপনি অংশ"
+" নিয়েছেন।"
+
+msgid "Do not include passwords or full card numbers."
+msgstr "পাসওয়ার্ড বা পুরো কার্ড নম্বর দেবেন না।"
+
+msgid "Sorted by when the answer is due."
+msgstr "উত্তরের শেষ সময় অনুযায়ী সাজানো।"
+
+msgid "All open"
+msgstr "সব খোলা"
+
+msgid "Mine"
+msgstr "আমার"
+
+msgid "Unassigned"
+msgstr "কাউকে দেওয়া হয়নি"
+
+msgid "Support only"
+msgstr "শুধু সহায়তা"
+
+msgid "Disputes only"
+msgstr "শুধু বিরোধ"
+
+msgid "Number, subject, member"
+msgstr "নম্বর, বিষয়, সদস্য"
+
+msgid "dispute"
+msgstr "বিরোধ"
+
+msgid "Notices"
+msgstr "নোটিশ"
+
+msgid "No notices at the moment."
+msgstr "এই মুহূর্তে কোনো নোটিশ নেই।"
+
+msgid "Need a repair?"
+msgstr "মেরামত দরকার?"
+
+msgid "Verified electricians, plumbers and more."
+msgstr "যাচাইকৃত ইলেকট্রিশিয়ান, প্লাম্বার ও আরও।"
+
+msgid "Request a service"
+msgstr "সেবার অনুরোধ করুন"
+
+msgid "Help desk"
+msgstr "হেল্প ডেস্ক"
+
+msgid "Coming in a later part"
+msgstr "পরের কোনো পার্টে আসছে"
+
+msgid "soon"
+msgstr "শিগগির"
+
+msgid "Registration valid for"
+msgstr "নিবন্ধনের মেয়াদ"
+
+msgid "Account status"
+msgstr "অ্যাকাউন্টের অবস্থা"
+
+msgid "Menu"
+msgstr "মেনু"
+
+msgid "Search sector, size, price…"
+msgstr "সেক্টর, আয়তন, দাম খুঁজুন…"
+
+msgid "Language"
+msgstr "ভাষা"
+
+msgid "Profile"
+msgstr "প্রোফাইল"
+
+msgid "Your accounts"
+msgstr "আপনার অ্যাকাউন্ট"
+
+msgid "Administration"
+msgstr "প্রশাসন"
+
+msgid "Log out"
+msgstr "লগ আউট"
+
+msgid "Pay registration fee"
+msgstr "নিবন্ধন ফি পরিশোধ"
+
+msgid "account"
+msgstr "অ্যাকাউন্ট"
+
+msgid "Renew your registration"
+msgstr "আপনার নিবন্ধন নবায়ন করুন"
+
+msgid "Demo payment mode"
+msgstr "ডেমো পেমেন্ট মোড"
+
+msgid ""
+"No real money is taken. The administrator switches to SSLCommerz sandbox or "
+"live in the gateway settings."
+msgstr ""
+"কোনো আসল টাকা কাটা হয় না। অ্যাডমিন গেটওয়ে সেটিংসে SSLCommerz স্যান্ডবক্স "
+"বা লাইভ চালু করেন।"
+
+msgid "Choose a plan"
+msgstr "একটি প্ল্যান বেছে নিন"
+
+#, python-format
+msgid "Valid for %(d)s days"
+msgstr "%(d)s দিনের জন্য বৈধ"
+
+msgid "Summary"
+msgstr "সারসংক্ষেপ"
+
+msgid "Discount"
+msgstr "ছাড়"
+
+msgid "If your documents are rejected, the full fee is refunded."
+msgstr "আপনার কাগজপত্র প্রত্যাখ্যাত হলে পুরো ফি ফেরত দেওয়া হবে।"
+
+msgid ""
+"If your documents are rejected, the fee is refunded less the gateway charge."
+msgstr ""
+"আপনার কাগজপত্র প্রত্যাখ্যাত হলে গেটওয়ে চার্জ বাদে ফি ফেরত দেওয়া হবে।"
+
+msgid "This fee is not refundable."
+msgstr "এই ফি ফেরতযোগ্য নয়।"
+
+msgid "Pay with SSLCommerz"
+msgstr "SSLCommerz দিয়ে পরিশোধ"
+
+msgid "Internet banking"
+msgstr "ইন্টারনেট ব্যাংকিং"
+
+msgid "Registration fees"
+msgstr "নিবন্ধন ফি"
+
+msgid ""
+"Fees are set by the Authority and may change. The price shown at payment "
+"applies."
+msgstr ""
+"ফি কর্তৃপক্ষ নির্ধারণ করে এবং বদলাতে পারে। পেমেন্টের সময় দেখানো দামই "
+"প্রযোজ্য।"
+
+msgid "Valid for"
+msgstr "মেয়াদ"
+
+msgid "Fees have not been published yet."
+msgstr "ফি এখনও প্রকাশ করা হয়নি।"
+
+msgid "Payments and receipts"
+msgstr "পেমেন্ট ও রসিদ"
+
+msgid "All payments made from your accounts."
+msgstr "আপনার অ্যাকাউন্টগুলো থেকে করা সব পেমেন্ট।"
+
+#, python-format
+msgid "%(k)s registration periods"
+msgstr "%(k)s নিবন্ধনের মেয়াদসমূহ"
+
+msgid "renewal"
+msgstr "নবায়ন"
+
+msgid "first registration"
+msgstr "প্রথম নিবন্ধন"
+
+msgid "All accounts"
+msgstr "সব অ্যাকাউন্ট"
+
+msgid "For"
+msgstr "যার জন্য"
+
+msgid "Receipt"
+msgstr "রসিদ"
+
+msgid "No payments yet."
+msgstr "এখনও কোনো পেমেন্ট নেই।"
+
+msgid "Demo payment"
+msgstr "ডেমো পেমেন্ট"
+
+msgid "Demo mode"
+msgstr "ডেমো মোড"
+
+msgid "Test other outcomes"
+msgstr "অন্য ফলাফল পরীক্ষা করুন"
+
+msgid "Pay, then close the browser"
+msgstr "পরিশোধ করে ব্রাউজার বন্ধ করুন"
+
+msgid "Pay, marked high risk"
+msgstr "পরিশোধ, উচ্চ ঝুঁকি হিসেবে চিহ্নিত"
+
+msgid "Fail"
+msgstr "ব্যর্থ"
+
+#, python-format
+msgid ""
+"We have received ৳ %(a)s. A receipt has been added to your payment history."
+msgstr "আমরা ৳ %(a)s পেয়েছি। আপনার পেমেন্টের ইতিহাসে একটি রসিদ যোগ হয়েছে।"
+
+msgid ""
+"Your documents will now be checked. We will tell you by SMS and email when "
+"the account opens."
+msgstr ""
+"এখন আপনার কাগজপত্র যাচাই হবে। অ্যাকাউন্ট খুললে আমরা SMS ও ইমেইলে জানাব।"
+
+#, python-format
+msgid "Your account is active until %(d)s."
+msgstr "আপনার অ্যাকাউন্ট %(d)s পর্যন্ত সক্রিয়।"
+
+msgid ""
+"The gateway has not confirmed this payment yet. This usually takes a minute."
+" We check again automatically."
+msgstr ""
+"গেটওয়ে এখনও এই পেমেন্ট নিশ্চিত করেনি। সাধারণত এক মিনিট লাগে। আমরা নিজে থেকে"
+" আবার যাচাই করব।"
+
+msgid "Payment held for review"
+msgstr "পেমেন্ট পর্যালোচনার জন্য আটকে আছে"
+
+msgid ""
+"The payment needs a manual check by our finance team. You do not need to pay"
+" again."
+msgstr "পেমেন্টটি আমাদের অর্থ বিভাগ হাতে যাচাই করবে। আবার পরিশোধ করতে হবে না।"
+
+msgid "Payment cancelled"
+msgstr "পেমেন্ট বাতিল"
+
+msgid "No money was taken. You can try again."
+msgstr "কোনো টাকা কাটা হয়নি। আবার চেষ্টা করতে পারেন।"
+
+msgid "Payment did not go through"
+msgstr "পেমেন্ট সম্পন্ন হয়নি"
+
+msgid "No money was taken. Please try again or use another method."
+msgstr "কোনো টাকা কাটা হয়নি। আবার চেষ্টা করুন অথবা অন্য পদ্ধতি ব্যবহার করুন।"
+
+msgid "Transaction ID"
+msgstr "লেনদেন আইডি"
+
+msgid "Download receipt"
+msgstr "রসিদ ডাউনলোড"
+
+msgid "Check again"
+msgstr "আবার যাচাই করুন"
+
+msgid "Try again"
+msgstr "আবার চেষ্টা করুন"
+
+msgid "Go to dashboard"
+msgstr "ড্যাশবোর্ডে যান"
+
+msgid "jobs"
+msgstr "কাজ"
+
+msgid "answers in"
+msgstr "উত্তর দেয়"
+
+msgid "min"
+msgstr "মিনিট"
+
+msgid "h"
+msgstr "ঘণ্টা"
+
+msgid "Emergency"
+msgstr "জরুরি"
+
+msgid "Maintenance contract"
+msgstr "রক্ষণাবেক্ষণ চুক্তি"
+
+msgid "Yearly maintenance contract"
+msgstr "বার্ষিক রক্ষণাবেক্ষণ চুক্তি"
+
+msgid "With"
+msgstr "যার সাথে"
+
+msgid ""
+"Visits are scheduled automatically. The yearly price is paid to the shop."
+msgstr "ভিজিট নিজে থেকেই নির্ধারিত হয়। বার্ষিক দাম দোকানকে পরিশোধ করা হয়।"
+
+msgid "Send proposal"
+msgstr "প্রস্তাব পাঠান"
+
+msgid "Choose a shop first."
+msgstr "আগে একটি দোকান বেছে নিন।"
+
+msgid "Browse shops"
+msgstr "দোকান দেখুন"
+
+msgid "Trusted home services"
+msgstr "বিশ্বস্ত গৃহসেবা"
+
+msgid ""
+"Electricians, plumbers, painters and more, verified and rated by residents."
+msgstr ""
+"ইলেকট্রিশিয়ান, প্লাম্বার, রংমিস্ত্রি ও আরও, যাচাইকৃত এবং বাসিন্দাদের "
+"রেটিংসহ।"
+
+msgid "Takes emergencies"
+msgstr "জরুরি কাজ নেয়"
+
+msgid "No shop for this yet"
+msgstr "এর জন্য এখনও কোনো দোকান নেই"
+
+msgid "Next two weeks"
+msgstr "আগামী দুই সপ্তাহ"
+
+msgid "Maintenance contracts"
+msgstr "রক্ষণাবেক্ষণ চুক্তি"
+
+msgid "Past the preferred date"
+msgstr "পছন্দের তারিখ পেরিয়ে গেছে"
+
+msgid "Repairs and work at your property."
+msgstr "আপনার প্রপার্টিতে মেরামত ও কাজ।"
+
+msgid "quotes"
+msgstr "কোটেশন"
+
+msgid "No requests yet"
+msgstr "এখনও কোনো অনুরোধ নেই"
+
+msgid "Something broken? Describe it and verified shops send you a price."
+msgstr "কিছু নষ্ট হয়েছে? বর্ণনা দিন, যাচাইকৃত দোকানগুলো আপনাকে দাম পাঠাবে।"
+
+msgid "visits a year"
+msgstr "বছরে ভিজিট"
+
+msgid "next"
+msgstr "পরবর্তী"
+
+msgid "Shop profile and services"
+msgstr "দোকানের প্রোফাইল ও সেবা"
+
+msgid "Services and guide prices"
+msgstr "সেবা ও আনুমানিক দাম"
+
+msgid "Add at least one service so requests reach you."
+msgstr "অনুরোধ পেতে অন্তত একটি সেবা যোগ করুন।"
+
+msgid "Add a service"
+msgstr "একটি সেবা যোগ করুন"
+
+msgid "Technicians"
+msgstr "টেকনিশিয়ান"
+
+msgid "licence"
+msgstr "লাইসেন্স"
+
+msgid "inactive"
+msgstr "নিষ্ক্রিয়"
+
+msgid "Deactivate"
+msgstr "নিষ্ক্রিয় করুন"
+
+msgid "Activate"
+msgstr "সক্রিয় করুন"
+
+msgid "No technicians yet."
+msgstr "এখনও কোনো টেকনিশিয়ান নেই।"
+
+msgid "Add a technician"
+msgstr "একজন টেকনিশিয়ান যোগ করুন"
+
+msgid "Shop details"
+msgstr "দোকানের বিবরণ"
+
+msgid ""
+"Shops see your sector and the problem. Your exact address goes only to the "
+"shop you choose."
+msgstr ""
+"দোকানগুলো আপনার সেক্টর ও সমস্যা দেখবে। আপনার সঠিক ঠিকানা শুধু আপনার বাছাই "
+"করা দোকান পাবে।"
+
+msgid "What is needed"
+msgstr "কী দরকার"
+
+msgid "Photos of the problem (optional, up to 6)"
+msgstr "সমস্যার ছবি (ঐচ্ছিক, সর্বোচ্চ ৬টি)"
+
+msgid "Where and when"
+msgstr "কোথায় ও কখন"
+
+msgid ""
+"Choose up to 5 shops, or leave all unticked to send to the best-rated "
+"matching shops."
+msgstr ""
+"সর্বোচ্চ ৫টি দোকান বেছে নিন, অথবা কিছু না বাছলে মিলে যাওয়া সেরা রেটিংয়ের "
+"দোকানগুলোতে পাঠানো হবে।"
+
+msgid "Choose a service and sector, then press “Show shops”."
+msgstr "একটি সেবা ও সেক্টর বেছে নিয়ে “দোকান দেখান” চাপুন।"
+
+msgid "Show shops"
+msgstr "দোকান দেখান"
+
+msgid "Pay fee and send request"
+msgstr "ফি দিয়ে অনুরোধ পাঠান"
+
+msgid "visits"
+msgstr "ভিজিট"
+
+msgid "next visit"
+msgstr "পরের ভিজিট"
+
+msgid "No contracts yet."
+msgstr "এখনও কোনো চুক্তি নেই।"
+
+msgid "Quote quickly: owners see how fast you answer."
+msgstr "দ্রুত কোটেশন দিন: মালিকেরা দেখেন আপনি কত দ্রুত উত্তর দেন।"
+
+msgid "Quoted"
+msgstr "কোটেশন দেওয়া হয়েছে"
+
+msgid "My jobs"
+msgstr "আমার কাজ"
+
+msgid "Past"
+msgstr "অতীত"
+
+msgid "answer by"
+msgstr "উত্তরের শেষ সময়"
+
+msgid "Nothing here"
+msgstr "এখানে কিছু নেই"
+
+msgid "List your services and the sectors you serve so requests reach you."
+msgstr "অনুরোধ পেতে আপনার সেবা ও যেসব সেক্টরে সেবা দেন তা যোগ করুন।"
+
+msgid "EMERGENCY"
+msgstr "জরুরি"
+
+msgid "warranty revisit"
+msgstr "ওয়ারেন্টি পুনঃভিজিট"
+
+msgid "maintenance contract"
+msgstr "রক্ষণাবেক্ষণ চুক্তি"
+
+msgid "Pay the request fee to send it"
+msgstr "পাঠাতে অনুরোধ ফি পরিশোধ করুন"
+
+msgid "Your completion code"
+msgstr "আপনার কাজ সমাপ্তির কোড"
+
+msgid ""
+"Give this code to the technician only when the work is done to your "
+"satisfaction."
+msgstr "কাজ সন্তোষজনকভাবে শেষ হলেই কেবল টেকনিশিয়ানকে এই কোড দিন।"
+
+msgid "The shop says the job is done"
+msgstr "দোকান বলছে কাজ শেষ"
+
+msgid "Check the work, then confirm."
+msgstr "কাজ দেখে তারপর নিশ্চিত করুন।"
+
+msgid "Confirm completed"
+msgstr "সম্পন্ন নিশ্চিত করুন"
+
+msgid "The problem"
+msgstr "সমস্যা"
+
+msgid "Address"
+msgstr "ঠিকানা"
+
+msgid "The exact address is shared if your quotation is chosen."
+msgstr "আপনার কোটেশন বাছাই হলে সঠিক ঠিকানা দেওয়া হবে।"
+
+msgid "Quotations"
+msgstr "কোটেশন"
+
+msgid "arrives"
+msgstr "পৌঁছাবেন"
+
+msgid "days warranty"
+msgstr "দিনের ওয়ারেন্টি"
+
+msgid "visit charge"
+msgstr "ভিজিট চার্জ"
+
+msgid "Choose"
+msgstr "বেছে নিন"
+
+msgid "Waiting for shops. If none answers by"
+msgstr "দোকানের অপেক্ষায়। কেউ উত্তর না দিলে"
+
+msgid ", your fee is refunded."
+msgstr ", আপনার ফি ফেরত দেওয়া হবে।"
+
+msgid "No quotations."
+msgstr "কোনো কোটেশন নেই।"
+
+msgid "Sent to"
+msgstr "পাঠানো হয়েছে"
+
+msgid "Update your quotation"
+msgstr "আপনার কোটেশন হালনাগাদ করুন"
+
+msgid "Send a quotation"
+msgstr "কোটেশন পাঠান"
+
+msgid "Answer by"
+msgstr "উত্তরের শেষ সময়"
+
+msgid "Send quotation"
+msgstr "কোটেশন পাঠান"
+
+msgid "Update the job"
+msgstr "কাজের অবস্থা হালনাগাদ"
+
+msgid "Technician"
+msgstr "টেকনিশিয়ান"
+
+msgid "Owner's completion code (confirms at once)"
+msgstr "মালিকের সমাপ্তির কোড (সঙ্গে সঙ্গে নিশ্চিত হয়)"
+
+msgid "Job done"
+msgstr "কাজ শেষ"
+
+msgid "Rate the shop"
+msgstr "দোকানকে রেটিং দিন"
+
+msgid "Submit review"
+msgstr "রিভিউ জমা দিন"
+
+msgid "Review"
+msgstr "রিভিউ"
+
+msgid "Shop"
+msgstr "দোকান"
+
+msgid "Reply once, in public"
+msgstr "একবার, প্রকাশ্যে উত্তর দিন"
+
+msgid "Agreed price"
+msgstr "সম্মত দাম"
+
+msgid "Paid directly to the shop"
+msgstr "সরাসরি দোকানকে পরিশোধ"
+
+msgid "Message the shop"
+msgstr "দোকানকে বার্তা"
+
+msgid "Message the owner"
+msgstr "মালিককে বার্তা"
+
+msgid "Until"
+msgstr "পর্যন্ত"
+
+msgid "What went wrong again?"
+msgstr "আবার কী সমস্যা হয়েছে?"
+
+msgid "Ask for a free revisit"
+msgstr "বিনা খরচে পুনঃভিজিট চান"
+
+msgid "History"
+msgstr "ইতিহাস"
+
+msgid "Reason (optional)"
+msgstr "কারণ (ঐচ্ছিক)"
+
+msgid "Cancel this request?"
+msgstr "এই অনুরোধ বাতিল করবেন?"
+
+msgid "Cancel request"
+msgstr "অনুরোধ বাতিল"
+
+msgid "The fee is refunded if no shop has quoted yet."
+msgstr "কোনো দোকান এখনও কোটেশন না দিলে ফি ফেরত দেওয়া হয়।"
+
+msgid "A problem with this?"
+msgstr "এ নিয়ে কোনো সমস্যা?"
+
+msgid "Verified, licence checked"
+msgstr "যাচাইকৃত, লাইসেন্স পরীক্ষিত"
+
+msgid "reviews"
+msgstr "রিভিউ"
+
+msgid "jobs done"
+msgstr "কাজ শেষ"
+
+msgid "technicians"
+msgstr "টেকনিশিয়ান"
+
+msgid "years"
+msgstr "বছর"
+
+msgid "Takes emergency jobs"
+msgstr "জরুরি কাজ নেয়"
+
+msgid "Serves"
+msgstr "সেবা দেয়"
+
+msgid "all sectors"
+msgstr "সব সেক্টরে"
+
+msgid "Request from this shop"
+msgstr "এই দোকান থেকে অনুরোধ"
+
+msgid "Propose yearly maintenance"
+msgstr "বার্ষিক রক্ষণাবেক্ষণের প্রস্তাব"
+
+msgid ""
+"Guide prices only. The shop sends a quotation after seeing your request."
+msgstr "শুধু আনুমানিক দাম। আপনার অনুরোধ দেখে দোকান কোটেশন পাঠাবে।"
+
+msgid "Report this shop"
+msgstr "এই দোকান রিপোর্ট করুন"
+
+msgid "No reviews yet."
+msgstr "এখনও কোনো রিভিউ নেই।"
+
+msgid "Desks"
+msgstr "ডেস্ক"
+
+msgid "Stay approval"
+msgstr "স্টে অনুমোদন"
+
+msgid "Guest register"
+msgstr "অতিথি নিবন্ধন খাতা"
+
+msgid "SSLCommerz"
+msgstr "SSLCommerz"
+
+msgid "More"
+msgstr "আরও"
+
+msgid "Back to site"
+msgstr "সাইটে ফিরে যান"
+
+msgid "Instant"
+msgstr "তাৎক্ষণিক"
+
+msgid "total for"
+msgstr "মোট, এতগুলোর জন্য"
+
+msgid "nights"
+msgstr "রাত"
+
+msgid "night"
+msgstr "রাত"
+
+msgid "Sa"
+msgstr "শনি"
+
+msgid "Su"
+msgstr "রবি"
+
+msgid "Mo"
+msgstr "সোম"
+
+msgid "Tu"
+msgstr "মঙ্গল"
+
+msgid "We"
+msgstr "বুধ"
+
+msgid "Th"
+msgstr "বৃহঃ"
+
+msgid "Fr"
+msgstr "শুক্র"
+
+msgid "Booking"
+msgstr "বুকিং"
+
+msgid "Booking request"
+msgstr "বুকিংয়ের অনুরোধ"
+
+msgid "Waiting for the host"
+msgstr "হোস্টের অপেক্ষায়"
+
+msgid "They answer by"
+msgstr "উত্তরের শেষ সময়"
+
+msgid "If not, you get a full refund."
+msgstr "না দিলে পুরো টাকা ফেরত পাবেন।"
+
+msgid "Not paid yet"
+msgstr "এখনও পরিশোধ হয়নি"
+
+msgid "Address and arrival"
+msgstr "ঠিকানা ও আগমন"
+
+msgid "Guest"
+msgstr "অতিথি"
+
+msgid "Show this booking code at the gate:"
+msgstr "গেটে এই বুকিং কোড দেখান:"
+
+msgid "Guests staying"
+msgstr "যে অতিথিরা থাকছেন"
+
+msgid "visa"
+msgstr "ভিসা"
+
+msgid "No guest details yet."
+msgstr "এখনও অতিথিদের তথ্য নেই।"
+
+msgid "Add a guest"
+msgstr "একজন অতিথি যোগ করুন"
+
+msgid "Add guest"
+msgstr "অতিথি যোগ করুন"
+
+msgid "What is wrong?"
+msgstr "সমস্যা কী?"
+
+msgid "Urgent (safety, water, power, lock)"
+msgstr "জরুরি (নিরাপত্তা, পানি, বিদ্যুৎ, তালা)"
+
+msgid "In an emergency call 999 first."
+msgstr "জরুরি অবস্থায় আগে ৯৯৯-এ ফোন করুন।"
+
+msgid "Damage claim on the deposit"
+msgstr "জামানতের উপর ক্ষতির দাবি"
+
+msgid "Only for real damage, with a photo. Our team decides."
+msgstr "শুধু প্রকৃত ক্ষতির জন্য, ছবিসহ। আমাদের দল সিদ্ধান্ত নেবে।"
+
+msgid "Send claim"
+msgstr "দাবি পাঠান"
+
+msgid "Review your guest"
+msgstr "আপনার অতিথির রিভিউ দিন"
+
+msgid "Review your stay"
+msgstr "আপনার স্টে-র রিভিউ দিন"
+
+msgid "Reviews are shown when both sides have written one, or after 14 days."
+msgstr "দুই পক্ষই লিখলে, অথবা ১৪ দিন পরে রিভিউ দেখানো হয়।"
+
+msgid "Cleaning"
+msgstr "পরিচ্ছন্নতা"
+
+msgid "Extra guests"
+msgstr "অতিরিক্ত অতিথি"
+
+msgid "Deposit"
+msgstr "জামানত"
+
+msgid "Commission"
+msgstr "কমিশন"
+
+msgid "Your earning"
+msgstr "আপনার আয়"
+
+msgid "Released for payout."
+msgstr "পেআউটের জন্য ছাড় হয়েছে।"
+
+msgid "Released 24 hours after check-in."
+msgstr "চেক-ইনের ২৪ ঘণ্টা পর ছাড় হয়।"
+
+msgid "Change or cancel"
+msgstr "পরিবর্তন বা বাতিল"
+
+msgid "Change dates or guests"
+msgstr "তারিখ বা অতিথি বদলান"
+
+#, python-format
+msgid ""
+"If you cancel now you get back ৳ %(r)s (%(p)s%% of the nights, plus cleaning"
+" and deposit)."
+msgstr ""
+"এখন বাতিল করলে আপনি ফেরত পাবেন ৳ %(r)s (রাতগুলোর %(p)s%%, সাথে পরিচ্ছন্নতা "
+"ফি ও জামানত)।"
+
+msgid "Cancel this booking?"
+msgstr "এই বুকিং বাতিল করবেন?"
+
+msgid "Cancel booking"
+msgstr "বুকিং বাতিল"
+
+msgid "Cancel as host"
+msgstr "হোস্ট হিসেবে বাতিল"
+
+msgid ""
+"The guest is refunded in full, the dates are blocked and a penalty is taken "
+"from your next payout."
+msgstr ""
+"অতিথিকে পুরো টাকা ফেরত দেওয়া হবে, তারিখগুলো আটকে যাবে এবং আপনার পরের পেআউট "
+"থেকে জরিমানা কাটা হবে।"
+
+msgid "Reason for the guest"
+msgstr "অতিথির জন্য কারণ"
+
+msgid "Cancel this guest booking?"
+msgstr "এই অতিথির বুকিং বাতিল করবেন?"
+
+msgid "Withdraw request (full refund)"
+msgstr "অনুরোধ প্রত্যাহার (পুরো রিফান্ড)"
+
+msgid "Change dates"
+msgstr "তারিখ বদলান"
+
+msgid "Check price"
+msgstr "দাম দেখুন"
+
+msgid "New stay total"
+msgstr "নতুন মোট"
+
+msgid "was"
+msgstr "আগে ছিল"
+
+msgid "You pay the difference"
+msgstr "আপনি পার্থক্য পরিশোধ করবেন"
+
+msgid "You get back"
+msgstr "আপনি ফেরত পাবেন"
+
+msgid "No price difference."
+msgstr "দামে কোনো পার্থক্য নেই।"
+
+msgid "Confirm change"
+msgstr "পরিবর্তন নিশ্চিত করুন"
+
+msgid "Confirm and pay"
+msgstr "নিশ্চিত করে পরিশোধ করুন"
+
+msgid "Request to book"
+msgstr "বুকিংয়ের অনুরোধ"
+
+msgid "Dates held for you"
+msgstr "তারিখগুলো আপনার জন্য রাখা আছে"
+
+msgid "Your stay"
+msgstr "আপনার স্টে"
+
+msgid "Dates"
+msgstr "তারিখ"
+
+#, python-format
+msgid ""
+"The host answers within %(h)s hours. If they decline or do not answer, your "
+"payment is refunded in full."
+msgstr ""
+"হোস্ট %(h)s ঘণ্টার মধ্যে উত্তর দেবেন। তিনি প্রত্যাখ্যান করলে বা উত্তর না "
+"দিলে আপনার পুরো টাকা ফেরত দেওয়া হবে।"
+
+msgid "Cancellation policy"
+msgstr "বাতিলের নীতি"
+
+msgid "House rules"
+msgstr "বাড়ির নিয়ম"
+
+msgid ""
+"Before arrival you will add the name and ID of every adult guest. Foreign "
+"guests need a passport and visa number. This is required by the estate's "
+"security."
+msgstr ""
+"আগমনের আগে প্রত্যেক প্রাপ্তবয়স্ক অতিথির নাম ও আইডি দিতে হবে। বিদেশি "
+"অতিথিদের পাসপোর্ট ও ভিসা নম্বর লাগবে। এস্টেটের নিরাপত্তার জন্য এটি আবশ্যক।"
+
+msgid "Cleaning fee"
+msgstr "পরিচ্ছন্নতা ফি"
+
+msgid "Stay total"
+msgstr "স্টে-র মোট"
+
+msgid "Refundable deposit"
+msgstr "ফেরতযোগ্য জামানত"
+
+msgid "I agree to the house rules and the cancellation policy"
+msgstr "আমি বাড়ির নিয়ম ও বাতিলের নীতিতে সম্মত"
+
+msgid "exact address after booking"
+msgstr "বুকিংয়ের পর সঠিক ঠিকানা"
+
+#, python-format
+msgid "Hosted by %(n)s"
+msgstr "হোস্ট: %(n)s"
+
+msgid "Verified owner"
+msgstr "যাচাইকৃত মালিক"
+
+msgid "baths"
+msgstr "বাথরুম"
+
+msgid "Semi-complete building"
+msgstr "আংশিক সম্পূর্ণ ভবন"
+
+msgid "What this place offers"
+msgstr "এখানে যা যা আছে"
+
+msgid "Availability"
+msgstr "প্রাপ্যতা"
+
+msgid "Tap a free date for check-in, then another for check-out."
+msgstr "চেক-ইনের জন্য একটি খালি তারিখ চাপুন, তারপর চেক-আউটের জন্য আরেকটি।"
+
+msgid "Check-in from"
+msgstr "চেক-ইন শুরু"
+
+msgid "Cancellation"
+msgstr "বাতিল"
+
+#, python-format
+msgid ""
+"Refundable deposit of ৳ %(d)s, returned after check-out unless damage is "
+"reported."
+msgstr ""
+"৳ %(d)s ফেরতযোগ্য জামানত, ক্ষতির অভিযোগ না থাকলে চেক-আউটের পর ফেরত দেওয়া "
+"হয়।"
+
+msgid "Nearby"
+msgstr "কাছাকাছি"
+
+msgid "Fri and Sat"
+msgstr "শুক্র ও শনি"
+
+msgid "Manage calendar"
+msgstr "ক্যালেন্ডার পরিচালনা"
+
+msgid "Reserve"
+msgstr "সংরক্ষণ করুন"
+
+msgid "You will not be charged until the next step."
+msgstr "পরের ধাপের আগে কোনো টাকা কাটা হবে না।"
+
+msgid "Activate your account to book"
+msgstr "বুক করতে আপনার অ্যাকাউন্ট সক্রিয় করুন"
+
+msgid "Register to book"
+msgstr "বুক করতে নিবন্ধন করুন"
+
+msgid "Message the host"
+msgstr "হোস্টকে বার্তা"
+
+msgid "Report this stay"
+msgstr "এই স্টে রিপোর্ট করুন"
+
+msgid "Earnings"
+msgstr "আয়"
+
+msgid "Your share"
+msgstr "আপনার অংশ"
+
+msgid "Payout"
+msgstr "পেআউট"
+
+msgid "Ready"
+msgstr "প্রস্তুত"
+
+msgid "After check-in"
+msgstr "চেক-ইনের পর"
+
+msgid "No stays yet."
+msgstr "এখনও কোনো স্টে নেই।"
+
+msgid "Payouts"
+msgstr "পেআউট"
+
+msgid "penalty"
+msgstr "জরিমানা"
+
+msgid "No payouts yet."
+msgstr "এখনও কোনো পেআউট নেই।"
+
+msgid "Export CSV"
+msgstr "CSV রপ্তানি"
+
+msgid "Where"
+msgstr "কোথায়"
+
+msgid "IDs not given yet"
+msgstr "আইডি এখনও দেওয়া হয়নি"
+
+msgid "No guests on this date."
+msgstr "এই তারিখে কোনো অতিথি নেই।"
+
+msgid "Calendar"
+msgstr "ক্যালেন্ডার"
+
+msgid "Calendar, blocked dates and seasonal prices"
+msgstr "ক্যালেন্ডার, বন্ধ তারিখ ও মৌসুমি দাম"
+
+msgid "Grey dates are booked or blocked."
+msgstr "ধূসর তারিখগুলো বুক করা বা বন্ধ।"
+
+msgid "Block dates"
+msgstr "তারিখ বন্ধ করুন"
+
+msgid "Seasonal prices"
+msgstr "মৌসুমি দাম"
+
+msgid "Add season"
+msgstr "মৌসুম যোগ করুন"
+
+msgid "Other booking sites"
+msgstr "অন্য বুকিং সাইট"
+
+msgid ""
+"Paste this link into the other site so our bookings block its calendar:"
+msgstr ""
+"এই লিংকটি অন্য সাইটে দিন, যাতে আমাদের বুকিং সেখানকার ক্যালেন্ডার আটকে দেয়:"
+
+msgid ""
+"Import the other site's calendar (.ics file) to block those dates here:"
+msgstr ""
+"এখানে ওই তারিখগুলো বন্ধ করতে অন্য সাইটের ক্যালেন্ডার (.ics ফাইল) আমদানি "
+"করুন:"
+
+msgid "Import"
+msgstr "আমদানি"
+
+msgid "List a place"
+msgstr "একটি জায়গা তালিকাভুক্ত করুন"
+
+msgid "Add where to send your earnings"
+msgstr "আপনার আয় কোথায় পাঠাবে তা যোগ করুন"
+
+msgid "A bank account or mobile wallet in your own name."
+msgstr "আপনার নিজের নামে একটি ব্যাংক অ্যাকাউন্ট বা মোবাইল ওয়ালেট।"
+
+msgid "Add account"
+msgstr "অ্যাকাউন্ট যোগ করুন"
+
+msgid ""
+"Your payout account was changed recently. Payouts resume after the safety "
+"period."
+msgstr ""
+"আপনার পেআউট অ্যাকাউন্ট সম্প্রতি বদলানো হয়েছে। নিরাপত্তার সময় শেষে পেআউট "
+"আবার চালু হবে।"
+
+msgid "Occupancy this month"
+msgstr "এ মাসে বুকিংয়ের হার"
+
+msgid "Earned this month"
+msgstr "এ মাসে আয়"
+
+msgid "Ready for payout"
+msgstr "পেআউটের জন্য প্রস্তুত"
+
+msgid "after penalty"
+msgstr "জরিমানার পরে"
+
+msgid "Requests waiting"
+msgstr "অপেক্ষমাণ অনুরোধ"
+
+msgid "Arriving"
+msgstr "আসছেন"
+
+msgid "IDs"
+msgstr "আইডি"
+
+msgid "No arrivals."
+msgstr "কেউ আসছেন না।"
+
+msgid "Leaving (clean after)"
+msgstr "যাচ্ছেন (পরে পরিষ্কার করুন)"
+
+msgid "No departures."
+msgstr "কেউ যাচ্ছেন না।"
+
+msgid "Upcoming"
+msgstr "আসন্ন"
+
+msgid "Nothing booked yet."
+msgstr "এখনও কিছু বুক হয়নি।"
+
+msgid "Payout account"
+msgstr "পেআউট অ্যাকাউন্ট"
+
+msgid "Your places"
+msgstr "আপনার জায়গাগুলো"
+
+msgid "requests"
+msgstr "অনুরোধ"
+
+msgid "Short stays are not yet allowed in this sector."
+msgstr "এই সেক্টরে এখনও স্বল্পমেয়াদি থাকা অনুমোদিত নয়।"
+
+msgid "Calendar and prices"
+msgstr "ক্যালেন্ডার ও দাম"
+
+msgid "Send for approval"
+msgstr "অনুমোদনের জন্য পাঠান"
+
+msgid "Earn from your furnished flat"
+msgstr "আপনার আসবাবসহ ফ্ল্যাট থেকে আয় করুন"
+
+msgid ""
+"List a complete or semi-complete flat for short stays. The Authority "
+"approves each place."
+msgstr ""
+"স্বল্পমেয়াদি থাকার জন্য একটি সম্পূর্ণ বা আংশিক সম্পূর্ণ ফ্ল্যাট তালিকাভুক্ত"
+" করুন। প্রতিটি জায়গা কর্তৃপক্ষ অনুমোদন করে।"
+
+msgid ""
+"Bright photos of every room sell more nights. If you add none, the property "
+"photos are used."
+msgstr ""
+"প্রতিটি ঘরের উজ্জ্বল ছবি বেশি রাত বুক করায়। কিছু না দিলে প্রপার্টির ছবি "
+"ব্যবহার হবে।"
+
+msgid "List a place for short stays"
+msgstr "স্বল্পমেয়াদি থাকার জন্য জায়গা তালিকাভুক্ত করুন"
+
+msgid ""
+"Flexible: full refund up to 1 day before. Moderate: full up to 5 days, half "
+"up to 1 day. Strict: half up to 7 days."
+msgstr ""
+"নমনীয়: ১ দিন আগ পর্যন্ত পুরো রিফান্ড। মাঝারি: ৫ দিন আগ পর্যন্ত পুরো, ১ দিন "
+"আগ পর্যন্ত অর্ধেক। কঠোর: ৭ দিন আগ পর্যন্ত অর্ধেক।"
+
+msgid "Find a stay"
+msgstr "স্টে খুঁজুন"
+
+msgid "No upcoming stays."
+msgstr "কোনো আসন্ন স্টে নেই।"
+
+msgid "Past and cancelled"
+msgstr "অতীত ও বাতিল"
+
+msgid "Nothing yet."
+msgstr "এখনও কিছু নেই।"
+
+msgid "Where we send your earnings"
+msgstr "আপনার আয় যেখানে পাঠাই"
+
+msgid ""
+"The account must be in your own name, as on your NID. After any change, "
+"payouts pause for a short safety period."
+msgstr ""
+"অ্যাকাউন্টটি এনআইডি অনুযায়ী আপনার নিজের নামে হতে হবে। যেকোনো পরিবর্তনের পর "
+"অল্প কিছু সময় নিরাপত্তার জন্য পেআউট বন্ধ থাকে।"
+
+msgid "Stay in Jolshiri Abashon"
+msgstr "জলসিঁড়ি আবাসনে থাকুন"
+
+msgid "Furnished flats by the lake, hosted by verified owners."
+msgstr "লেকের ধারে আসবাবসহ ফ্ল্যাট, যাচাইকৃত মালিকদের হোস্টিংয়ে।"
+
+#, python-format
+msgid "Places free from %(a)s to %(b)s"
+msgstr "%(a)s থেকে %(b)s পর্যন্ত খালি জায়গা"
+
+msgid "Nothing free for these dates"
+msgstr "এই তারিখে কিছু খালি নেই"
+
+msgid "Try other dates or fewer filters."
+msgstr "অন্য তারিখ বা কম ফিল্টার দিয়ে চেষ্টা করুন।"
+
+msgid ""
+"One person prepares, a second person approves, then the transfer reference "
+"is recorded."
+msgstr ""
+"একজন প্রস্তুত করেন, দ্বিতীয় একজন অনুমোদন করেন, তারপর ট্রান্সফার রেফারেন্স "
+"লেখা হয়।"
+
+msgid "Ready to pay"
+msgstr "পরিশোধের জন্য প্রস্তুত"
+
+msgid "Penalties"
+msgstr "জরিমানা"
+
+msgid "To pay"
+msgstr "পরিশোধযোগ্য"
+
+msgid "Confirm name matches identity"
+msgstr "পরিচয়ের সাথে নাম মিলেছে নিশ্চিত করুন"
+
+msgid "recently changed"
+msgstr "সম্প্রতি বদলানো"
+
+msgid "No account"
+msgstr "অ্যাকাউন্ট নেই"
+
+msgid "Prepare"
+msgstr "প্রস্তুত করুন"
+
+msgid "Nothing due."
+msgstr "কিছু বাকি নেই।"
+
+msgid "prepared by"
+msgstr "প্রস্তুতকারী"
+
+msgid "Approve"
+msgstr "অনুমোদন করুন"
+
+msgid "Bank or wallet reference"
+msgstr "ব্যাংক বা ওয়ালেট রেফারেন্স"
+
+msgid "Mark paid"
+msgstr "পরিশোধিত চিহ্নিত করুন"
+
+msgid "Deposit claims"
+msgstr "জামানতের দাবি"
+
+msgid "deposit"
+msgstr "জামানত"
+
+msgid "claimed"
+msgstr "দাবি করা"
+
+msgid "Pay host this, refund rest"
+msgstr "হোস্টকে এটুকু দিন, বাকিটা ফেরত দিন"
+
+msgid "No claims."
+msgstr "কোনো দাবি নেই।"
+
+msgid "Recently paid"
+msgstr "সম্প্রতি পরিশোধিত"
+
+msgid "Stays waiting for approval"
+msgstr "অনুমোদনের অপেক্ষায় স্টে"
+
+msgid "stays not enabled"
+msgstr "স্টে চালু নেই"
+
+msgid "owner not verified"
+msgstr "মালিক যাচাইকৃত নন"
+
+msgid "semi-complete"
+msgstr "আংশিক সম্পূর্ণ"
+
+msgid "Verification"
+msgstr "যাচাই"
+
+msgid "Documents and verification"
+msgstr "কাগজপত্র ও যাচাই"
+
+msgid ""
+"Only verification officers can see these files, and every view is recorded."
+msgstr ""
+"শুধু যাচাই কর্মকর্তারা এই ফাইলগুলো দেখতে পারেন, এবং প্রতিবার দেখা লিখে রাখা "
+"হয়।"
+
+msgid "The officer asked for more"
+msgstr "কর্মকর্তা আরও কাগজ চেয়েছেন"
+
+msgid "Waiting for review"
+msgstr "পর্যালোচনার অপেক্ষায়"
+
+msgid "Submitted on"
+msgstr "জমা দেওয়ার তারিখ"
+
+msgid "You will be told by SMS and email."
+msgstr "আপনাকে SMS ও ইমেইলে জানানো হবে।"
+
+msgid "Your last application was not approved"
+msgstr "আপনার আগের আবেদন অনুমোদিত হয়নি"
+
+msgid "Required papers"
+msgstr "প্রয়োজনীয় কাগজ"
+
+msgid "optional"
+msgstr "ঐচ্ছিক"
+
+msgid "expires"
+msgstr "মেয়াদ শেষ"
+
+msgid "No papers are required for this account type."
+msgstr "এই অ্যাকাউন্ট ধরনের জন্য কোনো কাগজ লাগে না।"
+
+msgid "Upload a document"
+msgstr "একটি কাগজ আপলোড করুন"
+
+msgid "PDF, JPG or PNG, up to 10 MB."
+msgstr "PDF, JPG বা PNG, সর্বোচ্চ ১০ MB।"
+
+msgid "Still needed:"
+msgstr "এখনও দরকার:"
+
+msgid "Note to the officer (optional)"
+msgstr "কর্মকর্তার জন্য নোট (ঐচ্ছিক)"
+
+msgid "Submit documents"
+msgstr "কাগজপত্র জমা দিন"
+
+msgid "Verification queue"
+msgstr "যাচাইয়ের সারি"
+
+msgid "Assigned to me"
+msgstr "আমাকে দেওয়া"
+
+msgid "Name, company or email"
+msgstr "নাম, কোম্পানি বা ইমেইল"
+
+msgid "All types"
+msgstr "সব ধরন"
+
+msgid "Applicant"
+msgstr "আবেদনকারী"
+
+msgid "Officer"
+msgstr "কর্মকর্তা"
+
+msgid "Nothing in this list."
+msgstr "এই তালিকায় কিছু নেই।"
+
+msgid "submitted"
+msgstr "জমা দেওয়া হয়েছে"
+
+msgid "Assign to me"
+msgstr "আমাকে দিন"
+
+msgid "NID"
+msgstr "এনআইডি"
+
+msgid "Trade licence"
+msgstr "ট্রেড লাইসেন্স"
+
+msgid "Other accounts"
+msgstr "অন্য অ্যাকাউন্ট"
+
+msgid "Same NID number is used by another identity."
+msgstr "একই এনআইডি নম্বর অন্য একটি পরিচয়ে ব্যবহৃত হয়েছে।"
+
+msgid "Note from applicant:"
+msgstr "আবেদনকারীর নোট:"
+
+msgid "Missing:"
+msgstr "অনুপস্থিত:"
+
+msgid "exp."
+msgstr "মেয়াদ"
+
+msgid "expired"
+msgstr "মেয়াদোত্তীর্ণ"
+
+msgid "No documents uploaded."
+msgstr "কোনো কাগজ আপলোড হয়নি।"
+
+msgid "Opening a document is recorded in the access log."
+msgstr "কাগজ খোলা অ্যাক্সেস লগে লেখা থাকে।"
+
+msgid "Save decision"
+msgstr "সিদ্ধান্ত সংরক্ষণ"
+
+msgid "No payment yet."
+msgstr "এখনও কোনো পেমেন্ট নেই।"
+
+msgid "Requests for your properties"
+msgstr "আপনার প্রপার্টির জন্য অনুরোধ"
+
+msgid "Feedback"
+msgstr "মতামত"
+
+msgid "Who will meet them"
+msgstr "কে দেখা করবেন"
+
+msgid "Suggest time"
+msgstr "সময় প্রস্তাব করুন"
+
+msgid "Mark done"
+msgstr "সম্পন্ন চিহ্নিত করুন"
+
+msgid "No requests."
+msgstr "কোনো অনুরোধ নেই।"
+
+msgid "Visits you asked for"
+msgstr "আপনার চাওয়া ভিজিট"
+
+msgid "met by"
+msgstr "দেখা করেছেন"
+
+msgid "Accept new time"
+msgstr "নতুন সময় গ্রহণ করুন"
+
+msgid "How was it?"
+msgstr "কেমন হলো?"
+
+msgid ""
+"You have not asked for a visit yet. Open a property and choose Request "
+"visit."
+msgstr ""
+"আপনি এখনও কোনো ভিজিট চাননি। একটি প্রপার্টি খুলে ভিজিটের অনুরোধ বেছে নিন।"
+
+msgid "Request a visit"
+msgstr "ভিজিটের অনুরোধ"
+
+msgid "Request a site visit"
+msgstr "সাইট ভিজিটের অনুরোধ করুন"
+
+msgid ""
+"The owner accepts or suggests another time. An entry pass is issued for "
+"accepted visits."
+msgstr ""
+"মালিক গ্রহণ করবেন অথবা অন্য সময় প্রস্তাব করবেন। গৃহীত ভিজিটের জন্য প্রবেশ "
+"পাস দেওয়া হয়।"
+
+msgid "Send request"
+msgstr "অনুরোধ পাঠান"
+
+msgid "Ask for more documents"
+msgstr "আরও কাগজ চান"
+
+msgid "Reject and refund by rule"
+msgstr "প্রত্যাখ্যান করে নিয়ম অনুযায়ী রিফান্ড"
+
+msgid "Message to applicant"
+msgstr "আবেদনকারীর জন্য বার্তা"
+
+msgid "Internal note"
+msgstr "অভ্যন্তরীণ নোট"
+
+msgid "Tell the applicant what is needed or why."
+msgstr "আবেদনকারীকে জানান কী দরকার বা কেন।"
+
+msgid "Comma separated, e.g. owner,developer"
+msgstr "কমা দিয়ে আলাদা করুন, যেমন owner,developer"
+
+msgid "required"
+msgstr "আবশ্যক"
+
+msgid "has expiry date"
+msgstr "মেয়াদের তারিখ আছে"
+
+msgid "help"
+msgstr "সাহায্য"
+
+msgid "Not submitted"
+msgstr "জমা দেওয়া হয়নি"
+
+msgid "More documents needed"
+msgstr "আরও কাগজ দরকার"
+
+msgid "message to applicant"
+msgstr "আবেদনকারীর জন্য বার্তা"
+
+msgid "internal note"
+msgstr "অভ্যন্তরীণ নোট"
+
+msgid "note from applicant"
+msgstr "আবেদনকারীর নোট"
+
+msgid "document number"
+msgstr "কাগজের নম্বর"
+
+msgid "expires on"
+msgstr "মেয়াদ শেষের তারিখ"
+
+msgid "Document uploaded."
+msgstr "কাগজ আপলোড হয়েছে।"
+
+msgid "Document removed."
+msgstr "কাগজ সরানো হয়েছে।"
+
+#, python-format
+msgid "Please upload: %(d)s"
+msgstr "দয়া করে আপলোড করুন: %(d)s"
+
+msgid "Submitted. An officer will check your documents."
+msgstr "জমা হয়েছে। একজন কর্মকর্তা আপনার কাগজপত্র যাচাই করবেন।"
+
+msgid "Approved."
+msgstr "অনুমোদিত।"
+
+msgid "Applicant asked for more documents."
+msgstr "আবেদনকারীর কাছে আরও কাগজ চাওয়া হয়েছে।"
+
+#, python-format
+msgid "Rejected. Refund: BDT %(a)s"
+msgstr "প্রত্যাখ্যাত। রিফান্ড: %(a)s টাকা"

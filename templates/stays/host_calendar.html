@@ -1,0 +1,19 @@
+{% extends "base.html" %}{% load i18n platform_tags %}
+{% block title %}{% trans "Calendar" %}{% endblock %}
+{% block rightbar %}{% endblock %}{% block shell_class %}shell-wide{% endblock %}
+{% block content %}
+<div class="page-head"><div><a href="{% url 'stays:host_dashboard' %}">← {% trans "Hosting" %}</a><h1>{{ s.title }}</h1><p class="muted">{% trans "Calendar, blocked dates and seasonal prices" %}</p></div></div>
+<section class="card pad"><div class="cal-wrap three">{% for month, grid in months %}{% include "stays/_month.html" %}{% endfor %}</div><p class="small muted">{% trans "Grey dates are booked or blocked." %}</p></section>
+<div class="dash-grid">
+<section class="card pad"><h3>{% trans "Block dates" %}</h3>
+  {% for blk in s.blocks.all %}<div class="row-between line small"><span>{{ blk.start|date:"j M" }} → {{ blk.end|date:"j M Y" }} · {{ blk.reason|default:blk.source }}</span>{% if blk.source != 'penalty' %}<form method="post">{% csrf_token %}<input type="hidden" name="form" value="unblock"><input type="hidden" name="pk" value="{{ blk.pk }}"><button class="btn-link danger">{% trans "Remove" %}</button></form>{% endif %}</div>{% endfor %}
+  <form method="post" class="form mt-s">{% csrf_token %}<input type="hidden" name="form" value="block"><div class="grid-2">{% for field in bform.visible_fields %}{% include "partials/field.html" %}{% endfor %}</div><div><button class="btn btn-ghost btn-sm">{% trans "Block" %}</button></div></form></section>
+<section class="card pad"><h3>{% trans "Seasonal prices" %}</h3>
+  {% for se in s.seasons.all %}<div class="row-between line small"><span>{{ se.name }} · {{ se.start|date:"j M" }}–{{ se.end|date:"j M" }} · ৳ {{ se.price|taka }}</span><form method="post">{% csrf_token %}<input type="hidden" name="form" value="unseason"><input type="hidden" name="pk" value="{{ se.pk }}"><button class="btn-link danger">{% trans "Remove" %}</button></form></div>{% endfor %}
+  <form method="post" class="form mt-s">{% csrf_token %}<input type="hidden" name="form" value="season"><div class="grid-2">{% for field in sform.visible_fields %}{% include "partials/field.html" %}{% endfor %}</div><div><button class="btn btn-ghost btn-sm">{% trans "Add season" %}</button></div></form></section>
+</div>
+<section class="card pad"><h3>{% trans "Other booking sites" %}</h3>
+  <p class="small">{% trans "Paste this link into the other site so our bookings block its calendar:" %}</p><input class="input" value="{{ export }}" readonly onclick="this.select()">
+  <p class="small mt">{% trans "Import the other site's calendar (.ics file) to block those dates here:" %}</p>
+  <form method="post" enctype="multipart/form-data" class="upload-row">{% csrf_token %}<input type="hidden" name="form" value="ical"><input type="file" name="ics" accept=".ics,text/calendar" class="input"><button class="btn btn-ghost btn-sm">{% trans "Import" %}</button></form></section>
+{% endblock %}

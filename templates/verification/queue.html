@@ -1,0 +1,23 @@
+{% extends "staff/_base.html" %}{% load i18n %}
+{% block title %}{% trans "Verification queue" %}{% endblock %}
+{% block content %}
+<div class="page-head"><div><span class="eyebrow">{% trans "Staff desk" %}</span><h1>{% trans "Account verification" %}</h1></div></div>
+<div class="tabs">{% for s, label in statuses %}{% if s != 'draft' %}<a class="tab {% if status == s %}is-on{% endif %}" href="?status={{ s }}">{{ label }}</a>{% endif %}{% endfor %}<a class="tab {% if request.GET.mine %}is-on{% endif %}" href="?status={{ status }}&mine=1">{% trans "Assigned to me" %}</a></div>
+<form class="filters card pad" method="get">
+  <input type="hidden" name="status" value="{{ status }}">
+  <input class="input" name="q" value="{{ q }}" placeholder="{% trans 'Name, company or email' %}">
+  <select class="input" name="kind"><option value="">{% trans "All types" %}</option><option value="owner" {% if kind == 'owner' %}selected{% endif %}>{% trans "Owner" %}</option><option value="visitor" {% if kind == 'visitor' %}selected{% endif %}>{% trans "Visitor" %}</option><option value="developer" {% if kind == 'developer' %}selected{% endif %}>{% trans "Developer" %}</option><option value="service" {% if kind == 'service' %}selected{% endif %}>{% trans "Service provider" %}</option></select>
+  <button class="btn btn-ghost">{% trans "Filter" %}</button>
+</form>
+<section class="card table-card mt">
+<table class="table">
+  <thead><tr><th>{% trans "Applicant" %}</th><th>{% trans "Type" %}</th><th>{% trans "Documents" %}</th><th>{% trans "Waiting" %}</th><th>{% trans "Officer" %}</th><th>{% trans "Status" %}</th></tr></thead>
+  <tbody>{% for r in items %}
+  <tr class="clickable" onclick="location='{% url 'verification:review' r.pk %}'">
+    <td><a href="{% url 'verification:review' r.pk %}"><b>{{ r.profile.company_name|default:r.profile.display_name }}</b></a><br><small class="muted">{{ r.profile.user.email }}</small></td>
+    <td>{{ r.profile.get_kind_display }}</td><td>{{ r.n }}</td>
+    <td>{% if r.submitted_at %}<span class="{% if r.age_hours > 48 %}tone-text-bad{% elif r.age_hours > 24 %}tone-text-warn{% endif %}">{{ r.submitted_at|timesince }}</span>{% else %}–{% endif %}</td>
+    <td>{{ r.assigned_to.full_name|default:"–" }}</td><td><span class="pill tone-{{ r.tone }}">{{ r.get_status_display }}</span></td></tr>
+  {% empty %}<tr><td colspan="6" class="center muted">{% trans "Nothing in this list." %}</td></tr>{% endfor %}</tbody>
+</table></section>
+{% endblock %}

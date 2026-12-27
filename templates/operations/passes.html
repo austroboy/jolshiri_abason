@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% trans "Gate passes" %}{% endblock %}
+{% block rightbar %}{% endblock %}{% block shell_class %}shell-wide{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>{% trans "Gate passes" %}</h1><p class="muted">{% trans "Make a pass for a guest, worker or delivery. Send them the link; the guard scans the QR code at the gate and you are told when they arrive. Passes for your stay guests and service technicians are made for you." %}</p></div></div>
+<div class="dash-grid"><form method="post" class="card pad form">{% csrf_token %}<h3>{% trans "New pass" %}</h3><div class="grid-2">{% include "partials/form.html" %}</div><button class="btn btn-primary mt">{% trans "Make the pass" %}</button></form>
+<section class="card pad"><h3>{% trans "Current and upcoming" %}</h3>{% for g in upcoming %}<a class="pass-row" href="{% url 'operations:pass_detail' g.pk %}"><span class="pass-code">{{ g.code }}</span><div><b>{{ g.guest_name }}</b>{% if g.persons > 1 %} +{{ g.persons|add:"-1" }}{% endif %}<br><small class="muted">{{ g.get_kind_display }} · {{ g.valid_from|date:"j M" }}{% if g.valid_until|date:"jM" != g.valid_from|date:"jM" %} – {{ g.valid_until|date:"j M" }}{% endif %}{% if g.vehicle_no %} · {{ g.vehicle_no }}{% endif %}</small></div>{% if g.inside %}<span class="pill tone-ok">{% trans "inside" %}</span>{% elif g.entries %}<span class="pill tone-muted">{% trans "visited" %}</span>{% endif %}</a>
+{% empty %}<p class="muted">{% trans "No passes yet." %}</p>{% endfor %}
+{% if past %}<h4 class="mt">{% trans "Earlier" %}</h4>{% for g in past %}<a class="pass-row is-past" href="{% url 'operations:pass_detail' g.pk %}"><span class="pass-code">{{ g.code }}</span><div>{{ g.guest_name }}<br><small class="muted">{{ g.valid_from|date:"j M Y" }}{% if g.cancelled %} · {% trans "cancelled" %}{% endif %}</small></div></a>{% endfor %}{% endif %}</section></div>
+{% endblock %}

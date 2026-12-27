@@ -1,0 +1,19 @@
+{% extends "staff/_base.html" %}{% load i18n platform_tags %}
+{% block title %}{% trans "Income statement" %}{% endblock %}
+{% block content %}
+<div class="page-head"><div><span class="eyebrow">{% trans "Reports" %}</span><h1>{% trans "Income statement" %}</h1><p class="muted">{{ rng.label }} · {{ rng.start|date:"j M Y" }} – {{ rng.end|date:"j M Y" }}</p></div><button class="btn btn-ghost" onclick="window.print()">{% trans "Print" %}</button></div>
+{% include "accounting/_reports_tabs.html" %}{% include "accounting/_range.html" with csv=1 %}
+<section class="card statement">
+<h3>{% trans "Income" %}</h3>
+{% for r in st.income %}<div class="st-row"><span><a href="{% url 'accounting:ledger' %}?account={{ r.account.pk }}&from={{ rng.start|date:'Y-m-d' }}&to={{ rng.end|date:'Y-m-d' }}">{{ r.account.name }}</a></span><span>{{ r.amount|money }}</span></div>{% endfor %}
+<div class="st-row"><span>{% trans "Less: fee refunds" %}</span><span>({{ st.refunds|money }})</span></div>
+<div class="st-row st-total"><span>{% trans "Gross income" %}</span><span>{{ st.gross|money }}</span></div>
+{% for g, rows in st.groups.items %}<h3>{% trans "Less" %}: {% trans g %}</h3>
+{% for r in rows %}<div class="st-row"><span><a href="{% url 'accounting:ledger' %}?account={{ r.account.pk }}&from={{ rng.start|date:'Y-m-d' }}&to={{ rng.end|date:'Y-m-d' }}">{{ r.account.name }}</a></span><span>({{ r.amount|money }})</span></div>{% endfor %}
+<div class="st-row st-sub"><span>{% trans "Total" %}</span><span>({{ st.group_totals|get_item:g|money }})</span></div>
+{% if forloop.first %}<div class="st-row st-mid"><span>{% trans "Income after SSLCommerz charges" %}</span><span>{{ st.after_charges|money }}</span></div>{% endif %}
+{% if forloop.counter == 2 %}<div class="st-row st-mid"><span>{% trans "Income after bank deductions" %}</span><span>{{ st.after_bank|money }}</span></div>{% endif %}{% endfor %}
+<div class="st-row st-grand"><span>{% if st.net < 0 %}{% trans "Net loss" %}{% else %}{% trans "Net income" %}{% endif %}</span><span>{{ st.net|money }}</span></div>
+<p class="small muted">{% trans "Amounts in BDT. Income is shown without VAT. Guest money for stays is not income; only the commission is. Registration fees are earned day by day over the validity period." %}</p>
+</section>
+{% endblock %}

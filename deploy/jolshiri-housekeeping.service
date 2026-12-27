@@ -1,0 +1,10 @@
+# /etc/systemd/system/jolshiri-housekeeping.service
+[Unit]
+Description=Jolshiri Abashon scheduled jobs
+
+[Service]
+Type=oneshot
+User=jolshiri
+WorkingDirectory=/srv/jolshiri
+EnvironmentFile=/srv/jolshiri/.env
+ExecStart=/srv/jolshiri/.venv/bin/python manage.py housekeeping

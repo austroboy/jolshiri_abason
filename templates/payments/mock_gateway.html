@@ -1,0 +1,24 @@
+{% extends "base.html" %}{% load i18n platform_tags %}
+{% block title %}{% trans "Demo payment" %}{% endblock %}
+{% block body_class %}auth-body{% endblock %}
+{% block page %}
+<div class="auth-wrap single">
+  <form method="post" class="card gw">{% csrf_token %}
+    <div class="gw-head"><b>SSLCOMMERZ</b><span class="pill tone-warn">{% trans "Demo mode" %}</span></div>
+    <div class="gw-amount"><small>{{ p.description }}</small><b>৳ {{ p.amount|taka }}</b><code>{{ p.tran_id }}</code></div>
+    {% for label, methods in groups.items %}
+      <h4>{{ label }}</h4>
+      <div class="gw-methods">{% for m in methods %}<label><input type="radio" name="method" value="{{ m }}" {% if forloop.parentloop.first and forloop.first %}checked{% endif %}><span>{{ m }}</span></label>{% endfor %}</div>
+    {% endfor %}
+    <button class="btn btn-primary btn-block" name="action" value="pay">{% trans "Pay now" %}</button>
+    <details class="gw-more"><summary>{% trans "Test other outcomes" %}</summary>
+      <div class="gw-alt">
+        <button class="btn btn-ghost" name="action" value="pay_close">{% trans "Pay, then close the browser" %}</button>
+        <button class="btn btn-ghost" name="action" value="risk">{% trans "Pay, marked high risk" %}</button>
+        <button class="btn btn-ghost" name="action" value="fail">{% trans "Fail" %}</button>
+        <button class="btn btn-ghost" name="action" value="cancel">{% trans "Cancel" %}</button>
+      </div>
+    </details>
+  </form>
+</div>
+{% endblock %}

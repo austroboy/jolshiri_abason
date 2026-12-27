@@ -1,0 +1,38 @@
+{% extends "base.html" %}{% load i18n platform_tags %}
+{% block title %}{% if is_renewal %}{% trans "Renew" %}{% else %}{% trans "Pay registration fee" %}{% endif %}{% endblock %}
+{% block content %}
+<div class="page-head"><div><span class="eyebrow">{{ active_profile.get_kind_display }} {% trans "account" %}</span>
+<h1>{% if is_renewal %}{% trans "Renew your registration" %}{% else %}{% trans "Pay the registration fee" %}{% endif %}</h1></div></div>
+{% if mode == 'mock' %}<div class="banner banner-info"><svg><use href="#i-shield"/></svg><div><b>{% trans "Demo payment mode" %}</b><p>{% trans "No real money is taken. The administrator switches to SSLCommerz sandbox or live in the gateway settings." %}</p></div></div>{% endif %}
+<form method="post" class="checkout">{% csrf_token %}
+  <section class="card pad">
+    <h3>{% trans "Choose a plan" %}</h3>
+    {% for e in form.plan.errors %}<small class="err">{{ e }}</small>{% endfor %}
+    <div class="plan-list">
+      {% for plan in plans %}
+      <label class="plan-opt">
+        <input type="radio" name="plan" value="{{ plan.pk }}" {% if plan.pk == chosen.pk %}checked{% endif %} data-autosubmit>
+        <span class="plan-body"><b>{{ plan.name }}</b><small>{{ plan.description|default:"" }}</small>
+        <small>{% blocktrans with d=plan.validity_days %}Valid for {{ d }} days{% endblocktrans %}{% if plan.requires_review %} · {% trans "documents checked before opening" %}{% endif %}</small></span>
+        <span class="plan-price">৳ {% if is_renewal %}{{ plan.renewal_fee|taka }}{% else %}{{ plan.registration_fee|taka }}{% endif %}</span>
+      </label>
+      {% endfor %}
+    </div>
+    <div class="grid-2 mt">{% include "partials/field.html" with field=form.coupon_code %}</div>
+  </section>
+  <aside class="card pad summary">
+    <h3>{% trans "Summary" %}</h3>
+    <table class="sum">
+      <tr><td>{{ chosen.name }}</td><td>৳ {{ quote.list_amount|taka }}</td></tr>
+      {% if quote.discount %}<tr><td>{% trans "Discount" %}</td><td>− ৳ {{ quote.discount|taka }}</td></tr>{% endif %}
+      <tr class="tot"><td>{% trans "Total" %}</td><td>৳ {{ quote.amount|taka }}</td></tr>
+    </table>
+    <p class="small muted">{% if chosen.refund_on_rejection == 'full' %}{% trans "If your documents are rejected, the full fee is refunded." %}{% elif chosen.refund_on_rejection == 'less_charge' %}{% trans "If your documents are rejected, the fee is refunded less the gateway charge." %}{% else %}{% trans "This fee is not refundable." %}{% endif %}</p>
+    {% include "partials/field.html" with field=form.agree %}
+    <button class="btn btn-primary btn-block">{% trans "Pay with SSLCommerz" %}</button>
+    <p class="pay-logos"><span>Visa</span><span>Mastercard</span><span>bKash</span><span>Nagad</span><span>Rocket</span><span>{% trans "Internet banking" %}</span></p>
+  </aside>
+</form>
+{% endblock %}
+{% block rightbar %}{% endblock %}
+{% block shell_class %}shell-wide{% endblock %}

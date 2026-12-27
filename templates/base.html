@@ -1,0 +1,37 @@
+{% load static i18n platform_tags %}<!doctype html>
+{% get_current_language as LANG %}
+<html lang="{{ LANG }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}{{ site.site_name }}{% endblock %} · {{ site.site_name }}</title>
+<meta name="description" content="{{ site.tagline }}">
+<link rel="icon" href="{% static 'img/logo.svg' %}">
+<link rel="preload" href="{% static 'fonts/hind-siliguri-latin-400-normal.woff2' %}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{% static 'fonts/anek-bangla-latin-standard-normal.woff2' %}" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{% static 'css/app.css' %}">
+<link rel="stylesheet" href="{% static 'css/theme.css' %}">
+<meta name="theme-color" content="#0F3D3E">
+{% block head %}{% endblock %}
+</head>
+<body class="{% block body_class %}{% endblock %}">
+{% include "partials/icons.html" %}
+{% include "partials/topbar.html" %}
+{% block page %}
+<div class="shell {% block shell_class %}{% endblock %}">
+  {% if user.is_authenticated and active_profile %}{% include "partials/sidebar.html" %}{% endif %}
+  <main class="main" id="main">
+    {% include "partials/messages.html" %}
+    {% block content %}{% endblock %}
+  </main>
+  {% block rightbar %}{% include "partials/rightbar.html" %}{% endblock %}
+</div>
+{% endblock %}
+<footer class="footer">
+  <div><strong>{{ site.site_name }}</strong><br><span>{{ site.tagline }}</span></div>
+  <nav><a href="{% url 'core:about' %}">{% trans "About" %}</a><a href="{% url 'core:how_it_works' %}">{% trans "How it works" %}</a><a href="{% url 'payments:fees' %}">{% trans "Fees" %}</a><a href="{% url 'core:terms' %}">{% trans "Terms" %}</a><a href="{% url 'core:privacy' %}">{% trans "Privacy" %}</a>{% for fp in footer_pages %}<a href="{% url 'operations:page' fp.slug %}">{{ fp.title }}</a>{% endfor %}<a href="{% url 'operations:help' %}">{% trans "Help" %}</a></nav>
+</footer>
+<script src="{% static 'js/app.js' %}" defer></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

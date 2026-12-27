@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{{ p.title }}{% endblock %}
+{% block shell_class %}{% if not active_profile %}shell-guest{% endif %}{% endblock %}
+{% block content %}<article class="prose card"><h1>{{ p.title }}</h1>{% if p.summary %}<p class="lead muted">{{ p.summary }}</p>{% endif %}{{ html }}
+<p class="small muted mt">{% trans "Last updated" %} {{ p.updated_at|date:"j F Y" }}</p></article>{% endblock %}

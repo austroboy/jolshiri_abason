@@ -1,0 +1,11 @@
+{% extends "staff/_base.html" %}{% load i18n platform_tags %}
+{% block title %}{% trans "Month close" %}{% endblock %}
+{% block content %}
+<div class="page-head"><div><span class="eyebrow">{% trans "Finance" %}</span><h1>{% trans "Month and year close" %}</h1><p class="muted">{% trans "A closed month takes no new entries. Automatic postings that arrive late go into the next open month and say so. When all twelve months are closed, the year's result moves to retained surplus." %}</p></div></div>
+{% for y in years %}<section class="card pad mt"><div class="row-between"><h3>{{ y.label }}</h3>
+{% if y.closing %}<span class="pill tone-ok">{% trans "Year closed" %} · <a href="{% url 'accounting:entry' y.closing.pk %}">{{ y.closing.number }}</a></span>{% elif y.all_closed and can_close %}<form method="post">{% csrf_token %}<input type="hidden" name="fy" value="{{ y.start|date:'Y-m-d' }}"><button class="btn btn-primary btn-sm" name="action" value="close_year">{% trans "Close the year" %}</button></form>{% endif %}</div>
+<div class="period-grid">{% for m in y.months %}<div class="period {% if m.closed %}is-closed{% elif m.ended %}is-due{% endif %}"><b>{{ m.d|date:"M Y" }}</b><small>{{ m.entries }} {% trans "entries" %}</small>
+{% if m.closed %}<span class="pill tone-ok">{% trans "Closed" %}</span>{% if can_close and not y.closing %}<form method="post" class="reopen">{% csrf_token %}<input type="hidden" name="year" value="{{ m.d.year }}"><input type="hidden" name="month" value="{{ m.d.month }}"><input class="input input-sm" name="reason" placeholder="{% trans 'Reason' %}" required><button class="btn-link small" name="action" value="reopen">{% trans "Reopen" %}</button></form>{% endif %}
+{% elif m.ended %}{% if can_close %}<form method="post">{% csrf_token %}<input type="hidden" name="year" value="{{ m.d.year }}"><input type="hidden" name="month" value="{{ m.d.month }}"><button class="btn btn-ghost btn-sm" name="action" value="close">{% trans "Close" %}</button></form>{% else %}<span class="pill tone-warn">{% trans "Open" %}</span>{% endif %}
+{% else %}<span class="pill tone-muted">{% trans "Current or future" %}</span>{% endif %}</div>{% endfor %}</div></section>{% endfor %}
+{% endblock %}

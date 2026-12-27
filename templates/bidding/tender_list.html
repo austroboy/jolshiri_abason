@@ -1,0 +1,16 @@
+{% extends "base.html" %}{% load i18n platform_tags %}
+{% block title %}{% trans "Open tenders" %}{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>{% trans "Open tenders" %}</h1><p class="muted">{% trans "Plots and interior work open for your company's bid." %}</p></div><a class="btn btn-ghost" href="{% url 'bidding:portfolio' %}">{% trans "Company profile" %}</a></div>
+{% if not active_profile.is_paid_active or not active_profile.is_verified %}<div class="banner banner-warn"><svg><use href="#i-shield"/></svg><div><b>{% trans "You can look, but bidding needs a paid and verified company account." %}</b></div></div>{% endif %}
+<form class="tabs" method="get"><a class="tab {% if not kind %}is-on{% endif %}" href="?">{% trans "All" %}</a><a class="tab {% if kind == 'development' %}is-on{% endif %}" href="?kind=development">{% trans "Construction and joint venture" %}</a><a class="tab {% if kind == 'interior' %}is-on{% endif %}" href="?kind=interior">{% trans "Interior" %}</a>
+<select class="input input-sm" name="sector" onchange="this.form.submit()"><option value="">{% trans "Any sector" %}</option>{% for s in sectors %}<option value="{{ s.pk }}" {% if sector == s.pk|stringformat:"s" %}selected{% endif %}>{{ s.name }}</option>{% endfor %}</select>{% if kind %}<input type="hidden" name="kind" value="{{ kind }}">{% endif %}</form>
+<div class="tender-grid">{% for t in tenders %}
+<a class="card tcard" href="{{ t.get_absolute_url }}">
+  {% with c=t.property.cover %}{% if c %}<img src="{{ c.image.url }}" alt="">{% else %}<div class="no-photo"><svg><use href="#i-image"/></svg></div>{% endif %}{% endwith %}
+  <div class="tc-body"><span class="pill tone-muted">{{ t.get_kind_display }}</span>{% if t.pk in mine %} <span class="pill tone-ok">{% trans "You bid" %}</span>{% endif %}{% if t.invite_only %} <span class="pill tone-warn">{% trans "Invited" %}</span>{% endif %}
+    <b>{{ t.title }}</b><small class="muted">{{ t.property.sector }} · {{ t.property.size_label }}</small>
+    <div class="tc-foot"><span><svg class="inl"><use href="#i-calendar"/></svg>{{ t.closes_at|timeuntil }} {% trans "left" %}</span>{% if t.expected_amount %}<span>৳ {{ t.expected_amount|lakh_crore }}</span>{% endif %}</div></div>
+</a>{% empty %}<div class="empty card"><svg><use href="#i-hammer"/></svg><h3>{% trans "No open tenders right now" %}</h3><p>{% trans "You will get an email when a new one opens." %}</p></div>{% endfor %}</div>
+{% endblock %}
+{% block rightbar %}{% endblock %}{% block shell_class %}shell-wide{% endblock %}

@@ -1,0 +1,7 @@
+{% load i18n platform_tags %}
+<a class="card shop-card" href="{% url 'services:shop' p.pk %}">
+  <span class="shop-ph">{% if p.provider_info.shop_photo %}<img src="{{ p.provider_info.shop_photo.url }}" alt="">{% else %}<svg><use href="#i-wrench"/></svg>{% endif %}</span>
+  <div class="shop-main"><b>{{ p.company_name|default:p.display_name }}</b>{% if p.is_verified %} <svg class="vf-ic"><use href="#i-shield"/></svg>{% endif %}
+    <small class="muted">{% if p.provider_info.rating %}★ {{ p.provider_info.rating|floatformat:"-1" }} ({{ p.provider_info.review_count }}) · {% endif %}{{ p.provider_info.jobs_done|default:0 }} {% trans "jobs" %}{% if p.provider_info.avg_response_minutes %} · {% trans "answers in" %} ~{% if p.provider_info.avg_response_minutes < 60 %}{{ p.provider_info.avg_response_minutes }} {% trans "min" %}{% else %}{% widthratio p.provider_info.avg_response_minutes 60 1 %} {% trans "h" %}{% endif %}{% endif %}</small>
+    <div class="chips">{% for o in p.offerings.all|slice:":4" %}{% if o.is_active %}<span>{{ o.category.name }}</span>{% endif %}{% endfor %}{% if p.provider_info.emergency %}<span class="em">{% trans "Emergency" %}</span>{% endif %}</div></div>
+</a>

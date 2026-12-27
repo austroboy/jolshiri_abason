@@ -1,0 +1,4 @@
+{% load static i18n %}<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>{% trans "Gate pass" %} {{ gp.code }}</title><link rel="stylesheet" href="{% static 'css/app.css' %}"><link rel="stylesheet" href="{% static 'css/theme.css' %}"></head>
+<body class="pass-page"><main class="pass-wrap"><section class="card pad pass-card">{% include "operations/_pass_card.html" %}
+{% with st=gp.state %}<p class="center"><span class="pill tone-{{ st.0 }}">{{ st.1 }}</span></p>{% endwith %}</section></main></body></html>

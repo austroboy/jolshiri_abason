@@ -1,0 +1,21 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% trans "New tender" %}{% endblock %}
+{% block content %}
+<div class="page-head"><div><span class="eyebrow">{{ kind_label }}</span><h1>{% trans "New tender" %}</h1>
+<p class="muted">{% trans "Bids are sealed: a company never sees another company's offer." %}</p></div></div>
+<form method="post" class="form">{% csrf_token %}
+  {% for e in form.non_field_errors %}<div class="flash flash-error">{{ e }}</div>{% endfor %}
+  <section class="card pad"><h3>{% trans "What you want" %}</h3><div class="grid-2">
+    {% for field in form.visible_fields %}{% if field.name not in "closes_at seal_prices_from_owner invite_only invited" %}{% include "partials/field.html" %}{% endif %}{% endfor %}</div></section>
+  <section class="card pad"><h3>{% trans "Timing and rules" %}</h3><div class="grid-2">
+    {% include "partials/field.html" with field=form.closes_at %}<div></div>
+    {% include "partials/field.html" with field=form.seal_prices_from_owner %}
+    {% include "partials/field.html" with field=form.invite_only %}</div>
+    <div class="field invite-list"><label>{{ form.invited.label }}</label>
+      <div class="check-grid">{% for c in form.invited %}<label>{{ c.tag }} {{ c.choice_label }}</label>{% empty %}<span class="muted">{% trans "No verified companies yet." %}</span>{% endfor %}</div>
+      {% for e in form.invited.errors %}<small class="err">{{ e }}</small>{% endfor %}</div>
+  </section>
+  <div class="actions"><button class="btn btn-primary">{% trans "Publish tender" %}</button></div>
+</form>
+{% endblock %}
+{% block rightbar %}{% endblock %}{% block shell_class %}shell-wide{% endblock %}

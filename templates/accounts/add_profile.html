@@ -1,0 +1,12 @@
+{% extends "accounts/_auth.html" %}{% load i18n %}
+{% block title %}{% blocktrans %}New {{ kind_label }} account{% endblocktrans %}{% endblock %}
+{% block auth %}
+<span class="kind-ic k-{{ kind }} big"><svg><use href="{% if kind == 'owner' %}#i-building{% elif kind == 'visitor' %}#i-search{% elif kind == 'developer' %}#i-hammer{% else %}#i-wrench{% endif %}"/></svg></span>
+<h1>{% blocktrans %}New {{ kind_label }} account{% endblocktrans %}</h1>
+<p class="muted">{{ kind_help }}</p>
+<form method="post" class="form">{% csrf_token %}
+  {% include "partials/form.html" %}
+  <button class="btn btn-primary btn-block">{% trans "Create account and continue to payment" %}</button>
+</form>
+<p class="auth-alt"><a href="{% url 'accounts:choose_profile' %}">{% trans "Choose a different type" %}</a></p>
+{% endblock %}

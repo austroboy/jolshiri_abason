@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{{ dev.company_name }}{% endblock %}
+{% block content %}
+<section class="card pad profile-head"><span class="avatar xl">{{ dev.user.initials }}</span><div>
+<h1>{{ dev.company_name|default:dev.display_name }}{% if dev.is_verified %} <span class="verified"><svg><use href="#i-shield"/></svg>{% trans "Verified" %}</span>{% endif %}</h1>
+<p class="muted">{% if info %}{% if info.does_construction %}{% trans "Construction and joint venture" %}{% endif %}{% if info.does_construction and info.does_interior %} · {% endif %}{% if info.does_interior %}{% trans "Interior" %}{% endif %}{% if info.established_year %} · {% trans "since" %} {{ info.established_year }}{% endif %}{% if info.team_size %} · {{ info.team_size }} {% trans "people" %}{% endif %}{% endif %}</p>
+{% if dev.bio %}<p>{{ dev.bio }}</p>{% endif %}
+{% if active_profile and active_profile.pk != dev.pk %}<a class="btn btn-primary btn-sm" href="{% url 'messaging:start' dev.pk %}">{% trans "Message company" %}</a>{% endif %}
+<div class="kpis small-kpis"><div class="kpi"><small>{% trans "Completed projects" %}</small><b>{{ info.completed_projects|default:0 }}</b></div><div class="kpi"><small>{% trans "Handed over here" %}</small><b>{{ done_here }}</b></div><div class="kpi"><small>{% trans "Memberships" %}</small><b class="sm">{{ info.memberships|default:"–" }}</b></div></div>
+</div></section>
+<h3 class="mt">{% trans "Portfolio" %}</h3>
+<div class="port-grid">{% for p in items %}<div class="port card">{% if p.image %}<img src="{{ p.image.url }}" alt="">{% endif %}<b>{{ p.title }}</b><small class="muted">{{ p.location }} {{ p.year|default:"" }}{% if p.floors %} · {{ p.floors }} {% trans "floors" %}{% endif %}</small><p class="small">{{ p.description|truncatewords:30 }}</p></div>{% empty %}<p class="muted">{% trans "No portfolio yet." %}</p>{% endfor %}</div>
+{% endblock %}

@@ -1,0 +1,3 @@
+{% extends "base.html" %}
+{% block shell_class %}{% if not active_profile %}shell-guest{% endif %}{% endblock %}
+{% block content %}<article class="prose card">{% block prose %}{% endblock %}</article>{% endblock %}

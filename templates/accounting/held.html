@@ -1,0 +1,13 @@
+{% extends "staff/_base.html" %}{% load i18n platform_tags %}
+{% block title %}{% trans "Money held" %}{% endblock %}
+{% block content %}
+<div class="page-head"><div><span class="eyebrow">{% trans "Finance" %}</span><h1>{% trans "Money held for others" %}</h1><p class="muted">{% trans "Money in our accounts that is not our income yet." %}</p></div></div>
+<div class="kpis kpis-3"><div class="kpi"><small>{% trans "Guest money for stays" %}</small><b>৳ {{ guest_total|taka }}</b><span class="muted small">{% trans "stay payments and deposits" %}</span></div>
+<div class="kpi"><small>{% trans "Owed to hosts" %}</small><b>৳ {{ host_total|taka }}</b><span class="muted small"><a href="{% url 'stays:staff_payouts' %}">{% trans "Host payouts" %}</a></span></div>
+<div class="kpi"><small>{% trans "Membership fees not yet earned" %}</small><b>৳ {{ unearned|taka }}</b><span class="muted small">{% trans "earned day by day" %}</span></div></div>
+<div class="grid-2"><section class="card table-card"><h3 class="pad-h">{% trans "Guest money by guest" %}</h3><table class="table"><tbody>{% for r in guests %}<tr><td>{{ r.name }}</td><td class="num">৳ {{ r.amount|taka }}</td></tr>{% empty %}<tr><td class="center muted">{% trans "Nothing held." %}</td></tr>{% endfor %}</tbody></table></section>
+<section class="card table-card"><h3 class="pad-h">{% trans "Owed to each host" %}</h3><table class="table"><tbody>{% for r in hosts %}<tr><td>{{ r.name }}</td><td class="num">৳ {{ r.amount|taka }}</td></tr>{% empty %}<tr><td class="center muted">{% trans "Nothing owed." %}</td></tr>{% endfor %}</tbody></table></section></div>
+<section class="card table-card mt"><h3 class="pad-h">{% trans "Registration fees being earned" %}</h3><table class="table"><thead><tr><th>{% trans "Member" %}</th><th>{% trans "Period" %}</th><th class="num">{% trans "Fee without VAT" %}</th><th class="num">{% trans "Earned" %}</th><th>{% trans "Progress" %}</th><th class="num">{% trans "Still to earn" %}</th></tr></thead><tbody>
+{% for s in scheds %}<tr><td>{{ s.payment.profile.display_name }}<br><small class="muted">{{ s.payment.get_purpose_display }} · {{ s.payment.tran_id }}</small></td><td>{{ s.start|date:"j M Y" }} – {{ s.end|date:"j M Y" }}</td><td class="num">{{ s.total|money }}</td><td class="num">{{ s.recognized|money }}</td><td style="min-width:120px"><div class="bar"><i style="width:{% widthratio s.recognized s.total 100 %}%"></i></div></td><td class="num">{{ s.remaining|money }}</td></tr>
+{% empty %}<tr><td colspan="6" class="center muted">{% trans "Nothing to earn." %}</td></tr>{% endfor %}</tbody></table></section>
+{% endblock %}

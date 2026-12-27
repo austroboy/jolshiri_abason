@@ -1,0 +1,36 @@
+{% extends "base.html" %}{% load i18n platform_tags %}
+{% block title %}{% trans "Payment" %}{% endblock %}
+{% block content %}
+<section class="card pad result result-{{ p.status_tone }}">
+  <span class="result-ic"><svg><use href="{% if p.status == 'paid' %}#i-check{% elif p.status == 'pending' or p.status == 'risk_hold' %}#i-calendar{% else %}#i-lock{% endif %}"/></svg></span>
+  {% if p.status == 'paid' %}
+    <h1>{% trans "Payment received" %}</h1>
+    <p>{% blocktrans with a=p.amount|taka %}We have received ৳ {{ a }}. A receipt has been added to your payment history.{% endblocktrans %}</p>
+    {% if p.profile.status == 'under_review' %}<p class="muted">{% trans "Your documents will now be checked. We will tell you by SMS and email when the account opens." %}</p>
+    {% elif p.profile.status == 'active' and p.purpose in 'registration renewal' %}<p class="muted">{% blocktrans with d=p.profile.valid_until|date:"j F Y" %}Your account is active until {{ d }}.{% endblocktrans %}</p>{% endif %}
+  {% elif p.status == 'pending' %}
+    <h1>{% trans "Waiting for confirmation" %}</h1>
+    <p>{% trans "The gateway has not confirmed this payment yet. This usually takes a minute. We check again automatically." %}</p>
+  {% elif p.status == 'risk_hold' %}
+    <h1>{% trans "Payment held for review" %}</h1>
+    <p>{% trans "The payment needs a manual check by our finance team. You do not need to pay again." %}</p>
+  {% elif p.status == 'cancelled' %}
+    <h1>{% trans "Payment cancelled" %}</h1><p>{% trans "No money was taken. You can try again." %}</p>
+  {% else %}
+    <h1>{% trans "Payment did not go through" %}</h1><p>{% trans "No money was taken. Please try again or use another method." %}</p>
+  {% endif %}
+  <dl class="kv">
+    <dt>{% trans "For" %}</dt><dd>{{ p.description }}</dd>
+    <dt>{% trans "Amount" %}</dt><dd>৳ {{ p.amount|taka }}</dd>
+    <dt>{% trans "Transaction ID" %}</dt><dd><code>{{ p.tran_id }}</code></dd>
+    {% if p.method %}<dt>{% trans "Method" %}</dt><dd>{{ p.method }}</dd>{% endif %}
+    {% if p.receipt_no %}<dt>{% trans "Receipt" %}</dt><dd>{{ p.receipt_no }}</dd>{% endif %}
+  </dl>
+  <div class="row-actions">
+    {% if p.receipt_no %}<a class="btn btn-ghost" href="{% url 'payments:receipt' p.tran_id %}" target="_blank">{% trans "Download receipt" %}</a>{% endif %}
+    {% if p.status == 'pending' %}<form method="post" action="{% url 'payments:recheck' p.tran_id %}">{% csrf_token %}<button class="btn btn-ghost">{% trans "Check again" %}</button></form>{% endif %}
+    {% if p.status == 'failed' or p.status == 'cancelled' %}<a class="btn btn-primary" href="{% url 'payments:pay_registration' %}">{% trans "Try again" %}</a>{% endif %}
+    <a class="btn btn-primary" href="{% url 'accounts:dashboard' %}">{% trans "Go to dashboard" %}</a>
+  </div>
+</section>
+{% endblock %}
