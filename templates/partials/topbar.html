@@ -1,7 +1,7 @@
 {% load static i18n platform_tags %}
 <header class="topbar">
   <div class="topbar-in">
-    {% if user.is_authenticated and active_profile %}<button class="icon-btn only-mobile" data-toggle="sidebar" aria-label="{% trans 'Menu' %}"><svg><use href="#i-menu"/></svg></button>{% endif %}
+    {% if user.is_authenticated %}<button class="icon-btn only-mobile" data-toggle="sidebar" aria-label="{% trans 'Menu' %}"><svg><use href="#i-menu"/></svg></button>{% endif %}
     <a class="brand" href="{% url 'core:home' %}"><img src="{% static 'img/logo.svg' %}" alt="" width="30" height="30"><span>{{ site.site_name }}</span></a>
     <form class="search" action="{% url_or_none 'listings:search' %}" method="get" role="search">
       <svg><use href="#i-search"/></svg>

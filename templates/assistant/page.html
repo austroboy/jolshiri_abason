@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% load static i18n %}
+{% block title %}Jolshiri One{% endblock %}
+{% block rightbar %}{% endblock %}
+{% block content %}
+<div class="jo-page-head">
+  <img src="{% static 'img/jolshiri-one-avatar.png' %}" alt="">
+  <div><h1>Jolshiri One</h1><p>{% trans "Your smart companion for Jolshiri. Ask in Bangla, English or Banglish." %}</p></div>
+</div>
+{% include "assistant/_widget.html" with embedded=True %}
+{% endblock %}
+{% block assistant %}{% endblock %}

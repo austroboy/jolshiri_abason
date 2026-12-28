@@ -1,0 +1,32 @@
+{% load static i18n %}<div class="jo{% if embedded %} jo-embedded{% endif %}" id="jo"
+  data-ask="{% url 'assistant:ask' %}" data-history="{% url 'assistant:history' %}" data-feedback="{% url 'assistant:feedback' %}"
+  data-csrf="{{ csrf_token }}" data-user="{% if user.is_authenticated %}u{{ user.pk }}{% else %}guest{% endif %}"
+  data-t-error="{% trans 'Could not reach Jolshiri One. Check your connection and try again.' %}"
+  data-t-helpful="{% trans 'Helpful' %}" data-t-unhelpful="{% trans 'Not helpful' %}" data-t-thanks="{% trans 'Thanks for the feedback' %}">
+  {% if not embedded %}
+  <button class="jo-fab" type="button" aria-controls="jo-panel" aria-expanded="false" aria-label="{% trans 'Ask Jolshiri One' %}">
+    <img src="{% static 'img/jolshiri-one-avatar.png' %}" alt="" width="56" height="56"><span class="jo-fab-label">{% trans "Ask Jolshiri One" %}</span>
+  </button>
+  {% endif %}
+  <section class="jo-panel" id="jo-panel" role="dialog" aria-label="Jolshiri One"{% if not embedded %} hidden{% endif %}>
+    <header class="jo-head">
+      <img src="{% static 'img/jolshiri-one-avatar.png' %}" alt="" width="42" height="42">
+      <div class="jo-title"><b>Jolshiri One</b><small><i class="jo-dot"></i>{% trans "Your smart companion for Jolshiri" %}</small></div>
+      <button type="button" class="jo-icon jo-new" title="{% trans 'New chat' %}" aria-label="{% trans 'New chat' %}"><svg><use href="#i-plus"/></svg></button>
+      {% if not embedded %}<button type="button" class="jo-icon jo-close" title="{% trans 'Close' %}" aria-label="{% trans 'Close' %}"><svg><use href="#i-x"/></svg></button>{% endif %}
+    </header>
+    <div class="jo-body" aria-live="polite">
+      <div class="jo-welcome">
+        <img src="{% static 'img/jolshiri-one-avatar.png' %}" alt="" width="84" height="84">
+        <h3>{% if user.is_authenticated %}{% blocktrans with n=user.full_name|default:user.email %}Hello, {{ n }}{% endblocktrans %}{% else %}{% trans "Hello! I'm Jolshiri One" %}{% endif %}</h3>
+        <p>{% trans "Ask about registration, fees, properties, stays, tenders or services. Write in Bangla, English or Banglish." %}</p>
+      </div>
+    </div>
+    <div class="jo-sugg" role="list"></div>
+    <form class="jo-form" autocomplete="off">
+      <textarea rows="1" maxlength="800" placeholder="{% trans 'Ask anything… / যেকোনো প্রশ্ন লিখুন…' %}" aria-label="{% trans 'Your question' %}"></textarea>
+      <button class="jo-send" type="submit" aria-label="{% trans 'Send' %}"><svg><use href="#i-send"/></svg></button>
+    </form>
+    <p class="jo-note">{% trans "AI answers can be wrong. Never share passwords, codes or card details." %}</p>
+  </section>
+</div>

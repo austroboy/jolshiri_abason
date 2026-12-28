@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Jolshiri Abashon 1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-28 10:10+0600\n"
+"POT-Creation-Date: 2026-12-28 15:48+0600\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -1046,6 +1046,48 @@ msgstr "পাসওয়ার্ড বদলানো হয়েছে। 
 msgid "The %(kind)s account has been closed."
 msgstr "%(kind)s অ্যাকাউন্ট বন্ধ করা হয়েছে।"
 
+#: assistant/models.py:16
+msgid "assistant conversation"
+msgstr "সহকারীর কথোপকথন"
+
+#: assistant/models.py:24
+msgid "Gemini"
+msgstr "Gemini"
+
+#: assistant/models.py:25
+msgid "Saved answer"
+msgstr "সংরক্ষিত উত্তর"
+
+#: assistant/models.py:26
+msgid "Platform guide"
+msgstr "প্ল্যাটফর্ম গাইড"
+
+#: assistant/models.py:27
+msgid "Guide while busy"
+msgstr "ব্যস্ত সময়ে গাইড"
+
+#: assistant/models.py:28
+msgid "Limit reached"
+msgstr "সীমা শেষ"
+
+#: assistant/models.py:29 templates/accounting/entry.html:8
+#: templates/accounting/held.html:10 templates/operations/ticket.html:23
+#: templates/operations/tickets.html:13
+msgid "Member"
+msgstr "সদস্য"
+
+#: assistant/models.py:38
+msgid "1 helpful, -1 not helpful"
+msgstr "১ উপকারী, -১ উপকারী নয়"
+
+#: assistant/models.py:43
+msgid "assistant message"
+msgstr "সহকারীর বার্তা"
+
+#: assistant/models.py:58
+msgid "saved answer"
+msgstr "সংরক্ষিত উত্তর"
+
 #: bidding/forms.py:45 listings/models.py:31 templates/core/home.html:25
 #: templates/listings/choose_kind.html:6 templates/listings/detail.html:13
 #: templates/stays/booking.html:14 templates/stays/guest_register.html:7
@@ -1169,7 +1211,7 @@ msgstr "ছবি"
 msgid "Construction or joint venture"
 msgstr "নির্মাণ বা যৌথ উদ্যোগ"
 
-#: bidding/models.py:65 core/templatetags/platform_tags.py:15
+#: bidding/models.py:65 core/templatetags/platform_tags.py:16
 #: templates/bidding/my_tenders.html:4
 msgid "Interior work"
 msgstr "ইন্টেরিয়র কাজ"
@@ -1739,32 +1781,36 @@ msgstr "হোম ফিড"
 msgid "Dashboard"
 msgstr "ড্যাশবোর্ড"
 
-#: core/templatetags/platform_tags.py:12 templates/listings/mine.html:2
+#: core/templatetags/platform_tags.py:11
+msgid "Jolshiri One"
+msgstr "জলসিঁড়ি ওয়ান"
+
+#: core/templatetags/platform_tags.py:13 templates/listings/mine.html:2
 #: templates/listings/mine.html:4 templates/listings/photos.html:4
 msgid "My properties"
 msgstr "আমার প্রপার্টি"
 
-#: core/templatetags/platform_tags.py:13 core/templatetags/platform_tags.py:25
+#: core/templatetags/platform_tags.py:14 core/templatetags/platform_tags.py:26
 #: templates/listings/search.html:2 templates/listings/search.html:6
 msgid "Find property"
 msgstr "প্রপার্টি খুঁজুন"
 
-#: core/templatetags/platform_tags.py:14 templates/bidding/my_tenders.html:4
+#: core/templatetags/platform_tags.py:15 templates/bidding/my_tenders.html:4
 msgid "Developer tenders"
 msgstr "ডেভেলপার টেন্ডার"
 
-#: core/templatetags/platform_tags.py:16 core/templatetags/platform_tags.py:35
+#: core/templatetags/platform_tags.py:17 core/templatetags/platform_tags.py:36
 #: templates/bidding/project.html:4 templates/bidding/projects.html:2
 #: templates/bidding/projects.html:4
 msgid "Projects"
 msgstr "প্রকল্পসমূহ"
 
-#: core/templatetags/platform_tags.py:17 core/templatetags/platform_tags.py:28
+#: core/templatetags/platform_tags.py:18 core/templatetags/platform_tags.py:29
 #: templates/visits/list.html:2 templates/visits/list.html:4
 msgid "Site visits"
 msgstr "সাইট ভিজিট"
 
-#: core/templatetags/platform_tags.py:18 templates/dashboards/_more.html:12
+#: core/templatetags/platform_tags.py:19 templates/dashboards/_more.html:12
 #: templates/stays/booking.html:5 templates/stays/earnings.html:5
 #: templates/stays/host_calendar.html:5 templates/stays/host_dashboard.html:2
 #: templates/stays/host_dashboard.html:5 templates/stays/host_photos.html:5
@@ -1772,11 +1818,11 @@ msgstr "সাইট ভিজিট"
 msgid "Hosting"
 msgstr "হোস্টিং"
 
-#: core/templatetags/platform_tags.py:19 templates/stays/my_bookings.html:4
+#: core/templatetags/platform_tags.py:20 templates/stays/my_bookings.html:4
 msgid "My stays"
 msgstr "আমার স্টে"
 
-#: core/templatetags/platform_tags.py:20 templates/core/home.html:165
+#: core/templatetags/platform_tags.py:21 templates/core/home.html:165
 #: templates/services/my_requests.html:2 templates/services/my_requests.html:4
 #: templates/services/new_request.html:5
 #: templates/services/provider_requests.html:4
@@ -1784,40 +1830,40 @@ msgstr "আমার স্টে"
 msgid "Service requests"
 msgstr "সেবার অনুরোধ"
 
-#: core/templatetags/platform_tags.py:21 templates/base.html:38
+#: core/templatetags/platform_tags.py:22 templates/base.html:39
 #: templates/core/home.html:35 templates/core/home.html:176
 #: templates/services/directory.html:2 templates/services/shop.html:5
 msgid "Home services"
 msgstr "গৃহসেবা"
 
-#: core/templatetags/platform_tags.py:22
+#: core/templatetags/platform_tags.py:23
 #: templates/operations/pass_detail.html:5 templates/operations/passes.html:2
 #: templates/operations/passes.html:5
 msgid "Gate passes"
 msgstr "গেট পাস"
 
-#: core/templatetags/platform_tags.py:26 templates/listings/_card.html:19
+#: core/templatetags/platform_tags.py:27 templates/listings/_card.html:19
 #: templates/listings/_tile.html:9 templates/listings/saved.html:2
 #: templates/listings/saved.html:5
 msgid "Saved"
 msgstr "সংরক্ষিত"
 
-#: core/templatetags/platform_tags.py:27 templates/listings/compare.html:2
+#: core/templatetags/platform_tags.py:28 templates/listings/compare.html:2
 #: templates/listings/search.html:7
 msgid "Compare"
 msgstr "তুলনা"
 
-#: core/templatetags/platform_tags.py:29 templates/core/home.html:81
+#: core/templatetags/platform_tags.py:30 templates/core/home.html:81
 #: templates/stays/host_dashboard.html:5 templates/stays/search.html:2
 msgid "Short stays"
 msgstr "স্বল্পমেয়াদি থাকা"
 
-#: core/templatetags/platform_tags.py:30 templates/dashboards/_more.html:25
+#: core/templatetags/platform_tags.py:31 templates/dashboards/_more.html:25
 #: templates/stays/booking.html:5 templates/stays/my_bookings.html:2
 msgid "My bookings"
 msgstr "আমার বুকিং"
 
-#: core/templatetags/platform_tags.py:33
+#: core/templatetags/platform_tags.py:34
 #: templates/bidding/tender_developer.html:4
 #: templates/bidding/tender_list.html:2 templates/bidding/tender_list.html:4
 #: templates/core/home.html:34 templates/core/home.html:81
@@ -1827,66 +1873,66 @@ msgstr "আমার বুকিং"
 msgid "Open tenders"
 msgstr "খোলা টেন্ডার"
 
-#: core/templatetags/platform_tags.py:34 templates/bidding/my_bids.html:2
+#: core/templatetags/platform_tags.py:35 templates/bidding/my_bids.html:2
 #: templates/bidding/my_bids.html:4
 msgid "My bids"
 msgstr "আমার বিড"
 
-#: core/templatetags/platform_tags.py:36 templates/bidding/company.html:11
+#: core/templatetags/platform_tags.py:37 templates/bidding/company.html:11
 #: templates/bidding/portfolio.html:2
 msgid "Portfolio"
 msgstr "পোর্টফোলিও"
 
-#: core/templatetags/platform_tags.py:39 templates/dashboards/_more.html:51
+#: core/templatetags/platform_tags.py:40 templates/dashboards/_more.html:51
 #: templates/dashboards/service.html:2
 #: templates/services/provider_requests.html:2
 #: templates/services/request.html:5 templates/stays/host_dashboard.html:19
 msgid "Requests"
 msgstr "অনুরোধসমূহ"
 
-#: core/templatetags/platform_tags.py:40 templates/services/my_services.html:2
+#: core/templatetags/platform_tags.py:41 templates/services/my_services.html:2
 msgid "My services"
 msgstr "আমার সেবা"
 
-#: core/templatetags/platform_tags.py:41 templates/services/jobs.html:2
+#: core/templatetags/platform_tags.py:42 templates/services/jobs.html:2
 #: templates/services/jobs.html:4 templates/services/provider_requests.html:4
 msgid "Job calendar"
 msgstr "কাজের ক্যালেন্ডার"
 
-#: core/templatetags/platform_tags.py:42
+#: core/templatetags/platform_tags.py:43
 msgid "Contracts"
 msgstr "চুক্তিসমূহ"
 
-#: core/templatetags/platform_tags.py:45 templates/messaging/chat.html:2
+#: core/templatetags/platform_tags.py:46 templates/messaging/chat.html:2
 #: templates/messaging/chat.html:10 templates/messaging/preferences.html:4
 #: templates/messaging/search.html:4 templates/partials/topbar.html:21
 msgid "Messages"
 msgstr "বার্তা"
 
-#: core/templatetags/platform_tags.py:46 templates/accounting/gateway.html:11
+#: core/templatetags/platform_tags.py:47 templates/accounting/gateway.html:11
 #: templates/accounting/gateway.html:14 templates/payments/history.html:2
 #: templates/verification/review.html:45
 msgid "Payments"
 msgstr "পেমেন্ট"
 
-#: core/templatetags/platform_tags.py:47 templates/dashboards/_base.html:29
+#: core/templatetags/platform_tags.py:48 templates/dashboards/_base.html:29
 #: templates/listings/mine.html:7 templates/verification/queue.html:14
 #: templates/verification/review.html:23
 msgid "Documents"
 msgstr "কাগজপত্র"
 
-#: core/templatetags/platform_tags.py:48 templates/operations/support.html:2
+#: core/templatetags/platform_tags.py:49 templates/operations/support.html:2
 #: templates/operations/support.html:5 templates/operations/ticket.html:5
 #: templates/operations/ticket_new.html:4
 msgid "Help and support"
 msgstr "সাহায্য ও সহায়তা"
 
-#: core/templatetags/platform_tags.py:49 templates/accounts/settings.html:2
+#: core/templatetags/platform_tags.py:50 templates/accounts/settings.html:2
 #: templates/accounts/settings.html:4 templates/partials/topbar.html:41
 msgid "Settings"
 msgstr "সেটিংস"
 
-#: core/templatetags/platform_tags.py:136
+#: core/templatetags/platform_tags.py:137
 msgid "Yesterday"
 msgstr "গতকাল"
 
@@ -3885,7 +3931,7 @@ msgstr "প্ল্যাটফর্ম কমিশন (%)"
 msgid "who bears the gateway charge"
 msgstr "গেটওয়ে চার্জ কে বহন করবে"
 
-#: stays/models.py:26 templates/base.html:38
+#: stays/models.py:26 templates/base.html:39
 msgid "Platform"
 msgstr "প্ল্যাটফর্ম"
 
@@ -4734,11 +4780,6 @@ msgstr "এই এন্ট্রিটি রিভার্স করছে"
 msgid "Reversed by"
 msgstr "যেটি দিয়ে রিভার্স হয়েছে"
 
-#: templates/accounting/entry.html:8 templates/accounting/held.html:10
-#: templates/operations/ticket.html:23 templates/operations/tickets.html:13
-msgid "Member"
-msgstr "সদস্য"
-
 #: templates/accounting/entry.html:10
 #: templates/accounting/income_statement.html:13
 #: templates/accounting/record.html:16
@@ -5086,7 +5127,7 @@ msgstr "কারণ"
 msgid "Reopen"
 msgstr "আবার খুলুন"
 
-#: templates/accounting/periods.html:9
+#: templates/accounting/periods.html:9 templates/assistant/_widget.html:16
 msgid "Close"
 msgstr "বন্ধ করুন"
 
@@ -5545,12 +5586,84 @@ msgstr "ইমেইল কোড আবার পাঠান"
 msgid "Send SMS code again"
 msgstr "SMS কোড আবার পাঠান"
 
-#: templates/base.html:38 templates/core/home.html:173
+#: templates/assistant/_widget.html:4
+msgid "Could not reach Jolshiri One. Check your connection and try again."
+msgstr ""
+"জলসিঁড়ি ওয়ানের সাথে যোগাযোগ হয়নি। ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন।"
+
+#: templates/assistant/_widget.html:5
+msgid "Helpful"
+msgstr "উপকারী"
+
+#: templates/assistant/_widget.html:5
+msgid "Not helpful"
+msgstr "উপকারী নয়"
+
+#: templates/assistant/_widget.html:5
+msgid "Thanks for the feedback"
+msgstr "মতামতের জন্য ধন্যবাদ"
+
+#: templates/assistant/_widget.html:7 templates/assistant/_widget.html:8
+msgid "Ask Jolshiri One"
+msgstr "জলসিঁড়ি ওয়ানকে জিজ্ঞেস করুন"
+
+#: templates/assistant/_widget.html:14
+msgid "Your smart companion for Jolshiri"
+msgstr "জলসিঁড়ির জন্য আপনার স্মার্ট সঙ্গী"
+
+#: templates/assistant/_widget.html:15
+msgid "New chat"
+msgstr "নতুন চ্যাট"
+
+#: templates/assistant/_widget.html:21 templates/dashboards/_base.html:7
+#, python-format
+msgid "Hello, %(n)s"
+msgstr "স্বাগতম, %(n)s"
+
+#: templates/assistant/_widget.html:21
+msgid "Hello! I'm Jolshiri One"
+msgstr "হ্যালো! আমি জলসিঁড়ি ওয়ান"
+
+#: templates/assistant/_widget.html:22
+msgid ""
+"Ask about registration, fees, properties, stays, tenders or services. Write "
+"in Bangla, English or Banglish."
+msgstr ""
+"নিবন্ধন, ফি, প্রপার্টি, স্টে, টেন্ডার বা সার্ভিস নিয়ে জিজ্ঞেস করুন। বাংলা, "
+"ইংরেজি বা বাংলিশে লিখুন।"
+
+#: templates/assistant/_widget.html:27
+msgid "Ask anything… / যেকোনো প্রশ্ন লিখুন…"
+msgstr "যেকোনো প্রশ্ন লিখুন… / Ask anything…"
+
+#: templates/assistant/_widget.html:27
+#: templates/bidding/tender_developer.html:41
+msgid "Your question"
+msgstr "আপনার প্রশ্ন"
+
+#: templates/assistant/_widget.html:28 templates/bidding/project.html:42
+#: templates/messaging/_thread.html:34 templates/operations/ticket.html:15
+#: templates/operations/ticket_new.html:9 templates/stays/booking.html:27
+#: templates/visits/list.html:21
+msgid "Send"
+msgstr "পাঠান"
+
+#: templates/assistant/_widget.html:30
+msgid "AI answers can be wrong. Never share passwords, codes or card details."
+msgstr ""
+"এআই-এর উত্তরে ভুল থাকতে পারে। পাসওয়ার্ড, কোড বা কার্ডের তথ্য কখনো দেবেন না।"
+
+#: templates/assistant/page.html:7
+msgid "Your smart companion for Jolshiri. Ask in Bangla, English or Banglish."
+msgstr ""
+"জলসিঁড়ির জন্য আপনার স্মার্ট সঙ্গী। বাংলা, ইংরেজি বা বাংলিশে জিজ্ঞেস করুন।"
+
+#: templates/base.html:39 templates/core/home.html:173
 #: templates/partials/rightbar.html:7 templates/partials/topbar.html:11
 msgid "Properties"
 msgstr "প্রপার্টি"
 
-#: templates/base.html:38 templates/core/home.html:18
+#: templates/base.html:39 templates/core/home.html:18
 #: templates/core/home.html:33 templates/core/home.html:174
 #: templates/core/home.html:185 templates/operations/dashboard.html:8
 #: templates/operations/reviews.html:5 templates/partials/rightbar.html:8
@@ -5558,39 +5671,39 @@ msgstr "প্রপার্টি"
 msgid "Stays"
 msgstr "স্টে"
 
-#: templates/base.html:38 templates/payments/fees.html:2
+#: templates/base.html:39 templates/payments/fees.html:2
 msgid "Fees"
 msgstr "ফি"
 
-#: templates/base.html:39 templates/core/about.html:2
+#: templates/base.html:40 templates/core/about.html:2
 #: templates/operations/ticket.html:10
 msgid "About"
 msgstr "পরিচিতি"
 
-#: templates/base.html:39 templates/core/home.html:128
+#: templates/base.html:40 templates/core/home.html:128
 #: templates/core/how_it_works.html:2 templates/core/how_it_works.html:4
 #: templates/partials/topbar.html:11
 msgid "How it works"
 msgstr "কীভাবে কাজ করে"
 
-#: templates/base.html:40 templates/operations/help.html:2
+#: templates/base.html:41 templates/operations/help.html:2
 msgid "Help"
 msgstr "সাহায্য"
 
-#: templates/base.html:40 templates/bidding/tender_developer.html:39
+#: templates/base.html:41 templates/bidding/tender_developer.html:39
 #: templates/core/home.html:142 templates/partials/rightbar.html:31
 msgid "Questions and answers"
 msgstr "প্রশ্ন ও উত্তর"
 
-#: templates/base.html:40
+#: templates/base.html:41
 msgid "Terms"
 msgstr "শর্তাবলি"
 
-#: templates/base.html:40
+#: templates/base.html:41
 msgid "Privacy"
 msgstr "গোপনীয়তা"
 
-#: templates/base.html:42
+#: templates/base.html:43
 msgid ""
 "Payments are processed by SSLCommerz. Card details never reach this site."
 msgstr "পেমেন্ট প্রক্রিয়া করে SSLCommerz। কার্ডের তথ্য কখনো এই সাইটে আসে না।"
@@ -5937,12 +6050,6 @@ msgstr "কোনো পরিবর্তন নেই।"
 msgid "Request a change"
 msgstr "পরিবর্তনের অনুরোধ"
 
-#: templates/bidding/project.html:42 templates/messaging/_thread.html:34
-#: templates/operations/ticket.html:15 templates/operations/ticket_new.html:9
-#: templates/stays/booking.html:27 templates/visits/list.html:21
-msgid "Send"
-msgstr "পাঠান"
-
 #: templates/bidding/project.html:44
 msgid "Payments between you"
 msgstr "আপনাদের মধ্যে পেমেন্ট"
@@ -6119,10 +6226,6 @@ msgstr "সিলবদ্ধ বিড জমা দিন"
 #: templates/bidding/tender_developer.html:40
 msgid "No answers yet."
 msgstr "এখনও কোনো উত্তর নেই।"
-
-#: templates/bidding/tender_developer.html:41
-msgid "Your question"
-msgstr "আপনার প্রশ্ন"
 
 #: templates/bidding/tender_developer.html:41
 msgid "waiting for answer"
@@ -6838,11 +6941,6 @@ msgstr "কিছু অপেক্ষায় নেই। নতুন ক�
 #: templates/dashboards/_base.html:6
 msgid "dashboard"
 msgstr "ড্যাশবোর্ড"
-
-#: templates/dashboards/_base.html:7
-#, python-format
-msgid "Hello, %(n)s"
-msgstr "স্বাগতম, %(n)s"
 
 #: templates/dashboards/_base.html:10 templates/partials/sidebar.html:17
 msgid "Registration valid for"

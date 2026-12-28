@@ -5,7 +5,7 @@ from django.core.management import call_command
 from django.core.management.base import BaseCommand
 
 JOBS = ["process_memberships", "listing_housekeeping", "tender_housekeeping", "stay_housekeeping",
-        "service_housekeeping", "accounting_housekeeping", "operations_housekeeping"]
+        "service_housekeeping", "accounting_housekeeping", "operations_housekeeping", "assistant_housekeeping"]
 
 
 class Command(BaseCommand):

@@ -10,7 +10,7 @@ WorkingDirectory=/root/jolshiri
 RuntimeDirectory=jolshiri
 RuntimeDirectoryMode=0750
 Environment=LC_ALL=C.UTF-8
-ExecStart=/root/jolshiri/.venv/bin/gunicorn config.wsgi:application --bind unix:/run/jolshiri/gunicorn.sock --umask 007 --workers 2 --threads 2 --timeout 60 --max-requests 1000 --max-requests-jitter 100 --access-logfile - --error-logfile -
+ExecStart=/root/jolshiri/.venv/bin/gunicorn config.wsgi:application --bind unix:/run/jolshiri/gunicorn.sock --umask 007 --workers 2 --threads 4 --timeout 60 --max-requests 1000 --max-requests-jitter 100 --access-logfile - --error-logfile -
 ExecReload=/bin/kill -s HUP $MAINPID
 Restart=always
 RestartSec=3

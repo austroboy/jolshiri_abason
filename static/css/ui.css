@@ -287,8 +287,7 @@ body:not(.is-landing) .footer2{margin-top:40px}
 .mb{margin-bottom:28px}
 
 /* ---------------------------------------------------------------- shell polish */
-.rightbar{position:sticky;top:86px}
-.sidebar{position:sticky;top:86px}
+@media (min-width:861px){.rightbar{position:sticky;top:86px}.sidebar{position:sticky;top:86px}}
 .panel{border-radius:18px;box-shadow:var(--sh-card)}
 .card{box-shadow:var(--sh-card)}
 
@@ -330,7 +329,8 @@ body:not(.is-landing) .footer2{margin-top:40px}
 }
 
 /* ---------------------------------------------------------------- right column */
-.rightbar{display:flex;flex-direction:column;gap:16px}
+.rightbar{flex-direction:column;gap:16px}
+@media (min-width:1181px){.rightbar{display:flex}}
 .rightbar .panel{padding:18px 18px 16px;margin:0}
 .rightbar h4{display:flex;align-items:center;gap:8px;margin:0 0 12px;font:620 15.5px var(--display);font-stretch:92%}
 .rightbar h4 svg{width:18px;height:18px;color:var(--brass)}
@@ -452,4 +452,56 @@ html[lang="bn"] .page-head h1,html[lang="bn"] .greet h1{letter-spacing:0}
   .landing .stay-row,.landing .shop-row{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin:0 -16px;padding:0 16px 8px;scrollbar-width:none}
   .landing .stay-row>*,.landing .shop-row>*{flex:0 0 78%;scroll-snap-align:start}
   .landing .stay-row::-webkit-scrollbar,.landing .shop-row::-webkit-scrollbar{display:none}
+}
+
+/* ---------------------------------------------------------------- layout by screen size (final word) */
+@media (max-width:1180px){
+  .rightbar{display:none!important}
+  .shell,.shell.shell-wide,.shell.shell-chat{grid-template-columns:232px minmax(0,1fr)!important}
+  .shell.shell-guest,.shell:not(:has(> .sidebar)){grid-template-columns:minmax(0,1fr)!important}
+}
+@media (max-width:860px){
+  .shell,.shell.shell-wide,.shell.shell-chat,.shell.shell-guest{grid-template-columns:minmax(0,1fr)!important;gap:16px;padding:14px 14px 90px}
+  .shell.shell-chat{padding:0}
+  .main,.content{min-width:0}
+  .table-wrap,.card .table,.panel .table{overflow-x:auto}
+  table.table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}
+  .kpis{grid-template-columns:1fr 1fr!important}
+  .kpi{padding:14px!important;column-gap:10px}
+  .kpi b{font-size:21px!important}
+  .kpi-ic{width:38px;height:38px;border-radius:11px}
+  .kpi-hero{grid-column:1/-1}
+  .page-head,.greet{flex-direction:column;align-items:flex-start!important;gap:12px}
+  .page-head h1{font-size:26px}
+  .greet{padding:20px!important}
+  .greet h1{font-size:24px}
+  .tabs,.subtabs{overflow-x:auto;flex-wrap:nowrap!important;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .tabs::-webkit-scrollbar{display:none}
+  .tab{flex:none}
+  .form-grid,.grid-2,.grid-3,.two-col,.cols-2{grid-template-columns:1fr!important}
+  .field-check label,.field label{white-space:normal}
+  .btn-row,.actions{flex-wrap:wrap}
+  .card.pad,.panel{padding:16px}
+  .mhome-actions{width:100%}.mhome-actions .btn{flex:1}
+  .dash-three>:last-child{grid-column:auto!important}
+  .facts{grid-template-columns:1fr 1fr}
+  .tiles-2{grid-template-columns:1fr}
+  input,select,textarea{font-size:16px}
+}
+@media (max-width:720px){
+  /* photos: swipe through them one by one */
+  .gallery,.gallery.multi,.gallery.two{display:flex!important;grid-template-columns:none!important;height:260px;overflow-x:auto;scroll-snap-type:x mandatory;gap:6px;scrollbar-width:none;border-radius:18px!important;margin-left:-2px;margin-right:-2px}
+  .gallery::-webkit-scrollbar{display:none}
+  .gallery>a,.gallery.multi a:not(.g1),.gallery.two a+a{display:block!important;flex:0 0 100%;scroll-snap-align:start;grid-row:auto!important;grid-column:auto!important}
+  .gallery>a:not(:only-child){flex-basis:92%}
+  body:has(.shell-chat) .jo-fab{display:none}
+}
+body:has(.shell-chat) .jo-fab{bottom:96px}
+.kpi:not(:has(.kpi-ic)){display:block!important}
+.kpi:not(:has(.kpi-ic)) b{display:block;margin:4px 0}
+@media (max-width:860px){
+  table.table th,table.table td{min-width:104px}
+  table.table th:first-child,table.table td:first-child{min-width:130px}
+  table.table td.num,table.table th.num{min-width:90px}
+  .table-scroll-hint{display:block}
 }

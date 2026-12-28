@@ -5,10 +5,10 @@ each zip contains everything from the earlier parts.
 
 ## Run on a Mac (one command)
 
-Download `jolshiri-part-15.zip` to your Downloads folder, open **Terminal** and paste:
+Download `jolshiri-part-16.zip` to your Downloads folder, open **Terminal** and paste:
 
 ```bash
-cd ~/Downloads && unzip -oq jolshiri-part-15.zip && cd jolshiri && bash run.sh
+cd ~/Downloads && unzip -oq jolshiri-part-16.zip && cd jolshiri && bash run.sh
 ```
 
 The browser opens at http://127.0.0.1:8000 by itself. Press `Ctrl+C` in Terminal to stop; run
@@ -58,6 +58,7 @@ For the live server see **DEPLOY.md**.
 | 11 | New visual design across every page: lake-ink frame and contour-map motif, Anek Bangla headings and Hind Siliguri text (both bundled, same look in Bangla and English), map illustration of sectors around the lake on the home page, dashboard greeting band, split sign-in screens, compact search result cards, quieter hairline cards, tables, forms, banners and tabs, full-width layouts where there is no side column, keyboard focus and reduced-motion support | Done |
 | 12-14 | Shared Hetzner deploy files (`deploy/hetzner/`), install script, Let's Encrypt webroot, PostgreSQL token-length fix | Done |
 | 15 | Landing page rebuilt (photo hero with finder, trust strip, property tiles, stays, sector explorer, tenders, shops, roles, notices, call to action, full footer); new property, stay, tender and shop cards with hover motion; richer dashboards (earnings chart, upcoming guests, own properties, saved items, open tenders, activity); rendered demo photos; more demo owners, stays, tenders, shops and items waiting for officers; `reset_demo.sh` for the test server | Done |
+| 16 | **Jolshiri One** assistant (Bangla, English, Banglish; knows each account type and the member's own status; live property, stay, tender and shop search; Gemini free tier with per-key minute and day limits, cooldown on 429, saved answers, per-person hourly limits and a platform guide that answers when Gemini is busy); chat button on every page, full screen on phones; mobile layout fixes on every page (single column, swipe galleries, scrolling tables, side menu for staff) | Done |
 
 ## Payments (SSLCommerz)
 

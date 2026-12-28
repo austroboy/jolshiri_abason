@@ -64,3 +64,18 @@ Mac: unzip over the local repo, commit, push. Server:
 
 - Offline: `rm /etc/nginx/sites-enabled/jolshiri.conf && nginx -t && systemctl reload nginx && systemctl stop jolshiri-web jolshiri-housekeeping.timer`
 - Full removal needs the owner's confirmation; see section 10 of SHARED_SERVER_DEPLOY.md.
+
+## Jolshiri One (Gemini)
+
+- Set or change the key (asked in the terminal, never shown or sent in chat):
+  `ssh -t hetzner 'sh /root/jolshiri/deploy/hetzner/set_gemini_key.sh'`
+- Test it any time: `ssh hetzner 'cd /root/jolshiri && .venv/bin/python manage.py assistant_check'`
+- Free tier: a few requests per minute **per Google Cloud project**; more keys from the same project add nothing.
+  For more capacity add keys from different projects, comma separated.
+- Limits (in `.env`, optional): `GEMINI_RPM=12`, `GEMINI_RPD=900` per key; `ASSISTANT_MAX_INFLIGHT=3`;
+  `ASSISTANT_GUEST_PER_HOUR=15`, `ASSISTANT_MEMBER_PER_HOUR=40`, `ASSISTANT_IP_PER_HOUR=80`;
+  `GEMINI_MODELS=gemini-3.5-flash-lite,gemini-3.1-flash-lite`.
+- Without a key, or when the allowance is used up, Jolshiri One answers from the platform guide, FAQs and live search.
+- On the free tier Google may read prompts, so only a short, non-private summary of the member is sent
+  (no email, phone, NID, address or payment details).
+- Chats, saved answers and feedback are in Django admin under "Jolshiri One assistant".

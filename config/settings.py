@@ -55,6 +55,7 @@ INSTALLED_APPS = [
     "accounting",
     "notifications",
     "operations",
+    "assistant",
 ]
 
 MIDDLEWARE = [
@@ -219,3 +220,20 @@ MESSAGING = {
     "POLL_SECONDS": 3,
 }
 NOTIFY_HOOK = env("NOTIFY_HOOK") or None  # dotted path to a function(profile, subject, body, url), e.g. for SMS
+
+
+# ---------------------------------------------------------------- Jolshiri One assistant (Gemini)
+# Keys from separate Google Cloud projects add capacity; keys from one project share one allowance.
+GEMINI_API_KEYS = env("GEMINI_API_KEYS") or env("GEMINI_API_KEY") or ""
+GEMINI_MODELS = env("GEMINI_MODELS", "gemini-3.5-flash-lite,gemini-3.1-flash-lite")
+GEMINI_RPM = int(env("GEMINI_RPM", "12"))          # per key, kept under the free tier's limit
+GEMINI_RPD = int(env("GEMINI_RPD", "900"))         # per key per day
+GEMINI_TIMEOUT = int(env("GEMINI_TIMEOUT", "20"))  # seconds per call
+ASSISTANT_MAX_INFLIGHT = int(env("ASSISTANT_MAX_INFLIGHT", "3"))  # Gemini calls running at once
+ASSISTANT_WAIT_SECONDS = float(env("ASSISTANT_WAIT_SECONDS", "6"))  # wait for a free slot before using the guide
+ASSISTANT_LOCAL_FIRST_AT = float(env("ASSISTANT_LOCAL_FIRST_AT", "0.6"))  # share of the minute's allowance
+ASSISTANT_CACHE_HOURS = int(env("ASSISTANT_CACHE_HOURS", "24"))
+ASSISTANT_GUEST_PER_HOUR = int(env("ASSISTANT_GUEST_PER_HOUR", "15"))
+ASSISTANT_MEMBER_PER_HOUR = int(env("ASSISTANT_MEMBER_PER_HOUR", "40"))
+ASSISTANT_STAFF_PER_HOUR = int(env("ASSISTANT_STAFF_PER_HOUR", "120"))
+ASSISTANT_IP_PER_HOUR = int(env("ASSISTANT_IP_PER_HOUR", "80"))

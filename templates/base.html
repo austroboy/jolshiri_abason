@@ -12,6 +12,7 @@
 <link rel="stylesheet" href="{% static 'css/app.css' %}">
 <link rel="stylesheet" href="{% static 'css/theme.css' %}">
 <link rel="stylesheet" href="{% static 'css/ui.css' %}">
+<link rel="stylesheet" href="{% static 'css/assistant.css' %}">
 <meta name="theme-color" content="#0F3D3E">
 {% block head %}{% endblock %}
 </head>
@@ -41,7 +42,9 @@
   </div>
   <div class="wrap f2-base"><span>© {% now "Y" %} {{ site.site_name }}</span><span>{% trans "Payments are processed by SSLCommerz. Card details never reach this site." %}</span></div>
 </footer>
+{% block assistant %}{% include "assistant/_widget.html" %}{% endblock %}
 <script src="{% static 'js/app.js' %}" defer></script>
+<script src="{% static 'js/assistant.js' %}" defer></script>
 {% block scripts %}{% endblock %}
 </body>
 </html>

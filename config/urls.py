@@ -10,6 +10,7 @@ urlpatterns = [
     path("django-admin/", admin.site.urls),
     path("i18n/", include("django.conf.urls.i18n")),
     path("accounts/", include("accounts.urls")),
+    path("assistant/", include("assistant.urls")),
     path("payments/", include("payments.urls")),
     path("verification/", include("verification.urls")),
     path("property/", include("listings.urls")),

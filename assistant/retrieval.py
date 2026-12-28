@@ -1,0 +1,242 @@
+"""Understanding a question without a language model: language, topics, FAQs and listing searches."""
+import hashlib
+import re
+from decimal import Decimal
+
+from .knowledge import BANGLISH, GREETINGS, THANKS, TOPICS
+
+BN_DIGITS = str.maketrans("০১২৩৪৫৬৭৮৯", "0123456789")
+BN_CHARS = re.compile(r"[\u0980-\u09FF]")
+LATIN = re.compile(r"[A-Za-z]")
+
+
+def normalize(text):
+    t = (text or "").translate(BN_DIGITS).lower()
+    t = re.sub(r"[^\w\u0980-\u09FF\s.]", " ", t)
+    return re.sub(r"\s+", " ", t).strip()
+
+
+def detect_lang(text):
+    """bn (Bangla script), banglish (Bangla in English letters) or en."""
+    bn = len(BN_CHARS.findall(text or ""))
+    lat = len(LATIN.findall(text or ""))
+    if bn and bn >= lat * 0.6:
+        return "bn"
+    words = set(normalize(text).split())
+    hits = len(words & BANGLISH)
+    if hits >= 2 or (hits == 1 and len(words) <= 3 and words & {"ki", "koto", "kivabe", "kibhabe", "kemne", "kothay", "dao"}):
+        return "banglish"
+    return "en"
+
+
+def reply_lang(lang):
+    """Language for canned answers: Banglish readers get Bangla script."""
+    return "bn" if lang in ("bn", "banglish") else "en"
+
+
+def cache_key(text, lang, audience):
+    return hashlib.sha256(f"{lang}|{audience}|{normalize(text)}".encode()).hexdigest()[:64]
+
+
+def _has(t, word):
+    if " " in word or BN_CHARS.search(word):
+        return word in t
+    return re.search(rf"\b{re.escape(word)}", t) is not None
+
+
+def is_greeting(text):
+    t = normalize(text)
+    return len(t.split()) <= 5 and any(_has(t, g) for g in GREETINGS)
+
+
+def is_thanks(text):
+    t = normalize(text)
+    return len(t.split()) <= 6 and any(_has(t, g) for g in THANKS)
+
+
+def topics_for(text, audience, limit=3):
+    t = normalize(text)
+    scored = []
+    for topic in TOPICS:
+        roles = topic["roles"]
+        if roles == ["staff"] and audience != "staff":
+            continue
+        if roles and audience not in roles and audience not in ("guest", "staff", "member"):
+            continue
+        score = sum(2 if " " in k else 1 for k in topic["kw"] if _has(t, k))
+        if roles and audience in roles:
+            score += 0.5 if score else 0
+        if score:
+            scored.append((score, topic))
+    scored.sort(key=lambda x: -x[0])
+    return [t for _s, t in scored[:limit]], (scored[0][0] if scored else 0)
+
+
+def faqs_for(text, audience, limit=3):
+    from operations.models import FAQ
+    words = {w for w in normalize(text).split() if len(w) > 2}
+    if not words:
+        return []
+    out = []
+    for f in FAQ.objects.filter(is_published=True):
+        if f.audience not in ("all", audience):
+            continue
+        q = set(normalize(f.question).split())
+        a = set(normalize(f.answer).split())
+        s = len(words & q) * 2 + len(words & a) * 0.5
+        if s >= 2:
+            out.append((s, f))
+    out.sort(key=lambda x: -x[0])
+    return [f for _s, f in out[:limit]]
+
+
+# ---------------------------------------------------------------- listing search
+KIND_WORDS = {
+    "plot": ["plot", "land", "jomi", "জমি", "প্লট"],
+    "flat": ["flat", "apartment", "ফ্ল্যাট", "এপার্টমেন্ট", "অ্যাপার্টমেন্ট"],
+    "building": ["building", "bhobon", "ভবন", "বিল্ডিং", "bari", "বাড়ি"],
+}
+STAY_WORDS = ["stay", "night", "book", "thakbo", "থাকব", "স্টে", "রাত", "hotel", "guest house", "weekend", "সপ্তাহান্ত"]
+TENDER_WORDS = ["tender", "টেন্ডার", "bid", "বিড", "joint venture", "জয়েন্ট"]
+SERVICE_WORDS = ["electrician", "plumber", "mistri", "মিস্ত্রি", "ac ", "air condition", "clean", "পরিষ্কার", "repair", "মেরামত",
+                 "cctv", "paint", "shop", "দোকান"]
+SHOW_WORDS = ["show", "find", "search", "list", "dekhao", "dekhan", "দেখাও", "দেখান", "khujo", "খুঁজ", "ache", "আছে", "available",
+              "koto", "কত", "under", "moddhe", "মধ্যে", "chai", "চাই", "kinbo", "কিনব", "sale", "bikri", "বিক্রি"]
+
+
+SERVICE_MAP = [
+    (["ac", "air condition", "এসি", "aircon"], ["Air conditioner"]),
+    (["fridge", "refrigerator", "ফ্রিজ"], ["Refrigerator"]),
+    (["clean", "পরিষ্কার", "porishkar"], ["Cleaning"]),
+    (["tank", "ট্যাংক"], ["Tank cleaning"]),
+    (["pest", "telapoka", "তেলাপোকা", "ইঁদুর"], ["Pest control"]),
+    (["plumber", "pipe", "leak", "পানি", "pani", "lik", "লিক", "পাইপ"], ["Pipe and leak repair", "Bathroom fittings", "Water pump"]),
+    (["electric", "electrician", "wiring", "light", "fan", "বিদ্যুৎ", "current", "কারেন্ট", "লাইট", "ফ্যান", "switch"],
+     ["Wiring and switches", "Lights and fans"]),
+    (["generator", "ips", "জেনারেটর"], ["Generator and IPS"]),
+    (["cctv", "camera", "intercom", "ক্যামেরা"], ["CCTV and intercom"]),
+    (["solar", "সোলার"], ["Solar"]),
+]
+
+
+def _categories(t):
+    out = []
+    for words, cats in SERVICE_MAP:
+        if any(_has(t, w) for w in words):
+            out += cats
+    return out
+
+
+def search_intent(text):
+    """Returns a dict of filters when the question asks to see listings, else None."""
+    t = normalize(text)
+    want = {}
+    for kind, words in KIND_WORDS.items():
+        if any(_has(t, w) for w in words):
+            want["kind"] = kind
+            break
+    if any(_has(t, w) for w in STAY_WORDS):
+        want["what"] = "stay"
+    elif any(_has(t, w) for w in TENDER_WORDS):
+        want["what"] = "tender"
+    elif (any(_has(t, w) for w in SERVICE_WORDS) or _categories(t)) and not want.get("kind"):
+        want["what"] = "service"
+        want["categories"] = _categories(t)
+    elif want.get("kind"):
+        want["what"] = "property"
+    else:
+        return None
+    m = re.search(r"(?:sector|সেক্টর)\s*[-:]?\s*(\d{1,2})", t)
+    if m:
+        want["sector"] = int(m.group(1))
+    m = re.search(r"(\d+(?:\.\d+)?)\s*(crore|koti|কোটি|lakh|lac|lakh|লাখ|lak)", t)
+    if m:
+        n = Decimal(m.group(1))
+        want["max_price"] = n * (Decimal("10000000") if m.group(2) in ("crore", "koti", "কোটি") else Decimal("100000"))
+    m = re.search(r"(\d)\s*(?:bed|bedroom|br|বেড|বেডরুম|room|rum)", t)
+    if m:
+        want["bedrooms"] = int(m.group(1))
+    m = re.search(r"(\d+(?:\.\d+)?)\s*(?:katha|কাঠা)", t)
+    if m:
+        want["katha"] = Decimal(m.group(1))
+    m = re.search(r"(\d{1,2})\s*(?:guest|জন|people|person|jon)", t)
+    if m:
+        want["guests"] = int(m.group(1))
+    if want["what"] == "property" and not any(_has(t, w) for w in SHOW_WORDS) and len(want) <= 2:
+        # "how do I post a plot?" mentions a plot but is not a search
+        if any(_has(t, w) for w in ["post", "sell", "list my", "kivabe", "kibhabe", "how", "কীভাবে", "কিভাবে"]):
+            return None
+    return want
+
+
+def run_search(want, limit=5):
+    """Public, visible items only. Returns (rows, search_url)."""
+    from django.db.models import Count
+    from django.urls import reverse
+    from django.utils import timezone
+
+    from core.models import Sector
+    sector = Sector.objects.filter(order=want["sector"]).first() if want.get("sector") else None
+    rows = []
+    if want["what"] == "property":
+        from listings.models import Property
+        qs = Property.objects.visible().select_related("sector")
+        if want.get("kind"):
+            qs = qs.filter(kind=want["kind"])
+        if sector:
+            qs = qs.filter(sector=sector)
+        if want.get("max_price"):
+            qs = qs.filter(asking_price__lte=want["max_price"])
+        if want.get("bedrooms"):
+            qs = qs.filter(bedrooms__gte=want["bedrooms"])
+        if want.get("katha"):
+            qs = qs.filter(size_katha__gte=want["katha"])
+        for p in qs.order_by("asking_price")[:limit]:
+            price = f"৳ {_crore(p.asking_price)}" if p.asking_price else "price on request"
+            bits = [p.get_kind_display(), str(p.sector), p.size_label or "", f"{p.bedrooms} bed" if p.bedrooms else ""]
+            rows.append({"title": p.title, "url": p.get_absolute_url(), "facts": ", ".join(b for b in bits if b), "price": price})
+        q = {"kind": want.get("kind", ""), "sector": sector.pk if sector else "", "max_price": want.get("max_price") or ""}
+        url = reverse("listings:search") + "?" + "&".join(f"{k}={v}" for k, v in q.items() if v)
+    elif want["what"] == "stay":
+        from stays.models import StayListing
+        qs = StayListing.objects.filter(status="active", property__sector__stays_enabled=True).select_related("property__sector")
+        if sector:
+            qs = qs.filter(property__sector=sector)
+        if want.get("guests"):
+            qs = qs.filter(max_guests__gte=want["guests"])
+        if want.get("bedrooms"):
+            qs = qs.filter(bedrooms__gte=want["bedrooms"])
+        for s in qs.order_by("-rating", "base_price")[:limit]:
+            rating = f"★ {s.rating:.1f}" if s.rating else "new"
+            rows.append({"title": s.title, "url": s.get_absolute_url(), "price": f"৳ {int(s.base_price):,} / night",
+                         "facts": f"{s.property.sector}, {s.max_guests} guests, {s.bedrooms} bedrooms, {rating}"})
+        url = reverse("stays:search") + (f"?sector={sector.pk}" if sector else "")
+    elif want["what"] == "tender":
+        from bidding.models import Tender
+        qs = Tender.objects.filter(status="open", closes_at__gt=timezone.now(), invite_only=False)\
+            .select_related("property__sector").annotate(n=Count("bids"))
+        if sector:
+            qs = qs.filter(property__sector=sector)
+        for t in qs.order_by("closes_at")[:limit]:
+            rows.append({"title": t.title, "url": t.get_absolute_url(), "price": f"closes {t.closes_at:%d %b}",
+                         "facts": f"{t.get_kind_display()}, {t.property.sector}, {t.n} bids"})
+        url = reverse("bidding:tender_list")
+    else:
+        from accounts.models import Profile
+        from services.models import ServiceCategory
+        qs = Profile.objects.filter(kind="service", status__in=["active", "grace"]).select_related("provider_info")
+        if want.get("categories"):
+            qs = qs.filter(offerings__category__name__in=want["categories"]).distinct()
+        for p in qs[:limit]:
+            cats = ", ".join(sorted({o.category.name for o in p.offerings.select_related("category")}))
+            rows.append({"title": p.company_name or p.display_name, "url": reverse("services:shop", args=[p.pk]),
+                         "price": "", "facts": cats})
+        url = reverse("services:directory")
+    return rows, url
+
+
+def _crore(v):
+    v = Decimal(v)
+    if v >= 10000000:
+        return f"{(v / 10000000).quantize(Decimal('0.01')).normalize()} crore"
+    return f"{(v / 100000).quantize(Decimal('0.1')).normalize()} lakh"

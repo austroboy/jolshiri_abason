@@ -7,7 +7,8 @@ register = template.Library()
 # Navigation per account type. "url" is a URL name; when the module is not
 # installed yet the item shows as coming soon.
 NAV = {
-    "common_top": [("home", _("Home feed"), "core:home"), ("grid", _("Dashboard"), "accounts:dashboard")],
+    "common_top": [("home", _("Home feed"), "core:home"), ("grid", _("Dashboard"), "accounts:dashboard"),
+                   ("sparkle", _("Jolshiri One"), "assistant:page")],
     "owner": [
         ("building", _("My properties"), "listings:my_properties"),
         ("search", _("Find property"), "listings:search"),
