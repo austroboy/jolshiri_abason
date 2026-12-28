@@ -10,5 +10,5 @@
 <select class="input input-sm" name="sector" onchange="this.form.submit()"><option value="">{% trans "Any sector" %}</option>{% for s in sectors %}<option value="{{ s.pk }}" {% if sector == s.pk|stringformat:'s' %}selected{% endif %}>{{ s.name }}</option>{% endfor %}</select>
 <label class="fchip"><input type="checkbox" name="emergency" value="1" {% if request.GET.emergency %}checked{% endif %} onchange="this.form.submit()">{% trans "Takes emergencies" %}</label>
 {% if cat or sector %}<a class="tab tab-link" href="?">{% trans "Clear" %}</a>{% endif %}</form>
-<div class="shop-grid">{% for p in shops %}{% include "services/_shop_card.html" %}{% empty %}<div class="empty card"><svg><use href="#i-wrench"/></svg><h3>{% trans "No shop for this yet" %}</h3></div>{% endfor %}</div>
+<div class="shop-row shop-row-3">{% for p in shops %}{% include "services/_shop.html" with sp=p %}{% empty %}<div class="empty card"><svg><use href="#i-wrench"/></svg><h3>{% trans "No shop for this yet" %}</h3></div>{% endfor %}</div>
 {% endblock %}

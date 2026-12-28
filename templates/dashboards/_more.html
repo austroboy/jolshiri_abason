@@ -1,0 +1,57 @@
+{% load i18n platform_tags %}
+{% if profile.kind == "owner" %}
+<div class="dash-three">
+  <section class="card pad">
+    <div class="card-head"><h3>{% trans "Stay earnings" %}</h3><span class="muted small">{% trans "Last six months" %}</span></div>
+    <div class="earn-total">৳ {{ earnings_total|taka }}</div>
+    <div class="ebars" role="img" aria-label="{% trans 'Stay earnings for the last six months' %}">
+      {% for r in earnings %}<div class="ebar"><i style="--h:{{ r.pct }}%" title="৳ {{ r.amount|taka }}"></i><small>{{ r.label|date:"M" }}</small></div>{% endfor %}
+    </div>
+  </section>
+  <section class="card pad">
+    <div class="card-head"><h3>{% trans "Upcoming guests" %}</h3><a class="link-arrow small" href="{% url 'stays:host_dashboard' %}">{% trans "Hosting" %}<svg><use href="#i-arrow"/></svg></a></div>
+    <ul class="rowlist">
+      {% for b in host_bookings %}<li><a href="{% url 'stays:booking' b.pk %}"><span class="date-chip"><b>{{ b.check_in|date:"j" }}</b><small>{{ b.check_in|date:"M" }}</small></span><div><b>{{ b.guest.user.full_name }}</b><small>{{ b.listing.title }} · {{ b.nights }} {% trans "nights" %}</small></div><span class="pill tone-{% if b.status == 'confirmed' %}ok{% else %}info{% endif %}">{{ b.get_status_display }}</span></a></li>
+      {% empty %}<li class="muted small">{% trans "No guests booked yet." %}</li>{% endfor %}
+    </ul>
+  </section>
+  {% include "dashboards/_recent.html" %}
+</div>
+{% if my_props %}<div class="sub-head mt"><h2>{% trans "Your properties" %}</h2><a class="link-arrow" href="{% url 'listings:my_properties' %}">{% trans "Manage all" %}<svg><use href="#i-arrow"/></svg></a></div>
+<div class="tiles">{% for p in my_props %}{% include "listings/_tile.html" %}{% endfor %}</div>{% endif %}
+{% elif profile.kind == "visitor" %}
+<div class="dash-two">
+  <section class="card pad">
+    <div class="card-head"><h3>{% trans "Your stays" %}</h3><a class="link-arrow small" href="{% url 'stays:my_bookings' %}">{% trans "My bookings" %}<svg><use href="#i-arrow"/></svg></a></div>
+    <ul class="rowlist">
+      {% for b in my_stays %}<li><a href="{% url 'stays:booking' b.pk %}"><span class="date-chip"><b>{{ b.check_in|date:"j" }}</b><small>{{ b.check_in|date:"M" }}</small></span><div><b>{{ b.listing.title }}</b><small>{{ b.nights }} {% trans "nights" %} · {{ b.code }}</small></div><span class="pill tone-ok">{{ b.get_status_display }}</span></a></li>
+      {% empty %}<li class="muted small">{% trans "No upcoming stays." %}</li>{% endfor %}
+    </ul>
+  </section>
+  {% include "dashboards/_recent.html" %}
+</div>
+{% if saved_props %}<div class="sub-head mt"><h2>{% trans "Saved properties" %}</h2><a class="link-arrow" href="{% url 'listings:saved' %}">{% trans "All saved" %}<svg><use href="#i-arrow"/></svg></a></div>
+<div class="tiles">{% for p in saved_props %}{% include "listings/_tile.html" with force_saved=True %}{% endfor %}</div>{% endif %}
+{% if suggest_stays %}<div class="sub-head mt"><h2>{% trans "Stay by the lake" %}</h2><a class="link-arrow" href="{% url 'stays:search' %}">{% trans "All stays" %}<svg><use href="#i-arrow"/></svg></a></div>
+<div class="stay-row stay-row-3">{% for s in suggest_stays %}{% include "stays/_card.html" %}{% endfor %}</div>{% endif %}
+{% elif profile.kind == "developer" %}
+{% if dev_tenders %}<div class="sub-head mt"><h2>{% trans "Open tenders for you" %}</h2><a class="link-arrow" href="{% url 'bidding:tender_list' %}">{% trans "See tenders" %}<svg><use href="#i-arrow"/></svg></a></div>
+<div class="tender-row tender-row-2">{% for t in dev_tenders %}{% include "bidding/_tcard.html" %}{% endfor %}</div>{% endif %}
+<div class="dash-two mt">
+  <section class="card pad">
+    <div class="card-head"><h3>{% trans "Your latest bids" %}</h3><a class="link-arrow small" href="{% url 'bidding:my_bids' %}">{% trans "All bids" %}<svg><use href="#i-arrow"/></svg></a></div>
+    <ul class="rowlist">{% for b in my_bids %}<li><a href="{% url 'bidding:tender' b.tender_id %}"><span class="rl-ic"><svg><use href="#i-gavel"/></svg></span><div><b>{{ b.tender.title }}</b><small>{{ b.get_arrangement_display }} · {{ b.created_at|date:"j M Y" }}</small></div><span class="pill tone-{% if b.status == 'awarded' %}ok{% elif b.status == 'shortlisted' %}info{% else %}muted{% endif %}">{{ b.get_status_display }}</span></a></li>
+    {% empty %}<li class="muted small">{% trans "No bids yet." %}</li>{% endfor %}</ul>
+  </section>
+  {% include "dashboards/_recent.html" %}
+</div>
+{% elif profile.kind == "service" %}
+<div class="dash-two mt">
+  <section class="card pad">
+    <div class="card-head"><h3>{% trans "Latest requests" %}</h3><a class="link-arrow small" href="{% url 'services:provider_requests' %}">{% trans "Requests" %}<svg><use href="#i-arrow"/></svg></a></div>
+    <ul class="rowlist">{% for i in invites %}<li><a href="{% url 'services:request' i.request_id %}"><span class="rl-ic"><svg><use href="#i-wrench"/></svg></span><div><b>{{ i.request.title }}</b><small>{{ i.request.category.name }} · {{ i.request.sector }}</small></div><span class="pill tone-info">{{ i.request.get_status_display }}</span></a></li>
+    {% empty %}<li class="muted small">{% trans "No requests yet." %}</li>{% endfor %}</ul>
+  </section>
+  {% include "dashboards/_recent.html" %}
+</div>
+{% endif %}

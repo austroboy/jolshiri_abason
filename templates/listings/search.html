@@ -1,6 +1,7 @@
 {% extends "base.html" %}{% load i18n platform_tags %}
 {% block title %}{% trans "Find property" %}{% endblock %}
 {% block shell_class %}{% if not active_profile %}shell-guest{% endif %}{% endblock %}
+{% block rightbar %}{% endblock %}
 {% block content %}
 <div class="page-head"><div><h1>{% trans "Find property" %}</h1><p class="muted">{% blocktrans count n=total %}{{ n }} listing{% plural %}{{ n }} listings{% endblocktrans %}</p></div>
 {% if active_profile %}<a class="btn btn-ghost" href="{% url 'listings:compare' %}">{% trans "Compare" %} ({{ request.session.compare_ids|length|default:0 }})</a>{% endif %}</div>
@@ -17,8 +18,8 @@
   {% for k, v in request.GET.items %}{% if k != 'page' %}<input type="hidden" name="{{ k }}" value="{{ v }}">{% endif %}{% endfor %}
   <input class="input" name="name" placeholder="{% trans 'Name this search' %}"><button class="btn btn-ghost">{% trans "Save search and alert me" %}</button>
 </form>{% endif %}
-<div class="result-grid mt">
-  {% for p in page %}{% include "listings/_result.html" %}{% empty %}
+<div class="tiles mt">
+  {% for p in page %}{% include "listings/_tile.html" %}{% empty %}
   <div class="empty card"><svg><use href="#i-search"/></svg><h3>{% trans "No property matches" %}</h3><p>{% trans "Try fewer filters, or save the search to be told when one is posted." %}</p></div>{% endfor %}
 </div>
 {% if page.has_other_pages %}<nav class="pager">

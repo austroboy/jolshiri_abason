@@ -15,7 +15,7 @@ from listings import services as listing_services
 from listings.models import OwnershipDocument, Property
 from verification.models import DocumentType, VerificationRequest
 
-from ._demo_images import picture
+from ._demo_images import photo_set, picture
 from payments import services
 from payments.models import Coupon, GatewaySetting, Payment, Plan
 from payments.sslcommerz import SSLCommerz
@@ -81,33 +81,9 @@ class Command(BaseCommand):
                 "discount_type": "percent", "value": Decimal(100), "kinds": "visitor",
                 "reason": "Waiver for the Authority's own staff", "approved_by": admin, "max_uses": 50})
 
-        mock = SSLCommerz(SimpleNamespace(mode="mock", store_id="", store_password=""))
         for email, mobile, name, kinds, method in DEMO:
-            user = User.objects.filter(email=email).first()
-            if not user:
-                user = User.objects.create_user(email=email, mobile=mobile, password=DEMO_PASSWORD, full_name=name,
-                                                email_verified=True, mobile_verified=True)
-            for kind in kinds:
-                company, licence = COMPANY2 if email.startswith("developer2") else COMPANY.get(kind, ("", ""))
-                profile, _c = Profile.objects.get_or_create(user=user, kind=kind, defaults={
-                    "display_name": name, "status": Profile.Status.PAYMENT_PENDING, "sector": "Sector 7",
-                    "company_name": company, "trade_licence_no": licence})
-                if profile.memberships.exists():
-                    continue
-                # Pay through the same code path as a real member, in demo mode.
-                plan = services.default_plan(kind)
-                pay = services.create_payment(profile=profile, purpose=Payment.Purpose.REGISTRATION,
-                                              amount=plan.registration_fee, plan=plan,
-                                              description=f"Registration: {profile.get_kind_display()} account, {plan.name}")
-                vid = services.mock_val_id()
-                pay.gateway_data = {"mock_val_id": vid, "mock_method": method}
-                pay.status = Payment.Status.PENDING
-                pay.save()
-                services.apply_validation(pay.pk, mock._mock_validate(vid))
-                profile.refresh_from_db()
-                profile.is_verified = True
-                profile.status = Profile.Status.ACTIVE
-                profile.save()
+            company = COMPANY2 if email.startswith("developer2") else None
+            self.member(email, mobile, name, kinds, method, company=company)
 
         self.master_data()
         self.staff()
@@ -131,7 +107,40 @@ class Command(BaseCommand):
                                   body="Verified owners can now post plots, buildings and flats.", pinned=True)
             Notice.objects.create(title="Gate 2 closed on Friday for road work",
                                   body="Please use Gate 1 between 8 am and 6 pm.")
+        from .showcase import Showcase
+        Showcase(self, admin).run()
+        from stays import services as stay_services
+        stay_services.publish_reviews()
         self.stdout.write(self.style.SUCCESS(f"Demo users ready. Password for all: {DEMO_PASSWORD}"))
+
+    def member(self, email, mobile, name, kinds, method, company=None, sector="Sector 7"):
+        """A paid, verified member, registered through the same payment path as a real one (demo mode)."""
+        mock = SSLCommerz(SimpleNamespace(mode="mock", store_id="", store_password=""))
+        user = User.objects.filter(email=email).first()
+        if not user:
+            user = User.objects.create_user(email=email, mobile=mobile, password=DEMO_PASSWORD, full_name=name,
+                                            email_verified=True, mobile_verified=True)
+        for kind in kinds:
+            comp, licence = company or COMPANY.get(kind, ("", ""))
+            profile, _c = Profile.objects.get_or_create(user=user, kind=kind, defaults={
+                "display_name": name, "status": Profile.Status.PAYMENT_PENDING, "sector": sector,
+                "company_name": comp, "trade_licence_no": licence})
+            if profile.memberships.exists():
+                continue
+            plan = services.default_plan(kind)
+            pay = services.create_payment(profile=profile, purpose=Payment.Purpose.REGISTRATION,
+                                          amount=plan.registration_fee, plan=plan,
+                                          description=f"Registration: {profile.get_kind_display()} account, {plan.name}")
+            vid = services.mock_val_id()
+            pay.gateway_data = {"mock_val_id": vid, "mock_method": method}
+            pay.status = Payment.Status.PENDING
+            pay.save()
+            services.apply_validation(pay.pk, mock._mock_validate(vid))
+            profile.refresh_from_db()
+            profile.is_verified = True
+            profile.status = Profile.Status.ACTIVE
+            profile.save()
+        return user
 
     def master_data(self):
         if not Sector.objects.exists():
@@ -227,11 +236,11 @@ class Command(BaseCommand):
         ]
         for i, data in enumerate(demo):
             prop = Property.objects.create(owner=owner, **data)
-            for j in range(3 if i < 3 else 2):
-                listing_services.add_photos(prop, [picture(prop.kind if j == 0 else ["plot", "building", "flat"][(i + j) % 3], i * 10 + j)])
+            listing_services.add_photos(prop, photo_set(prop.kind, i))
             doc = OwnershipDocument(property=prop, doc_type="allotment", original_name="allotment.pdf")
             doc.file.save("allotment.pdf", ContentFile(b"%PDF-1.4 demo document"), save=True)
             listing_services.detect_flags(prop)
+            prop.flags = [f for f in prop.flags if "photo" not in str(f).lower()]  # demo photos repeat on purpose
             prop.save()
             listing_services.publish(prop, admin, "Demo data")
 
@@ -249,7 +258,7 @@ class Command(BaseCommand):
                 for j, (title, floors) in enumerate([("Lakeside Residence", 9), ("Green Court", 7)]):
                     pp = PortfolioProject(developer=d, title=f"{title} {i + 1}", location="Dhaka", year=2022 + j,
                                           floors=floors, area_sqft=28000, description="Residential building, handed over on time.")
-                    pp.image.save("p.jpg", ContentFile(picture("building", 100 + i * 10 + j).read()), save=False)
+                    pp.image.save("p.jpg", ContentFile(picture("exterior", 4 + i * 2 + j).read()), save=False)
                     pp.save()
         owner = Profile.objects.filter(user__email="owner@demo.local", kind="owner").first()
         if not owner or owner.tenders.exists() or len(devs) < 2:
@@ -292,7 +301,7 @@ class Command(BaseCommand):
         m2.status = "submitted"
         m2.save()
         post = ProgressPost(project=project, milestone=m2, author=devs[0], text="Board and fittings delivered to site.")
-        post.photo.save("p.jpg", ContentFile(picture("flat", 77).read()), save=False)
+        post.photo.save("p.jpg", ContentFile(picture("kitchen", 2).read()), save=False)
         post.save()
 
     def chats(self):

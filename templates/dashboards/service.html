@@ -1,10 +1,10 @@
 {% extends "dashboards/_base.html" %}{% load i18n %}
 {% block head_actions %}<a class="btn btn-primary" href="{% url 'services:provider_requests' %}">{% trans "Requests" %}</a>{% endblock %}
 {% block kpis %}
-<div class="kpi"><small>{% trans "New requests" %}</small><b>{{ stats.new_requests }}</b></div>
-<div class="kpi"><small>{% trans "Jobs today" %}</small><b>{{ stats.jobs_today }}</b></div>
-<div class="kpi"><small>{% trans "Rating" %}</small><b>{% if stats.rating %}★ {{ stats.rating|floatformat:"-1" }}{% else %}–{% endif %}</b></div>
-<div class="kpi"><small>{% trans "Completion rate" %}</small><b>{% if stats.completion is not None %}{{ stats.completion }}%{% else %}–{% endif %}</b></div>
+<div class="kpi kpi-g"><span class="kpi-ic"><svg><use href="#i-inbox"/></svg></span><small>{% trans "New requests" %}</small><b>{{ stats.new_requests }}</b></div>
+<div class="kpi kpi-t"><span class="kpi-ic"><svg><use href="#i-calendar"/></svg></span><small>{% trans "Jobs today" %}</small><b>{{ stats.jobs_today }}</b></div>
+<div class="kpi kpi-b"><span class="kpi-ic"><svg><use href="#i-star"/></svg></span><small>{% trans "Rating" %}</small><b>{% if stats.rating %}★ {{ stats.rating|floatformat:"-1" }}{% else %}–{% endif %}</b></div>
+<div class="kpi kpi-v"><span class="kpi-ic"><svg><use href="#i-chart"/></svg></span><small>{% trans "Completion rate" %}</small><b>{% if stats.completion is not None %}{{ stats.completion }}%{% else %}–{% endif %}</b></div>
 {% endblock %}
 {% block actions %}{% include "dashboards/_actions.html" %}{% endblock %}
 {% block checklist_extra %}<li class="{% if profile.trade_licence_no %}done{% endif %}"><svg><use href="#i-check"/></svg>{% trans "Trade licence added" %}</li><li class="{% if profile.offerings.exists %}done{% endif %}"><svg><use href="#i-check"/></svg><a href="{% url 'services:my_services' %}">{% trans "Services and guide prices listed" %}</a></li>{% endblock %}

@@ -1,10 +1,10 @@
 {% extends "dashboards/_base.html" %}{% load i18n %}
 {% block head_actions %}<a class="btn btn-primary" href="{% url 'bidding:tender_list' %}">{% trans "Open tenders" %}</a>{% endblock %}
 {% block kpis %}
-<div class="kpi"><small>{% trans "Matching open tenders" %}</small><b>{{ stats.open_tenders }}</b></div>
-<div class="kpi"><small>{% trans "Bids submitted" %}</small><b>{{ stats.bids }}</b></div>
-<div class="kpi"><small>{% trans "Shortlisted" %}</small><b>{{ stats.shortlisted }}</b></div>
-<div class="kpi"><small>{% trans "Won" %}</small><b>{{ stats.won }}</b></div>
+<div class="kpi kpi-g"><span class="kpi-ic"><svg><use href="#i-hammer"/></svg></span><small>{% trans "Matching open tenders" %}</small><b>{{ stats.open_tenders }}</b></div>
+<div class="kpi kpi-t"><span class="kpi-ic"><svg><use href="#i-gavel"/></svg></span><small>{% trans "Bids submitted" %}</small><b>{{ stats.bids }}</b></div>
+<div class="kpi kpi-b"><span class="kpi-ic"><svg><use href="#i-star"/></svg></span><small>{% trans "Shortlisted" %}</small><b>{{ stats.shortlisted }}</b></div>
+<div class="kpi kpi-v"><span class="kpi-ic"><svg><use href="#i-check"/></svg></span><small>{% trans "Won" %}</small><b>{{ stats.won }}</b></div>
 {% endblock %}
 {% block actions %}{% include "dashboards/_actions.html" %}{% endblock %}
 {% block checklist_extra %}<li class="{% if profile.trade_licence_no %}done{% endif %}"><svg><use href="#i-check"/></svg>{% trans "Trade licence added" %}</li><li class="{% if profile.portfolio.exists %}done{% endif %}"><svg><use href="#i-check"/></svg><a href="{% url 'bidding:portfolio' %}">{% trans "Portfolio project added" %}</a></li>{% endblock %}

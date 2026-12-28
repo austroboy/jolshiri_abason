@@ -1,0 +1,12 @@
+{% load i18n platform_tags %}<a class="tcard2" href="{% if active_profile.kind == 'developer' %}{{ t.get_absolute_url }}{% else %}{{ t.property.get_absolute_url }}{% endif %}">
+  <div class="tc2-media">{% with c=t.property.cover %}{% if c %}<img src="{{ c.image.url }}" alt="" loading="lazy">{% endif %}{% endwith %}
+    {% if mine and t.pk in mine %}<span class="tc2-mine">{% trans "You bid" %}</span>{% endif %}<span class="tc2-kind">{% if t.kind == "interior" %}<svg><use href="#i-sofa"/></svg>{% else %}<svg><use href="#i-hammer"/></svg>{% endif %}{{ t.get_kind_display }}</span></div>
+  <div class="tc2-body">
+    <h3>{{ t.title }}</h3>
+    <div class="tc2-meta"><span><svg><use href="#i-pin"/></svg>{{ t.property.sector }}</span>{% if t.floors_wanted %}<span><svg><use href="#i-building"/></svg>{% blocktrans with n=t.floors_wanted %}{{ n }} floors{% endblocktrans %}</span>{% endif %}{% if t.expected_amount %}<span><svg><use href="#i-wallet"/></svg>৳ {{ t.expected_amount|lakh_crore }}</span>{% endif %}{% if t.area_sqft %}<span><svg><use href="#i-area"/></svg>{{ t.area_sqft|taka }} {% trans "sq ft" %}</span>{% endif %}</div>
+    <div class="tc2-foot">
+      <span class="tc2-clock"><svg><use href="#i-clock"/></svg>{% blocktrans with t=t.closes_at|timeuntil %}Closes in {{ t }}{% endblocktrans %}</span>
+      {% if t.n_bids is not None %}<span class="tc2-bids">{% blocktrans count n=t.n_bids %}{{ n }} bid{% plural %}{{ n }} bids{% endblocktrans %}</span>{% endif %}
+    </div>
+  </div>
+</a>

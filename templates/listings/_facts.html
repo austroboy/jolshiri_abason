@@ -1,0 +1,18 @@
+{% load i18n platform_tags %}<ul class="facts">
+  {% if p.kind == "plot" %}
+    {% if p.size_label %}<li><svg><use href="#i-area"/></svg><b>{{ p.size_label }}</b><small>{% trans "Land" %}</small></li>{% endif %}
+    {% if p.road_width_ft %}<li><svg><use href="#i-layers"/></svg><b>{{ p.road_width_ft }} ft</b><small>{% trans "Road width" %}</small></li>{% endif %}
+    {% if p.facing %}<li><svg><use href="#i-sun"/></svg><b>{{ p.get_facing_display }}</b><small>{% trans "Facing" %}</small></li>{% endif %}
+    {% if p.permitted_floors %}<li><svg><use href="#i-building"/></svg><b>{{ p.permitted_floors }}</b><small>{% trans "Permitted floors" %}</small></li>{% endif %}
+  {% elif p.kind == "building" %}
+    {% if p.floors %}<li><svg><use href="#i-building"/></svg><b>{{ p.floors }}</b><small>{% trans "Floors" %}</small></li>{% endif %}
+    {% if p.size_sqft %}<li><svg><use href="#i-area"/></svg><b>{{ p.size_sqft|taka }}</b><small>{% trans "sq ft built" %}</small></li>{% endif %}
+    {% if p.size_label %}<li><svg><use href="#i-layers"/></svg><b>{{ p.size_label }}</b><small>{% trans "Land" %}</small></li>{% endif %}
+    {% if p.parking_spaces %}<li><svg><use href="#i-grid"/></svg><b>{{ p.parking_spaces }}</b><small>{% trans "Parking" %}</small></li>{% endif %}
+  {% else %}
+    {% if p.bedrooms %}<li><svg><use href="#i-bed"/></svg><b>{{ p.bedrooms }}</b><small>{% trans "Bedrooms" %}</small></li>{% endif %}
+    {% if p.bathrooms %}<li><svg><use href="#i-bath"/></svg><b>{{ p.bathrooms }}</b><small>{% trans "Bathrooms" %}</small></li>{% endif %}
+    {% if p.size_sqft %}<li><svg><use href="#i-area"/></svg><b>{{ p.size_sqft|taka }}</b><small>{% trans "sq ft" %}</small></li>{% endif %}
+    {% if p.floor_no %}<li><svg><use href="#i-layers"/></svg><b>{{ p.floor_no }}</b><small>{% trans "Floor" %}</small></li>{% endif %}
+  {% endif %}
+</ul>

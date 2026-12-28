@@ -1,8 +1,8 @@
 {% extends "dashboards/_base.html" %}{% load i18n %}
 {% block kpis %}
-<div class="kpi"><small>{% trans "Saved properties" %}</small><b>{{ stats.saved }}</b></div>
-<div class="kpi"><small>{% trans "Unread chats" %}</small><b>{{ unread_messages|default:0 }}</b></div>
-<div class="kpi"><small>{% trans "Upcoming stays" %}</small><b>{{ stats.upcoming_stays }}</b></div>
-<div class="kpi"><small>{% trans "Days of validity left" %}</small><b>{{ profile.days_left|default:"–" }}</b></div>
+<div class="kpi kpi-g"><span class="kpi-ic"><svg><use href="#i-heart"/></svg></span><small>{% trans "Saved properties" %}</small><b>{{ stats.saved }}</b></div>
+<div class="kpi kpi-t"><span class="kpi-ic"><svg><use href="#i-chat"/></svg></span><small>{% trans "Unread chats" %}</small><b>{{ unread_messages|default:0 }}</b></div>
+<div class="kpi kpi-b"><span class="kpi-ic"><svg><use href="#i-bed"/></svg></span><small>{% trans "Upcoming stays" %}</small><b>{{ stats.upcoming_stays }}</b></div>
+<div class="kpi kpi-v"><span class="kpi-ic"><svg><use href="#i-calendar"/></svg></span><small>{% trans "Days of validity left" %}</small><b>{{ profile.days_left|default:"–" }}</b></div>
 {% endblock %}
 {% block actions %}{% include "dashboards/_actions.html" %}{% endblock %}

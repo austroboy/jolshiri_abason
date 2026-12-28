@@ -52,7 +52,9 @@ def detail(request, pk):
             Property.objects.filter(pk=pk).update(views_count=prop.views_count + 1)
             request.session["seen_props"] = (seen + [pk])[-200:]
     saved = request.user.saved_properties.filter(property=prop).exists()
-    similar = _feed_qs().filter(kind=prop.kind, sector=prop.sector).exclude(pk=pk)[:3]
+    from django.db.models import Case, IntegerField, When
+    similar = _feed_qs().filter(kind=prop.kind).exclude(pk=pk).annotate(
+        same=Case(When(sector=prop.sector, then=0), default=1, output_field=IntegerField())).order_by("same", "-published_at")[:3]
     return render(request, "listings/detail.html", {
         "p": prop, "full": full, "is_owner": is_owner, "saved": saved, "similar": similar,
         "photos": prop.photos.all(), "in_compare": pk in request.session.get(COMPARE_KEY, []),

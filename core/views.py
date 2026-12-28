@@ -37,18 +37,50 @@ def home(request):
         tenders = Tender.objects.filter(status="open", closes_at__gt=timezone.now(), invite_only=False)\
             .select_related("property__sector").prefetch_related("property__photos")[:20]
     context = {"stays": stays, "tenders": tenders, "feed": qs[:20], "is_guest": not request.user.is_authenticated, "kind": kind, "saved_ids": saved_ids}
-    if context["is_guest"]:
-        from accounts.models import Profile
-        from bidding.models import Tender
-        from django.utils import timezone
-        from stays.models import StayListing
-        context["facts"] = {
-            "listed": Property.objects.visible().count(),
-            "stays": StayListing.objects.filter(status="active").count(),
-            "tenders": Tender.objects.filter(status="open", closes_at__gt=timezone.now()).count(),
-            "shops": Profile.objects.filter(kind="service", status__in=["active", "grace"]).count(),
-        }
+    if context["is_guest"] or not kind:
+        context.update(showcase_context(request))
     return render(request, "core/home.html", context)
+
+
+def showcase_context(request):
+    """Everything the landing page and the member home show besides the feed."""
+    from django.db.models import Count, Q
+    from django.utils import timezone
+
+    from accounts.models import Profile
+    from bidding.models import Tender
+    from core.models import Sector
+    from listings.models import Property
+    from stays.models import StayListing
+
+    now = timezone.now()
+    visible = Property.objects.visible()
+    stays = StayListing.objects.filter(status="active", property__sector__stays_enabled=True)\
+        .select_related("property__sector").prefetch_related("photos", "property__photos")
+    tenders = Tender.objects.filter(status="open", closes_at__gt=now, invite_only=False)\
+        .select_related("property__sector").prefetch_related("property__photos").annotate(n_bids=Count("bids"))
+    shops = Profile.objects.filter(kind="service", status__in=["active", "grace"])\
+        .select_related("provider_info", "user").prefetch_related("offerings__category")
+    sectors = Sector.objects.annotate(n=Count("property", filter=Q(property__in=visible))).filter(n__gt=0).order_by("-n", "order")
+    top_shops = list(shops.order_by("-provider_info__jobs_done", "pk")[:4])
+    for sp in top_shops:
+        sp.tags = list(dict.fromkeys(o.category.name for o in sp.offerings.all()))[:3]
+    return {
+        "facts": {
+            "listed": visible.count(),
+            "stays": stays.count(),
+            "tenders": tenders.count(),
+            "shops": shops.count(),
+            "members": Profile.objects.filter(status__in=["active", "grace"]).count(),
+        },
+        "featured": visible.select_related("sector", "owner__user").prefetch_related("photos")[:6],
+        "top_stays": sorted(stays[:24], key=lambda s: (-(s.rating or 0), -s.review_count))[:4],
+        "open_tenders": tenders.order_by("closes_at")[:3],
+        "top_shops": top_shops,
+        "sector_counts": sectors[:6],
+        "kind_counts": {k: visible.filter(kind=k).count() for k in ("plot", "building", "flat")},
+        "all_sectors": Sector.objects.filter(is_active=True).order_by("order"),
+    }
 
 
 class StaticPage(TemplateView):

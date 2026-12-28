@@ -203,6 +203,8 @@ def tender_list(request):
         qs = qs.filter(property__sector_id=sector)
     mine = set(request.profile.bids.values_list("tender_id", flat=True))
     from core.models import Sector
+    from django.db.models import Count
+    qs = qs.annotate(n_bids=Count("bids"))
     return render(request, "bidding/tender_list.html", {"tenders": qs.order_by("closes_at"), "mine": mine,
                                                         "kind": kind, "sectors": Sector.objects.filter(is_active=True),
                                                         "sector": sector})

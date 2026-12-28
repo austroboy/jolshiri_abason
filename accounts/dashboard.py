@@ -103,4 +103,58 @@ def build(request, profile):
     if profile.kind in ("visitor", "owner"):
         for v in SiteVisit.objects.filter(visitor=profile, status="rescheduled"):
             todo.append({"icon": "calendar", "text": _("Owner suggested a new visit time"), "url": _url("bidding:visits")})
-    return {"stats": stats, "todo": todo}
+    return {"stats": stats, "todo": todo, **extras(request, profile)}
+
+
+def extras(request, profile):
+    """Content blocks under the figures, so each dashboard shows the member's own things at a glance."""
+    from datetime import date
+    from decimal import Decimal
+
+    from django.db.models import Count
+
+    from notifications.models import Notification
+    from stays.models import Booking, StayListing
+    out = {"recent": Notification.objects.filter(user=request.user).order_by("-created_at")[:5]}
+    today = timezone.localdate()
+    if profile.kind == "owner":
+        out["my_props"] = profile.properties.select_related("sector", "owner__user").prefetch_related("photos")\
+            .order_by("-created_at")[:3]
+        out["host_bookings"] = Booking.objects.filter(listing__host=profile, status__in=["confirmed", "requested", "checked_in"],
+                                                      check_out__gte=today).select_related("listing", "guest__user")\
+            .order_by("check_in")[:4]
+        months = []
+        y, m = today.year, today.month
+        for _i in range(6):
+            months.append(date(y, m, 1))
+            y, m = (y, m - 1) if m > 1 else (y - 1, 12)
+        months.reverse()
+        rows = []
+        bookings = list(Booking.objects.filter(listing__host=profile, status__in=["confirmed", "checked_in", "completed"],
+                                               check_in__gte=months[0]))
+        for start in months:
+            total = sum((b.host_share for b in bookings if b.check_in.year == start.year and b.check_in.month == start.month),
+                        Decimal("0"))
+            rows.append({"label": start, "amount": total})
+        top = max((r["amount"] for r in rows), default=0) or 1
+        for r in rows:
+            r["pct"] = int(100 * r["amount"] / top)
+        out["earnings"] = rows
+        out["earnings_total"] = sum((r["amount"] for r in rows), Decimal("0"))
+    elif profile.kind == "visitor":
+        out["saved_props"] = [s.property for s in request.user.saved_properties.select_related(
+            "property__sector", "property__owner__user").prefetch_related("property__photos")[:3]]
+        out["my_stays"] = Booking.objects.filter(guest=profile, check_out__gte=today)\
+            .exclude(status__in=["cancelled_guest", "cancelled_host", "expired"]).select_related("listing").order_by("check_in")[:3]
+        out["suggest_stays"] = StayListing.objects.filter(status="active", property__sector__stays_enabled=True)\
+            .select_related("property__sector").prefetch_related("photos", "property__photos").order_by("-rating")[:3]
+    elif profile.kind == "developer":
+        from bidding.services import open_tenders_for
+        out["dev_tenders"] = open_tenders_for(profile).annotate(n_bids=Count("bids")).select_related("property__sector")\
+            .prefetch_related("property__photos").order_by("closes_at")[:4]
+        out["my_bids"] = profile.bids.select_related("tender").order_by("-created_at")[:5]
+    elif profile.kind == "service":
+        from services.models import Invite
+        out["invites"] = Invite.objects.filter(provider=profile).select_related("request__category", "request__sector")\
+            .order_by("-id")[:5]
+    return out

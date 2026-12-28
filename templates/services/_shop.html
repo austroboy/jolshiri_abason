@@ -1,0 +1,9 @@
+{% load i18n platform_tags %}<a class="shop2" href="{% url 'services:shop' sp.pk %}">
+  <span class="shop2-ic">{{ sp.company_name|default:sp.display_name|make_list|first }}</span>
+  <div class="shop2-body">
+    <b>{{ sp.company_name|default:sp.display_name }}</b>
+    <small>{% with i=sp.provider_info %}{% if i.rating %}<span class="star">★ {{ i.rating|floatformat:1 }}</span> · {% endif %}{% if i.years %}{% blocktrans with n=i.years %}{{ n }} years{% endblocktrans %}{% endif %}{% if i.emergency %} · <span class="sos">{% trans "Emergency" %}</span>{% endif %}{% endwith %}</small>
+    <div class="shop2-tags">{% if sp.tags %}{% for t in sp.tags %}<span>{{ t }}</span>{% endfor %}{% else %}{% regroup sp.offerings.all by category.name as cats %}{% for c in cats|slice:":4" %}<span>{{ c.grouper }}</span>{% endfor %}{% endif %}</div>
+  </div>
+  {% if sp.is_verified %}<span class="shop2-ok" title="{% trans 'Verified' %}"><svg><use href="#i-shield"/></svg></span>{% endif %}
+</a>

@@ -1,0 +1,31 @@
+{% load i18n platform_tags %}<article class="tile">
+  <a class="tile-media" href="{{ p.get_absolute_url }}" tabindex="-1" aria-hidden="true">
+    {% with c=p.cover %}{% if c %}<img src="{{ c.image.url }}" alt="" loading="lazy">{% else %}<span class="tile-nophoto"><svg><use href="#i-image"/></svg></span>{% endif %}{% endwith %}
+    <span class="tile-kind k-{{ p.kind }}">{{ p.get_kind_display }}</span>
+    {% with n=p.photos.all|length %}{% if n > 1 %}<span class="tile-count"><svg><use href="#i-image"/></svg>{{ n }}</span>{% endif %}{% endwith %}
+  </a>
+  {% if user.is_authenticated %}
+  <form class="tile-save" method="post" action="{% url 'listings:toggle_save' p.pk %}">{% csrf_token %}<input type="hidden" name="next" value="{{ request.get_full_path }}">
+    <button class="{% if force_saved or p.pk in saved_ids %}is-on{% endif %}" aria-label="{% if force_saved or p.pk in saved_ids %}{% trans 'Saved' %}{% else %}{% trans 'Save' %}{% endif %}"><svg><use href="#i-heart"/></svg></button></form>
+  {% endif %}
+  <div class="tile-body">
+    <div class="tile-price">{% if p.asking_price %}<b>৳ {{ p.asking_price|lakh_crore }}</b>{% if p.negotiable %}<small>{% trans "Negotiable" %}</small>{% endif %}{% elif p.for_developer %}<b class="tile-dev">{% trans "Open to developers" %}</b>{% endif %}</div>
+    <h3 class="tile-title"><a href="{{ p.get_absolute_url }}">{{ p.title }}</a></h3>
+    <div class="tile-loc"><svg><use href="#i-pin"/></svg>{{ p.sector }}{% if p.owner.is_verified %}<span class="tile-ok"><svg><use href="#i-shield"/></svg>{% trans "Verified owner" %}</span>{% endif %}</div>
+    <ul class="tile-specs">
+      {% if p.kind == "plot" %}
+        {% if p.size_label %}<li><svg><use href="#i-area"/></svg>{{ p.size_label }}</li>{% endif %}
+        {% if p.road_width_ft %}<li><svg><use href="#i-layers"/></svg>{% blocktrans with n=p.road_width_ft %}{{ n }} ft road{% endblocktrans %}</li>{% endif %}
+        {% if p.facing %}<li><svg><use href="#i-sun"/></svg>{{ p.get_facing_display }}</li>{% endif %}
+      {% elif p.kind == "building" %}
+        {% if p.floors %}<li><svg><use href="#i-building"/></svg>{% blocktrans with n=p.floors %}{{ n }} floors{% endblocktrans %}</li>{% endif %}
+        {% if p.size_sqft %}<li><svg><use href="#i-area"/></svg>{{ p.size_sqft|taka }} {% trans "sq ft" %}</li>{% endif %}
+        {% if p.parking_spaces %}<li><svg><use href="#i-grid"/></svg>{% blocktrans with n=p.parking_spaces %}{{ n }} parking{% endblocktrans %}</li>{% endif %}
+      {% else %}
+        {% if p.bedrooms %}<li><svg><use href="#i-bed"/></svg>{% blocktrans with n=p.bedrooms %}{{ n }} beds{% endblocktrans %}</li>{% endif %}
+        {% if p.bathrooms %}<li><svg><use href="#i-bath"/></svg>{% blocktrans with n=p.bathrooms %}{{ n }} baths{% endblocktrans %}</li>{% endif %}
+        {% if p.size_sqft %}<li><svg><use href="#i-area"/></svg>{{ p.size_sqft|taka }} {% trans "sq ft" %}</li>{% endif %}
+      {% endif %}
+    </ul>
+  </div>
+</article>

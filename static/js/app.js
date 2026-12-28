@@ -65,3 +65,17 @@ document.addEventListener("click", function (e) {
   var b = e.target.closest("[data-open]");
   if (b) { var el = document.getElementById(b.getAttribute("data-open")); if (el) el.hidden = !el.hidden; }
 });
+
+/* Landing finder: one form, three destinations. */
+document.querySelectorAll("[data-finder]").forEach(function (f) {
+  f.querySelectorAll(".finder-tabs button").forEach(function (b, i) {
+    b.addEventListener("click", function () {
+      f.querySelectorAll(".finder-tabs button").forEach(function (x) { x.classList.toggle("is-on", x === b); });
+      f.action = b.dataset.go;
+      f.querySelectorAll("[data-only=property]").forEach(function (el) {
+        el.hidden = i !== 0;
+        el.querySelectorAll("select").forEach(function (s) { s.disabled = i !== 0; });
+      });
+    });
+  });
+});

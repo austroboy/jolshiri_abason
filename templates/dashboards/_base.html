@@ -1,5 +1,6 @@
 {% extends "base.html" %}{% load i18n platform_tags %}
 {% block title %}{% trans "Dashboard" %}{% endblock %}
+{% block rightbar %}{% endblock %}
 {% block content %}
 <section class="greet">
   <div><span class="eyebrow">{{ profile.get_kind_display }} {% trans "dashboard" %}</span>
@@ -50,5 +51,5 @@
     </ul>
   </section>
 </div>
-{% block more %}{% endblock %}
+{% block more %}{% include "dashboards/_more.html" %}{% endblock %}
 {% endblock %}

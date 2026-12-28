@@ -11,6 +11,7 @@
       <span class="pill tone-info">{{ p.get_kind_display }}</span> {% if p.for_sale %}<span class="pill tone-ok">{% trans "For sale" %}</span>{% endif %} {% if p.for_developer %}<span class="pill tone-warn">{% trans "Open to developers" %}</span>{% endif %}
       <h1 class="mt-s">{{ p.title }}</h1>
       <p class="muted"><svg class="inl"><use href="#i-pin"/></svg>{{ p.sector }}{% if show_private %} · {% trans "Road" %} {{ p.road }}{% if p.block %}, {% trans "Block" %} {{ p.block }}{% endif %}, {% trans "Plot" %} {{ p.plot_no }} <span class="pill tone-muted">{% trans "only you and officers see this" %}</span>{% endif %}</p>
+      {% include "listings/_facts.html" %}
       <div class="chips">{% for c in p.chips %}<span>{{ c }}</span>{% endfor %}</div>
     </section>
     {% if full %}
@@ -70,7 +71,7 @@
     <section class="card pad"><h4>{% trans "Your safety" %}</h4><p class="small muted">{% trans "The exact address and owner's number are shared only through the platform. Never pay money before checking the papers at the estate office." %}</p></section>
   </aside>
 </div>
-{% if similar %}<h3 class="mt">{% trans "Similar in" %} {{ p.sector }}</h3><div class="mini-grid">{% for s in similar %}<a class="mini card" href="{{ s.get_absolute_url }}">{% with c=s.cover %}{% if c %}<img src="{{ c.image.url }}" alt="">{% endif %}{% endwith %}<b>{{ s.title }}</b><small>{{ s.size_label }}{% if s.asking_price %} · ৳ {{ s.asking_price|lakh_crore }}{% endif %}</small></a>{% endfor %}</div>{% endif %}
+{% if similar %}<div class="sub-head mt"><h2>{% trans "Similar properties" %}</h2></div><div class="tiles">{% for p in similar|slice:":3" %}{% include "listings/_tile.html" %}{% endfor %}</div>{% endif %}
 {% endblock %}
 {% block rightbar %}{% endblock %}
 {% block shell_class %}{% if active_profile %}shell-wide{% else %}shell-guest{% endif %}{% endblock %}

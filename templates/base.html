@@ -11,6 +11,7 @@
 <link rel="preload" href="{% static 'fonts/anek-bangla-latin-standard-normal.woff2' %}" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{% static 'css/app.css' %}">
 <link rel="stylesheet" href="{% static 'css/theme.css' %}">
+<link rel="stylesheet" href="{% static 'css/ui.css' %}">
 <meta name="theme-color" content="#0F3D3E">
 {% block head %}{% endblock %}
 </head>
@@ -27,9 +28,18 @@
   {% block rightbar %}{% include "partials/rightbar.html" %}{% endblock %}
 </div>
 {% endblock %}
-<footer class="footer">
-  <div><strong>{{ site.site_name }}</strong><br><span>{{ site.tagline }}</span></div>
-  <nav><a href="{% url 'core:about' %}">{% trans "About" %}</a><a href="{% url 'core:how_it_works' %}">{% trans "How it works" %}</a><a href="{% url 'payments:fees' %}">{% trans "Fees" %}</a><a href="{% url 'core:terms' %}">{% trans "Terms" %}</a><a href="{% url 'core:privacy' %}">{% trans "Privacy" %}</a>{% for fp in footer_pages %}<a href="{% url 'operations:page' fp.slug %}">{{ fp.title }}</a>{% endfor %}<a href="{% url 'operations:help' %}">{% trans "Help" %}</a></nav>
+<footer class="footer2">
+  <div class="wrap footer2-in">
+    <div class="f2-brand">
+      <a class="brand" href="{% url 'core:home' %}"><img src="{% static 'img/logo.svg' %}" alt="" width="34" height="34"><span>{{ site.site_name }}</span></a>
+      <p>{{ site.tagline }}</p>
+      <div class="f2-pay"><span><svg><use href="#i-lock"/></svg>SSLCommerz</span><span>bKash</span><span>Nagad</span><span>Visa</span><span>Mastercard</span></div>
+    </div>
+    <nav><b>{% trans "Platform" %}</b><a href="{% url 'listings:search' %}">{% trans "Properties" %}</a><a href="{% url 'stays:search' %}">{% trans "Stays" %}</a><a href="{% url 'services:directory' %}">{% trans "Home services" %}</a><a href="{% url 'payments:fees' %}">{% trans "Fees" %}</a></nav>
+    <nav><b>{% trans "About" %}</b><a href="{% url 'core:about' %}">{% trans "About" %}</a><a href="{% url 'core:how_it_works' %}">{% trans "How it works" %}</a>{% for fp in footer_pages %}<a href="{% url 'operations:page' fp.slug %}">{{ fp.title }}</a>{% endfor %}</nav>
+    <nav><b>{% trans "Help" %}</b><a href="{% url 'operations:help' %}">{% trans "Questions and answers" %}</a>{% if site.support_phone %}<a href="tel:{{ site.support_phone|cut:' ' }}">{{ site.support_phone }}</a>{% endif %}{% if site.support_email %}<a href="mailto:{{ site.support_email }}">{{ site.support_email }}</a>{% endif %}<a href="{% url 'core:terms' %}">{% trans "Terms" %}</a><a href="{% url 'core:privacy' %}">{% trans "Privacy" %}</a></nav>
+  </div>
+  <div class="wrap f2-base"><span>© {% now "Y" %} {{ site.site_name }}</span><span>{% trans "Payments are processed by SSLCommerz. Card details never reach this site." %}</span></div>
 </footer>
 <script src="{% static 'js/app.js' %}" defer></script>
 {% block scripts %}{% endblock %}

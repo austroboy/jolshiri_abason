@@ -1,48 +1,179 @@
-{% extends "base.html" %}{% load i18n platform_tags %}
+{% extends "base.html" %}{% load static i18n platform_tags %}
 {% block title %}{% trans "Home" %}{% endblock %}
-{% block shell_class %}{% if is_guest %}shell-guest{% endif %}{% endblock %}
+{% block body_class %}{% if is_guest %}is-landing{% endif %}{% endblock %}
+{% block page %}{% if is_guest %}
+<main id="main" class="landing">
+  {% include "partials/messages.html" %}
+
+  <section class="hero2">
+    <div class="hero2-bg" aria-hidden="true"></div>
+    <div class="wrap hero2-in">
+      <div class="hero2-text">
+        <span class="hero2-kicker"><i></i>{% trans "Jolshiri Abashon digital platform" %}</span>
+        <h1>{% trans "Sell, build, stay and maintain, all in one place." %}</h1>
+        <p>{% trans "Owners post plots, buildings and flats. Developers bid. Furnished flats are booked by the night. Trusted shops take service requests. Every payment is secure through SSLCommerz." %}</p>
+        <form class="finder" action="{% url 'listings:search' %}" method="get" data-finder>
+          <div class="finder-tabs" role="tablist">
+            <button type="button" class="is-on" data-go="{% url 'listings:search' %}" role="tab"><svg><use href="#i-building"/></svg>{% trans "Property" %}</button>
+            <button type="button" data-go="{% url 'stays:search' %}" role="tab"><svg><use href="#i-bed"/></svg>{% trans "Stays" %}</button>
+            <button type="button" data-go="{% url 'services:directory' %}" role="tab"><svg><use href="#i-wrench"/></svg>{% trans "Services" %}</button>
+          </div>
+          <div class="finder-row">
+            <label class="finder-f"><span>{% trans "Sector" %}</span>
+              <select name="sector"><option value="">{% trans "Any sector" %}</option>{% for s in all_sectors %}<option value="{{ s.pk }}">{{ s.name }}</option>{% endfor %}</select></label>
+            <label class="finder-f" data-only="property"><span>{% trans "Type" %}</span>
+              <select name="kind"><option value="">{% trans "Any type" %}</option><option value="plot">{% trans "Plot" %}</option><option value="building">{% trans "Building" %}</option><option value="flat">{% trans "Flat" %}</option></select></label>
+            <label class="finder-f" data-only="property"><span>{% trans "Budget up to" %}</span>
+              <select name="max_price"><option value="">{% trans "No limit" %}</option><option value="10000000">৳ 1 {% trans "crore" %}</option><option value="25000000">৳ 2.5 {% trans "crore" %}</option><option value="50000000">৳ 5 {% trans "crore" %}</option><option value="100000000">৳ 10 {% trans "crore" %}</option></select></label>
+            <button class="btn btn-primary finder-go"><svg><use href="#i-search"/></svg>{% trans "Search" %}</button>
+          </div>
+        </form>
+        <dl class="hero2-facts">
+          <div><dt>{{ facts.listed }}</dt><dd>{% trans "Properties listed" %}</dd></div>
+          <div><dt>{{ facts.stays }}</dt><dd>{% trans "Stays" %}</dd></div>
+          <div><dt>{{ facts.tenders }}</dt><dd>{% trans "Open tenders" %}</dd></div>
+          <div><dt>{{ facts.shops }}</dt><dd>{% trans "Home services" %}</dd></div>
+        </dl>
+      </div>
+      <div class="hero2-visual" aria-hidden="true">
+        <figure class="hv-main"><img src="{% static 'img/hero-dusk.jpg' %}" alt=""></figure>
+        <figure class="hv-side"><img src="{% static 'img/hero-living.jpg' %}" alt=""></figure>
+        <div class="hv-chip hv-chip-a"><span class="hv-ic"><svg><use href="#i-shield"/></svg></span><div><b>{% trans "Verified owners only" %}</b><small>{% trans "Papers checked by the Authority" %}</small></div></div>
+        <div class="hv-chip hv-chip-b"><span class="hv-ic hv-ic-brass"><svg><use href="#i-lock"/></svg></span><div><b>SSLCommerz</b><small>{% trans "Secure payment" %}</small></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="trust wrap" aria-label="{% trans 'Why it is safe' %}">
+    <div><svg><use href="#i-id"/></svg><b>{% trans "Every member is checked" %}</b><span>{% trans "NID, mobile and email verified before an account opens." %}</span></div>
+    <div><svg><use href="#i-file"/></svg><b>{% trans "Ownership papers reviewed" %}</b><span>{% trans "Listings go live only after the allotment papers are checked." %}</span></div>
+    <div><svg><use href="#i-card"/></svg><b>{% trans "Payments held safely" %}</b><span>{% trans "Bookings and service fees are paid through SSLCommerz." %}</span></div>
+    <div><svg><use href="#i-gate"/></svg><b>{% trans "Guests known at the gate" %}</b><span>{% trans "Every short-stay guest is registered with a gate pass." %}</span></div>
+  </section>
+
+  <section class="band wrap">
+    <header class="band-head">
+      <div><h2>{% trans "Properties for sale" %}</h2><p>{% trans "Plots, buildings and flats from verified owners." %}</p></div>
+      <nav class="pills">
+        <a href="{% url 'listings:search' %}?kind=plot">{% trans "Plots" %} <em>{{ kind_counts.plot }}</em></a>
+        <a href="{% url 'listings:search' %}?kind=building">{% trans "Buildings" %} <em>{{ kind_counts.building }}</em></a>
+        <a href="{% url 'listings:search' %}?kind=flat">{% trans "Flats" %} <em>{{ kind_counts.flat }}</em></a>
+      </nav>
+    </header>
+    <div class="tiles">{% for p in featured %}{% include "listings/_tile.html" %}{% endfor %}</div>
+    <div class="band-more"><a class="btn btn-ghost" href="{% url 'listings:search' %}">{% blocktrans with n=facts.listed %}See all {{ n }} properties{% endblocktrans %}<svg><use href="#i-arrow"/></svg></a></div>
+  </section>
+
+  {% if top_stays %}
+  <section class="band band-tint">
+    <div class="wrap">
+      <header class="band-head">
+        <div><h2>{% trans "Stay by the lake" %}</h2><p>{% trans "Furnished flats booked by the night, hosted by verified owners." %}</p></div>
+        <a class="link-arrow" href="{% url 'stays:search' %}">{% trans "All stays" %}<svg><use href="#i-arrow"/></svg></a>
+      </header>
+      <div class="stay-row">{% for s in top_stays %}{% include "stays/_card.html" %}{% endfor %}</div>
+    </div>
+  </section>
+  {% endif %}
+
+  <section class="band wrap sectors">
+    <div class="sectors-map">{% include "core/_lake_map.html" %}
+      <div class="lh-legend"><span><i class="lg-sale"></i>{% trans "Plots and flats" %}</span><span><i class="lg-stay"></i>{% trans "Short stays" %}</span><span><i class="lg-tender"></i>{% trans "Open tenders" %}</span></div></div>
+    <div class="sectors-text">
+      <h2>{% trans "Explore by sector" %}</h2>
+      <p>{% trans "Jolshiri Abashon is planned around the lake. Pick a sector to see what is on offer there." %}</p>
+      <ol class="sector-bars">
+        {% for s in sector_counts %}<li><a href="{% url 'listings:search' %}?sector={{ s.pk }}"><span>{{ s.name }}</span><i style="--w:{% widthratio s.n sector_counts.0.n 100 %}%"></i><b>{{ s.n }}</b></a></li>{% endfor %}
+      </ol>
+    </div>
+  </section>
+
+  {% if open_tenders %}
+  <section class="band band-dark">
+    <div class="wrap">
+      <header class="band-head">
+        <div><h2>{% trans "Open tenders for developers" %}</h2><p>{% trans "Owners invite construction, joint venture and interior bids. Prices stay sealed until the tender closes." %}</p></div>
+        <a class="link-arrow" href="{% url 'accounts:register' %}?type=developer">{% trans "Register your company" %}<svg><use href="#i-arrow"/></svg></a>
+      </header>
+      <div class="tender-row">{% for t in open_tenders %}{% include "bidding/_tcard.html" %}{% endfor %}</div>
+    </div>
+  </section>
+  {% endif %}
+
+  {% if top_shops %}
+  <section class="band wrap">
+    <header class="band-head">
+      <div><h2>{% trans "Trusted home services" %}</h2><p>{% trans "Licensed electricians, plumbers, cleaners and technicians who work inside the sectors." %}</p></div>
+      <a class="link-arrow" href="{% url 'services:directory' %}">{% trans "All services" %}<svg><use href="#i-arrow"/></svg></a>
+    </header>
+    <div class="shop-row">{% for sp in top_shops %}{% include "services/_shop.html" %}{% endfor %}</div>
+  </section>
+  {% endif %}
+
+  <section class="band wrap roles">
+    <header class="band-head band-head-center">
+      <div><h2>{% trans "Choose how you will use the platform" %}</h2><p>{% trans "One email can hold one account of each type. Each type has its own dashboard." %}</p></div>
+    </header>
+    <div class="role-grid">
+      <a class="role" href="{% url 'accounts:register' %}?type=owner"><span class="kind-ic k-owner"><svg><use href="#i-building"/></svg></span><b>{% trans "Owner" %}</b><p>{% trans "Post plots, buildings and flats, find developers, host stays and request services." %}</p><span class="role-go">{% trans "Register as owner" %}<svg><use href="#i-arrow"/></svg></span></a>
+      <a class="role" href="{% url 'accounts:register' %}?type=visitor"><span class="kind-ic k-visitor"><svg><use href="#i-search"/></svg></span><b>{% trans "Visitor" %}</b><p>{% trans "See full details of every listing, message owners, visit and book stays." %}</p><span class="role-go">{% trans "Register as visitor" %}<svg><use href="#i-arrow"/></svg></span></a>
+      <a class="role" href="{% url 'accounts:register' %}?type=developer"><span class="kind-ic k-developer"><svg><use href="#i-hammer"/></svg></span><b>{% trans "Developer" %}</b><p>{% trans "Bid for construction, joint venture and interior work on verified plots." %}</p><span class="role-go">{% trans "Register your company" %}<svg><use href="#i-arrow"/></svg></span></a>
+      <a class="role" href="{% url 'accounts:register' %}?type=service"><span class="kind-ic k-service"><svg><use href="#i-wrench"/></svg></span><b>{% trans "Service provider" %}</b><p>{% trans "Electric, sanitary and other shops receive service requests from residents." %}</p><span class="role-go">{% trans "Register your shop" %}<svg><use href="#i-arrow"/></svg></span></a>
+    </div>
+    <ol class="steps">
+      <li><b>{% trans "Register" %}</b><span>{% trans "Give your name, email and mobile, and confirm both with a code." %}</span></li>
+      <li><b>{% trans "Pay and verify" %}</b><span>{% trans "Pay the registration fee by card or mobile banking and upload your papers." %}</span></li>
+      <li><b>{% trans "Start using it" %}</b><span>{% trans "Once approved, post, bid, book or take requests from your own dashboard." %}</span></li>
+    </ol>
+    <div class="band-more"><a class="btn btn-ghost" href="{% url 'payments:fees' %}">{% trans "See fees" %}</a> <a class="btn btn-ghost" href="{% url 'core:how_it_works' %}">{% trans "How it works" %}</a></div>
+  </section>
+
+  <section class="band wrap news">
+    <div class="news-list">
+      <h2>{% trans "Notices" %}</h2>
+      {% for n in sidebar_notices %}<article><time>{{ n.created_at|date:"j M" }}</time><div><b>{{ n.title }}</b>{% if n.body %}<p>{{ n.body|truncatewords:24 }}</p>{% endif %}</div></article>
+      {% empty %}<p class="muted">{% trans "No notices at the moment." %}</p>{% endfor %}
+    </div>
+    <aside class="news-help">
+      <h3>{% trans "Help desk" %}</h3>
+      <p>{% trans "Questions about registration, fees or a listing? The help desk answers every working day." %}</p>
+      {% if site.support_phone %}<a href="tel:{{ site.support_phone|cut:' ' }}"><svg><use href="#i-phone"/></svg>{{ site.support_phone }}</a>{% endif %}
+      {% if site.support_email %}<a href="mailto:{{ site.support_email }}"><svg><use href="#i-mail"/></svg>{{ site.support_email }}</a>{% endif %}
+      <a href="{% url 'operations:help' %}"><svg><use href="#i-help"/></svg>{% trans "Questions and answers" %}</a>
+    </aside>
+  </section>
+
+  <section class="cta-band">
+    <div class="wrap cta-in">
+      <div><h2>{% trans "Ready to list, bid or book?" %}</h2><p>{% trans "Create your account in a few minutes. Your papers are reviewed within two working days." %}</p></div>
+      <div class="cta-btns"><a class="btn btn-lg btn-light" href="{% url 'accounts:register' %}">{% trans "Create your account" %}</a><a class="btn btn-lg btn-outline-light" href="{% url 'accounts:login' %}">{% trans "Log in" %}</a></div>
+    </div>
+  </section>
+</main>
+{% else %}{{ block.super }}{% endif %}{% endblock %}
+
 {% block content %}
-{% if is_guest %}
-<section class="landing-hero">
-  <div class="lh-text">
-    <span class="lh-kicker"><i></i>{% trans "Jolshiri Abashon digital platform" %}</span>
-    <h1>{% trans "Sell, build, stay and maintain, all in one place." %}</h1>
-    <p>{% trans "Owners post plots, buildings and flats. Developers bid. Furnished flats are booked by the night. Trusted shops take service requests. Every payment is secure through SSLCommerz." %}</p>
-    <div class="lh-cta">
-      <a class="btn btn-primary btn-lg" href="{% url 'accounts:register' %}">{% trans "Create your account" %}</a>
-      <a class="btn btn-ghost btn-lg" href="{% url 'core:how_it_works' %}">{% trans "How it works" %}</a>
-    </div>
-    <div class="lh-facts">
-      <div><b>{{ facts.listed }}</b><small>{% trans "Properties listed" %}</small></div>
-      <div><b>{{ facts.stays }}</b><small>{% trans "Stays" %}</small></div>
-      <div><b>{{ facts.tenders }}</b><small>{% trans "Open tenders" %}</small></div>
-      <div><b>{{ facts.shops }}</b><small>{% trans "Home services" %}</small></div>
-    </div>
+<section class="mhome-head">
+  <div>
+    <span class="eyebrow">{% now "l, j F" %}</span>
+    <h1>{% blocktrans with n=user.full_name|default:user.email %}Welcome back, {{ n }}{% endblocktrans %}</h1>
+    <p class="muted">{% if active_profile.kind == 'owner' %}{% trans "What would you like to post today?" %}{% elif active_profile.kind == 'developer' %}{% trans "Find open tenders that match your company." %}{% elif active_profile.kind == 'service' %}{% trans "New service requests appear on your dashboard." %}{% else %}{% trans "Search plots, buildings, flats and stays." %}{% endif %}</p>
   </div>
-  <div class="lh-map" aria-hidden="true">{% include "core/_lake_map.html" %}
-    <div class="lh-legend"><span><i class="lg-sale"></i>{% trans "Plots and flats" %}</span><span><i class="lg-stay"></i>{% trans "Short stays" %}</span><span><i class="lg-tender"></i>{% trans "Open tenders" %}</span></div>
+  <div class="mhome-actions">
+    {% if active_profile.kind == 'owner' %}<a class="btn btn-primary" href="{% url 'listings:create' %}"><svg><use href="#i-plus"/></svg>{% trans "Post property" %}</a>
+    {% elif active_profile.kind == 'developer' %}<a class="btn btn-primary" href="{% url 'bidding:tender_list' %}"><svg><use href="#i-hammer"/></svg>{% trans "Open tenders" %}</a>
+    {% elif active_profile.kind == 'service' %}<a class="btn btn-primary" href="{% url 'services:provider_requests' %}"><svg><use href="#i-inbox"/></svg>{% trans "Service requests" %}</a>
+    {% else %}<a class="btn btn-primary" href="{% url 'listings:search' %}"><svg><use href="#i-search"/></svg>{% trans "Search" %}</a>{% endif %}
+    <a class="btn btn-ghost" href="{% url 'accounts:dashboard' %}"><svg><use href="#i-grid"/></svg>{% trans "Dashboard" %}</a>
   </div>
 </section>
 
-<div class="section-head"><div><h2>{% trans "Choose how you will use the platform" %}</h2><p>{% trans "One email can hold one account of each type. Each type has its own dashboard." %}</p></div>
-  <a class="btn btn-ghost btn-sm" href="{% url 'payments:fees' %}">{% trans "See fees" %}</a></div>
-<section class="uses">
-  <a class="use" href="{% url 'accounts:register' %}?type=owner"><span class="kind-ic k-owner"><svg><use href="#i-building"/></svg></span><b>{% trans "Owner" %}</b><p>{% trans "Post plots, buildings and flats, find developers, host stays and request services." %}</p><span class="link">{% trans "Register as owner" %}</span></a>
-  <a class="use" href="{% url 'accounts:register' %}?type=visitor"><span class="kind-ic k-visitor"><svg><use href="#i-search"/></svg></span><b>{% trans "Visitor" %}</b><p>{% trans "See full details of every listing, message owners, visit and book stays." %}</p><span class="link">{% trans "Register as visitor" %}</span></a>
-  <a class="use" href="{% url 'accounts:register' %}?type=developer"><span class="kind-ic k-developer"><svg><use href="#i-hammer"/></svg></span><b>{% trans "Developer" %}</b><p>{% trans "Bid for construction, joint venture and interior work on verified plots." %}</p><span class="link">{% trans "Register your company" %}</span></a>
-  <a class="use" href="{% url 'accounts:register' %}?type=service"><span class="kind-ic k-service"><svg><use href="#i-wrench"/></svg></span><b>{% trans "Service provider" %}</b><p>{% trans "Electric, sanitary and other shops receive service requests from residents." %}</p><span class="link">{% trans "Register your shop" %}</span></a>
-</section>
-<div class="section-head"><div><h2>{% trans "Today's posts" %}</h2></div></div>
-{% else %}
-<section class="composer card">
-  <span class="avatar">{{ user.initials }}</span>
-  <div class="composer-text">
-    {% if active_profile.kind == 'owner' %}{% trans "What would you like to post today?" %}
-    {% elif active_profile.kind == 'developer' %}{% trans "Find open tenders that match your company." %}
-    {% elif active_profile.kind == 'service' %}{% trans "New service requests appear on your dashboard." %}
-    {% else %}{% trans "Search plots, buildings, flats and stays." %}{% endif %}
-  </div>
-  {% if active_profile.kind == 'owner' %}<a class="btn btn-primary" href="{% url 'listings:create' %}"><svg><use href="#i-plus"/></svg>{% trans "Post property" %}</a>{% else %}<a class="btn btn-primary" href="{% url 'listings:search' %}">{% trans "Search" %}</a>{% endif %}
+{% if not kind %}
+<section class="quick">
+  <a href="{% url 'listings:search' %}"><span class="q-ic"><svg><use href="#i-building"/></svg></span><b>{{ facts.listed }}</b><small>{% trans "Properties" %}</small></a>
+  <a href="{% url 'stays:search' %}"><span class="q-ic q-teal"><svg><use href="#i-bed"/></svg></span><b>{{ facts.stays }}</b><small>{% trans "Stays" %}</small></a>
+  <a href="{% if active_profile.kind == 'developer' %}{% url 'bidding:tender_list' %}{% else %}?type=tender{% endif %}"><span class="q-ic q-brass"><svg><use href="#i-hammer"/></svg></span><b>{{ facts.tenders }}</b><small>{% trans "Open tenders" %}</small></a>
+  <a href="{% url 'services:directory' %}"><span class="q-ic q-violet"><svg><use href="#i-wrench"/></svg></span><b>{{ facts.shops }}</b><small>{% trans "Home services" %}</small></a>
 </section>
 {% endif %}
 
@@ -56,11 +187,15 @@
   <a class="tab tab-link" href="{% url 'listings:search' %}">{% trans "Advanced search" %}</a>
 </div>
 
-{% if stays %}<div class="stay-grid mb">{% for s in stays %}{% include "stays/_card.html" %}{% endfor %}</div>{% endif %}
-{% if tenders %}<div class="tender-grid mb">{% for t in tenders %}<a class="card tcard" href="{% if active_profile.kind == 'developer' %}{{ t.get_absolute_url }}{% else %}{{ t.property.get_absolute_url }}{% endif %}">{% with c=t.property.cover %}{% if c %}<img src="{{ c.image.url }}" alt="">{% endif %}{% endwith %}<div class="tc-body"><span class="pill tone-muted">{{ t.get_kind_display }}</span><b>{{ t.title }}</b><small class="muted">{{ t.property.sector }} · {% trans "closes in" %} {{ t.closes_at|timeuntil }}</small></div></a>{% endfor %}</div>{% endif %}
-<div class="feed">
-{% for p in feed %}
-  {% include "listings/_card.html" %}
+{% if not kind and top_stays %}
+<div class="sub-head"><h2>{% trans "Stay by the lake" %}</h2><a class="link-arrow" href="{% url 'stays:search' %}">{% trans "All stays" %}<svg><use href="#i-arrow"/></svg></a></div>
+<div class="stay-row stay-row-3 mb">{% for s in top_stays|slice:":3" %}{% include "stays/_card.html" %}{% endfor %}</div>
+<div class="sub-head"><h2>{% trans "Latest properties" %}</h2></div>
+{% endif %}
+{% if stays %}<div class="stay-row stay-row-3 mb">{% for s in stays %}{% include "stays/_card.html" %}{% endfor %}</div>{% endif %}
+{% if tenders %}<div class="tender-row tender-row-2 mb">{% for t in tenders %}{% include "bidding/_tcard.html" %}{% endfor %}</div>{% endif %}
+<div class="tiles tiles-2">
+{% for p in feed %}{% include "listings/_tile.html" %}
 {% empty %}{% if not tenders and not stays %}
   <div class="empty card">
     <svg><use href="#i-building"/></svg>
