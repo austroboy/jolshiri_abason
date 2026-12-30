@@ -62,6 +62,16 @@ def showcase_context(request):
     shops = Profile.objects.filter(kind="service", status__in=["active", "grace"])\
         .select_related("provider_info", "user").prefetch_related("offerings__category")
     sectors = Sector.objects.annotate(n=Count("property", filter=Q(property__in=visible))).filter(n__gt=0).order_by("-n", "order")
+    from pathlib import Path
+
+    from django.conf import settings
+    from django.templatetags.static import static
+    hero = {}
+    for slot, fallback in (("main", "img/hero-dusk.jpg"), ("side", "img/hero-living.jpg"), ("third", "")):
+        f = Path(settings.MEDIA_ROOT) / "site" / f"hero-{slot}.jpg"
+        hero[slot] = f"{settings.MEDIA_URL}site/hero-{slot}.jpg?v={int(f.stat().st_mtime)}" if f.exists() else (
+            static(fallback) if fallback else "")
+    top_stay = stays.filter(rating__isnull=False).order_by("-rating", "-review_count").first()
     top_shops = list(shops.order_by("-provider_info__jobs_done", "pk")[:4])
     for sp in top_shops:
         sp.tags = list(dict.fromkeys(o.category.name for o in sp.offerings.all()))[:3]
@@ -77,6 +87,8 @@ def showcase_context(request):
         "top_stays": sorted(stays[:24], key=lambda s: (-(s.rating or 0), -s.review_count))[:4],
         "open_tenders": tenders.order_by("closes_at")[:3],
         "top_shops": top_shops,
+        "hero": hero,
+        "hero_stay": top_stay,
         "sector_counts": sectors[:6],
         "kind_counts": {k: visible.filter(kind=k).count() for k in ("plot", "building", "flat")},
         "all_sectors": Sector.objects.filter(is_active=True).order_by("order"),

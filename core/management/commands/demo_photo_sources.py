@@ -72,3 +72,10 @@ PHOTOS = {
         "1504307651254-35680f356dfd", "1579847188804-ecba0e2ea330", "1599707254554-027aeb4deacd",
     ],
 }
+
+# Photos for the landing page hero, copied to MEDIA_ROOT/site/ after download (group, id).
+HERO = {
+    "main": ("exterior", "1600596542815-ffad4c1539a9"),
+    "side": ("living", "1600210491892-03d54c0aaf87"),
+    "third": ("kitchen", "1556911220-bff31c812dba"),
+}

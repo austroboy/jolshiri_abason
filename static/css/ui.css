@@ -505,3 +505,55 @@ body:has(.shell-chat) .jo-fab{bottom:96px}
   table.table td.num,table.table th.num{min-width:90px}
   .table-scroll-hint{display:block}
 }
+
+/* ---------------------------------------------------------------- hero, refined (Part 18) */
+.hero2{padding:72px 0 132px;background:radial-gradient(1100px 600px at 78% 30%,#1C5A55 0%,transparent 60%),
+  radial-gradient(900px 700px at 8% 110%,#1E6B4E 0%,transparent 55%),linear-gradient(160deg,#0D3B3C,#0A2D2F 70%)}
+.hero2-bg{opacity:.55;mask-image:linear-gradient(90deg,transparent 0%,#000 35%,#000 100%);-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 35%,#000 100%)}
+.hero2-bg::after{opacity:.28}
+.hero2::after{content:"";position:absolute;left:0;right:0;bottom:0;height:120px;background:linear-gradient(transparent,rgba(5,25,26,.35));pointer-events:none}
+.hero2-in{gap:64px}
+.hero2 h1{font-size:clamp(42px,4.9vw,70px);letter-spacing:-.03em;text-shadow:0 2px 30px rgba(0,0,0,.18)}
+.hero2-text>p{font-size:18px;color:rgba(255,255,255,.78)}
+.finder{border-radius:20px;padding:10px;box-shadow:0 40px 80px -30px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.14)}
+.finder-tabs button.is-on{box-shadow:inset 0 -2px 0 var(--g8)}
+.finder-go{padding:0 26px;font-weight:650;border-radius:12px}
+.hero2-facts{display:inline-flex;gap:0;margin-top:30px;padding:14px 6px;border-radius:18px;background:rgba(255,255,255,.06);
+  border:1px solid rgba(255,255,255,.1);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.hero2-facts div{padding:0 22px}
+.hero2-facts div+div{border-left:1px solid rgba(255,255,255,.12)}
+.hero2-facts dt{font-size:32px}
+.hero2-visual{height:560px}
+.hv-main{inset:0 0 80px 56px;border-radius:28px;box-shadow:0 50px 90px -35px rgba(0,0,0,.75),0 0 0 1px rgba(255,255,255,.16)}
+.hv-main::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 55%,rgba(5,25,26,.45))}
+.hv-side{width:40%;height:42%;left:0;bottom:0;border:5px solid #0C3536;border-radius:22px}
+.hv-third{position:absolute;margin:0;overflow:hidden;width:26%;height:26%;right:-18px;top:-22px;border:5px solid #0C3536;border-radius:20px;
+  box-shadow:0 30px 60px -25px rgba(0,0,0,.7)}
+.hv-third img{width:100%;height:100%;object-fit:cover}
+.hv-chip-a{top:40px;left:14px}
+.hv-chip-b{display:none}
+.hv-listing{position:absolute;right:26px;bottom:110px;display:flex;gap:12px;align-items:center;max-width:330px;padding:10px 16px 10px 10px;
+  border-radius:18px;background:rgba(255,255,255,.96);color:var(--ink);text-decoration:none;box-shadow:0 24px 50px -18px rgba(0,0,0,.6);
+  animation:float 8s ease-in-out infinite;animation-delay:-2s;transition:transform .3s var(--ease)}
+.hv-listing:hover{animation-play-state:paused;transform:translateY(-4px)}
+.hv-listing img{width:62px;height:62px;border-radius:12px;object-fit:cover;flex:none}
+.hv-listing div{display:flex;flex-direction:column;gap:2px;min-width:0}
+.hv-listing small{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:650;color:var(--g8);text-transform:none}
+.hv-listing small i{width:7px;height:7px;border-radius:50%;background:#2DBE6C;box-shadow:0 0 0 3px rgba(45,190,108,.2)}
+.hv-listing b{font-size:14px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hv-listing span{font-size:13px;color:var(--ink3)}
+.hv-rate{position:absolute;left:43%;bottom:22px;display:flex;flex-direction:column;align-items:center;padding:10px 16px;border-radius:16px;
+  background:var(--brass);color:#fff;text-decoration:none;box-shadow:0 20px 40px -16px rgba(0,0,0,.6);animation:float 9s ease-in-out infinite;animation-delay:-5s}
+.hv-rate b{font:700 20px/1 var(--display);font-stretch:88%}
+.hv-rate small{font-size:11.5px;opacity:.9;margin-top:3px;white-space:nowrap}
+@media (max-width:1100px){.hv-third{right:0}.hv-listing{right:16px}}
+@media (max-width:720px){.hero2-facts{display:grid;grid-template-columns:1fr 1fr;gap:12px 0;width:100%}.hero2-facts div:nth-child(3){border-left:0}}
+@media (prefers-reduced-motion:reduce){.hv-listing,.hv-rate{animation:none}}
+@media (max-width:720px){
+  .finder-go{padding:13px 16px!important}
+  .hero2-in{gap:28px}
+  .hero2-visual{display:block!important;height:250px}
+  .hv-main{inset:0;border-radius:22px}
+  .hv-side,.hv-third,.hv-chip-a,.hv-rate{display:none}
+  .hv-listing{right:12px;left:12px;bottom:12px;max-width:none;animation:none}
+}

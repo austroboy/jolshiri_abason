@@ -35,11 +35,18 @@
           <div><dt>{{ facts.shops }}</dt><dd>{% trans "Home services" %}</dd></div>
         </dl>
       </div>
-      <div class="hero2-visual" aria-hidden="true">
-        <figure class="hv-main"><img src="{% static 'img/hero-dusk.jpg' %}" alt=""></figure>
-        <figure class="hv-side"><img src="{% static 'img/hero-living.jpg' %}" alt=""></figure>
-        <div class="hv-chip hv-chip-a"><span class="hv-ic"><svg><use href="#i-shield"/></svg></span><div><b>{% trans "Verified owners only" %}</b><small>{% trans "Papers checked by the Authority" %}</small></div></div>
-        <div class="hv-chip hv-chip-b"><span class="hv-ic hv-ic-brass"><svg><use href="#i-lock"/></svg></span><div><b>SSLCommerz</b><small>{% trans "Secure payment" %}</small></div></div>
+      <div class="hero2-visual">
+        <figure class="hv-main" aria-hidden="true"><img src="{{ hero.main }}" alt="" fetchpriority="high"></figure>
+        <figure class="hv-side" aria-hidden="true"><img src="{{ hero.side }}" alt=""></figure>
+        {% if hero.third %}<figure class="hv-third" aria-hidden="true"><img src="{{ hero.third }}" alt=""></figure>{% endif %}
+        <div class="hv-chip hv-chip-a" aria-hidden="true"><span class="hv-ic"><svg><use href="#i-shield"/></svg></span><div><b>{% trans "Verified owners only" %}</b><small>{% trans "Papers checked by the Authority" %}</small></div></div>
+        {% with p=featured.0 %}{% if p %}
+        <a class="hv-listing" href="{{ p.get_absolute_url }}">
+          {% with c=p.cover %}{% if c %}<img src="{{ c.image.url }}" alt="">{% endif %}{% endwith %}
+          <div><small><i></i>{% trans "New listing" %}</small><b>{{ p.title|truncatechars:42 }}</b>
+            <span>{% if p.asking_price %}৳ {{ p.asking_price|lakh_crore }} · {% endif %}{{ p.sector }}</span></div>
+        </a>{% endif %}{% endwith %}
+        {% if hero_stay %}<a class="hv-rate" href="{{ hero_stay.get_absolute_url }}"><b>★ {{ hero_stay.rating|floatformat:1 }}</b><small>{% blocktrans count n=hero_stay.review_count %}{{ n }} guest review{% plural %}{{ n }} guest reviews{% endblocktrans %}</small></a>{% endif %}
       </div>
     </div>
   </section>
