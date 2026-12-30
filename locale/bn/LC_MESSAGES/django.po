@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Jolshiri Abashon 1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-30 22:52+0600\n"
+"POT-Creation-Date: 2026-12-30 23:01+0600\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -804,23 +804,23 @@ msgid "users"
 msgstr "ব্যবহারকারীরা"
 
 #: accounts/models.py:90 templates/bidding/project.html:8
-#: templates/bidding/projects.html:7 templates/core/home.html:167
+#: templates/bidding/projects.html:7 templates/core/home.html:157
 #: templates/core/how_it_works.html:53 templates/listings/review_queue.html:7
 #: templates/verification/queue.html:9
 msgid "Owner"
 msgstr "মালিক"
 
-#: accounts/models.py:91 templates/core/home.html:168
+#: accounts/models.py:91 templates/core/home.html:158
 #: templates/core/how_it_works.html:63 templates/verification/queue.html:9
 msgid "Visitor"
 msgstr "ভিজিটর"
 
-#: accounts/models.py:92 templates/core/home.html:169
+#: accounts/models.py:92 templates/core/home.html:159
 #: templates/core/how_it_works.html:73 templates/verification/queue.html:9
 msgid "Developer"
 msgstr "ডেভেলপার"
 
-#: accounts/models.py:93 templates/core/home.html:170
+#: accounts/models.py:93 templates/core/home.html:160
 #: templates/core/how_it_works.html:83 templates/verification/queue.html:9
 msgid "Service provider"
 msgstr "সেবাদাতা"
@@ -1798,7 +1798,7 @@ msgstr "রেকর্ডভুক্ত বরাদ্দপ্রাপক"
 msgid "Home feed"
 msgstr "হোম ফিড"
 
-#: core/templatetags/platform_tags.py:10 templates/core/home.html:216
+#: core/templatetags/platform_tags.py:10 templates/core/home.html:206
 #: templates/dashboards/_base.html:2
 msgid "Dashboard"
 msgstr "ড্যাশবোর্ড"
@@ -1828,7 +1828,7 @@ msgid "Find property"
 msgstr "প্রপার্টি খুঁজুন"
 
 #: core/templatetags/platform_tags.py:16 core/templatetags/platform_tags.py:31
-#: templates/base.html:54 templates/core/home.html:125
+#: templates/base.html:54 templates/core/home.html:115
 #: templates/listings/search.html:13 templates/listings/wanted_list.html:2
 #: templates/listings/wanted_list.html:6
 msgid "Buyer requests"
@@ -1862,7 +1862,7 @@ msgstr "হোস্টিং"
 msgid "My stays"
 msgstr "আমার স্টে"
 
-#: core/templatetags/platform_tags.py:23 templates/core/home.html:214
+#: core/templatetags/platform_tags.py:23 templates/core/home.html:204
 #: templates/services/my_requests.html:2 templates/services/my_requests.html:4
 #: templates/services/new_request.html:5
 #: templates/services/provider_requests.html:4
@@ -1903,7 +1903,9 @@ msgstr "সংরক্ষিত"
 msgid "Compare"
 msgstr "তুলনা"
 
-#: core/templatetags/platform_tags.py:34 templates/core/home.html:90
+#: core/templatetags/platform_tags.py:34
+#: templates/core/_sector_explorer.html:29
+#: templates/core/_sector_explorer.html:39
 #: templates/stays/host_dashboard.html:5 templates/stays/search.html:2
 msgid "Short stays"
 msgstr "স্বল্পমেয়াদি থাকা"
@@ -1916,8 +1918,9 @@ msgstr "আমার বুকিং"
 #: core/templatetags/platform_tags.py:40
 #: templates/bidding/tender_developer.html:4
 #: templates/bidding/tender_list.html:2 templates/bidding/tender_list.html:4
-#: templates/core/home.html:36 templates/core/home.html:90
-#: templates/core/home.html:213 templates/core/home.html:224
+#: templates/core/_sector_explorer.html:29
+#: templates/core/_sector_explorer.html:40 templates/core/home.html:36
+#: templates/core/home.html:203 templates/core/home.html:214
 #: templates/core/how_it_works.html:114 templates/dashboards/developer.html:2
 #: templates/partials/rightbar.html:9 templates/partials/rightbar.html:24
 msgid "Open tenders"
@@ -2105,7 +2108,8 @@ msgstr "ধরন"
 msgid "Any sector"
 msgstr "যেকোনো সেক্টর"
 
-#: listings/forms.py:137 listings/views.py:125 templates/core/home.html:24
+#: listings/forms.py:137 listings/views.py:125
+#: templates/core/_sector_explorer.html:34 templates/core/home.html:24
 #: templates/listings/review.html:10 templates/listings/wanted_detail.html:12
 #: templates/services/directory.html:68 templates/services/staff_need.html:12
 #: templates/stays/search.html:11 templates/verification/review.html:17
@@ -2117,11 +2121,13 @@ msgstr "সেক্টর"
 msgid "Any"
 msgstr "যেকোনো"
 
-#: listings/forms.py:139 templates/listings/detail.html:11
+#: listings/forms.py:139 templates/core/_sector_explorer.html:37
+#: templates/listings/detail.html:11
 msgid "For sale"
 msgstr "বিক্রির জন্য"
 
-#: listings/forms.py:139 templates/listings/detail.html:11
+#: listings/forms.py:139 templates/core/_sector_explorer.html:38
+#: templates/listings/detail.html:11
 msgid "For rent"
 msgstr "ভাড়ার জন্য"
 
@@ -5507,7 +5513,7 @@ msgid "No gateway payments in this period."
 msgstr "এই সময়ে গেটওয়েতে কোনো পেমেন্ট নেই।"
 
 #: templates/accounting/gateway.html:14 templates/bidding/tender_list.html:6
-#: templates/core/home.html:230 templates/dashboards/_recent.html:2
+#: templates/core/home.html:220 templates/dashboards/_recent.html:2
 #: templates/listings/search.html:9 templates/messaging/chat.html:14
 #: templates/notifications/list.html:6 templates/operations/reviews.html:5
 #: templates/places/map.html:13 templates/services/directory.html:40
@@ -6042,7 +6048,7 @@ msgstr ""
 
 #: templates/accounts/login.html:2 templates/accounts/login.html:10
 #: templates/accounts/register.html:10 templates/base.html:57
-#: templates/core/home.html:198 templates/partials/topbar.html:49
+#: templates/core/home.html:188 templates/partials/topbar.html:49
 msgid "Log in"
 msgstr "লগ ইন"
 
@@ -6107,7 +6113,7 @@ msgid "Member since"
 msgstr "সদস্য হয়েছেন"
 
 #: templates/accounts/register.html:2 templates/base.html:57
-#: templates/core/home.html:173 templates/partials/topbar.html:50
+#: templates/core/home.html:163 templates/partials/topbar.html:50
 msgid "Register"
 msgstr "নিবন্ধন"
 
@@ -6303,7 +6309,7 @@ msgstr ""
 "যেকোনো সময় বাংলা, ইংরেজি বা বাংলিশে জলসিঁড়ি ওয়ানকে জিজ্ঞেস করুন। লিস্টিং,"
 " স্টে, সার্ভিস, ফি আর ম্যাপ সব জানে।"
 
-#: templates/base.html:37 templates/core/home.html:187
+#: templates/base.html:37 templates/core/home.html:177
 #: templates/partials/rightbar.html:28
 msgid "Help desk"
 msgstr "হেল্প ডেস্ক"
@@ -6312,16 +6318,16 @@ msgstr "হেল্প ডেস্ক"
 msgid "Jolshiri Abashon, Rupganj, Narayanganj"
 msgstr "জলসিঁড়ি আবাসন, রূপগঞ্জ, নারায়ণগঞ্জ"
 
-#: templates/base.html:54 templates/core/home.html:222
+#: templates/base.html:54 templates/core/home.html:212
 #: templates/partials/rightbar.html:7 templates/partials/topbar.html:11
 msgid "Properties"
 msgstr "প্রপার্টি"
 
-#: templates/base.html:54
+#: templates/base.html:54 templates/core/_sector_explorer.html:45
 msgid "Flats for rent"
 msgstr "ভাড়ার ফ্ল্যাট"
 
-#: templates/base.html:54 templates/core/home.html:134
+#: templates/base.html:54 templates/core/home.html:124
 #: templates/core/tools.html:2 templates/core/tools.html:6
 msgid "Calculators and guides"
 msgstr "ক্যালকুলেটর ও গাইড"
@@ -6331,8 +6337,8 @@ msgid "Living here"
 msgstr "এখানে বসবাস"
 
 #: templates/base.html:55 templates/core/home.html:19
-#: templates/core/home.html:35 templates/core/home.html:223
-#: templates/core/home.html:234 templates/operations/dashboard.html:8
+#: templates/core/home.html:35 templates/core/home.html:213
+#: templates/core/home.html:224 templates/operations/dashboard.html:8
 #: templates/operations/reviews.html:5 templates/partials/rightbar.html:8
 #: templates/partials/topbar.html:11
 msgid "Stays"
@@ -6343,7 +6349,7 @@ msgstr "স্টে"
 msgid "About"
 msgstr "পরিচিতি"
 
-#: templates/base.html:56 templates/core/home.html:177
+#: templates/base.html:56 templates/core/home.html:167
 #: templates/core/how_it_works.html:2 templates/partials/topbar.html:11
 msgid "How it works"
 msgstr "কীভাবে কাজ করে"
@@ -6357,7 +6363,7 @@ msgid "Help"
 msgstr "সাহায্য"
 
 #: templates/base.html:57 templates/bidding/tender_developer.html:39
-#: templates/core/home.html:191 templates/core/how_it_works.html:140
+#: templates/core/home.html:181 templates/core/how_it_works.html:140
 #: templates/partials/rightbar.html:31
 msgid "Questions and answers"
 msgstr "প্রশ্ন ও উত্তর"
@@ -6541,7 +6547,7 @@ msgstr "প্রথমে একটি সম্পূর্ণ বা আং�
 msgid "Post your plot first."
 msgstr "প্রথমে আপনার প্লট পোস্ট করুন।"
 
-#: templates/bidding/my_tenders.html:7 templates/core/home.html:212
+#: templates/bidding/my_tenders.html:7 templates/core/home.html:202
 #: templates/dashboards/owner.html:2
 msgid "Post property"
 msgstr "প্রপার্টি পোস্ট করুন"
@@ -7120,27 +7126,27 @@ msgstr "টেন্ডার বাতিল করুন"
 msgid "Home loan estimate"
 msgstr "হোম লোনের আনুমানিক হিসাব"
 
-#: templates/core/_emi.html:4 templates/core/home.html:152
+#: templates/core/_emi.html:4 templates/core/home.html:142
 #: templates/core/tools.html:26
 msgid "Down payment"
 msgstr "ডাউন পেমেন্ট"
 
-#: templates/core/_emi.html:5 templates/core/home.html:153
+#: templates/core/_emi.html:5 templates/core/home.html:143
 #: templates/core/tools.html:27
 msgid "Interest"
 msgstr "সুদ"
 
-#: templates/core/_emi.html:6 templates/core/home.html:154
+#: templates/core/_emi.html:6 templates/core/home.html:144
 #: templates/core/tools.html:28
 msgid "Years"
 msgstr "বছর"
 
-#: templates/core/_emi.html:8 templates/core/home.html:156
+#: templates/core/_emi.html:8 templates/core/home.html:146
 #: templates/core/tools.html:30
 msgid "Monthly payment about"
 msgstr "মাসিক কিস্তি প্রায়"
 
-#: templates/core/_emi.html:9 templates/core/home.html:157
+#: templates/core/_emi.html:9 templates/core/home.html:147
 #: templates/core/tools.html:31
 msgid "An estimate only. Your bank decides the real rate and amount."
 msgstr "এটি শুধু আনুমানিক হিসাব। আসল সুদ ও পরিমাণ আপনার ব্যাংক ঠিক করবে।"
@@ -7148,6 +7154,50 @@ msgstr "এটি শুধু আনুমানিক হিসাব। আ�
 #: templates/core/_emi.html:9
 msgid "More calculators"
 msgstr "আরও ক্যালকুলেটর"
+
+#: templates/core/_sector_explorer.html:4
+msgid "Explore by sector"
+msgstr "সেক্টর অনুযায়ী দেখুন"
+
+#: templates/core/_sector_explorer.html:4
+#| msgid ""
+#| "Jolshiri Abashon is planned around the lake. Pick a sector to see what is on"
+#| " offer there."
+msgid ""
+"Jolshiri Abashon is planned around the lake. Point at a sector to see what "
+"is on offer there."
+msgstr ""
+"জলসিঁড়ি আবাসন লেক ঘিরে পরিকল্পিত। কোনো সেক্টরে আঙুল বা মাউস রাখুন, দেখুন "
+"সেখানে কী আছে।"
+
+#: templates/core/_sector_explorer.html:5
+#| msgid "Mosques, banks, ATMs and more"
+msgid "Mosques, banks and ATMs on the map"
+msgstr "ম্যাপে মসজিদ, ব্যাংক ও এটিএম"
+
+#: templates/core/_sector_explorer.html:9
+msgid "Sketch of the sectors around Jolshiri lake"
+msgstr "জলসিঁড়ি লেক ঘিরে সেক্টরগুলোর নকশা"
+
+#: templates/core/_sector_explorer.html:17
+#| msgid "Jolshiri One"
+msgid "Jolshiri lake"
+msgstr "জলসিঁড়ি লেক"
+
+#: templates/core/_sector_explorer.html:28
+#| msgid "Live listings"
+msgid "more listings"
+msgstr "বেশি লিস্টিং"
+
+#: templates/core/_sector_explorer.html:42
+#| msgid "Paid from"
+msgid "Prices from"
+msgstr "দাম শুরু"
+
+#: templates/core/_sector_explorer.html:44
+#| msgid "Saved properties"
+msgid "See properties"
+msgstr "প্রপার্টি দেখুন"
 
 #: templates/core/about.html:4
 msgid "About the platform"
@@ -7214,7 +7264,7 @@ msgstr "সীমা নেই"
 msgid "crore"
 msgstr "কোটি"
 
-#: templates/core/home.html:30 templates/core/home.html:215
+#: templates/core/home.html:30 templates/core/home.html:205
 #: templates/listings/search.html:21 templates/messaging/search.html:5
 #: templates/operations/help.html:6 templates/operations/tickets.html:12
 #: templates/partials/topbar.html:8 templates/services/directory.html:13
@@ -7226,7 +7276,7 @@ msgstr "খুঁজুন"
 msgid "Properties listed"
 msgstr "তালিকাভুক্ত প্রপার্টি"
 
-#: templates/core/home.html:37 templates/core/home.html:225
+#: templates/core/home.html:37 templates/core/home.html:215
 msgid "Home services"
 msgstr "গৃহসেবা"
 
@@ -7293,15 +7343,15 @@ msgstr "বিক্রয়ের জন্য প্রপার্টি"
 msgid "Plots, buildings and flats from verified owners."
 msgstr "যাচাই করা মালিকদের প্লট, ভবন ও ফ্ল্যাট।"
 
-#: templates/core/home.html:67 templates/core/home.html:231
+#: templates/core/home.html:67 templates/core/home.html:221
 msgid "Plots"
 msgstr "প্লট"
 
-#: templates/core/home.html:68 templates/core/home.html:232
+#: templates/core/home.html:68 templates/core/home.html:222
 msgid "Buildings"
 msgstr "ভবন"
 
-#: templates/core/home.html:69 templates/core/home.html:233
+#: templates/core/home.html:69 templates/core/home.html:223
 msgid "Flats"
 msgstr "ফ্ল্যাট"
 
@@ -7310,7 +7360,7 @@ msgstr "ফ্ল্যাট"
 msgid "See all %(n)s properties"
 msgstr "সব %(n)sটি প্রপার্টি দেখুন"
 
-#: templates/core/home.html:80 templates/core/home.html:240
+#: templates/core/home.html:80 templates/core/home.html:230
 #: templates/dashboards/_more.html:35 templates/partials/rightbar.html:22
 msgid "Stay by the lake"
 msgstr "লেকের পাশে থাকুন"
@@ -7319,32 +7369,16 @@ msgstr "লেকের পাশে থাকুন"
 msgid "Furnished flats booked by the night, hosted by verified owners."
 msgstr "রাত হিসেবে বুক করা সাজানো ফ্ল্যাট, যাচাই করা মালিকদের।"
 
-#: templates/core/home.html:81 templates/core/home.html:240
+#: templates/core/home.html:81 templates/core/home.html:230
 #: templates/dashboards/_more.html:35 templates/partials/rightbar.html:23
 msgid "All stays"
 msgstr "সব স্টে"
 
-#: templates/core/home.html:90
-msgid "Plots and flats"
-msgstr "প্লট ও ফ্ল্যাট"
-
-#: templates/core/home.html:92
-msgid "Explore by sector"
-msgstr "সেক্টর অনুযায়ী দেখুন"
-
-#: templates/core/home.html:93
-msgid ""
-"Jolshiri Abashon is planned around the lake. Pick a sector to see what is on"
-" offer there."
-msgstr ""
-"জলসিঁড়ি আবাসন লেক ঘিরে পরিকল্পিত। একটি সেক্টর বেছে নিন, সেখানে কী আছে "
-"দেখুন।"
-
-#: templates/core/home.html:104
+#: templates/core/home.html:94
 msgid "Open tenders for developers"
 msgstr "ডেভেলপারদের জন্য খোলা টেন্ডার"
 
-#: templates/core/home.html:104
+#: templates/core/home.html:94
 msgid ""
 "Owners invite construction, joint venture and interior bids. Prices stay "
 "sealed until the tender closes."
@@ -7352,16 +7386,16 @@ msgstr ""
 "মালিকেরা নির্মাণ, জয়েন্ট ভেঞ্চার ও ইন্টেরিয়র বিড আহ্বান করেন। টেন্ডার বন্ধ"
 " হওয়া পর্যন্ত দর গোপন থাকে।"
 
-#: templates/core/home.html:105 templates/core/home.html:169
+#: templates/core/home.html:95 templates/core/home.html:159
 #: templates/core/how_it_works.html:80
 msgid "Register your company"
 msgstr "আপনার কোম্পানি নিবন্ধন করুন"
 
-#: templates/core/home.html:115
+#: templates/core/home.html:105
 msgid "Trusted home services"
 msgstr "বিশ্বস্ত গৃহসেবা"
 
-#: templates/core/home.html:115
+#: templates/core/home.html:105
 msgid ""
 "Licensed electricians, plumbers, cleaners and technicians who work inside "
 "the sectors."
@@ -7369,12 +7403,12 @@ msgstr ""
 "সেক্টরের ভেতরে কাজ করা লাইসেন্সধারী ইলেকট্রিশিয়ান, প্লাম্বার, ক্লিনার ও "
 "টেকনিশিয়ান।"
 
-#: templates/core/home.html:116 templates/services/shop.html:5
+#: templates/core/home.html:106 templates/services/shop.html:5
 #: templates/services/staff_board.html:6
 msgid "All services"
 msgstr "সব সার্ভিস"
 
-#: templates/core/home.html:125
+#: templates/core/home.html:115
 msgid ""
 "People looking for a plot, flat or building in Jolshiri. Have a match? "
 "Message them."
@@ -7382,16 +7416,16 @@ msgstr ""
 "যাঁরা জলসিঁড়িতে প্লট, ফ্ল্যাট বা ভবন খুঁজছেন। আপনার কাছে মিল আছে? তাঁদের "
 "মেসেজ করুন।"
 
-#: templates/core/home.html:126
+#: templates/core/home.html:116
 msgid "All requests"
 msgstr "সব রিকোয়েস্ট"
 
-#: templates/core/home.html:126 templates/listings/wanted_form.html:2
+#: templates/core/home.html:116 templates/listings/wanted_form.html:2
 #: templates/listings/wanted_form.html:5 templates/listings/wanted_list.html:9
 msgid "Post what you want"
 msgstr "কী চান পোস্ট করুন"
 
-#: templates/core/home.html:134 templates/core/tools.html:6
+#: templates/core/home.html:124 templates/core/tools.html:6
 msgid ""
 "Convert land measures, estimate a home loan, and read the basics before you "
 "buy, sell or rent."
@@ -7399,44 +7433,44 @@ msgstr ""
 "জমির মাপ রূপান্তর করুন, হোম লোনের হিসাব করুন, আর কেনা, বেচা বা ভাড়ার আগে "
 "মূল বিষয়গুলো পড়ে নিন।"
 
-#: templates/core/home.html:135
+#: templates/core/home.html:125
 msgid "All tools"
 msgstr "সব টুল"
 
-#: templates/core/home.html:139 templates/core/tools.html:9
+#: templates/core/home.html:129 templates/core/tools.html:9
 msgid "Land area converter"
 msgstr "জমির মাপ রূপান্তর"
 
-#: templates/core/home.html:141 templates/core/tools.html:12
+#: templates/core/home.html:131 templates/core/tools.html:12
 #: templates/listings/wanted_detail.html:14
 msgid "Katha"
 msgstr "কাঠা"
 
-#: templates/core/home.html:142 templates/core/tools.html:13
+#: templates/core/home.html:132 templates/core/tools.html:13
 msgid "Square feet"
 msgstr "বর্গফুট"
 
-#: templates/core/home.html:143 templates/core/tools.html:14
+#: templates/core/home.html:133 templates/core/tools.html:14
 msgid "Decimal (shotangsho)"
 msgstr "শতাংশ (ডেসিমেল)"
 
-#: templates/core/home.html:144 templates/core/tools.html:15
+#: templates/core/home.html:134 templates/core/tools.html:15
 msgid "Bigha"
 msgstr "বিঘা"
 
-#: templates/core/home.html:149 templates/core/tools.html:22
+#: templates/core/home.html:139 templates/core/tools.html:22
 msgid "Home loan (EMI) calculator"
 msgstr "হোম লোন (EMI) ক্যালকুলেটর"
 
-#: templates/core/home.html:151 templates/core/tools.html:25
+#: templates/core/home.html:141 templates/core/tools.html:25
 msgid "Property price (BDT)"
 msgstr "প্রপার্টির দাম (টাকা)"
 
-#: templates/core/home.html:164
+#: templates/core/home.html:154
 msgid "Choose how you will use the platform"
 msgstr "প্ল্যাটফর্ম কীভাবে ব্যবহার করবেন বেছে নিন"
 
-#: templates/core/home.html:164
+#: templates/core/home.html:154
 msgid ""
 "One email can hold one account of each type. Each type has its own "
 "dashboard."
@@ -7444,7 +7478,7 @@ msgstr ""
 "একটি ইমেইলে প্রতিটি ধরনের একটি করে অ্যাকাউন্ট রাখা যায়। প্রত্যেক ধরনের "
 "নিজস্ব ড্যাশবোর্ড আছে।"
 
-#: templates/core/home.html:167
+#: templates/core/home.html:157
 msgid ""
 "Post plots, buildings and flats, find developers, host stays and request "
 "services."
@@ -7452,73 +7486,73 @@ msgstr ""
 "প্লট, ভবন ও ফ্ল্যাট পোস্ট করুন, ডেভেলপার খুঁজুন, স্টে হোস্ট করুন এবং সেবার "
 "অনুরোধ করুন।"
 
-#: templates/core/home.html:167 templates/core/how_it_works.html:60
+#: templates/core/home.html:157 templates/core/how_it_works.html:60
 msgid "Register as owner"
 msgstr "মালিক হিসেবে নিবন্ধন"
 
-#: templates/core/home.html:168
+#: templates/core/home.html:158
 msgid ""
 "See full details of every listing, message owners, visit and book stays."
 msgstr ""
 "প্রতিটি লিস্টিংয়ের পূর্ণ বিবরণ দেখুন, মালিককে বার্তা দিন, ভিজিট করুন ও স্টে"
 " বুক করুন।"
 
-#: templates/core/home.html:168 templates/core/how_it_works.html:70
+#: templates/core/home.html:158 templates/core/how_it_works.html:70
 msgid "Register as visitor"
 msgstr "ভিজিটর হিসেবে নিবন্ধন"
 
-#: templates/core/home.html:169
+#: templates/core/home.html:159
 msgid ""
 "Bid for construction, joint venture and interior work on verified plots."
 msgstr "যাচাইকৃত প্লটে নির্মাণ, যৌথ উদ্যোগ ও ইন্টেরিয়র কাজের জন্য বিড করুন।"
 
-#: templates/core/home.html:170
+#: templates/core/home.html:160
 msgid ""
 "Electric, sanitary and other shops receive service requests from residents."
 msgstr ""
 "ইলেকট্রিক, স্যানিটারি ও অন্যান্য দোকান বাসিন্দাদের কাছ থেকে সেবার অনুরোধ "
 "পায়।"
 
-#: templates/core/home.html:170
+#: templates/core/home.html:160
 msgid "Register your shop"
 msgstr "আপনার দোকান নিবন্ধন করুন"
 
-#: templates/core/home.html:173
+#: templates/core/home.html:163
 msgid "Give your name, email and mobile, and confirm both with a code."
 msgstr "নাম, ইমেইল ও মোবাইল দিন, এবং দুটোই কোড দিয়ে নিশ্চিত করুন।"
 
-#: templates/core/home.html:174
+#: templates/core/home.html:164
 msgid "Pay and verify"
 msgstr "ফি দিন ও যাচাই করুন"
 
-#: templates/core/home.html:174
+#: templates/core/home.html:164
 msgid ""
 "Pay the registration fee by card or mobile banking and upload your papers."
 msgstr "কার্ড বা মোবাইল ব্যাংকিংয়ে নিবন্ধন ফি দিন এবং কাগজপত্র আপলোড করুন।"
 
-#: templates/core/home.html:175
+#: templates/core/home.html:165
 msgid "Start using it"
 msgstr "ব্যবহার শুরু করুন"
 
-#: templates/core/home.html:175
+#: templates/core/home.html:165
 msgid ""
 "Once approved, post, bid, book or take requests from your own dashboard."
 msgstr ""
 "অনুমোদনের পর নিজের ড্যাশবোর্ড থেকে পোস্ট, বিড, বুকিং বা অনুরোধ গ্রহণ করুন।"
 
-#: templates/core/home.html:177 templates/core/how_it_works.html:12
+#: templates/core/home.html:167 templates/core/how_it_works.html:12
 msgid "See fees"
 msgstr "ফি দেখুন"
 
-#: templates/core/home.html:182 templates/partials/rightbar.html:15
+#: templates/core/home.html:172 templates/partials/rightbar.html:15
 msgid "Notices"
 msgstr "নোটিশ"
 
-#: templates/core/home.html:184 templates/partials/rightbar.html:18
+#: templates/core/home.html:174 templates/partials/rightbar.html:18
 msgid "No notices at the moment."
 msgstr "এই মুহূর্তে কোনো নোটিশ নেই।"
 
-#: templates/core/home.html:188
+#: templates/core/home.html:178
 msgid ""
 "Questions about registration, fees or a listing? The help desk answers every"
 " working day."
@@ -7526,11 +7560,11 @@ msgstr ""
 "নিবন্ধন, ফি বা কোনো লিস্টিং নিয়ে প্রশ্ন? হেল্প ডেস্ক প্রতি কর্মদিবসে উত্তর "
 "দেয়।"
 
-#: templates/core/home.html:197
+#: templates/core/home.html:187
 msgid "Ready to list, bid or book?"
 msgstr "লিস্ট, বিড বা বুক করতে প্রস্তুত?"
 
-#: templates/core/home.html:197
+#: templates/core/home.html:187
 msgid ""
 "Create your account in a few minutes. Your papers are reviewed within two "
 "working days."
@@ -7538,48 +7572,48 @@ msgstr ""
 "কয়েক মিনিটে অ্যাকাউন্ট খুলুন। দুই কর্মদিবসের মধ্যে কাগজপত্র পর্যালোচনা করা "
 "হয়।"
 
-#: templates/core/home.html:198
+#: templates/core/home.html:188
 msgid "Create your account"
 msgstr "আপনার অ্যাকাউন্ট তৈরি করুন"
 
-#: templates/core/home.html:208
+#: templates/core/home.html:198
 #, python-format
 msgid "Welcome back, %(n)s"
 msgstr "আবার স্বাগতম, %(n)s"
 
-#: templates/core/home.html:209
+#: templates/core/home.html:199
 msgid "What would you like to post today?"
 msgstr "আজ কী পোস্ট করতে চান?"
 
-#: templates/core/home.html:209 templates/partials/rightbar.html:25
+#: templates/core/home.html:199 templates/partials/rightbar.html:25
 msgid "Find open tenders that match your company."
 msgstr "আপনার কোম্পানির সাথে মেলে এমন খোলা টেন্ডার খুঁজুন।"
 
-#: templates/core/home.html:209
+#: templates/core/home.html:199
 msgid "New service requests appear on your dashboard."
 msgstr "নতুন সেবার অনুরোধ আপনার ড্যাশবোর্ডে আসবে।"
 
-#: templates/core/home.html:209
+#: templates/core/home.html:199
 msgid "Search plots, buildings, flats and stays."
 msgstr "প্লট, ভবন, ফ্ল্যাট ও স্টে খুঁজুন।"
 
-#: templates/core/home.html:235
+#: templates/core/home.html:225
 msgid "Tenders"
 msgstr "টেন্ডার"
 
-#: templates/core/home.html:236
+#: templates/core/home.html:226
 msgid "Advanced search"
 msgstr "বিস্তারিত অনুসন্ধান"
 
-#: templates/core/home.html:242
+#: templates/core/home.html:232
 msgid "Latest properties"
 msgstr "সাম্প্রতিক প্রপার্টি"
 
-#: templates/core/home.html:251
+#: templates/core/home.html:241
 msgid "No posts yet today"
 msgstr "আজ এখনও কোনো পোস্ট নেই"
 
-#: templates/core/home.html:252
+#: templates/core/home.html:242
 msgid ""
 "Verified owners' plots, buildings and flats will appear here as soon as they"
 " are posted."

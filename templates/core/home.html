@@ -85,17 +85,7 @@
   </section>
   {% endif %}
 
-  <section class="band wrap sectors">
-    <div class="sectors-map">{% include "core/_lake_map.html" %}
-      <div class="lh-legend"><span><i class="lg-sale"></i>{% trans "Plots and flats" %}</span><span><i class="lg-stay"></i>{% trans "Short stays" %}</span><span><i class="lg-tender"></i>{% trans "Open tenders" %}</span></div></div>
-    <div class="sectors-text">
-      <h2>{% trans "Explore by sector" %}</h2>
-      <p>{% trans "Jolshiri Abashon is planned around the lake. Pick a sector to see what is on offer there." %}</p>
-      <ol class="sector-bars">
-        {% for s in sector_counts %}<li><a href="{% url 'listings:search' %}?sector={{ s.pk }}"><span>{{ s.name }}</span><i style="--w:{% widthratio s.n sector_counts.0.n 100 %}%"></i><b>{{ s.n }}</b></a></li>{% endfor %}
-      </ol>
-    </div>
-  </section>
+  {% if sector_map %}{% include "core/_sector_explorer.html" %}{% endif %}
 
   {% if open_tenders %}
   <section class="band band-dark">

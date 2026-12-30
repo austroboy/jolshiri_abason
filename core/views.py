@@ -45,6 +45,39 @@ def home(request):
     return render(request, "core/home.html", context)
 
 
+def sector_map(visible, stays, tenders):
+    """The 18 sectors laid out around the lake (a sketch, not a survey), each with what is on offer."""
+    from django.db.models import Count, Min, Q
+
+    from core.models import Sector
+    secs = list(Sector.objects.filter(is_active=True).order_by("order").annotate(
+        n_sale=Count("property", filter=Q(property__in=visible, property__for_sale=True), distinct=True),
+        n_rent=Count("property", filter=Q(property__in=visible, property__for_rent=True), distinct=True),
+        n_all=Count("property", filter=Q(property__in=visible), distinct=True),
+        from_price=Min("property__asking_price", filter=Q(property__in=visible, property__for_sale=True))))
+    n_stays = dict(stays.values("property__sector").annotate(n=Count("pk")).values_list("property__sector", "n"))
+    n_tend = dict(tenders.order_by().values("property__sector").annotate(n=Count("pk", distinct=True))
+                  .values_list("property__sector", "n"))
+    top = max([s.n_all for s in secs] or [1]) or 1
+    # perimeter of a 6 x 5 grid, clockwise from the top left: 6 top, 3 right, 6 bottom, 3 left
+    W, H, GX, GY, X0, Y0 = 76, 58, 86, 72, 22, 20
+    cells = [(c, 0) for c in range(6)] + [(5, r) for r in (1, 2, 3)] + [(c, 4) for c in range(5, -1, -1)] + \
+            [(0, r) for r in (3, 2, 1)]
+    out = []
+    for i, s in enumerate(secs[:18]):
+        c, r = cells[i]
+        price = ""
+        if s.from_price:
+            v = s.from_price
+            price = f"{v / 10000000:.2f}".rstrip("0").rstrip(".") + " crore" if v >= 10000000 else f"{v / 100000:.0f} lakh"
+        out.append({"pk": s.pk, "name": s.name, "num": s.order, "x": X0 + c * GX, "y": Y0 + r * GY,
+                    "cx": X0 + c * GX + W // 2, "cy": Y0 + r * GY + H // 2, "w": W, "h": H,
+                    "heat": 0 if not s.n_all else 1 + min(3, int(3 * s.n_all / top)),
+                    "all": s.n_all, "sale": s.n_sale, "rent": s.n_rent, "stays": n_stays.get(s.pk, 0),
+                    "tenders": n_tend.get(s.pk, 0), "price": price, "stays_ok": s.stays_enabled})
+    return out
+
+
 def showcase_context(request):
     """Everything the landing page and the member home show besides the feed."""
     from django.db.models import Count, Q
@@ -98,6 +131,7 @@ def showcase_context(request):
         "hero": hero,
         "hero_stay": top_stay,
         "sector_counts": sectors[:6],
+        "sector_map": sector_map(visible, stays, tenders),
         "kind_counts": {k: visible.filter(kind=k).count() for k in ("plot", "building", "flat")},
         "all_sectors": Sector.objects.filter(is_active=True).order_by("order"),
     }

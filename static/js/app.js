@@ -110,3 +110,24 @@ document.querySelectorAll("[data-finder]").forEach(function (f) {
     from(box.querySelector('[data-u="katha"]'));
   });
 })();
+
+/* Home: sector explorer (map, chips and the detail card stay in step). */
+(function () {
+  var box = document.querySelector("[data-se]"); if (!box) return;
+  var data = JSON.parse(document.getElementById("se-data").textContent || "[]");
+  var card = box.querySelector(".se-card"), base = box.querySelector('[data-href="property"]').getAttribute("href").split("?")[0];
+  function show(i) {
+    var s = data[i]; if (!s) return;
+    box.querySelectorAll(".se-sec, .se-chips button").forEach(function (el) { el.classList.toggle("on", +el.dataset.i === i); });
+    ["name", "sale", "rent", "stays", "tenders"].forEach(function (k) { card.querySelector('[data-f="' + k + '"]').textContent = s[k === "name" ? "name" : k]; });
+    var from = card.querySelector('[data-f="from"]'); from.hidden = !s.price;
+    card.querySelector('[data-f="price"]').textContent = "৳ " + s.price;
+    card.querySelector('[data-href="property"]').href = base + "?sector=" + s.pk;
+    card.querySelector('[data-href="rent"]').href = base + "?purpose=rent&sector=" + s.pk;
+  }
+  box.querySelectorAll(".se-sec").forEach(function (el) {
+    el.addEventListener("mouseenter", function () { show(+el.dataset.i); });
+    el.addEventListener("focus", function () { show(+el.dataset.i); });
+  });
+  box.querySelectorAll(".se-chips button").forEach(function (b) { b.addEventListener("click", function () { show(+b.dataset.i); }); });
+})();
