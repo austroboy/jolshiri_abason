@@ -33,5 +33,5 @@
   </section>
 </div>
 <div class="sub-head mt"><h2>{% trans "Property guide" %}</h2></div>
-<div class="guide-grid">{% for g in guides %}<a class="guide" href="{% url 'operations:page' g.slug %}"><span class="rl-ic"><svg><use href="#i-file"/></svg></span><div><b>{{ g.title }}</b><small>{{ g.summary }}</small></div><svg class="guide-go"><use href="#i-arrow"/></svg></a>{% endfor %}</div>
+<div class="guide-grid">{% for g in guides %}<a class="guide" href="{% url 'operations:page' g.slug %}"><span class="rl-ic"><svg><use href="#i-file"/></svg></span><div><b>{{ g.l_title }}</b><small>{{ g.l_summary }}</small></div><svg class="guide-go"><use href="#i-arrow"/></svg></a>{% endfor %}</div>
 {% endblock %}

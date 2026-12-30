@@ -67,6 +67,8 @@ class Command(BaseCommand):
                 g.permissions.add(Permission.objects.get(content_type__app_label=app, codename=cod))
         from core import guides
         guides.install()
+        from operations import page_bn
+        page_bn.install()
         from services import catalog
         n = catalog.install()
         if n:

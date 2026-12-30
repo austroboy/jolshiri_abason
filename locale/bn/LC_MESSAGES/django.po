@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Jolshiri Abashon 1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-30 22:05+0600\n"
+"POT-Creation-Date: 2026-12-30 22:39+0600\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -805,22 +805,23 @@ msgstr "ব্যবহারকারীরা"
 
 #: accounts/models.py:90 templates/bidding/project.html:8
 #: templates/bidding/projects.html:7 templates/core/home.html:167
-#: templates/listings/review_queue.html:7 templates/verification/queue.html:9
+#: templates/core/how_it_works.html:53 templates/listings/review_queue.html:7
+#: templates/verification/queue.html:9
 msgid "Owner"
 msgstr "মালিক"
 
 #: accounts/models.py:91 templates/core/home.html:168
-#: templates/verification/queue.html:9
+#: templates/core/how_it_works.html:63 templates/verification/queue.html:9
 msgid "Visitor"
 msgstr "ভিজিটর"
 
 #: accounts/models.py:92 templates/core/home.html:169
-#: templates/verification/queue.html:9
+#: templates/core/how_it_works.html:73 templates/verification/queue.html:9
 msgid "Developer"
 msgstr "ডেভেলপার"
 
 #: accounts/models.py:93 templates/core/home.html:170
-#: templates/verification/queue.html:9
+#: templates/core/how_it_works.html:83 templates/verification/queue.html:9
 msgid "Service provider"
 msgstr "সেবাদাতা"
 
@@ -1347,11 +1348,11 @@ msgstr "চূড়ান্ত প্রস্তাবের শেষ সম
 msgid "reason for cancelling"
 msgstr "বাতিলের কারণ"
 
-#: bidding/models.py:167 operations/models.py:300
+#: bidding/models.py:167 operations/models.py:320
 msgid "question"
 msgstr "প্রশ্ন"
 
-#: bidding/models.py:168 operations/models.py:301
+#: bidding/models.py:168 operations/models.py:321
 msgid "answer"
 msgstr "উত্তর"
 
@@ -1707,23 +1708,23 @@ msgstr "সাইট সেটিং"
 msgid "site settings"
 msgstr "সাইট সেটিংস"
 
-#: core/models.py:49 operations/forms.py:144 operations/models.py:298
+#: core/models.py:49 operations/forms.py:144 operations/models.py:318
 msgid "Everyone"
 msgstr "সবাই"
 
-#: core/models.py:50 operations/forms.py:144 operations/models.py:298
+#: core/models.py:50 operations/forms.py:144 operations/models.py:318
 msgid "Owners"
 msgstr "মালিকগণ"
 
-#: core/models.py:51 operations/forms.py:144 operations/models.py:298
+#: core/models.py:51 operations/forms.py:144 operations/models.py:318
 msgid "Visitors"
 msgstr "ভিজিটরগণ"
 
-#: core/models.py:52 operations/forms.py:144 operations/models.py:299
+#: core/models.py:52 operations/forms.py:144 operations/models.py:319
 msgid "Developers"
 msgstr "ডেভেলপারগণ"
 
-#: core/models.py:53 operations/forms.py:145 operations/models.py:299
+#: core/models.py:53 operations/forms.py:145 operations/models.py:319
 msgid "Service providers"
 msgstr "সেবাদাতাগণ"
 
@@ -1735,7 +1736,7 @@ msgstr "মূল লেখা"
 msgid "audience"
 msgstr "যাদের জন্য"
 
-#: core/models.py:58 operations/models.py:283 operations/models.py:304
+#: core/models.py:58 operations/models.py:287 operations/models.py:324
 #: templates/operations/content.html:6
 msgid "published"
 msgstr "প্রকাশিত"
@@ -1821,7 +1822,8 @@ msgid "My properties"
 msgstr "আমার প্রপার্টি"
 
 #: core/templatetags/platform_tags.py:15 core/templatetags/platform_tags.py:29
-#: templates/listings/search.html:2 templates/listings/search.html:6
+#: templates/core/how_it_works.html:99 templates/listings/search.html:2
+#: templates/listings/search.html:6
 msgid "Find property"
 msgstr "প্রপার্টি খুঁজুন"
 
@@ -1876,9 +1878,10 @@ msgstr "সেবা"
 
 #: core/templatetags/platform_tags.py:25 core/templatetags/platform_tags.py:37
 #: core/templatetags/platform_tags.py:50 templates/base.html:39
-#: templates/services/directory.html:39 templates/services/staff_board.html:2
-#: templates/services/staff_board.html:9 templates/services/staff_form.html:5
-#: templates/services/staff_need.html:5 templates/services/staff_offer.html:6
+#: templates/core/how_it_works.html:119 templates/services/directory.html:39
+#: templates/services/staff_board.html:2 templates/services/staff_board.html:9
+#: templates/services/staff_form.html:5 templates/services/staff_need.html:5
+#: templates/services/staff_offer.html:6
 msgid "Staff supply board"
 msgstr "স্টাফ সাপ্লাই বোর্ড"
 
@@ -1914,8 +1917,8 @@ msgstr "আমার বুকিং"
 #: templates/bidding/tender_list.html:2 templates/bidding/tender_list.html:4
 #: templates/core/home.html:36 templates/core/home.html:90
 #: templates/core/home.html:213 templates/core/home.html:224
-#: templates/dashboards/developer.html:2 templates/partials/rightbar.html:9
-#: templates/partials/rightbar.html:24
+#: templates/core/how_it_works.html:114 templates/dashboards/developer.html:2
+#: templates/partials/rightbar.html:9 templates/partials/rightbar.html:24
 msgid "Open tenders"
 msgstr "খোলা টেন্ডার"
 
@@ -2800,12 +2803,10 @@ msgid "Buyer request"
 msgstr "বায়ার রিকোয়েস্ট"
 
 #: messaging/models.py:26 templates/services/staff_board.html:27
-#| msgid "Still available"
 msgid "Staff available"
 msgstr "কর্মী পাওয়া যাচ্ছে"
 
 #: messaging/models.py:27 templates/services/staff_board.html:28
-#| msgid "Staff desk"
 msgid "Staff needed"
 msgstr "কর্মী দরকার"
 
@@ -3306,11 +3307,31 @@ msgstr ""
 "সাধারণ লেখা। ## দিয়ে শুরু লাইন শিরোনাম, - দিয়ে তালিকার আইটেম, **শব্দ** "
 "গাঢ় হবে। অনুচ্ছেদের মাঝে একটি ফাঁকা লাইন রাখুন।"
 
+#: operations/models.py:283
+#| msgid "name in Bangla"
+msgid "title in Bangla"
+msgstr "বাংলায় শিরোনাম"
+
 #: operations/models.py:284
+#| msgid "short summary"
+msgid "short summary in Bangla"
+msgstr "বাংলায় সংক্ষিপ্ত সারাংশ"
+
+#: operations/models.py:285
+#| msgid "name in Bangla"
+msgid "text in Bangla"
+msgstr "বাংলায় লেখা"
+
+#: operations/models.py:285
+msgid ""
+"Shown when the reader chooses Bangla. Leave empty to show the English text."
+msgstr "পাঠক বাংলা বেছে নিলে দেখানো হয়। খালি রাখলে ইংরেজি লেখা দেখানো হবে।"
+
+#: operations/models.py:288
 msgid "link in the footer"
 msgstr "ফুটারে লিংক"
 
-#: operations/models.py:302
+#: operations/models.py:322
 msgid "for"
 msgstr "যাদের জন্য"
 
@@ -3717,7 +3738,6 @@ msgid "Mosque"
 msgstr "মসজিদ"
 
 #: places/models.py:10
-#| msgid "branch"
 msgid "Bank branch"
 msgstr "ব্যাংক শাখা"
 
@@ -3738,17 +3758,14 @@ msgid "School and college"
 msgstr "স্কুল ও কলেজ"
 
 #: places/models.py:15
-#| msgid "Sent to shops"
 msgid "Market and shops"
 msgstr "মার্কেট ও দোকান"
 
 #: places/models.py:16
-#| msgid "licence"
 msgid "Police"
 msgstr "পুলিশ"
 
 #: places/models.py:17
-#| msgid "Home service"
 msgid "Fire service"
 msgstr "ফায়ার সার্ভিস"
 
@@ -3777,7 +3794,6 @@ msgid "name in Bangla"
 msgstr "বাংলায় নাম"
 
 #: places/models.py:33
-#| msgid "Address"
 msgid "address"
 msgstr "ঠিকানা"
 
@@ -3798,12 +3814,10 @@ msgid "phone"
 msgstr "ফোন"
 
 #: places/models.py:38
-#| msgid "working hours"
 msgid "opening hours"
 msgstr "খোলার সময়"
 
 #: places/models.py:39
-#| msgid "per hour"
 msgid "open 24 hours"
 msgstr "২৪ ঘণ্টা খোলা"
 
@@ -3812,12 +3826,10 @@ msgid "e.g. Jumma at 1:15 pm; women's section"
 msgstr "যেমন জুমা দুপুর ১:১৫; মহিলাদের জায়গা আছে"
 
 #: places/models.py:41 services/models.py:298
-#| msgid "show until"
 msgid "shown"
 msgstr "দেখানো হবে"
 
 #: services/catalog.py:9
-#| msgid "Location and claim"
 msgid "Tuition and learning"
 msgstr "টিউশন ও শিক্ষা"
 
@@ -3842,7 +3854,6 @@ msgid "Bua, cook, nanny, elderly care and driver"
 msgstr "বুয়া, রাঁধুনি, আয়া, বয়স্ক সেবা ও ড্রাইভার"
 
 #: services/catalog.py:12
-#| msgid "Shows security installations"
 msgid "Security and staffing"
 msgstr "নিরাপত্তা ও কর্মী"
 
@@ -3899,7 +3910,6 @@ msgid "Cleaning, pest control, shifting, garden and pets"
 msgstr "পরিষ্কার, পোকামাকড় দমন, বাসা বদল, বাগান ও পোষা প্রাণী"
 
 #: services/catalog.py:19
-#| msgid "Interest"
 msgid "IT and internet"
 msgstr "আইটি ও ইন্টারনেট"
 
@@ -3916,7 +3926,6 @@ msgid "Parlour at home, grooming, tailor and mehedi"
 msgstr "বাসায় পার্লার, গ্রুমিং, দর্জি ও মেহেদি"
 
 #: services/catalog.py:21
-#| msgid "Payments and refunds"
 msgid "Events and food"
 msgstr "অনুষ্ঠান ও খাবার"
 
@@ -3925,7 +3934,6 @@ msgid "Catering, decoration, photography and tiffin"
 msgstr "ক্যাটারিং, সাজসজ্জা, ছবি ও টিফিন"
 
 #: services/catalog.py:22
-#| msgid "Help and support"
 msgid "Car and transport"
 msgstr "গাড়ি ও পরিবহন"
 
@@ -3946,7 +3954,6 @@ msgid "Building management"
 msgstr "ভবন ব্যবস্থাপনা"
 
 #: services/catalog.py:24
-#| msgid "Yearly maintenance contract"
 msgid "Caretakers and yearly maintenance contracts"
 msgstr "কেয়ারটেকার ও বার্ষিক রক্ষণাবেক্ষণ চুক্তি"
 
@@ -3979,9 +3986,6 @@ msgid "Behaviour"
 msgstr "আচরণ"
 
 #: services/forms.py:136
-#| msgid ""
-#| "Please remove phone numbers, email addresses and links. Buyers contact you "
-#| "through the platform's messages."
 msgid ""
 "Please remove phone numbers, email addresses and links. People contact each "
 "other through the platform's messages."
@@ -3989,7 +3993,6 @@ msgstr ""
 "ফোন নম্বর, ইমেইল ও লিংক সরিয়ে দিন। সবাই প্ল্যাটফর্মের মেসেজে যোগাযোগ করেন।"
 
 #: services/models.py:26
-#| msgid "Keywords"
 msgid "search words"
 msgstr "খোঁজার শব্দ"
 
@@ -4032,12 +4035,10 @@ msgid "service categories and fees"
 msgstr "সেবার ধরন ও ফি"
 
 #: services/models.py:59
-#| msgid "years in business"
 msgid "Shop or business"
 msgstr "দোকান বা ব্যবসা"
 
 #: services/models.py:59
-#| msgid "company or shop name"
 msgid "Company or agency"
 msgstr "কোম্পানি বা এজেন্সি"
 
@@ -4046,7 +4047,6 @@ msgid "Individual (tutor, teacher, helper)"
 msgstr "ব্যক্তি (টিউটর, শিক্ষক, গৃহকর্মী)"
 
 #: services/models.py:61
-#| msgid "Not chosen"
 msgid "Not shown"
 msgstr "দেখানো হবে না"
 
@@ -4124,7 +4124,6 @@ msgid "per month"
 msgstr "প্রতি মাসে"
 
 #: services/models.py:82
-#| msgid "per katha"
 msgid "per day"
 msgstr "প্রতি দিন"
 
@@ -4307,7 +4306,6 @@ msgid "Day"
 msgstr "দিন"
 
 #: services/models.py:279
-#| msgid "night"
 msgid "Night"
 msgstr "রাত"
 
@@ -4316,12 +4314,10 @@ msgid "24 hours, in shifts"
 msgstr "২৪ ঘণ্টা, শিফটে"
 
 #: services/models.py:279
-#| msgid "Live listings"
 msgid "Live-in"
 msgstr "বাসায় থেকে"
 
 #: services/models.py:280
-#| msgid "date and time"
 msgid "Part time"
 msgstr "খণ্ডকালীন"
 
@@ -4330,7 +4326,6 @@ msgid "Flexible"
 msgstr "নমনীয়"
 
 #: services/models.py:289
-#| msgid "tagline"
 msgid "headline"
 msgstr "শিরোনাম"
 
@@ -4339,7 +4334,6 @@ msgid "e.g. Trained night guards, many ex-army"
 msgstr "যেমন প্রশিক্ষিত রাতের গার্ড, অনেকে সাবেক সেনাসদস্য"
 
 #: services/models.py:290 templates/services/staff_offer.html:11
-#| msgid "Approved plan available"
 msgid "people available now"
 msgstr "এখন কতজন আছেন"
 
@@ -4348,12 +4342,10 @@ msgid "shift"
 msgstr "শিফট"
 
 #: services/models.py:292
-#| msgid "Applied in the last year"
 msgid "experience at least (years)"
 msgstr "অভিজ্ঞতা অন্তত (বছর)"
 
 #: services/models.py:293
-#| msgid "Notifications"
 msgid "qualifications"
 msgstr "যোগ্যতা"
 
@@ -4366,12 +4358,10 @@ msgstr ""
 "বা বেশি"
 
 #: services/models.py:295
-#| msgid "monthly rent (BDT)"
 msgid "monthly pay per person (BDT)"
 msgstr "জনপ্রতি মাসিক বেতন (টাকা)"
 
 #: services/models.py:297 services/models.py:328
-#| msgid "View details"
 msgid "more details"
 msgstr "আরও বিস্তারিত"
 
@@ -4380,12 +4370,10 @@ msgid "Filled"
 msgstr "পূরণ হয়েছে"
 
 #: services/models.py:321
-#| msgid "Company profile"
 msgid "how many people"
 msgstr "কতজন"
 
 #: services/models.py:324
-#| msgid "required"
 msgid "requirements"
 msgstr "শর্ত"
 
@@ -4394,13 +4382,11 @@ msgid "e.g. Ex-army preferred, can read and write, no smoking"
 msgstr "যেমন সাবেক সেনাসদস্য হলে ভালো, লিখতে-পড়তে জানেন, ধূমপান করেন না"
 
 #: services/models.py:326
-#| msgid "monthly rent (BDT)"
 msgid "monthly pay per person up to (BDT)"
 msgstr "জনপ্রতি মাসিক বেতন সর্বোচ্চ (টাকা)"
 
 #: services/models.py:341
 #, python-format
-#| msgid "What is needed"
 msgid "%(n)s %(what)s needed"
 msgstr "%(n)s জন %(what)s দরকার"
 
@@ -4413,7 +4399,6 @@ msgid "Quran teacher"
 msgstr "কুরআন শিক্ষক"
 
 #: services/views.py:77
-#| msgid "Buy"
 msgid "Bua"
 msgstr "বুয়া"
 
@@ -4422,7 +4407,6 @@ msgid "Darwan"
 msgstr "দারোয়ান"
 
 #: services/views.py:77
-#| msgid "Prepare"
 msgid "AC repair"
 msgstr "এসি মেরামত"
 
@@ -4431,12 +4415,10 @@ msgid "Nurse"
 msgstr "নার্স"
 
 #: services/views.py:77
-#| msgid "Delivery"
 msgid "Driver"
 msgstr "ড্রাইভার"
 
 #: services/views.py:129
-#| msgid "Your owner registration must be active to request a service."
 msgid "Your registration must be active to request a service."
 msgstr "সার্ভিস চাইতে আপনার রেজিস্ট্রেশন সক্রিয় থাকতে হবে।"
 
@@ -4482,19 +4464,16 @@ msgid "Proposal sent to the shop."
 msgstr "প্রস্তাব দোকানে পাঠানো হয়েছে।"
 
 #: services/views.py:382
-#| msgid "Your request is posted. Owners with a match can message you."
 msgid "Your staff post is live. Residents who need people can message you."
 msgstr ""
 "আপনার স্টাফ পোস্ট চালু হয়েছে। যাঁদের লোক দরকার তাঁরা আপনাকে মেসেজ করতে "
 "পারবেন।"
 
 #: services/views.py:392
-#| msgid "Posting a buyer request needs an active registration."
 msgid "Posting a need needs an active registration."
 msgstr "দরকার পোস্ট করতে সক্রিয় রেজিস্ট্রেশন লাগবে।"
 
 #: services/views.py:400
-#| msgid "Your request is posted. Owners with a match can message you."
 msgid "Your need is posted. Agencies with staff can message you."
 msgstr "আপনার দরকার পোস্ট হয়েছে। কর্মী আছে এমন এজেন্সি আপনাকে মেসেজ করবে।"
 
@@ -6130,7 +6109,7 @@ msgstr "সদস্য হয়েছেন"
 msgid "Register"
 msgstr "নিবন্ধন"
 
-#: templates/accounts/register.html:4 templates/core/how_it_works.html:6
+#: templates/accounts/register.html:4
 msgid "Create your identity"
 msgstr "আপনার পরিচয় তৈরি করুন"
 
@@ -6255,6 +6234,7 @@ msgid "Thanks for the feedback"
 msgstr "মতামতের জন্য ধন্যবাদ"
 
 #: templates/assistant/_widget.html:7 templates/assistant/_widget.html:8
+#: templates/core/how_it_works.html:140
 msgid "Ask Jolshiri One"
 msgstr "জলসিঁড়ি ওয়ানকে জিজ্ঞেস করুন"
 
@@ -6337,8 +6317,7 @@ msgid "About"
 msgstr "পরিচিতি"
 
 #: templates/base.html:40 templates/core/home.html:177
-#: templates/core/how_it_works.html:2 templates/core/how_it_works.html:4
-#: templates/partials/topbar.html:11
+#: templates/core/how_it_works.html:2 templates/partials/topbar.html:11
 msgid "How it works"
 msgstr "কীভাবে কাজ করে"
 
@@ -6347,7 +6326,8 @@ msgid "Help"
 msgstr "সাহায্য"
 
 #: templates/base.html:41 templates/bidding/tender_developer.html:39
-#: templates/core/home.html:191 templates/partials/rightbar.html:31
+#: templates/core/home.html:191 templates/core/how_it_works.html:140
+#: templates/partials/rightbar.html:31
 msgid "Questions and answers"
 msgstr "প্রশ্ন ও উত্তর"
 
@@ -7227,11 +7207,11 @@ msgid_plural "%(n)s guest reviews"
 msgstr[0] "%(n)sটি অতিথি রিভিউ"
 msgstr[1] "%(n)sটি অতিথি রিভিউ"
 
-#: templates/core/home.html:56
+#: templates/core/home.html:56 templates/core/how_it_works.html:123
 msgid "Why it is safe"
 msgstr "কেন এটি নিরাপদ"
 
-#: templates/core/home.html:57
+#: templates/core/home.html:57 templates/core/how_it_works.html:125
 msgid "Every member is checked"
 msgstr "প্রত্যেক সদস্য যাচাই করা"
 
@@ -7255,7 +7235,7 @@ msgstr "টাকা নিরাপদে থাকে"
 msgid "Bookings and service fees are paid through SSLCommerz."
 msgstr "বুকিং ও সার্ভিস ফি SSLCommerz-এর মাধ্যমে পরিশোধ হয়।"
 
-#: templates/core/home.html:60
+#: templates/core/home.html:60 templates/core/how_it_works.html:128
 msgid "Guests known at the gate"
 msgstr "গেটে অতিথির পরিচয় জানা"
 
@@ -7331,6 +7311,7 @@ msgstr ""
 " হওয়া পর্যন্ত দর গোপন থাকে।"
 
 #: templates/core/home.html:105 templates/core/home.html:169
+#: templates/core/how_it_works.html:80
 msgid "Register your company"
 msgstr "আপনার কোম্পানি নিবন্ধন করুন"
 
@@ -7429,7 +7410,7 @@ msgstr ""
 "প্লট, ভবন ও ফ্ল্যাট পোস্ট করুন, ডেভেলপার খুঁজুন, স্টে হোস্ট করুন এবং সেবার "
 "অনুরোধ করুন।"
 
-#: templates/core/home.html:167
+#: templates/core/home.html:167 templates/core/how_it_works.html:60
 msgid "Register as owner"
 msgstr "মালিক হিসেবে নিবন্ধন"
 
@@ -7440,7 +7421,7 @@ msgstr ""
 "প্রতিটি লিস্টিংয়ের পূর্ণ বিবরণ দেখুন, মালিককে বার্তা দিন, ভিজিট করুন ও স্টে"
 " বুক করুন।"
 
-#: templates/core/home.html:168
+#: templates/core/home.html:168 templates/core/how_it_works.html:70
 msgid "Register as visitor"
 msgstr "ভিজিটর হিসেবে নিবন্ধন"
 
@@ -7483,7 +7464,7 @@ msgid ""
 msgstr ""
 "অনুমোদনের পর নিজের ড্যাশবোর্ড থেকে পোস্ট, বিড, বুকিং বা অনুরোধ গ্রহণ করুন।"
 
-#: templates/core/home.html:177
+#: templates/core/home.html:177 templates/core/how_it_works.html:12
 msgid "See fees"
 msgstr "ফি দেখুন"
 
@@ -7567,56 +7548,398 @@ msgid ""
 msgstr ""
 "যাচাইকৃত মালিকদের প্লট, ভবন ও ফ্ল্যাট পোস্ট হওয়ামাত্র এখানে দেখা যাবে।"
 
-#: templates/core/how_it_works.html:6
-msgid ""
-"Register with your name, email and mobile, and confirm both with a code."
-msgstr ""
-"নাম, ইমেইল ও মোবাইল দিয়ে নিবন্ধন করুন এবং দুটোই কোড দিয়ে নিশ্চিত করুন।"
+#: templates/core/how_it_works.html:8
+#| msgid "Stay in Jolshiri Abashon"
+msgid "How Jolshiri Abashon works"
+msgstr "জলসিঁড়ি আবাসন কীভাবে কাজ করে"
 
-#: templates/core/how_it_works.html:7
+#: templates/core/how_it_works.html:9
+msgid ""
+"One login, four kinds of account, every member checked. Here is the whole "
+"path from sign-up to your first deal."
+msgstr ""
+"একটি লগইন, চার ধরনের অ্যাকাউন্ট, প্রত্যেক সদস্য যাচাই করা। সাইন-আপ থেকে "
+"প্রথম লেনদেন পর্যন্ত পুরো পথ এখানে।"
+
+#: templates/core/how_it_works.html:11 templates/core/how_it_works.html:27
+#| msgid "Create your account"
+msgid "Create your login"
+msgstr "আপনার লগইন বানান"
+
+#: templates/core/how_it_works.html:16
+#| msgid "account types"
+msgid "account types under one email"
+msgstr "ধরনের অ্যাকাউন্ট এক ইমেইলে"
+
+#: templates/core/how_it_works.html:17
+#| msgid "days"
+msgid "2 days"
+msgstr "২ দিন"
+
+#: templates/core/how_it_works.html:17
+msgid "usual time to check your papers"
+msgstr "সাধারণত কাগজ যাচাইয়ে লাগে"
+
+#: templates/core/how_it_works.html:18
+#| msgid "Secure payment through SSLCommerz"
+msgid "payments through SSLCommerz with a receipt"
+msgstr "পেমেন্ট SSLCommerz দিয়ে, রসিদসহ"
+
+#: templates/core/how_it_works.html:22
+#| msgid "work to start by"
+msgid "Four steps to start"
+msgstr "শুরু করতে চারটি ধাপ"
+
+#: templates/core/how_it_works.html:26
+msgid "About 2 minutes"
+msgstr "প্রায় ২ মিনিট"
+
+#: templates/core/how_it_works.html:28
+#| msgid ""
+#| "Give your name, email and mobile, and confirm both with a code."
+msgid ""
+"Give your name, email and mobile number and confirm both with a code. Your "
+"NID is asked for later, only for verification."
+msgstr ""
+"নাম, ইমেইল ও মোবাইল নম্বর দিন এবং কোড দিয়ে দুটোই নিশ্চিত করুন। এনআইডি পরে "
+"চাওয়া হয়, শুধু যাচাইয়ের জন্য।"
+
+#: templates/core/how_it_works.html:32
+msgid "About 1 minute"
+msgstr "প্রায় ১ মিনিট"
+
+#: templates/core/how_it_works.html:33
 msgid "Choose an account type"
 msgstr "অ্যাকাউন্টের ধরন বেছে নিন"
 
-#: templates/core/how_it_works.html:7
+#: templates/core/how_it_works.html:34
+#| msgid ""
+#| "Owner, visitor, developer or service provider. You can add the others later "
+#| "with the same email."
 msgid ""
 "Owner, visitor, developer or service provider. You can add the others later "
-"with the same email."
+"with the same email and switch between them."
 msgstr ""
-"মালিক, ভিজিটর, ডেভেলপার বা সেবাদাতা। একই ইমেইলে পরে অন্যগুলোও যোগ করতে "
-"পারবেন।"
+"মালিক, ভিজিটর, ডেভেলপার বা সার্ভিস প্রোভাইডার। একই ইমেইলে পরে অন্যগুলো যোগ "
+"করে এক থেকে আরেকটিতে যেতে পারবেন।"
 
-#: templates/core/how_it_works.html:8 templates/payments/checkout.html:5
-msgid "Pay the registration fee"
-msgstr "নিবন্ধন ফি পরিশোধ করুন"
+#: templates/core/how_it_works.html:38
+msgid "A few minutes"
+msgstr "কয়েক মিনিট"
 
-#: templates/core/how_it_works.html:8
+#: templates/core/how_it_works.html:39
+#| msgid "Photos and papers"
+msgid "Pay and upload papers"
+msgstr "পেমেন্ট ও কাগজ আপলোড"
+
+#: templates/core/how_it_works.html:40
+#| msgid ""
+#| "Pay the registration fee by card or mobile banking and upload your papers."
 msgid ""
-"Pay securely by card, mobile banking or internet banking through SSLCommerz."
+"Pay the registration fee by card, bKash, Nagad or internet banking, then "
+"upload the papers asked for your account type."
 msgstr ""
-"SSLCommerz-এর মাধ্যমে কার্ড, মোবাইল ব্যাংকিং বা ইন্টারনেট ব্যাংকিংয়ে "
-"নিরাপদে পরিশোধ করুন।"
+"কার্ড, বিকাশ, নগদ বা ইন্টারনেট ব্যাংকিংয়ে রেজিস্ট্রেশন ফি দিন, তারপর আপনার "
+"অ্যাকাউন্টের জন্য চাওয়া কাগজ আপলোড করুন।"
 
-#: templates/core/how_it_works.html:9
-msgid "Get verified"
-msgstr "যাচাই করিয়ে নিন"
+#: templates/core/how_it_works.html:44
+#| msgid "Sent for review. Usually done within one working day."
+msgid "Usually within 2 working days"
+msgstr "সাধারণত ২ কর্মদিবসের মধ্যে"
 
-#: templates/core/how_it_works.html:9
+#: templates/core/how_it_works.html:45
+#| msgid "Get verified"
+msgid "Get verified and start"
+msgstr "যাচাই হয়ে শুরু করুন"
+
+#: templates/core/how_it_works.html:46
 msgid ""
-"Upload your documents. An officer checks them before your posts go public."
+"An officer checks your papers. Once approved, your dashboard opens: post, "
+"bid, book, message and request services."
 msgstr ""
-"আপনার কাগজপত্র আপলোড করুন। আপনার পোস্ট প্রকাশের আগে একজন কর্মকর্তা সেগুলো "
-"যাচাই করবেন।"
+"একজন অফিসার কাগজ যাচাই করেন। অনুমোদন হলে ড্যাশবোর্ড খুলে যায়: পোস্ট, বিড, "
+"বুকিং, মেসেজ ও সার্ভিস রিকোয়েস্ট।"
 
-#: templates/core/how_it_works.html:10
-msgid "Use your dashboard"
-msgstr "আপনার ড্যাশবোর্ড ব্যবহার করুন"
+#: templates/core/how_it_works.html:50
+msgid "What each account can do"
+msgstr "কোন অ্যাকাউন্টে কী করা যায়"
 
-#: templates/core/how_it_works.html:10
+#: templates/core/how_it_works.html:55
+#| msgid "Plots, buildings and flats you have posted."
+msgid "Post plots, buildings and flats for sale or rent"
+msgstr "বিক্রি বা ভাড়ার জন্য প্লট, ভবন ও ফ্ল্যাট পোস্ট"
+
+#: templates/core/how_it_works.html:56
+#| msgid ""
+#| "Invite developer companies to build on your plot, by contract or joint "
+#| "venture."
+msgid "Invite developers to bid for construction or interior work"
+msgstr "নির্মাণ বা ইন্টেরিয়রের কাজে ডেভেলপারদের বিডের আমন্ত্রণ"
+
+#: templates/core/how_it_works.html:57
+msgid "Host short stays where the Authority allows"
+msgstr "কর্তৃপক্ষ যেখানে অনুমতি দেয় সেখানে শর্ট স্টে"
+
+#: templates/core/how_it_works.html:58
+msgid "Hire services and make gate passes for guests"
+msgstr "সার্ভিস নিয়োগ ও অতিথিদের গেট পাস"
+
+#: templates/core/how_it_works.html:65
+#| msgid ""
+#| "See full details of every listing, message owners, visit and book stays."
+msgid "See full details of every listing"
+msgstr "প্রতিটি লিস্টিংয়ের পুরো বিবরণ দেখা"
+
+#: templates/core/how_it_works.html:66
+msgid "Message owners and book site visits"
+msgstr "মালিককে মেসেজ ও সাইট ভিজিট বুক"
+
+#: templates/core/how_it_works.html:67
+#| msgid "Posting a buyer request needs an active registration."
+msgid "Post a buyer request and book stays"
+msgstr "বায়ার রিকোয়েস্ট পোস্ট ও স্টে বুক"
+
+#: templates/core/how_it_works.html:68
+msgid "Renters can hire tutors, helpers and other services"
+msgstr "ভাড়াটিয়ারা টিউটর, গৃহকর্মী ও অন্য সার্ভিস নিতে পারেন"
+
+#: templates/core/how_it_works.html:75
+#| msgid "See open tenders"
+msgid "See open tenders on verified plots"
+msgstr "যাচাই করা প্লটের খোলা টেন্ডার দেখা"
+
+#: templates/core/how_it_works.html:76
+msgid "Send sealed bids and revise them before closing"
+msgstr "সিলড বিড পাঠানো ও বন্ধের আগে বদলানো"
+
+#: templates/core/how_it_works.html:77
+msgid "Run awarded projects with milestones and photos"
+msgstr "পাওয়া প্রকল্প মাইলস্টোন ও ছবি দিয়ে চালানো"
+
+#: templates/core/how_it_works.html:78
+msgid "Show your portfolio to owners"
+msgstr "মালিকদের পোর্টফোলিও দেখানো"
+
+#: templates/core/how_it_works.html:85
+msgid "Shops, agencies or individuals such as tutors and nurses"
+msgstr "দোকান, এজেন্সি বা টিউটর ও নার্সের মতো ব্যক্তি"
+
+#: templates/core/how_it_works.html:86
+msgid "Receive requests and send quotations"
+msgstr "রিকোয়েস্ট পাওয়া ও কোটেশন পাঠানো"
+
+#: templates/core/how_it_works.html:87
+msgid "Agencies post darwans and helpers on the staff board"
+msgstr "এজেন্সি স্টাফ বোর্ডে দারোয়ান ও গৃহকর্মী পোস্ট করে"
+
+#: templates/core/how_it_works.html:88
+msgid "Finish each job with the resident's completion code"
+msgstr "বাসিন্দার কমপ্লিশন কোড দিয়ে প্রতিটি কাজ শেষ"
+
+#: templates/core/how_it_works.html:90 templates/services/directory.html:24
+msgid "Offer your service"
+msgstr "আপনার সার্ভিস দিন"
+
+#: templates/core/how_it_works.html:94
+#| msgid "How it works"
+msgid "How the main things work"
+msgstr "মূল কাজগুলো কীভাবে হয়"
+
+#: templates/core/how_it_works.html:97
+#| msgid "Post a property"
+msgid "Buy or rent a property"
+msgstr "প্রপার্টি কেনা বা ভাড়া"
+
+#: templates/core/how_it_works.html:98
+#| msgid "hours to answer a request"
+msgid "Search or post a buyer request"
+msgstr "খুঁজুন বা বায়ার রিকোয়েস্ট দিন"
+
+#: templates/core/how_it_works.html:98 templates/services/request.html:49
+msgid "Message the owner"
+msgstr "মালিককে বার্তা"
+
+#: templates/core/how_it_works.html:98
+#| msgid "At the gate"
+msgid "Visit the site"
+msgstr "সরেজমিনে দেখুন"
+
+#: templates/core/how_it_works.html:98
+#| msgid "Talk and agree"
+msgid "Check papers and agree"
+msgstr "কাগজ যাচাই করে চূড়ান্ত করুন"
+
+#: templates/core/how_it_works.html:102
+#| msgid "Short stay"
+msgid "Book a short stay"
+msgstr "শর্ট স্টে বুক করুন"
+
+#: templates/core/how_it_works.html:103
+#| msgid "Change dates or guests"
+msgid "Choose dates and guests"
+msgstr "তারিখ ও অতিথি বাছুন"
+
+#: templates/core/how_it_works.html:103
+#| msgid "Dates held for you"
+msgid "Pay; dates are held for you"
+msgstr "পেমেন্ট দিন; তারিখ আপনার জন্য রাখা হয়"
+
+#: templates/core/how_it_works.html:103
+msgid "Add guest names and ID"
+msgstr "অতিথির নাম ও পরিচয়পত্র দিন"
+
+#: templates/core/how_it_works.html:103
+msgid "Enter with your gate pass"
+msgstr "গেট পাস দিয়ে প্রবেশ করুন"
+
+#: templates/core/how_it_works.html:104
+#| msgid "Stays"
+msgid "See stays"
+msgstr "স্টে দেখুন"
+
+#: templates/core/how_it_works.html:107
+#| msgid "Fire service"
+msgid "Hire a service or tutor"
+msgstr "সার্ভিস বা টিউটর নিন"
+
+#: templates/core/how_it_works.html:108
+msgid "Send a request with a small fee"
+msgstr "ছোট ফি দিয়ে রিকোয়েস্ট পাঠান"
+
+#: templates/core/how_it_works.html:108
+#| msgid "No quotations."
+msgid "Compare quotations"
+msgstr "কোটেশন তুলনা করুন"
+
+#: templates/core/how_it_works.html:108
+msgid "Track the work"
+msgstr "কাজের অগ্রগতি দেখুন"
+
+#: templates/core/how_it_works.html:108
+msgid "Give the completion code and review"
+msgstr "কমপ্লিশন কোড দিন ও রিভিউ লিখুন"
+
+#: templates/core/how_it_works.html:109
+#| msgid "Search services"
+msgid "See services"
+msgstr "সার্ভিস দেখুন"
+
+#: templates/core/how_it_works.html:112
+#| msgid "Owner : developer"
+msgid "Build with a developer"
+msgstr "ডেভেলপারকে দিয়ে নির্মাণ"
+
+#: templates/core/how_it_works.html:113
+#| msgid "See open tenders"
+msgid "Owner opens a tender"
+msgstr "মালিক টেন্ডার খোলেন"
+
+#: templates/core/how_it_works.html:113
+#| msgid "Developer tenders"
+msgid "Developers send sealed bids"
+msgstr "ডেভেলপাররা সিলড বিড পাঠান"
+
+#: templates/core/how_it_works.html:113
+msgid "Compare and award"
+msgstr "তুলনা করে কাজ দিন"
+
+#: templates/core/how_it_works.html:113
+#| msgid "Close with handover"
+msgid "Follow milestones to handover"
+msgstr "মাইলস্টোন ধরে হস্তান্তর পর্যন্ত"
+
+#: templates/core/how_it_works.html:117
+#| msgid "Need a darwan, bua or driver?"
+msgid "Get a darwan or helper"
+msgstr "দারোয়ান বা গৃহকর্মী নিন"
+
+#: templates/core/how_it_works.html:118
+#| msgid "how many people"
+msgid "Post how many people you need"
+msgstr "কতজন দরকার পোস্ট করুন"
+
+#: templates/core/how_it_works.html:118
+msgid "Agencies reply by message"
+msgstr "এজেন্সি মেসেজে উত্তর দেয়"
+
+#: templates/core/how_it_works.html:118
+msgid "Meet them and check papers"
+msgstr "দেখা করে কাগজ যাচাই করুন"
+
+#: templates/core/how_it_works.html:118
+#| msgid "Message the agency"
+msgid "Sign with the agency"
+msgstr "এজেন্সির সাথে চুক্তি করুন"
+
+#: templates/core/how_it_works.html:125
 msgid ""
-"Post, bid, book, message and request services until your registration is due"
-" for renewal."
+"NID, mobile and email are confirmed, and officers review papers before "
+"anyone can post or bid."
 msgstr ""
-"নবায়নের সময় না আসা পর্যন্ত পোস্ট, বিড, বুকিং, বার্তা ও সেবার অনুরোধ করুন।"
+"এনআইডি, মোবাইল ও ইমেইল নিশ্চিত করা হয়, আর পোস্ট বা বিডের আগে অফিসাররা কাগজ "
+"পর্যালোচনা করেন।"
+
+#: templates/core/how_it_works.html:126
+msgid "Your number stays private"
+msgstr "আপনার নম্বর গোপন থাকে"
+
+#: templates/core/how_it_works.html:126
+msgid ""
+"People talk through messages. Phone numbers and exact addresses are shared "
+"only when both sides agree."
+msgstr ""
+"সবাই মেসেজে কথা বলেন। দুই পক্ষ রাজি হলেই শুধু ফোন নম্বর ও সঠিক ঠিকানা দেওয়া"
+" হয়।"
+
+#: templates/core/how_it_works.html:127
+#| msgid "Payments and receipts"
+msgid "Payments with receipts"
+msgstr "রসিদসহ পেমেন্ট"
+
+#: templates/core/how_it_works.html:127
+msgid ""
+"Every fee and booking is paid through SSLCommerz, and refunds go back the "
+"same way."
+msgstr ""
+"প্রতিটি ফি ও বুকিং SSLCommerz দিয়ে হয়, আর রিফান্ডও একই পথে ফেরত যায়।"
+
+#: templates/core/how_it_works.html:128
+msgid ""
+"Stays and service visits create gate passes, so security knows who is "
+"coming."
+msgstr ""
+"স্টে ও সার্ভিস ভিজিটে গেট পাস তৈরি হয়, তাই নিরাপত্তাকর্মীরা জানেন কে আসছেন।"
+
+#: templates/core/how_it_works.html:133
+#| msgid "Renew your registration"
+msgid "Renewing your registration"
+msgstr "রেজিস্ট্রেশন নবায়ন"
+
+#: templates/core/how_it_works.html:134
+msgid ""
+"Your registration is valid for the period shown at payment. We remind you "
+"before it ends. Renew early and the new period starts when the current one "
+"ends, so you lose no days."
+msgstr ""
+"পেমেন্টের সময় দেখানো মেয়াদ পর্যন্ত রেজিস্ট্রেশন বৈধ। শেষ হওয়ার আগে মনে "
+"করিয়ে দেওয়া হয়। আগে নবায়ন করলে চলতি মেয়াদ শেষে নতুন মেয়াদ শুরু হয়, "
+"তাই একদিনও নষ্ট হয় না।"
+
+#: templates/core/how_it_works.html:135
+msgid "Fees and validity"
+msgstr "ফি ও মেয়াদ"
+
+#: templates/core/how_it_works.html:138
+msgid "Still have a question?"
+msgstr "আরও প্রশ্ন আছে?"
+
+#: templates/core/how_it_works.html:139
+msgid ""
+"Ask Jolshiri One in Bangla, English or Banglish, read the questions and "
+"answers, or contact the help desk."
+msgstr ""
+"বাংলা, ইংরেজি বা বাংলিশে জলসিঁড়ি ওয়ানকে জিজ্ঞেস করুন, প্রশ্নোত্তর পড়ুন, "
+"বা হেল্প ডেস্কে যোগাযোগ করুন।"
 
 #: templates/core/privacy.html:2 templates/core/privacy.html:4
 msgid "Privacy policy"
@@ -9832,6 +10155,10 @@ msgstr "অ্যাকাউন্ট"
 msgid "Renew your registration"
 msgstr "আপনার নিবন্ধন নবায়ন করুন"
 
+#: templates/payments/checkout.html:5
+msgid "Pay the registration fee"
+msgstr "নিবন্ধন ফি পরিশোধ করুন"
+
 #: templates/payments/checkout.html:6
 msgid "Demo payment mode"
 msgstr "ডেমো পেমেন্ট মোড"
@@ -10055,12 +10382,10 @@ msgid "Nearest to me"
 msgstr "আমার সবচেয়ে কাছে"
 
 #: templates/places/map.html:22
-#| msgid "per hour"
 msgid "Open 24 hours"
 msgstr "২৪ ঘণ্টা খোলা"
 
 #: templates/places/map.html:25
-#| msgid "Dimensions"
 msgid "Directions"
 msgstr "দিকনির্দেশনা"
 
@@ -10069,7 +10394,6 @@ msgid "Call"
 msgstr "কল"
 
 #: templates/places/map.html:26
-#| msgid "No papers yet."
 msgid "No places added yet"
 msgstr "এখনো কোনো জায়গা যোগ হয়নি"
 
@@ -10090,7 +10414,6 @@ msgid "Individual"
 msgstr "ব্যক্তি"
 
 #: templates/services/_shop.html:6 templates/services/shop.html:9
-#| msgid "emergency"
 msgid "Agency"
 msgstr "এজেন্সি"
 
@@ -10126,13 +10449,11 @@ msgid "h"
 msgstr "ঘণ্টা"
 
 #: templates/services/_staff_need_card.html:2
-#| msgid "Still needed:"
 msgid "needed"
 msgstr "জন দরকার"
 
 #: templates/services/_staff_need_card.html:6
 #: templates/services/_staff_offer_card.html:7
-#| msgid "month"
 msgid "month each"
 msgstr "মাস, জনপ্রতি"
 
@@ -10142,13 +10463,11 @@ msgid "from %(d)s"
 msgstr "%(d)s থেকে"
 
 #: templates/services/_staff_offer_card.html:2
-#| msgid "Ready"
 msgid "ready"
 msgstr "জন প্রস্তুত"
 
 #: templates/services/_staff_offer_card.html:6
 #, python-format
-#| msgid "%(n)s years"
 msgid "%(n)s+ year experience"
 msgid_plural "%(n)s+ years experience"
 msgstr[0] "%(n)s+ বছরের অভিজ্ঞতা"
@@ -10201,17 +10520,14 @@ msgid "What do you need? e.g. math tutor, bua, AC repair"
 msgstr "কী দরকার? যেমন গণিত টিউটর, বুয়া, এসি মেরামত"
 
 #: templates/services/directory.html:12
-#| msgid "Home services"
 msgid "Search services"
 msgstr "সার্ভিস খুঁজুন"
 
 #: templates/services/directory.html:21
-#| msgid "Service providers"
 msgid "verified providers"
 msgstr "যাচাই করা সেবাদাতা"
 
 #: templates/services/directory.html:22
-#| msgid "Service request"
 msgid "service groups"
 msgstr "সার্ভিস গ্রুপ"
 
@@ -10220,17 +10536,10 @@ msgid "staff posts by agencies"
 msgstr "এজেন্সির স্টাফ পোস্ট"
 
 #: templates/services/directory.html:24
-#| msgid "My services"
 msgid "Manage my services"
 msgstr "আমার সার্ভিস সামলান"
 
-#: templates/services/directory.html:24
-#| msgid "My services"
-msgid "Offer your service"
-msgstr "আপনার সার্ভিস দিন"
-
 #: templates/services/directory.html:27
-#| msgid "Browse shops"
 msgid "Browse by group"
 msgstr "গ্রুপ অনুযায়ী দেখুন"
 
@@ -10251,12 +10560,10 @@ msgid "See them on the map and get directions from where you are."
 msgstr "ম্যাপে দেখুন আর আপনার জায়গা থেকে দিকনির্দেশনা নিন।"
 
 #: templates/services/directory.html:62
-#| msgid "property type"
 msgid "Provider type"
 msgstr "সেবাদাতার ধরন"
 
 #: templates/services/directory.html:64
-#| msgid "Shop"
 msgid "Shops"
 msgstr "দোকান"
 
@@ -10269,7 +10576,6 @@ msgid "Individuals"
 msgstr "ব্যক্তি"
 
 #: templates/services/directory.html:69
-#| msgid "Service provider"
 msgid "Female provider"
 msgstr "মহিলা সেবাদাতা"
 
@@ -10278,7 +10584,6 @@ msgid "Takes emergencies"
 msgstr "জরুরি কাজ নেয়"
 
 #: templates/services/directory.html:71
-#| msgid "Clear chat"
 msgid "Clear all"
 msgstr "সব মুছুন"
 
@@ -10288,21 +10593,17 @@ msgid "Results for “%(q)s”"
 msgstr "“%(q)s”-এর ফলাফল"
 
 #: templates/services/directory.html:74
-#| msgid "Service providers"
 msgid "Top rated providers"
 msgstr "সেরা রেটিংয়ের সেবাদাতা"
 
 #: templates/services/directory.html:75
 #, python-format
-#| msgid "%(n)s bid"
-#| msgid_plural "%(n)s bids"
 msgid "%(n)s provider"
 msgid_plural "%(n)s providers"
 msgstr[0] "%(n)s জন সেবাদাতা"
 msgstr[1] "%(n)s জন সেবাদাতা"
 
 #: templates/services/directory.html:77
-#| msgid "No shop for this yet"
 msgid "No provider for this yet"
 msgstr "এর জন্য এখনো কোনো সেবাদাতা নেই"
 
@@ -10620,10 +10921,6 @@ msgstr "সরাসরি দোকানকে পরিশোধ"
 msgid "Message the shop"
 msgstr "দোকানকে বার্তা"
 
-#: templates/services/request.html:49
-msgid "Message the owner"
-msgstr "মালিককে বার্তা"
-
 #: templates/services/request.html:50
 msgid "Until"
 msgstr "পর্যন্ত"
@@ -10661,7 +10958,6 @@ msgid "A problem with this?"
 msgstr "এ নিয়ে কোনো সমস্যা?"
 
 #: templates/services/shop.html:8
-#| msgid "Verified, licence checked"
 msgid "Verified, NID checked"
 msgstr "যাচাই করা, এনআইডি দেখা হয়েছে"
 
@@ -10711,19 +11007,15 @@ msgid "Propose yearly maintenance"
 msgstr "বার্ষিক রক্ষণাবেক্ষণের প্রস্তাব"
 
 #: templates/services/shop.html:15
-#| msgid ""
-#| "Guide prices only. The shop sends a quotation after seeing your request."
 msgid ""
 "Guide prices only. The provider sends a quotation after seeing your request."
 msgstr "এগুলো আনুমানিক দাম। আপনার রিকোয়েস্ট দেখে সেবাদাতা কোটেশন পাঠাবেন।"
 
 #: templates/services/shop.html:16
-#| msgid "Still available"
 msgid "Staff available now"
 msgstr "এখন যে কর্মী আছেন"
 
 #: templates/services/shop.html:17
-#| msgid "Report this conversation"
 msgid "Report this provider"
 msgstr "এই সেবাদাতাকে রিপোর্ট করুন"
 
@@ -10745,18 +11037,15 @@ msgstr ""
 
 #: templates/services/staff_board.html:12 templates/services/staff_form.html:2
 #: templates/services/staff_form.html:7
-#| msgid "available from"
 msgid "Post available staff"
 msgstr "প্রস্তুত কর্মী পোস্ট করুন"
 
 #: templates/services/staff_board.html:13 templates/services/staff_form.html:2
 #: templates/services/staff_form.html:7
-#| msgid "Post what you want"
 msgid "Post what you need"
 msgstr "কী দরকার পোস্ট করুন"
 
 #: templates/services/staff_board.html:14
-#| msgid "Register your company"
 msgid "Register your agency"
 msgstr "আপনার এজেন্সি রেজিস্টার করুন"
 
@@ -10786,27 +11075,22 @@ msgstr ""
 "লোকদের সাথে দেখা করুন, কাগজ যাচাই করুন, তারপর এজেন্সির সাথে চুক্তি করুন"
 
 #: templates/services/staff_board.html:24
-#| msgid "Your stays"
 msgid "Your posts"
 msgstr "আপনার পোস্ট"
 
 #: templates/services/staff_board.html:24
-#| msgid "Show"
 msgid "Shown"
 msgstr "দেখানো হচ্ছে"
 
 #: templates/services/staff_board.html:31
-#| msgid "No shop for this yet"
 msgid "No staff posted for this yet"
 msgstr "এর জন্য এখনো কোনো কর্মী পোস্ট হয়নি"
 
 #: templates/services/staff_board.html:32
-#| msgid "No open tenders right now"
 msgid "No open needs right now"
 msgstr "এখন কোনো খোলা দরকার নেই"
 
 #: templates/services/staff_form.html:7
-#| msgid "staff note"
 msgid "Edit staff post"
 msgstr "স্টাফ পোস্ট এডিট করুন"
 
@@ -10827,7 +11111,6 @@ msgstr ""
 "থাকবে।"
 
 #: templates/services/staff_form.html:10
-#| msgid "Post request"
 msgid "Post need"
 msgstr "দরকার পোস্ট করুন"
 
@@ -10841,29 +11124,24 @@ msgid "pay per person up to"
 msgstr "জনপ্রতি বেতন সর্বোচ্চ"
 
 #: templates/services/staff_need.html:15
-#| msgid "Requests"
 msgid "Requirements"
 msgstr "শর্ত"
 
 #: templates/services/staff_need.html:17
 #, python-format
-#| msgid "Posted by %(n)s, %(t)s ago · shown until %(d)s"
 msgid "Posted by %(a)s, %(t)s ago · shown until %(d)s"
 msgstr "%(a)s পোস্ট করেছেন, %(t)s আগে · দেখানো হবে %(d)s পর্যন্ত"
 
 #: templates/services/staff_need.html:17
 #, python-format
-#| msgid "start from"
 msgid "start from %(d)s"
 msgstr "%(d)s থেকে শুরু"
 
 #: templates/services/staff_need.html:19
-#| msgid "I found one"
 msgid "We found people"
 msgstr "লোক পেয়ে গেছি"
 
 #: templates/services/staff_need.html:20
-#| msgid "Review your stay"
 msgid "Offer your staff"
 msgstr "আপনার কর্মী প্রস্তাব করুন"
 
@@ -10876,52 +11154,42 @@ msgid "Agencies with staff for this"
 msgstr "এর জন্য কর্মী আছে এমন এজেন্সি"
 
 #: templates/services/staff_offer.html:13
-#| msgid "our reference"
 msgid "years experience"
 msgstr "বছরের অভিজ্ঞতা"
 
 #: templates/services/staff_offer.html:14
-#| msgid "Contact person"
 msgid "monthly pay per person"
 msgstr "জনপ্রতি মাসিক বেতন"
 
 #: templates/services/staff_offer.html:16
-#| msgid "Notifications"
 msgid "Qualifications"
 msgstr "যোগ্যতা"
 
 #: templates/services/staff_offer.html:17
-#| msgid "View details"
 msgid "More details"
 msgstr "আরও বিস্তারিত"
 
 #: templates/services/staff_offer.html:18
-#| msgid "sectors served"
 msgid "Sectors served"
 msgstr "যে সেক্টরে কাজ করে"
 
 #: templates/services/staff_offer.html:18
-#| msgid "all sectors"
 msgid "All sectors"
 msgstr "সব সেক্টর"
 
 #: templates/services/staff_offer.html:21
-#| msgid "Close this project?"
 msgid "Hide this post"
 msgstr "পোস্ট লুকান"
 
 #: templates/services/staff_offer.html:22
-#| msgid "Message the buyer"
 msgid "Message the agency"
 msgstr "এজেন্সিকে মেসেজ করুন"
 
 #: templates/services/staff_offer.html:23
-#| msgid "Log in to contact support"
 msgid "Log in to contact"
 msgstr "যোগাযোগ করতে লগইন করুন"
 
 #: templates/services/staff_offer.html:24
-#| msgid "Saving needs an active registration."
 msgid "Contacting needs an active registration."
 msgstr "যোগাযোগ করতে সক্রিয় রেজিস্ট্রেশন লাগবে।"
 
@@ -11965,8 +12233,6 @@ msgid "only for these service provider types"
 msgstr "শুধু এই ধরনের সেবাদাতার জন্য"
 
 #: verification/models.py:29
-#| msgid ""
-#| "Comma separated (owner,visitor,developer,service). Empty means all."
 msgid "Comma separated: shop, company, individual. Empty means all."
 msgstr "কমা দিয়ে লিখুন: shop, company, individual। খালি মানে সবার জন্য।"
 

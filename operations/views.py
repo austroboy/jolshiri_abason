@@ -48,7 +48,7 @@ def help_center(request):
 
 def page(request, slug):
     p = get_object_or_404(Page, slug=slug, is_published=True)
-    return render(request, "operations/page.html", {"p": p, "html": logic.render_text(p.body)})
+    return render(request, "operations/page.html", {"p": p, "html": logic.render_text(p.l_body)})
 
 
 # ------------------------------------------------------------------ member: support and disputes

@@ -110,8 +110,8 @@ class GatePassForm(Styled, forms.ModelForm):
 class PageForm(Styled, forms.ModelForm):
     class Meta:
         model = Page
-        fields = ["title", "slug", "summary", "body", "is_published", "in_footer", "order"]
-        widgets = {"body": forms.Textarea(attrs={"rows": 18})}
+        fields = ["title", "slug", "summary", "body", "title_bn", "summary_bn", "body_bn", "is_published", "in_footer", "order"]
+        widgets = {"body": forms.Textarea(attrs={"rows": 18}), "body_bn": forms.Textarea(attrs={"rows": 18})}
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)

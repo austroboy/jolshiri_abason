@@ -280,6 +280,10 @@ class Page(models.Model):
     summary = models.CharField(_("short summary"), max_length=255, blank=True)
     body = models.TextField(_("text"), help_text=_("Plain text. A line starting with ## is a heading, - starts a list item, "
                                                    "**words** are bold. Leave an empty line between paragraphs."))
+    title_bn = models.CharField(_("title in Bangla"), max_length=150, blank=True)
+    summary_bn = models.CharField(_("short summary in Bangla"), max_length=255, blank=True)
+    body_bn = models.TextField(_("text in Bangla"), blank=True, help_text=_("Shown when the reader chooses Bangla. "
+                                                                             "Leave empty to show the English text."))
     is_published = models.BooleanField(_("published"), default=True)
     in_footer = models.BooleanField(_("link in the footer"), default=False)
     order = models.PositiveSmallIntegerField(default=0)
@@ -289,6 +293,22 @@ class Page(models.Model):
     class Meta:
         ordering = ["order", "title"]
         permissions = [("edit_content", "Can edit pages, help and notices")]
+
+    def _bn(self):
+        from django.utils.translation import get_language
+        return (get_language() or "").startswith("bn")
+
+    @property
+    def l_title(self):
+        return self.title_bn if self._bn() and self.title_bn else self.title
+
+    @property
+    def l_summary(self):
+        return self.summary_bn if self._bn() and self.body_bn and self.summary_bn else self.summary
+
+    @property
+    def l_body(self):
+        return self.body_bn if self._bn() and self.body_bn else self.body
 
     def __str__(self):
         return self.title

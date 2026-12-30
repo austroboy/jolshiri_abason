@@ -97,6 +97,8 @@ class Command(BaseCommand):
         self.services_demo()
         from places import demo as places_demo
         places_demo.install()
+        from operations import page_bn
+        page_bn.install()
         self.chats()
         self.finance_staff()
         from operations import demo as ops_demo

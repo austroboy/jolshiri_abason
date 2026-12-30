@@ -119,7 +119,7 @@ class StaticPage(TemplateView):
         from operations.models import Page
         p = Page.objects.filter(slug=self.slug, is_published=True).first() if self.slug else None
         if p:
-            return render(request, "operations/page.html", {"p": p, "html": render_text(p.body)})
+            return render(request, "operations/page.html", {"p": p, "html": render_text(p.l_body)})
         return super().get(request, *args, **kwargs)
 
 

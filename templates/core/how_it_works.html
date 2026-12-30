@@ -1,12 +1,143 @@
-{% extends "core/_static.html" %}{% load i18n %}
+{% extends "base.html" %}{% load i18n %}
 {% block title %}{% trans "How it works" %}{% endblock %}
-{% block prose %}
-<h1>{% trans "How it works" %}</h1>
-<ol class="steps">
-  <li><b>{% trans "Create your identity" %}</b><span>{% trans "Register with your name, email and mobile, and confirm both with a code." %}</span></li>
-  <li><b>{% trans "Choose an account type" %}</b><span>{% trans "Owner, visitor, developer or service provider. You can add the others later with the same email." %}</span></li>
-  <li><b>{% trans "Pay the registration fee" %}</b><span>{% trans "Pay securely by card, mobile banking or internet banking through SSLCommerz." %}</span></li>
-  <li><b>{% trans "Get verified" %}</b><span>{% trans "Upload your documents. An officer checks them before your posts go public." %}</span></li>
-  <li><b>{% trans "Use your dashboard" %}</b><span>{% trans "Post, bid, book, message and request services until your registration is due for renewal." %}</span></li>
+{% block shell_class %}{% if active_profile %}shell-wide{% else %}shell-guest{% endif %}{% endblock %}
+{% block rightbar %}{% endblock %}
+{% block content %}
+<section class="hw-hero">
+  <div>
+    <h1>{% trans "How Jolshiri Abashon works" %}</h1>
+    <p>{% trans "One login, four kinds of account, every member checked. Here is the whole path from sign-up to your first deal." %}</p>
+    <div class="btn-row">
+      {% if not user.is_authenticated %}<a class="btn btn-primary btn-lg" href="{% url 'accounts:register' %}">{% trans "Create your login" %}</a>{% endif %}
+      <a class="btn btn-ghost-light btn-lg" href="{% url 'payments:fees' %}">{% trans "See fees" %}</a>
+    </div>
+  </div>
+  <ul class="hw-facts">
+    <li><b>4</b><span>{% trans "account types under one email" %}</span></li>
+    <li><b>{% trans "2 days" %}</b><span>{% trans "usual time to check your papers" %}</span></li>
+    <li><b>100%</b><span>{% trans "payments through SSLCommerz with a receipt" %}</span></li>
+  </ul>
+</section>
+
+<h2 class="hw-h2">{% trans "Four steps to start" %}</h2>
+<ol class="hw-track">
+  <li>
+    <span class="hw-ic"><svg><use href="#i-user"/></svg></span>
+    <small class="hw-time">{% trans "About 2 minutes" %}</small>
+    <h3>{% trans "Create your login" %}</h3>
+    <p>{% trans "Give your name, email and mobile number and confirm both with a code. Your NID is asked for later, only for verification." %}</p>
+  </li>
+  <li>
+    <span class="hw-ic"><svg><use href="#i-users"/></svg></span>
+    <small class="hw-time">{% trans "About 1 minute" %}</small>
+    <h3>{% trans "Choose an account type" %}</h3>
+    <p>{% trans "Owner, visitor, developer or service provider. You can add the others later with the same email and switch between them." %}</p>
+  </li>
+  <li>
+    <span class="hw-ic"><svg><use href="#i-card"/></svg></span>
+    <small class="hw-time">{% trans "A few minutes" %}</small>
+    <h3>{% trans "Pay and upload papers" %}</h3>
+    <p>{% trans "Pay the registration fee by card, bKash, Nagad or internet banking, then upload the papers asked for your account type." %}</p>
+  </li>
+  <li>
+    <span class="hw-ic"><svg><use href="#i-shield"/></svg></span>
+    <small class="hw-time">{% trans "Usually within 2 working days" %}</small>
+    <h3>{% trans "Get verified and start" %}</h3>
+    <p>{% trans "An officer checks your papers. Once approved, your dashboard opens: post, bid, book, message and request services." %}</p>
+  </li>
 </ol>
+
+<h2 class="hw-h2">{% trans "What each account can do" %}</h2>
+<div class="hw-roles">
+  <article class="hw-role" style="--c:#1F6F5C">
+    <header><span class="kind-ic k-owner"><svg><use href="#i-building"/></svg></span><h3>{% trans "Owner" %}</h3></header>
+    <ul>
+      <li>{% trans "Post plots, buildings and flats for sale or rent" %}</li>
+      <li>{% trans "Invite developers to bid for construction or interior work" %}</li>
+      <li>{% trans "Host short stays where the Authority allows" %}</li>
+      <li>{% trans "Hire services and make gate passes for guests" %}</li>
+    </ul>
+    <a class="link-arrow" href="{% url 'accounts:register' %}?type=owner">{% trans "Register as owner" %}<svg><use href="#i-arrow"/></svg></a>
+  </article>
+  <article class="hw-role" style="--c:#3E8CA5">
+    <header><span class="kind-ic k-visitor"><svg><use href="#i-search"/></svg></span><h3>{% trans "Visitor" %}</h3></header>
+    <ul>
+      <li>{% trans "See full details of every listing" %}</li>
+      <li>{% trans "Message owners and book site visits" %}</li>
+      <li>{% trans "Post a buyer request and book stays" %}</li>
+      <li>{% trans "Renters can hire tutors, helpers and other services" %}</li>
+    </ul>
+    <a class="link-arrow" href="{% url 'accounts:register' %}?type=visitor">{% trans "Register as visitor" %}<svg><use href="#i-arrow"/></svg></a>
+  </article>
+  <article class="hw-role" style="--c:#B0822F">
+    <header><span class="kind-ic k-developer"><svg><use href="#i-hammer"/></svg></span><h3>{% trans "Developer" %}</h3></header>
+    <ul>
+      <li>{% trans "See open tenders on verified plots" %}</li>
+      <li>{% trans "Send sealed bids and revise them before closing" %}</li>
+      <li>{% trans "Run awarded projects with milestones and photos" %}</li>
+      <li>{% trans "Show your portfolio to owners" %}</li>
+    </ul>
+    <a class="link-arrow" href="{% url 'accounts:register' %}?type=developer">{% trans "Register your company" %}<svg><use href="#i-arrow"/></svg></a>
+  </article>
+  <article class="hw-role" style="--c:#6E5BA8">
+    <header><span class="kind-ic k-service"><svg><use href="#i-wrench"/></svg></span><h3>{% trans "Service provider" %}</h3></header>
+    <ul>
+      <li>{% trans "Shops, agencies or individuals such as tutors and nurses" %}</li>
+      <li>{% trans "Receive requests and send quotations" %}</li>
+      <li>{% trans "Agencies post darwans and helpers on the staff board" %}</li>
+      <li>{% trans "Finish each job with the resident's completion code" %}</li>
+    </ul>
+    <a class="link-arrow" href="{% url 'accounts:register' %}?type=service">{% trans "Offer your service" %}<svg><use href="#i-arrow"/></svg></a>
+  </article>
+</div>
+
+<h2 class="hw-h2">{% trans "How the main things work" %}</h2>
+<div class="hw-flows">
+  <section class="hw-flow" style="--c:#1F6F5C">
+    <h3><svg><use href="#i-building"/></svg>{% trans "Buy or rent a property" %}</h3>
+    <ol><li>{% trans "Search or post a buyer request" %}</li><li>{% trans "Message the owner" %}</li><li>{% trans "Visit the site" %}</li><li>{% trans "Check papers and agree" %}</li></ol>
+    <a href="{% url 'listings:search' %}">{% trans "Find property" %}</a>
+  </section>
+  <section class="hw-flow" style="--c:#3E8CA5">
+    <h3><svg><use href="#i-bed"/></svg>{% trans "Book a short stay" %}</h3>
+    <ol><li>{% trans "Choose dates and guests" %}</li><li>{% trans "Pay; dates are held for you" %}</li><li>{% trans "Add guest names and ID" %}</li><li>{% trans "Enter with your gate pass" %}</li></ol>
+    <a href="{% url 'stays:search' %}">{% trans "See stays" %}</a>
+  </section>
+  <section class="hw-flow" style="--c:#4C5FD5">
+    <h3><svg><use href="#i-wrench"/></svg>{% trans "Hire a service or tutor" %}</h3>
+    <ol><li>{% trans "Send a request with a small fee" %}</li><li>{% trans "Compare quotations" %}</li><li>{% trans "Track the work" %}</li><li>{% trans "Give the completion code and review" %}</li></ol>
+    <a href="{% url 'services:directory' %}">{% trans "See services" %}</a>
+  </section>
+  <section class="hw-flow" style="--c:#B0822F">
+    <h3><svg><use href="#i-hammer"/></svg>{% trans "Build with a developer" %}</h3>
+    <ol><li>{% trans "Owner opens a tender" %}</li><li>{% trans "Developers send sealed bids" %}</li><li>{% trans "Compare and award" %}</li><li>{% trans "Follow milestones to handover" %}</li></ol>
+    <a href="{% url 'bidding:tender_list' %}">{% trans "Open tenders" %}</a>
+  </section>
+  <section class="hw-flow" style="--c:#1F3A68">
+    <h3><svg><use href="#i-shield"/></svg>{% trans "Get a darwan or helper" %}</h3>
+    <ol><li>{% trans "Post how many people you need" %}</li><li>{% trans "Agencies reply by message" %}</li><li>{% trans "Meet them and check papers" %}</li><li>{% trans "Sign with the agency" %}</li></ol>
+    <a href="{% url 'services:staff_board' %}">{% trans "Staff supply board" %}</a>
+  </section>
+</div>
+
+<h2 class="hw-h2">{% trans "Why it is safe" %}</h2>
+<ul class="hw-safe">
+  <li><svg><use href="#i-id"/></svg><b>{% trans "Every member is checked" %}</b><span>{% trans "NID, mobile and email are confirmed, and officers review papers before anyone can post or bid." %}</span></li>
+  <li><svg><use href="#i-lock"/></svg><b>{% trans "Your number stays private" %}</b><span>{% trans "People talk through messages. Phone numbers and exact addresses are shared only when both sides agree." %}</span></li>
+  <li><svg><use href="#i-card"/></svg><b>{% trans "Payments with receipts" %}</b><span>{% trans "Every fee and booking is paid through SSLCommerz, and refunds go back the same way." %}</span></li>
+  <li><svg><use href="#i-gate"/></svg><b>{% trans "Guests known at the gate" %}</b><span>{% trans "Stays and service visits create gate passes, so security knows who is coming." %}</span></li>
+</ul>
+
+<div class="hw-end">
+  <section class="card pad">
+    <h3><svg><use href="#i-clock"/></svg>{% trans "Renewing your registration" %}</h3>
+    <p>{% trans "Your registration is valid for the period shown at payment. We remind you before it ends. Renew early and the new period starts when the current one ends, so you lose no days." %}</p>
+    <a class="link-arrow" href="{% url 'payments:fees' %}">{% trans "Fees and validity" %}<svg><use href="#i-arrow"/></svg></a>
+  </section>
+  <section class="card pad">
+    <h3><svg><use href="#i-help"/></svg>{% trans "Still have a question?" %}</h3>
+    <p>{% trans "Ask Jolshiri One in Bangla, English or Banglish, read the questions and answers, or contact the help desk." %}</p>
+    <div class="btn-row"><a class="btn btn-primary" href="{% url 'assistant:page' %}">{% trans "Ask Jolshiri One" %}</a><a class="btn btn-ghost" href="{% url 'operations:help' %}">{% trans "Questions and answers" %}</a></div>
+  </section>
+</div>
 {% endblock %}

@@ -117,3 +117,17 @@ class TextLengthsFitPostgresTest(TestCase):
                     if m.objects.annotate(_l=Length(f.attname)).filter(_l__gt=f.max_length).exists():
                         too_long.append(f"{m.__name__}.{f.name}")
         self.assertEqual(too_long, [])
+
+
+class BilingualPagesTests(TestCase):
+    def test_how_it_works_and_pages_in_bangla(self):
+        from operations import page_bn
+        from operations.models import Page
+        Page.objects.create(slug="terms", title="Terms of use", body="## Accounts\nOne account each.")
+        self.assertEqual(page_bn.install(), 1)
+        self.assertContains(self.client.get("/how-it-works/"), "Four steps to start")
+        self.client.cookies["django_language"] = "bn"
+        self.assertContains(self.client.get("/how-it-works/"), "শুরু করতে চারটি ধাপ")
+        r = self.client.get("/p/terms/")
+        self.assertContains(r, "ব্যবহারের শর্তাবলি")
+        self.assertNotContains(r, "One account each.")

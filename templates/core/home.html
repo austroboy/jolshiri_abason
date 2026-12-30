@@ -143,7 +143,7 @@
           <label><span>{% trans "Decimal (shotangsho)" %}</span><input class="input" type="number" min="0" step="any" data-u="decimal"></label>
           <label><span>{% trans "Bigha" %}</span><input class="input" type="number" min="0" step="any" data-u="bigha"></label>
         </div>
-        <div class="guide-grid guide-grid-1">{% for g in guides|slice:":4" %}<a class="guide" href="{% url 'operations:page' g.slug %}"><span class="rl-ic"><svg><use href="#i-file"/></svg></span><div><b>{{ g.title }}</b><small>{{ g.summary }}</small></div><svg class="guide-go"><use href="#i-arrow"/></svg></a>{% endfor %}</div>
+        <div class="guide-grid guide-grid-1">{% for g in guides|slice:":4" %}<a class="guide" href="{% url 'operations:page' g.slug %}"><span class="rl-ic"><svg><use href="#i-file"/></svg></span><div><b>{{ g.l_title }}</b><small>{{ g.l_summary }}</small></div><svg class="guide-go"><use href="#i-arrow"/></svg></a>{% endfor %}</div>
       </div>
       <div class="card pad emi emi-big" data-emi data-free>
         <h3>{% trans "Home loan (EMI) calculator" %}</h3>
