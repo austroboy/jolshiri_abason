@@ -16,7 +16,7 @@
 <meta name="theme-color" content="#0F3D3E">
 {% block head %}{% endblock %}
 </head>
-<body class="{% block body_class %}{% endblock %}">
+<body id="top" class="{% block body_class %}{% endblock %}">
 {% include "partials/icons.html" %}
 {% include "partials/topbar.html" %}
 {% block page %}
@@ -30,17 +30,34 @@
 </div>
 {% endblock %}
 <footer class="footer2">
+  <div class="wrap">
+    <section class="f2-ask">
+      <img src="{% static 'img/jolshiri-one-avatar.png' %}" alt="" width="64" height="64">
+      <div><b>{% trans "Have a question about Jolshiri?" %}</b><p>{% trans "Ask Jolshiri One in Bangla, English or Banglish, any time. It knows listings, stays, services, fees and the map." %}</p></div>
+      <div class="f2-ask-btns"><a class="btn btn-primary" href="{% url 'assistant:page' %}"><svg><use href="#i-sparkle"/></svg>{% trans "Ask Jolshiri One" %}</a><a class="btn btn-ghost-light" href="{% url 'operations:help' %}">{% trans "Help desk" %}</a></div>
+    </section>
+  </div>
   <div class="wrap footer2-in">
     <div class="f2-brand">
-      <a class="brand" href="{% url 'core:home' %}"><img src="{% static 'img/logo.svg' %}" alt="" width="34" height="34"><span>{{ site.site_name }}</span></a>
-      <p>{{ site.tagline }}</p>
-      <div class="f2-pay"><span><svg><use href="#i-lock"/></svg>SSLCommerz</span><span>bKash</span><span>Nagad</span><span>Visa</span><span>Mastercard</span></div>
+      <a class="brand" href="{% url 'core:home' %}"><img src="{% static 'img/logo.svg' %}" alt="" width="38" height="38"><span>{{ site.site_name }}</span></a>
+      <p>{% trans site.tagline %}</p>
+      <ul class="f2-contact">
+        {% if site.support_phone %}<li><svg><use href="#i-phone"/></svg><a href="tel:{{ site.support_phone|cut:' ' }}">{{ site.support_phone }}</a></li>{% endif %}
+        {% if site.support_email %}<li><svg><use href="#i-mail"/></svg><a href="mailto:{{ site.support_email }}">{{ site.support_email }}</a></li>{% endif %}
+        <li><svg><use href="#i-pin"/></svg><a href="{% url 'places:map' %}">{% trans "Jolshiri Abashon, Rupganj, Narayanganj" %}</a></li>
+      </ul>
+      {% get_current_language as LANG %}
+      <form action="{% url 'set_language' %}" method="post" class="f2-lang">{% csrf_token %}<input type="hidden" name="next" value="{{ request.get_full_path }}">
+        <button name="language" value="en" class="{% if LANG != 'bn' %}on{% endif %}">English</button><button name="language" value="bn" class="{% if LANG == 'bn' %}on{% endif %}">বাংলা</button>
+      </form>
     </div>
-    <nav><b>{% trans "Platform" %}</b><a href="{% url 'listings:search' %}">{% trans "Properties" %}</a><a href="{% url 'stays:search' %}">{% trans "Stays" %}</a><a href="{% url 'services:directory' %}">{% trans "Services" %}</a><a href="{% url 'services:staff_board' %}">{% trans "Staff supply board" %}</a><a href="{% url 'places:map' %}">{% trans "Map of Jolshiri" %}</a><a href="{% url 'listings:wanted_list' %}">{% trans "Buyer requests" %}</a><a href="{% url 'core:tools' %}">{% trans "Calculators and guides" %}</a><a href="{% url 'payments:fees' %}">{% trans "Fees" %}</a></nav>
-    <nav><b>{% trans "About" %}</b><a href="{% url 'core:about' %}">{% trans "About" %}</a><a href="{% url 'core:how_it_works' %}">{% trans "How it works" %}</a>{% for fp in footer_pages %}<a href="{% url 'operations:page' fp.slug %}">{{ fp.l_title }}</a>{% endfor %}</nav>
-    <nav><b>{% trans "Help" %}</b><a href="{% url 'operations:help' %}">{% trans "Questions and answers" %}</a>{% if site.support_phone %}<a href="tel:{{ site.support_phone|cut:' ' }}">{{ site.support_phone }}</a>{% endif %}{% if site.support_email %}<a href="mailto:{{ site.support_email }}">{{ site.support_email }}</a>{% endif %}<a href="{% url 'core:terms' %}">{% trans "Terms" %}</a><a href="{% url 'core:privacy' %}">{% trans "Privacy" %}</a></nav>
+    <nav><b>{% trans "Property" %}</b><a href="{% url 'listings:search' %}">{% trans "Properties" %}</a><a href="{% url 'listings:search' %}?purpose=rent">{% trans "Flats for rent" %}</a><a href="{% url 'listings:wanted_list' %}">{% trans "Buyer requests" %}</a><a href="{% url 'bidding:tender_list' %}">{% trans "Developer tenders" %}</a><a href="{% url 'core:tools' %}">{% trans "Calculators and guides" %}</a></nav>
+    <nav><b>{% trans "Living here" %}</b><a href="{% url 'stays:search' %}">{% trans "Stays" %}</a><a href="{% url 'services:directory' %}">{% trans "Services" %}</a><a href="{% url 'services:staff_board' %}">{% trans "Staff supply board" %}</a><a href="{% url 'places:map' %}">{% trans "Map of Jolshiri" %}</a></nav>
+    <nav><b>{% trans "About" %}</b><a href="{% url 'core:about' %}">{% trans "About" %}</a><a href="{% url 'core:how_it_works' %}">{% trans "How it works" %}</a><a href="{% url 'payments:fees' %}">{% trans "Fees" %}</a>{% for fp in footer_pages %}<a href="{% url 'operations:page' fp.slug %}">{{ fp.l_title }}</a>{% endfor %}</nav>
+    <nav><b>{% trans "Help" %}</b><a href="{% url 'operations:help' %}">{% trans "Questions and answers" %}</a><a href="{% url 'core:terms' %}">{% trans "Terms" %}</a><a href="{% url 'core:privacy' %}">{% trans "Privacy" %}</a>{% if not user.is_authenticated %}<a href="{% url 'accounts:register' %}">{% trans "Register" %}</a><a href="{% url 'accounts:login' %}">{% trans "Log in" %}</a>{% endif %}</nav>
   </div>
-  <div class="wrap f2-base"><span>© {% now "Y" %} {{ site.site_name }}</span><span>{% trans "Payments are processed by SSLCommerz. Card details never reach this site." %}</span></div>
+  <div class="wrap f2-pay-row"><span class="f2-pay-label"><svg><use href="#i-lock"/></svg>{% trans "Pay securely with" %}</span><div class="f2-pay"><span>SSLCommerz</span><span>bKash</span><span>Nagad</span><span>Rocket</span><span>Visa</span><span>Mastercard</span><span>{% trans "Internet banking" %}</span></div></div>
+  <div class="wrap f2-base"><span>© {% now "Y" %} {{ site.site_name }}. {% trans "Card details never reach this site." %}</span><a class="f2-top" href="#top"><svg><use href="#i-arrowup"/></svg>{% trans "Back to top" %}</a></div>
 </footer>
 {% block assistant %}{% include "assistant/_widget.html" %}{% endblock %}
 <script src="{% static 'js/app.js' %}" defer></script>

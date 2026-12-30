@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Jolshiri Abashon 1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-30 22:39+0600\n"
+"POT-Creation-Date: 2026-12-30 22:52+0600\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -1811,7 +1811,7 @@ msgstr "জলসিঁড়ি ওয়ান"
 msgid "Calculators"
 msgstr "ক্যালকুলেটর"
 
-#: core/templatetags/platform_tags.py:12 templates/base.html:39
+#: core/templatetags/platform_tags.py:12 templates/base.html:55
 #: templates/places/map.html:2
 msgid "Map of Jolshiri"
 msgstr "জলসিঁড়ির ম্যাপ"
@@ -1828,13 +1828,14 @@ msgid "Find property"
 msgstr "প্রপার্টি খুঁজুন"
 
 #: core/templatetags/platform_tags.py:16 core/templatetags/platform_tags.py:31
-#: templates/base.html:39 templates/core/home.html:125
+#: templates/base.html:54 templates/core/home.html:125
 #: templates/listings/search.html:13 templates/listings/wanted_list.html:2
 #: templates/listings/wanted_list.html:6
 msgid "Buyer requests"
 msgstr "বায়ার রিকোয়েস্ট"
 
-#: core/templatetags/platform_tags.py:17 templates/bidding/my_tenders.html:4
+#: core/templatetags/platform_tags.py:17 templates/base.html:54
+#: templates/bidding/my_tenders.html:4
 msgid "Developer tenders"
 msgstr "ডেভেলপার টেন্ডার"
 
@@ -1870,14 +1871,14 @@ msgid "Service requests"
 msgstr "সেবার অনুরোধ"
 
 #: core/templatetags/platform_tags.py:24 core/templatetags/platform_tags.py:36
-#: templates/base.html:39 templates/core/home.html:20
+#: templates/base.html:55 templates/core/home.html:20
 #: templates/operations/reviews.html:5 templates/partials/topbar.html:11
 #: templates/services/directory.html:2
 msgid "Services"
 msgstr "সেবা"
 
 #: core/templatetags/platform_tags.py:25 core/templatetags/platform_tags.py:37
-#: core/templatetags/platform_tags.py:50 templates/base.html:39
+#: core/templatetags/platform_tags.py:50 templates/base.html:55
 #: templates/core/how_it_works.html:119 templates/services/directory.html:39
 #: templates/services/staff_board.html:2 templates/services/staff_board.html:9
 #: templates/services/staff_form.html:5 templates/services/staff_need.html:5
@@ -1993,6 +1994,10 @@ msgstr "ফাইলটি %(n)s MB-এর চেয়ে বড়।"
 #: core/validators.py:17
 msgid "Photo is larger than 15 MB."
 msgstr "ছবিটি ১৫ MB-এর চেয়ে বড়।"
+
+#: core/views.py:4
+msgid "Property, developers, stays and services for Jolshiri Abashon"
+msgstr "জলসিঁড়ি আবাসনের প্রপার্টি, ডেভেলপার, স্টে ও সার্ভিস"
 
 #: listings/forms.py:28
 msgid "About the property"
@@ -2773,7 +2778,7 @@ msgstr "রিকোয়েস্ট বন্ধ করা হয়েছে
 msgid "General"
 msgstr "সাধারণ"
 
-#: messaging/models.py:24 messaging/models.py:63
+#: messaging/models.py:24 messaging/models.py:63 templates/base.html:54
 msgid "Property"
 msgstr "প্রপার্টি"
 
@@ -3308,17 +3313,14 @@ msgstr ""
 "গাঢ় হবে। অনুচ্ছেদের মাঝে একটি ফাঁকা লাইন রাখুন।"
 
 #: operations/models.py:283
-#| msgid "name in Bangla"
 msgid "title in Bangla"
 msgstr "বাংলায় শিরোনাম"
 
 #: operations/models.py:284
-#| msgid "short summary"
 msgid "short summary in Bangla"
 msgstr "বাংলায় সংক্ষিপ্ত সারাংশ"
 
 #: operations/models.py:285
-#| msgid "name in Bangla"
 msgid "text in Bangla"
 msgstr "বাংলায় লেখা"
 
@@ -4557,7 +4559,7 @@ msgstr "প্ল্যাটফর্ম কমিশন (%)"
 msgid "who bears the gateway charge"
 msgstr "গেটওয়ে চার্জ কে বহন করবে"
 
-#: stays/models.py:26 templates/base.html:39
+#: stays/models.py:26
 msgid "Platform"
 msgstr "প্ল্যাটফর্ম"
 
@@ -6039,8 +6041,8 @@ msgstr ""
 "পারেন।"
 
 #: templates/accounts/login.html:2 templates/accounts/login.html:10
-#: templates/accounts/register.html:10 templates/core/home.html:198
-#: templates/partials/topbar.html:49
+#: templates/accounts/register.html:10 templates/base.html:57
+#: templates/core/home.html:198 templates/partials/topbar.html:49
 msgid "Log in"
 msgstr "লগ ইন"
 
@@ -6104,8 +6106,8 @@ msgstr "যাচাইকৃত"
 msgid "Member since"
 msgstr "সদস্য হয়েছেন"
 
-#: templates/accounts/register.html:2 templates/core/home.html:173
-#: templates/partials/topbar.html:50
+#: templates/accounts/register.html:2 templates/base.html:57
+#: templates/core/home.html:173 templates/partials/topbar.html:50
 msgid "Register"
 msgstr "নিবন্ধন"
 
@@ -6234,7 +6236,7 @@ msgid "Thanks for the feedback"
 msgstr "মতামতের জন্য ধন্যবাদ"
 
 #: templates/assistant/_widget.html:7 templates/assistant/_widget.html:8
-#: templates/core/how_it_works.html:140
+#: templates/base.html:37 templates/core/how_it_works.html:140
 msgid "Ask Jolshiri One"
 msgstr "জলসিঁড়ি ওয়ানকে জিজ্ঞেস করুন"
 
@@ -6289,12 +6291,46 @@ msgid "Your smart companion for Jolshiri. Ask in Bangla, English or Banglish."
 msgstr ""
 "জলসিঁড়ির জন্য আপনার স্মার্ট সঙ্গী। বাংলা, ইংরেজি বা বাংলিশে জিজ্ঞেস করুন।"
 
-#: templates/base.html:39 templates/core/home.html:222
+#: templates/base.html:36
+msgid "Have a question about Jolshiri?"
+msgstr "জলসিঁড়ি নিয়ে কোনো প্রশ্ন?"
+
+#: templates/base.html:36
+msgid ""
+"Ask Jolshiri One in Bangla, English or Banglish, any time. It knows "
+"listings, stays, services, fees and the map."
+msgstr ""
+"যেকোনো সময় বাংলা, ইংরেজি বা বাংলিশে জলসিঁড়ি ওয়ানকে জিজ্ঞেস করুন। লিস্টিং,"
+" স্টে, সার্ভিস, ফি আর ম্যাপ সব জানে।"
+
+#: templates/base.html:37 templates/core/home.html:187
+#: templates/partials/rightbar.html:28
+msgid "Help desk"
+msgstr "হেল্প ডেস্ক"
+
+#: templates/base.html:47
+msgid "Jolshiri Abashon, Rupganj, Narayanganj"
+msgstr "জলসিঁড়ি আবাসন, রূপগঞ্জ, নারায়ণগঞ্জ"
+
+#: templates/base.html:54 templates/core/home.html:222
 #: templates/partials/rightbar.html:7 templates/partials/topbar.html:11
 msgid "Properties"
 msgstr "প্রপার্টি"
 
-#: templates/base.html:39 templates/core/home.html:19
+#: templates/base.html:54
+msgid "Flats for rent"
+msgstr "ভাড়ার ফ্ল্যাট"
+
+#: templates/base.html:54 templates/core/home.html:134
+#: templates/core/tools.html:2 templates/core/tools.html:6
+msgid "Calculators and guides"
+msgstr "ক্যালকুলেটর ও গাইড"
+
+#: templates/base.html:55
+msgid "Living here"
+msgstr "এখানে বসবাস"
+
+#: templates/base.html:55 templates/core/home.html:19
 #: templates/core/home.html:35 templates/core/home.html:223
 #: templates/core/home.html:234 templates/operations/dashboard.html:8
 #: templates/operations/reviews.html:5 templates/partials/rightbar.html:8
@@ -6302,47 +6338,53 @@ msgstr "প্রপার্টি"
 msgid "Stays"
 msgstr "স্টে"
 
-#: templates/base.html:39 templates/core/home.html:134
-#: templates/core/tools.html:2 templates/core/tools.html:6
-msgid "Calculators and guides"
-msgstr "ক্যালকুলেটর ও গাইড"
-
-#: templates/base.html:39 templates/payments/fees.html:2
-msgid "Fees"
-msgstr "ফি"
-
-#: templates/base.html:40 templates/core/about.html:2
+#: templates/base.html:56 templates/core/about.html:2
 #: templates/operations/ticket.html:10
 msgid "About"
 msgstr "পরিচিতি"
 
-#: templates/base.html:40 templates/core/home.html:177
+#: templates/base.html:56 templates/core/home.html:177
 #: templates/core/how_it_works.html:2 templates/partials/topbar.html:11
 msgid "How it works"
 msgstr "কীভাবে কাজ করে"
 
-#: templates/base.html:41 templates/operations/help.html:2
+#: templates/base.html:56 templates/payments/fees.html:2
+msgid "Fees"
+msgstr "ফি"
+
+#: templates/base.html:57 templates/operations/help.html:2
 msgid "Help"
 msgstr "সাহায্য"
 
-#: templates/base.html:41 templates/bidding/tender_developer.html:39
+#: templates/base.html:57 templates/bidding/tender_developer.html:39
 #: templates/core/home.html:191 templates/core/how_it_works.html:140
 #: templates/partials/rightbar.html:31
 msgid "Questions and answers"
 msgstr "প্রশ্ন ও উত্তর"
 
-#: templates/base.html:41
+#: templates/base.html:57
 msgid "Terms"
 msgstr "শর্তাবলি"
 
-#: templates/base.html:41
+#: templates/base.html:57
 msgid "Privacy"
 msgstr "গোপনীয়তা"
 
-#: templates/base.html:43
-msgid ""
-"Payments are processed by SSLCommerz. Card details never reach this site."
-msgstr "পেমেন্ট প্রক্রিয়া করে SSLCommerz। কার্ডের তথ্য কখনো এই সাইটে আসে না।"
+#: templates/base.html:59
+msgid "Pay securely with"
+msgstr "নিরাপদে পেমেন্ট করুন"
+
+#: templates/base.html:59 templates/payments/checkout.html:33
+msgid "Internet banking"
+msgstr "ইন্টারনেট ব্যাংকিং"
+
+#: templates/base.html:60
+msgid "Card details never reach this site."
+msgstr "কার্ডের তথ্য কখনো এই সাইটে আসে না।"
+
+#: templates/base.html:60
+msgid "Back to top"
+msgstr "উপরে যান"
 
 #: templates/bidding/_tcard.html:3
 msgid "You bid"
@@ -7476,10 +7518,6 @@ msgstr "নোটিশ"
 msgid "No notices at the moment."
 msgstr "এই মুহূর্তে কোনো নোটিশ নেই।"
 
-#: templates/core/home.html:187 templates/partials/rightbar.html:28
-msgid "Help desk"
-msgstr "হেল্প ডেস্ক"
-
 #: templates/core/home.html:188
 msgid ""
 "Questions about registration, fees or a listing? The help desk answers every"
@@ -7549,7 +7587,6 @@ msgstr ""
 "যাচাইকৃত মালিকদের প্লট, ভবন ও ফ্ল্যাট পোস্ট হওয়ামাত্র এখানে দেখা যাবে।"
 
 #: templates/core/how_it_works.html:8
-#| msgid "Stay in Jolshiri Abashon"
 msgid "How Jolshiri Abashon works"
 msgstr "জলসিঁড়ি আবাসন কীভাবে কাজ করে"
 
@@ -7562,17 +7599,14 @@ msgstr ""
 "প্রথম লেনদেন পর্যন্ত পুরো পথ এখানে।"
 
 #: templates/core/how_it_works.html:11 templates/core/how_it_works.html:27
-#| msgid "Create your account"
 msgid "Create your login"
 msgstr "আপনার লগইন বানান"
 
 #: templates/core/how_it_works.html:16
-#| msgid "account types"
 msgid "account types under one email"
 msgstr "ধরনের অ্যাকাউন্ট এক ইমেইলে"
 
 #: templates/core/how_it_works.html:17
-#| msgid "days"
 msgid "2 days"
 msgstr "২ দিন"
 
@@ -7581,12 +7615,10 @@ msgid "usual time to check your papers"
 msgstr "সাধারণত কাগজ যাচাইয়ে লাগে"
 
 #: templates/core/how_it_works.html:18
-#| msgid "Secure payment through SSLCommerz"
 msgid "payments through SSLCommerz with a receipt"
 msgstr "পেমেন্ট SSLCommerz দিয়ে, রসিদসহ"
 
 #: templates/core/how_it_works.html:22
-#| msgid "work to start by"
 msgid "Four steps to start"
 msgstr "শুরু করতে চারটি ধাপ"
 
@@ -7595,8 +7627,6 @@ msgid "About 2 minutes"
 msgstr "প্রায় ২ মিনিট"
 
 #: templates/core/how_it_works.html:28
-#| msgid ""
-#| "Give your name, email and mobile, and confirm both with a code."
 msgid ""
 "Give your name, email and mobile number and confirm both with a code. Your "
 "NID is asked for later, only for verification."
@@ -7613,9 +7643,6 @@ msgid "Choose an account type"
 msgstr "অ্যাকাউন্টের ধরন বেছে নিন"
 
 #: templates/core/how_it_works.html:34
-#| msgid ""
-#| "Owner, visitor, developer or service provider. You can add the others later "
-#| "with the same email."
 msgid ""
 "Owner, visitor, developer or service provider. You can add the others later "
 "with the same email and switch between them."
@@ -7628,13 +7655,10 @@ msgid "A few minutes"
 msgstr "কয়েক মিনিট"
 
 #: templates/core/how_it_works.html:39
-#| msgid "Photos and papers"
 msgid "Pay and upload papers"
 msgstr "পেমেন্ট ও কাগজ আপলোড"
 
 #: templates/core/how_it_works.html:40
-#| msgid ""
-#| "Pay the registration fee by card or mobile banking and upload your papers."
 msgid ""
 "Pay the registration fee by card, bKash, Nagad or internet banking, then "
 "upload the papers asked for your account type."
@@ -7643,12 +7667,10 @@ msgstr ""
 "অ্যাকাউন্টের জন্য চাওয়া কাগজ আপলোড করুন।"
 
 #: templates/core/how_it_works.html:44
-#| msgid "Sent for review. Usually done within one working day."
 msgid "Usually within 2 working days"
 msgstr "সাধারণত ২ কর্মদিবসের মধ্যে"
 
 #: templates/core/how_it_works.html:45
-#| msgid "Get verified"
 msgid "Get verified and start"
 msgstr "যাচাই হয়ে শুরু করুন"
 
@@ -7665,14 +7687,10 @@ msgid "What each account can do"
 msgstr "কোন অ্যাকাউন্টে কী করা যায়"
 
 #: templates/core/how_it_works.html:55
-#| msgid "Plots, buildings and flats you have posted."
 msgid "Post plots, buildings and flats for sale or rent"
 msgstr "বিক্রি বা ভাড়ার জন্য প্লট, ভবন ও ফ্ল্যাট পোস্ট"
 
 #: templates/core/how_it_works.html:56
-#| msgid ""
-#| "Invite developer companies to build on your plot, by contract or joint "
-#| "venture."
 msgid "Invite developers to bid for construction or interior work"
 msgstr "নির্মাণ বা ইন্টেরিয়রের কাজে ডেভেলপারদের বিডের আমন্ত্রণ"
 
@@ -7685,8 +7703,6 @@ msgid "Hire services and make gate passes for guests"
 msgstr "সার্ভিস নিয়োগ ও অতিথিদের গেট পাস"
 
 #: templates/core/how_it_works.html:65
-#| msgid ""
-#| "See full details of every listing, message owners, visit and book stays."
 msgid "See full details of every listing"
 msgstr "প্রতিটি লিস্টিংয়ের পুরো বিবরণ দেখা"
 
@@ -7695,7 +7711,6 @@ msgid "Message owners and book site visits"
 msgstr "মালিককে মেসেজ ও সাইট ভিজিট বুক"
 
 #: templates/core/how_it_works.html:67
-#| msgid "Posting a buyer request needs an active registration."
 msgid "Post a buyer request and book stays"
 msgstr "বায়ার রিকোয়েস্ট পোস্ট ও স্টে বুক"
 
@@ -7704,7 +7719,6 @@ msgid "Renters can hire tutors, helpers and other services"
 msgstr "ভাড়াটিয়ারা টিউটর, গৃহকর্মী ও অন্য সার্ভিস নিতে পারেন"
 
 #: templates/core/how_it_works.html:75
-#| msgid "See open tenders"
 msgid "See open tenders on verified plots"
 msgstr "যাচাই করা প্লটের খোলা টেন্ডার দেখা"
 
@@ -7741,17 +7755,14 @@ msgid "Offer your service"
 msgstr "আপনার সার্ভিস দিন"
 
 #: templates/core/how_it_works.html:94
-#| msgid "How it works"
 msgid "How the main things work"
 msgstr "মূল কাজগুলো কীভাবে হয়"
 
 #: templates/core/how_it_works.html:97
-#| msgid "Post a property"
 msgid "Buy or rent a property"
 msgstr "প্রপার্টি কেনা বা ভাড়া"
 
 #: templates/core/how_it_works.html:98
-#| msgid "hours to answer a request"
 msgid "Search or post a buyer request"
 msgstr "খুঁজুন বা বায়ার রিকোয়েস্ট দিন"
 
@@ -7760,27 +7771,22 @@ msgid "Message the owner"
 msgstr "মালিককে বার্তা"
 
 #: templates/core/how_it_works.html:98
-#| msgid "At the gate"
 msgid "Visit the site"
 msgstr "সরেজমিনে দেখুন"
 
 #: templates/core/how_it_works.html:98
-#| msgid "Talk and agree"
 msgid "Check papers and agree"
 msgstr "কাগজ যাচাই করে চূড়ান্ত করুন"
 
 #: templates/core/how_it_works.html:102
-#| msgid "Short stay"
 msgid "Book a short stay"
 msgstr "শর্ট স্টে বুক করুন"
 
 #: templates/core/how_it_works.html:103
-#| msgid "Change dates or guests"
 msgid "Choose dates and guests"
 msgstr "তারিখ ও অতিথি বাছুন"
 
 #: templates/core/how_it_works.html:103
-#| msgid "Dates held for you"
 msgid "Pay; dates are held for you"
 msgstr "পেমেন্ট দিন; তারিখ আপনার জন্য রাখা হয়"
 
@@ -7793,12 +7799,10 @@ msgid "Enter with your gate pass"
 msgstr "গেট পাস দিয়ে প্রবেশ করুন"
 
 #: templates/core/how_it_works.html:104
-#| msgid "Stays"
 msgid "See stays"
 msgstr "স্টে দেখুন"
 
 #: templates/core/how_it_works.html:107
-#| msgid "Fire service"
 msgid "Hire a service or tutor"
 msgstr "সার্ভিস বা টিউটর নিন"
 
@@ -7807,7 +7811,6 @@ msgid "Send a request with a small fee"
 msgstr "ছোট ফি দিয়ে রিকোয়েস্ট পাঠান"
 
 #: templates/core/how_it_works.html:108
-#| msgid "No quotations."
 msgid "Compare quotations"
 msgstr "কোটেশন তুলনা করুন"
 
@@ -7820,22 +7823,18 @@ msgid "Give the completion code and review"
 msgstr "কমপ্লিশন কোড দিন ও রিভিউ লিখুন"
 
 #: templates/core/how_it_works.html:109
-#| msgid "Search services"
 msgid "See services"
 msgstr "সার্ভিস দেখুন"
 
 #: templates/core/how_it_works.html:112
-#| msgid "Owner : developer"
 msgid "Build with a developer"
 msgstr "ডেভেলপারকে দিয়ে নির্মাণ"
 
 #: templates/core/how_it_works.html:113
-#| msgid "See open tenders"
 msgid "Owner opens a tender"
 msgstr "মালিক টেন্ডার খোলেন"
 
 #: templates/core/how_it_works.html:113
-#| msgid "Developer tenders"
 msgid "Developers send sealed bids"
 msgstr "ডেভেলপাররা সিলড বিড পাঠান"
 
@@ -7844,17 +7843,14 @@ msgid "Compare and award"
 msgstr "তুলনা করে কাজ দিন"
 
 #: templates/core/how_it_works.html:113
-#| msgid "Close with handover"
 msgid "Follow milestones to handover"
 msgstr "মাইলস্টোন ধরে হস্তান্তর পর্যন্ত"
 
 #: templates/core/how_it_works.html:117
-#| msgid "Need a darwan, bua or driver?"
 msgid "Get a darwan or helper"
 msgstr "দারোয়ান বা গৃহকর্মী নিন"
 
 #: templates/core/how_it_works.html:118
-#| msgid "how many people"
 msgid "Post how many people you need"
 msgstr "কতজন দরকার পোস্ট করুন"
 
@@ -7867,7 +7863,6 @@ msgid "Meet them and check papers"
 msgstr "দেখা করে কাগজ যাচাই করুন"
 
 #: templates/core/how_it_works.html:118
-#| msgid "Message the agency"
 msgid "Sign with the agency"
 msgstr "এজেন্সির সাথে চুক্তি করুন"
 
@@ -7892,7 +7887,6 @@ msgstr ""
 " হয়।"
 
 #: templates/core/how_it_works.html:127
-#| msgid "Payments and receipts"
 msgid "Payments with receipts"
 msgstr "রসিদসহ পেমেন্ট"
 
@@ -7911,7 +7905,6 @@ msgstr ""
 "স্টে ও সার্ভিস ভিজিটে গেট পাস তৈরি হয়, তাই নিরাপত্তাকর্মীরা জানেন কে আসছেন।"
 
 #: templates/core/how_it_works.html:133
-#| msgid "Renew your registration"
 msgid "Renewing your registration"
 msgstr "রেজিস্ট্রেশন নবায়ন"
 
@@ -10206,10 +10199,6 @@ msgstr "এই ফি ফেরতযোগ্য নয়।"
 #: templates/payments/checkout.html:32 templates/stays/checkout.html:27
 msgid "Pay with SSLCommerz"
 msgstr "SSLCommerz দিয়ে পরিশোধ"
-
-#: templates/payments/checkout.html:33
-msgid "Internet banking"
-msgstr "ইন্টারনেট ব্যাংকিং"
 
 #: templates/payments/fees.html:5
 msgid "Registration fees"

@@ -1,4 +1,7 @@
 from django.shortcuts import redirect, render
+from django.utils.translation import gettext_noop
+
+TAGLINE = gettext_noop("Property, developers, stays and services for Jolshiri Abashon")  # default site tagline
 from django.views.generic import TemplateView
 
 

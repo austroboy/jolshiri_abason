@@ -787,3 +787,33 @@ body:has(.shell-chat) .jo-fab{bottom:96px}
 @media (max-width:640px){.hw-hero{grid-template-columns:1fr;padding:28px 22px}.hw-track,.hw-roles,.hw-safe,.hw-end{grid-template-columns:1fr}.hw-flow ol li+li::before{display:none}}
 .hw-end>.card{margin:0}.hw-facts b{min-width:3.6ch}
 .hw-facts b{white-space:nowrap}
+/* footer, Part 23 */
+.footer2{position:relative;background:#0B2425 var(--contours) center top/1100px auto;overflow:hidden}
+.footer2::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,36,37,.55),#0B2425 70%);pointer-events:none}
+.footer2>*{position:relative}
+.f2-ask{display:grid;grid-template-columns:auto 1fr auto;gap:20px;align-items:center;margin-top:44px;padding:22px 26px;border-radius:20px;background:linear-gradient(110deg,rgba(255,255,255,.1),rgba(255,255,255,.04));box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
+.f2-ask img{width:64px;height:64px;border-radius:18px;background:#fff;object-fit:cover}
+.f2-ask b{display:block;color:#fff;font:640 20px/1.2 var(--display)}.f2-ask p{margin:4px 0 0;color:rgba(255,255,255,.7);font-size:14px;max-width:60ch}
+.f2-ask-btns{display:flex;gap:10px;flex-wrap:wrap}.f2-ask-btns svg{width:17px;height:17px}
+.footer2-in{grid-template-columns:1.5fr repeat(4,minmax(0,1fr));gap:32px;padding-top:44px;padding-bottom:34px}
+.f2-contact{list-style:none;margin:0 0 18px;padding:0;display:grid;gap:9px}
+.f2-contact li{display:flex;gap:10px;align-items:center}.f2-contact svg{width:17px;height:17px;color:#8FD0B5;flex:none}
+.f2-contact a{color:rgba(255,255,255,.8);text-decoration:none}.f2-contact a:hover{color:#fff}
+.f2-lang{display:inline-flex;padding:3px;border-radius:11px;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
+.f2-lang button{border:0;background:none;color:rgba(255,255,255,.7);font:600 13px var(--font);padding:6px 14px;border-radius:8px;cursor:pointer}
+.f2-lang button.on{background:#fff;color:#0B2425}
+.footer2 nav a{position:relative;width:fit-content}
+.footer2 nav a::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:1px;background:#8FD0B5;transform:scaleX(0);transform-origin:left;transition:transform .25s var(--ease)}
+.footer2 nav a:hover::after{transform:scaleX(1)}
+.footer2 nav b{font:640 15px var(--display);letter-spacing:.01em;color:#fff}
+.f2-pay-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding-top:18px;padding-bottom:18px;border-top:1px solid rgba(255,255,255,.08)}
+.f2-pay-label{display:inline-flex;align-items:center;gap:7px;font-size:13px;color:rgba(255,255,255,.6)}.f2-pay-label svg{width:15px;height:15px;color:#8FD0B5}
+.f2-pay span{background:rgba(255,255,255,.05)}
+.f2-base{align-items:center}
+.f2-top{display:inline-flex;align-items:center;gap:6px;color:rgba(255,255,255,.75);text-decoration:none;font-weight:600;padding:7px 12px;border-radius:10px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.16)}
+.f2-top:hover{color:#fff;background:rgba(255,255,255,.08)}.f2-top svg{width:15px;height:15px}
+html{scroll-behavior:smooth}
+@media (max-width:1180px){.footer2-in{grid-template-columns:1fr 1fr 1fr}.f2-brand{grid-column:1/-1}}
+@media (max-width:760px){.f2-ask{grid-template-columns:auto 1fr}.f2-ask-btns{grid-column:1/-1}.footer2-in{grid-template-columns:1fr 1fr;gap:26px 18px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.footer2 .brand span{display:inline!important}

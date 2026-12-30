@@ -5,10 +5,10 @@ each zip contains everything from the earlier parts.
 
 ## Run on a Mac (one command)
 
-Download `jolshiri-part-22.zip` to your Downloads folder, open **Terminal** and paste:
+Download `jolshiri-part-23.zip` to your Downloads folder, open **Terminal** and paste:
 
 ```bash
-cd ~/Downloads && unzip -oq jolshiri-part-22.zip && cd jolshiri && bash run.sh
+cd ~/Downloads && unzip -oq jolshiri-part-23.zip && cd jolshiri && bash run.sh
 ```
 
 The browser opens at http://127.0.0.1:8000 by itself. Press `Ctrl+C` in Terminal to stop; run
@@ -65,6 +65,7 @@ For the live server see **DEPLOY.md**.
 | 20 | Services page rebuilt with 16 colour-coded groups and 75 categories in English and Bangla (tuition, Quran and Islamic learning, household help, security and staffing, health at home, IT, beauty, events, transport, professional help and the repair trades); providers can be shops, agencies or individuals (tutors and helpers need no trade licence), with gender and qualification; search by plain words (bua, darwan, hujur); staff supply board where agencies post trained darwans, helpers, drivers and nurses and buildings post needs; map of mosques, banks, ATMs, hospitals, pharmacies, schools, markets and more with "nearest to me" and Google Maps directions; renters (visitor accounts) can hire services; Jolshiri One finds tutors, guards and places | Done |
 | 21 | Map tiles fixed: OpenStreetMap needs the site's address (referrer) with each tile request | Done |
 | 22 | New How it works page in English and Bangla (four steps, what each account can do, how buying, stays, services, tenders and staff work, safety, renewal); every content page (about, terms, privacy, refund, stay rules, property guides) now has Bangla text, editable by staff | Done |
+| 23 | New footer: Jolshiri One question band, contact details with address, English/Bangla switch, links grouped by Property, Living here, About and Help, payment methods row, back to top; all in Bangla too | Done |
 
 ## Payments (SSLCommerz)
 
