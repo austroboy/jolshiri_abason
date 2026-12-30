@@ -476,3 +476,5 @@ class Command(BaseCommand):
                  ("Lake walk closed for repair", "The north section of the lake walk is closed for two days for tile repair.")]
         for title, body in extra:
             Notice.objects.get_or_create(title=title, defaults={"body": body})
+        from core import notice_bn
+        notice_bn.install()

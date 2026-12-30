@@ -69,6 +69,8 @@ class Command(BaseCommand):
         guides.install()
         from operations import page_bn
         page_bn.install()
+        from core import notice_bn
+        notice_bn.install()
         from services import catalog
         n = catalog.install()
         if n:

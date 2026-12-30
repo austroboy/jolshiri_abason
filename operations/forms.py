@@ -132,8 +132,8 @@ class FAQForm(Styled, forms.ModelForm):
 class NoticeForm(Styled, forms.ModelForm):
     class Meta:
         model = Notice
-        fields = ["title", "body", "audience", "is_published", "pinned"]
-        widgets = {"body": forms.Textarea(attrs={"rows": 4})}
+        fields = ["title", "body", "title_bn", "body_bn", "kind", "audience", "is_published", "pinned"]
+        widgets = {"body": forms.Textarea(attrs={"rows": 4}), "body_bn": forms.Textarea(attrs={"rows": 4})}
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)

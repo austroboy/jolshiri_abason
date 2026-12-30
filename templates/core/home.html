@@ -167,18 +167,36 @@
     <div class="band-more"><a class="btn btn-ghost" href="{% url 'payments:fees' %}">{% trans "See fees" %}</a> <a class="btn btn-ghost" href="{% url 'core:how_it_works' %}">{% trans "How it works" %}</a></div>
   </section>
 
-  <section class="band wrap news">
-    <div class="news-list">
-      <h2>{% trans "Notices" %}</h2>
-      {% for n in sidebar_notices %}<article><time>{{ n.created_at|date:"j M" }}</time><div><b>{{ n.title }}</b>{% if n.body %}<p>{{ n.body|truncatewords:24 }}</p>{% endif %}</div></article>
-      {% empty %}<p class="muted">{% trans "No notices at the moment." %}</p>{% endfor %}
+  <section class="band wrap nb">
+    <div class="nb-board">
+      <header class="nb-head"><div><h2>{% trans "Notice board" %}</h2><p>{% trans "Official notices from the Jolshiri Abashon Authority." %}</p></div>
+        <span class="nb-count"><svg><use href="#i-megaphone"/></svg>{% blocktrans count n=sidebar_notices|length %}{{ n }} notice{% plural %}{{ n }} notices{% endblocktrans %}</span></header>
+      {% for n in sidebar_notices %}
+      <article class="nb-item{% if forloop.first %} nb-first{% endif %}" style="--c:{{ n.colour }}">
+        <time datetime="{{ n.created_at|date:'Y-m-d' }}"><b>{{ n.created_at|date:"j" }}</b><small>{{ n.created_at|date:"M" }}</small></time>
+        <div>
+          <div class="nb-tags"><span class="nb-kind"><svg><use href="#i-{{ n.icon }}"/></svg>{{ n.get_kind_display }}</span>{% if n.pinned %}<span class="nb-pin">{% trans "Pinned" %}</span>{% endif %}{% if n.is_new %}<span class="nb-new">{% trans "New" %}</span>{% endif %}</div>
+          <h3>{{ n.l_title }}</h3>
+          {% if n.l_body %}<p>{{ n.l_body|truncatewords:30 }}</p>{% endif %}
+        </div>
+      </article>
+      {% empty %}<div class="empty"><svg><use href="#i-megaphone"/></svg><p class="muted">{% trans "No notices at the moment." %}</p></div>{% endfor %}
     </div>
-    <aside class="news-help">
-      <h3>{% trans "Help desk" %}</h3>
-      <p>{% trans "Questions about registration, fees or a listing? The help desk answers every working day." %}</p>
-      {% if site.support_phone %}<a href="tel:{{ site.support_phone|cut:' ' }}"><svg><use href="#i-phone"/></svg>{{ site.support_phone }}</a>{% endif %}
-      {% if site.support_email %}<a href="mailto:{{ site.support_email }}"><svg><use href="#i-mail"/></svg>{{ site.support_email }}</a>{% endif %}
-      <a href="{% url 'operations:help' %}"><svg><use href="#i-help"/></svg>{% trans "Questions and answers" %}</a>
+    <aside class="nb-help">
+      <div class="nb-help-top">
+        <img src="{% static 'img/jolshiri-one-avatar.png' %}" alt="" width="56" height="56">
+        <div><h3>{% trans "Help desk" %}</h3><p>{% trans "Questions about registration, fees or a listing? We answer every working day." %}</p></div>
+      </div>
+      <ul class="nb-lines">
+        {% if site.office_hours %}<li><svg><use href="#i-clock"/></svg><span><small>{% trans "Office hours" %}</small>{% trans site.office_hours %}</span></li>{% endif %}
+        {% if site.support_phone %}<li><svg><use href="#i-phone"/></svg><a href="tel:{{ site.support_phone|cut:' ' }}"><small>{% trans "Call" %}</small>{{ site.support_phone }}</a></li>{% endif %}
+        {% if site.support_email %}<li><svg><use href="#i-mail"/></svg><a href="mailto:{{ site.support_email }}"><small>{% trans "Email" %}</small>{{ site.support_email }}</a></li>{% endif %}
+      </ul>
+      <div class="nb-actions">
+        <a class="btn btn-light" href="{% url 'assistant:page' %}"><svg><use href="#i-sparkle"/></svg>{% trans "Ask Jolshiri One now" %}</a>
+        <a class="btn btn-ghost-light" href="{% url 'operations:help' %}">{% trans "Questions and answers" %}</a>
+      </div>
+      <a class="nb-sos" href="tel:999"><svg><use href="#i-phone"/></svg><span><b>999</b>{% trans "National emergency: police, fire and ambulance" %}</span></a>
     </aside>
   </section>
 

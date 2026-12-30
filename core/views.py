@@ -1,6 +1,7 @@
 from django.shortcuts import redirect, render
 from django.utils.translation import gettext_noop
 
+OFFICE_HOURS = gettext_noop("Saturday to Thursday, 9 am to 5 pm")  # default help desk hours
 TAGLINE = gettext_noop("Property, developers, stays and services for Jolshiri Abashon")  # default site tagline
 from django.views.generic import TemplateView
 

@@ -22,6 +22,9 @@ class SiteSetting(TimeStampedModel):
     )
     support_phone = models.CharField(_("support phone"), max_length=30, blank=True, default="")
     support_email = models.EmailField(_("support email"), blank=True, default="")
+    office_hours = models.CharField(_("help desk hours"), max_length=120, blank=True,
+                                    default="Saturday to Thursday, 9 am to 5 pm",
+                                    help_text=_("Shown on the home page. Leave empty to hide."))
     office_address = models.CharField(_("office address"), max_length=255, blank=True, default="")
     maintenance_mode = models.BooleanField(_("maintenance mode"), default=False)
 
@@ -52,8 +55,15 @@ class Notice(TimeStampedModel):
         ("developer", _("Developers")),
         ("service", _("Service providers")),
     ]
+    KINDS = [("general", _("Announcement")), ("maintenance", _("Maintenance")), ("health", _("Health")),
+             ("transport", _("Transport")), ("security", _("Security")), ("meeting", _("Meeting or event"))]
+    KIND_META = {"general": ("#1F6F5C", "megaphone"), "maintenance": ("#E8590C", "wrench"), "health": ("#D6336C", "heart"),
+                 "transport": ("#1098AD", "bus"), "security": ("#1F3A68", "shield"), "meeting": ("#7048E8", "users")}
     title = models.CharField(_("title"), max_length=200)
     body = models.TextField(_("body"), blank=True)
+    title_bn = models.CharField(_("title in Bangla"), max_length=200, blank=True)
+    body_bn = models.TextField(_("body in Bangla"), blank=True)
+    kind = models.CharField(_("type"), max_length=12, choices=KINDS, default="general")
     audience = models.CharField(_("audience"), max_length=20, choices=AUDIENCE_CHOICES, default="all")
     is_published = models.BooleanField(_("published"), default=True)
     pinned = models.BooleanField(_("pinned"), default=False)
@@ -65,6 +75,32 @@ class Notice(TimeStampedModel):
 
     def __str__(self):
         return self.title
+
+    @staticmethod
+    def _bn():
+        from django.utils.translation import get_language
+        return (get_language() or "").startswith("bn")
+
+    @property
+    def l_title(self):
+        return self.title_bn if self._bn() and self.title_bn else self.title
+
+    @property
+    def l_body(self):
+        return self.body_bn if self._bn() and self.body_bn else self.body
+
+    @property
+    def colour(self):
+        return self.KIND_META.get(self.kind, self.KIND_META["general"])[0]
+
+    @property
+    def icon(self):
+        return self.KIND_META.get(self.kind, self.KIND_META["general"])[1]
+
+    @property
+    def is_new(self):
+        from django.utils import timezone
+        return (timezone.now() - self.created_at).days < 3
 
 
 class Sector(TimeStampedModel):

@@ -5,10 +5,10 @@ each zip contains everything from the earlier parts.
 
 ## Run on a Mac (one command)
 
-Download `jolshiri-part-24.zip` to your Downloads folder, open **Terminal** and paste:
+Download `jolshiri-part-25.zip` to your Downloads folder, open **Terminal** and paste:
 
 ```bash
-cd ~/Downloads && unzip -oq jolshiri-part-24.zip && cd jolshiri && bash run.sh
+cd ~/Downloads && unzip -oq jolshiri-part-25.zip && cd jolshiri && bash run.sh
 ```
 
 The browser opens at http://127.0.0.1:8000 by itself. Press `Ctrl+C` in Terminal to stop; run
@@ -67,6 +67,7 @@ For the live server see **DEPLOY.md**.
 | 22 | New How it works page in English and Bangla (four steps, what each account can do, how buying, stays, services, tenders and staff work, safety, renewal); every content page (about, terms, privacy, refund, stay rules, property guides) now has Bangla text, editable by staff | Done |
 | 23 | New footer: Jolshiri One question band, contact details with address, English/Bangla switch, links grouped by Property, Living here, About and Help, payment methods row, back to top; all in Bangla too | Done |
 | 24 | Home page sector explorer: all 18 sectors around the lake, shaded by how many listings each has, with dots for stays and open tenders; pointing at a sector (or tapping its number) shows for-sale, for-rent, stays, tenders and the starting price with links | Done |
+| 25 | Home notice board: notices have a type with its own colour and icon (announcement, maintenance, health, transport, security, meeting), pinned and new badges, Bangla title and text; help desk card with office hours (set in site settings), call, email, Jolshiri One and the 999 emergency number | Done |
 
 ## Payments (SSLCommerz)
 

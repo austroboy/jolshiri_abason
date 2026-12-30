@@ -14,7 +14,7 @@
   <section class="panel rb-notices">
     <h4><svg><use href="#i-megaphone"/></svg>{% trans "Notices" %}</h4>
     {% for n in sidebar_notices|slice:":3" %}
-      <article class="notice"><time>{{ n.created_at|date:"j M" }}</time><div><strong>{{ n.title }}</strong>{% if n.body %}<p>{{ n.body|truncatewords:14 }}</p>{% endif %}</div></article>
+      <article class="notice"><time>{{ n.created_at|date:"j M" }}</time><div><strong>{{ n.l_title }}</strong>{% if n.l_body %}<p>{{ n.l_body|truncatewords:14 }}</p>{% endif %}</div></article>
     {% empty %}<p class="muted">{% trans "No notices at the moment." %}</p>{% endfor %}
   </section>
   {% if active_profile.kind == 'owner' %}<section class="panel rb-cta"><span class="rb-ic"><svg><use href="#i-wrench"/></svg></span><div><h4>{% trans "Need a repair?" %}</h4>

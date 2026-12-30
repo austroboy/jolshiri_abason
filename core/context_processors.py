@@ -11,7 +11,7 @@ def platform(request):
     return {
         "site": SiteSetting.load(),
         "active_profile": profile,
-        "sidebar_notices": notices[:4],
+        "sidebar_notices": notices[:5],
         "footer_pages": _footer_pages(),
     }
 
