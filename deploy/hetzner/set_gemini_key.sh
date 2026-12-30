@@ -11,7 +11,7 @@ stty echo 2>/dev/null || true
 echo
 KEY="$(printf %s "$KEY" | tr -d ' \r\n')"
 [ -n "$KEY" ] || { echo "No key given. Nothing changed."; exit 1; }
-case "$KEY" in *[!A-Za-z0-9_,-]*) echo "That does not look like a Gemini key. Nothing changed."; exit 1;; esac
+case "$KEY" in *[!A-Za-z0-9_.,-]*) echo "That does not look like a Gemini key. Nothing changed."; exit 1;; esac
 cp .env .env.bak-gemini && chmod 600 .env.bak-gemini
 grep -v '^GEMINI_API_KEYS=' .env > .env.tmp || true
 printf 'GEMINI_API_KEYS=%s\n' "$KEY" >> .env.tmp

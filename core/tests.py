@@ -109,6 +109,7 @@ class TextLengthsFitPostgresTest(TestCase):
         with override_settings(MEDIA_ROOT="/tmp/jtest_media", PRIVATE_MEDIA_ROOT="/tmp/jtest_private"):
             call_command("setup_live", stdout=io.StringIO())
             call_command("seed_demo", stdout=io.StringIO())
+            call_command("seed_more", factor=1, stdout=io.StringIO())
         too_long = []
         for m in apps.get_models():
             for f in m._meta.concrete_fields:

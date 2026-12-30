@@ -59,7 +59,7 @@ def listings(s):
                  asking_price=D("24600000"), description="Compact level plot, five minutes' walk from the central park."), None),
         (1, dict(kind="building", title="7-storey family building with rental income", sector=s[9], road="4", plot_no="3",
                  size_katha=D("5"), floors=7, units_per_floor=2, size_sqft=21000, completion="complete", year_built=2023,
-                 has_lift=True, has_generator=True, parking_spaces=10, approved_plan=True, occupancy="rented",
+                 has_lift=True, has_generator=True, parking_spaces=10, approved_plan=True, occupancy="tenant",
                  for_sale=True, asking_price=D("228000000"),
                  description="Fully rented building with 12 flats and steady monthly income. Lift, generator, CCTV."), None),
         (1, dict(kind="flat", title="Serviced 2-bedroom flat for short stays", sector=s[9], road="4", plot_no="3",

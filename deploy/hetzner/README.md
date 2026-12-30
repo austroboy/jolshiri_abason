@@ -79,3 +79,11 @@ Mac: unzip over the local repo, commit, push. Server:
 - On the free tier Google may read prompts, so only a short, non-private summary of the member is sent
   (no email, phone, NID, address or payment details).
 - Chats, saved answers and feedback are in Django admin under "Jolshiri One assistant".
+
+## Demo data and photos
+
+- `reset_demo.sh yes [factor]` downloads the free Unsplash photos (`fetch_demo_photos`, kept in
+  `/root/jolshiri/demo_photos_real/`), then loads `seed_demo` and `seed_more --factor 10`.
+- Review the photos at `https://DOMAIN/media/demo-photos-review.jpg`; to drop one, delete its id from
+  `core/management/commands/demo_photo_sources.py` and the file from `demo_photos_real/`, then reset again.
+- Photos: Unsplash License (free for commercial use, no permission or credit needed).

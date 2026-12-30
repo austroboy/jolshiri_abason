@@ -9,3 +9,4 @@ private_media/
 .env
 .DS_Store
 *.log
+demo_photos_real/
