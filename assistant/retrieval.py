@@ -97,6 +97,7 @@ KIND_WORDS = {
     "building": ["building", "bhobon", "ভবন", "বিল্ডিং", "bari", "বাড়ি"],
 }
 STAY_WORDS = ["stay", "night", "book", "thakbo", "থাকব", "স্টে", "রাত", "hotel", "guest house", "weekend", "সপ্তাহান্ত"]
+RENT_WORDS = ["rent", "bhara", "vara", "ভাড়া", "to-let", "to let", "tolet", "টু-লেট", "monthly", "mashik", "মাসিক"]
 TENDER_WORDS = ["tender", "টেন্ডার", "bid", "বিড", "joint venture", "জয়েন্ট"]
 SERVICE_WORDS = ["electrician", "plumber", "mistri", "মিস্ত্রি", "ac ", "air condition", "clean", "পরিষ্কার", "repair", "মেরামত",
                  "cctv", "paint", "shop", "দোকান"]
@@ -131,6 +132,9 @@ def search_intent(text):
     """Returns a dict of filters when the question asks to see listings, else None."""
     t = normalize(text)
     want = {}
+    code = re.search(r"\bja\s?(plt|bld|flt)\s?0*(\d{1,7})\b", t)
+    if code:
+        return {"what": "property", "pk": int(code.group(2))}
     for kind, words in KIND_WORDS.items():
         if any(_has(t, w) for w in words):
             want["kind"] = kind
@@ -142,15 +146,20 @@ def search_intent(text):
     elif (any(_has(t, w) for w in SERVICE_WORDS) or _categories(t)) and not want.get("kind"):
         want["what"] = "service"
         want["categories"] = _categories(t)
-    elif want.get("kind"):
+    elif want.get("kind") or any(_has(t, w) for w in RENT_WORDS):
         want["what"] = "property"
+        if any(_has(t, w) for w in RENT_WORDS):
+            want["rent"] = True
+            want.setdefault("kind", "flat")
     else:
         return None
     m = re.search(r"(?:sector|সেক্টর)\s*[-:]?\s*(\d{1,2})", t)
     if m:
         want["sector"] = int(m.group(1))
-    m = re.search(r"(\d+(?:\.\d+)?)\s*(crore|koti|কোটি|lakh|lac|lakh|লাখ|lak)", t)
-    if m:
+    m = re.search(r"(\d+(?:\.\d+)?)\s*(crore|koti|কোটি|lakh|lac|lakh|লাখ|lak|k|hajar|hazar|হাজার|thousand)\b", t)
+    if m and m.group(2) in ("k", "hajar", "hazar", "হাজার", "thousand"):
+        want["max_price"] = Decimal(m.group(1)) * 1000
+    elif m:
         n = Decimal(m.group(1))
         want["max_price"] = n * (Decimal("10000000") if m.group(2) in ("crore", "koti", "কোটি") else Decimal("100000"))
     m = re.search(r"(\d)\s*(?:bed|bedroom|br|বেড|বেডরুম|room|rum)", t)
@@ -162,7 +171,7 @@ def search_intent(text):
     m = re.search(r"(\d{1,2})\s*(?:guest|জন|people|person|jon)", t)
     if m:
         want["guests"] = int(m.group(1))
-    if want["what"] == "property" and not any(_has(t, w) for w in SHOW_WORDS) and len(want) <= 2:
+    if want["what"] == "property" and not want.get("rent") and not any(_has(t, w) for w in SHOW_WORDS) and len(want) <= 2:
         # "how do I post a plot?" mentions a plot but is not a search
         if any(_has(t, w) for w in ["post", "sell", "list my", "kivabe", "kibhabe", "how", "কীভাবে", "কিভাবে"]):
             return None
@@ -181,21 +190,32 @@ def run_search(want, limit=5):
     if want["what"] == "property":
         from listings.models import Property
         qs = Property.objects.visible().select_related("sector")
+        if want.get("pk"):
+            qs = qs.filter(pk=want["pk"])
+        rent = want.get("rent")
+        if rent:
+            qs = qs.filter(for_rent=True)
         if want.get("kind"):
             qs = qs.filter(kind=want["kind"])
         if sector:
             qs = qs.filter(sector=sector)
         if want.get("max_price"):
-            qs = qs.filter(asking_price__lte=want["max_price"])
+            qs = qs.filter(**{("rent_amount" if rent else "asking_price") + "__lte": want["max_price"]})
         if want.get("bedrooms"):
             qs = qs.filter(bedrooms__gte=want["bedrooms"])
         if want.get("katha"):
             qs = qs.filter(size_katha__gte=want["katha"])
-        for p in qs.order_by("asking_price")[:limit]:
-            price = f"৳ {_crore(p.asking_price)}" if p.asking_price else "price on request"
+        for p in qs.order_by("rent_amount" if rent else "asking_price")[:limit]:
+            if rent and p.rent_amount:
+                price = f"৳ {int(p.rent_amount):,} / month"
+            else:
+                price = f"৳ {_crore(p.asking_price)}" if p.asking_price else "price on request"
             bits = [p.get_kind_display(), str(p.sector), p.size_label or "", f"{p.bedrooms} bed" if p.bedrooms else ""]
             rows.append({"title": p.title, "url": p.get_absolute_url(), "facts": ", ".join(b for b in bits if b), "price": price})
-        q = {"kind": want.get("kind", ""), "sector": sector.pk if sector else "", "max_price": want.get("max_price") or ""}
+        q = {"purpose": "rent" if rent else "", "kind": want.get("kind", ""), "sector": sector.pk if sector else "",
+             "max_price": want.get("max_price") or ""}
+        if want.get("pk"):
+            q = {"q": f"JA-{want['pk']}"}
         url = reverse("listings:search") + "?" + "&".join(f"{k}={v}" for k, v in q.items() if v)
     elif want["what"] == "stay":
         from stays.models import StayListing

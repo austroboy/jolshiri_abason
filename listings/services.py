@@ -20,19 +20,29 @@ def filter_properties(qs, data):
         return qs, form
     d = form.cleaned_data
     if d.get("q"):
-        qs = qs.filter(Q(title__icontains=d["q"]) | Q(description__icontains=d["q"]))
+        import re as _re
+        m = _re.fullmatch(r"\s*(?:ja[-\s]?)?(?:plt|bld|flt|prp)?[-\s]?0*(\d{1,7})\s*", d["q"], _re.I)
+        if m and _re.search(r"[a-z]", d["q"], _re.I):  # a listing number such as JA-FLT-00012
+            qs = qs.filter(pk=int(m.group(1)))
+        else:
+            qs = qs.filter(Q(title__icontains=d["q"]) | Q(description__icontains=d["q"]))
     if d.get("kind"):
         qs = qs.filter(kind=d["kind"])
     if d.get("sector"):
         qs = qs.filter(sector=d["sector"])
     if d.get("purpose") == "sale":
         qs = qs.filter(for_sale=True)
+    elif d.get("purpose") == "rent":
+        qs = qs.filter(for_rent=True)
     elif d.get("purpose") == "developer":
         qs = qs.filter(for_developer=True)
+    if d.get("road"):
+        qs = qs.filter(road__iexact=d["road"].strip())
+    price_field = "rent_amount" if d.get("purpose") == "rent" else "asking_price"
     if d.get("min_price") is not None:
-        qs = qs.filter(asking_price__gte=d["min_price"])
+        qs = qs.filter(**{price_field + "__gte": d["min_price"]})
     if d.get("max_price") is not None:
-        qs = qs.filter(asking_price__lte=d["max_price"])
+        qs = qs.filter(**{price_field + "__lte": d["max_price"]})
     if d.get("min_katha") is not None:
         qs = qs.filter(size_katha__gte=d["min_katha"])
     if d.get("min_sqft") is not None:
@@ -50,7 +60,9 @@ def filter_properties(qs, data):
     if d.get("lift"):
         qs = qs.filter(has_lift=True)
     order = {"price_low": ["asking_price"], "price_high": ["-asking_price"],
-             "size": ["-size_katha", "-size_sqft"]}.get(d.get("sort"), ["-published_at"])
+             "size": ["-size_katha", "-size_sqft"]}.get(d.get("sort"), ["-is_featured", "-published_at"])
+    if d.get("purpose") == "rent" and d.get("sort") in ("price_low", "price_high"):
+        order = ["rent_amount" if d["sort"] == "price_low" else "-rent_amount"]
     return qs.order_by(*order), form
 
 

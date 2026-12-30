@@ -101,6 +101,10 @@ class Property(TimeStampedModel):
     for_developer = models.BooleanField(_("offered to developers (construction or joint venture)"), default=False)
     asking_price = models.DecimalField(_("asking price (BDT)"), max_digits=14, decimal_places=2, null=True, blank=True)
     negotiable = models.BooleanField(_("negotiable"), default=True)
+    for_rent = models.BooleanField(_("for rent"), default=False)
+    rent_amount = models.DecimalField(_("monthly rent (BDT)"), max_digits=12, decimal_places=2, null=True, blank=True)
+    is_featured = models.BooleanField(_("featured"), default=False, db_index=True,
+                                      help_text=_("Shown first and marked Featured. Set by staff."))
     available_from = models.DateField(_("available from"), null=True, blank=True)
     video_url = models.URLField(_("video link"), blank=True)
     tour_url = models.URLField(_("360° tour link"), blank=True)
@@ -133,6 +137,13 @@ class Property(TimeStampedModel):
 
     def get_absolute_url(self):
         return reverse("listings:detail", args=[self.pk])
+
+    CODE_PREFIX = {"plot": "PLT", "building": "BLD", "flat": "FLT"}
+
+    @property
+    def code(self):
+        """Listing number people can quote on the phone, e.g. JA-FLT-00012."""
+        return f"JA-{self.CODE_PREFIX.get(self.kind, 'PRP')}-{self.pk or 0:05d}"
 
     @property
     def cover(self):
@@ -277,3 +288,72 @@ class PropertyChange(models.Model):
 
     class Meta:
         ordering = ["-at"]
+
+
+class WantedPost(TimeStampedModel):
+    """A buyer or tenant says what they are looking for; owners with a match reply by message."""
+
+    class Purpose(models.TextChoices):
+        BUY = "buy", _("To buy")
+        RENT = "rent", _("To rent")
+
+    class Status(models.TextChoices):
+        OPEN = "open", _("Open")
+        FOUND = "found", _("Found")
+        CLOSED = "closed", _("Closed")
+
+    author = models.ForeignKey("accounts.Profile", on_delete=models.CASCADE, related_name="wanted_posts")
+    purpose = models.CharField(_("I want"), max_length=6, choices=Purpose.choices, default=Purpose.BUY)
+    kind = models.CharField(_("property type"), max_length=10, choices=Property.Kind.choices)
+    sector = models.ForeignKey("core.Sector", on_delete=models.SET_NULL, null=True, blank=True,
+                               verbose_name=_("sector"), help_text=_("Leave empty for any sector."))
+    min_katha = models.DecimalField(_("land at least (katha)"), max_digits=6, decimal_places=2, null=True, blank=True)
+    min_sqft = models.PositiveIntegerField(_("size at least (sq ft)"), null=True, blank=True)
+    bedrooms = models.PositiveSmallIntegerField(_("bedrooms at least"), null=True, blank=True)
+    budget = models.DecimalField(_("budget up to (BDT)"), max_digits=14, decimal_places=2, null=True, blank=True,
+                                 help_text=_("For rent: per month."))
+    note = models.TextField(_("details"), max_length=800, blank=True)
+    status = models.CharField(_("status"), max_length=8, choices=Status.choices, default=Status.OPEN, db_index=True)
+    expires_on = models.DateField(_("show until"))
+
+    class Meta:
+        ordering = ["-created_at"]
+        verbose_name = _("buyer request")
+
+    def __str__(self):
+        return self.title
+
+    @property
+    def title(self):
+        from django.utils.translation import gettext
+        kind = self.get_kind_display()
+        if self.bedrooms:
+            kind = gettext("%(n)s+ bedroom %(kind)s") % {"n": self.bedrooms, "kind": kind.lower()}
+        elif self.min_katha:
+            kind = gettext("%(n)s+ katha %(kind)s") % {"n": f"{self.min_katha.normalize():f}", "kind": kind.lower()}
+        where = gettext("in %(s)s") % {"s": self.sector} if self.sector else gettext("in any sector")
+        kind = kind[:1].upper() + kind[1:]
+        # translators: e.g. "3+ bedroom flat" + "in Sector 7"; reorder freely
+        return gettext("%(what)s %(where)s") % {"what": kind, "where": where}
+
+    def get_absolute_url(self):
+        return reverse("listings:wanted_detail", args=[self.pk])
+
+    @property
+    def code(self):
+        return f"JA-REQ-{self.pk or 0:05d}"
+
+    def matches(self):
+        qs = Property.objects.visible().filter(kind=self.kind)
+        qs = qs.filter(for_rent=True) if self.purpose == self.Purpose.RENT else qs.filter(for_sale=True)
+        if self.sector_id:
+            qs = qs.filter(sector_id=self.sector_id)
+        if self.bedrooms:
+            qs = qs.filter(bedrooms__gte=self.bedrooms)
+        if self.min_katha:
+            qs = qs.filter(size_katha__gte=self.min_katha)
+        if self.min_sqft:
+            qs = qs.filter(size_sqft__gte=self.min_sqft)
+        if self.budget:
+            qs = qs.filter(rent_amount__lte=self.budget) if self.purpose == self.Purpose.RENT else qs.filter(asking_price__lte=self.budget)
+        return qs

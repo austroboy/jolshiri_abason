@@ -14,10 +14,12 @@
         <p>{% trans "Owners post plots, buildings and flats. Developers bid. Furnished flats are booked by the night. Trusted shops take service requests. Every payment is secure through SSLCommerz." %}</p>
         <form class="finder" action="{% url 'listings:search' %}" method="get" data-finder>
           <div class="finder-tabs" role="tablist">
-            <button type="button" class="is-on" data-go="{% url 'listings:search' %}" role="tab"><svg><use href="#i-building"/></svg>{% trans "Property" %}</button>
+            <button type="button" class="is-on" data-go="{% url 'listings:search' %}" data-purpose="sale" role="tab"><svg><use href="#i-building"/></svg>{% trans "Buy" %}</button>
+            <button type="button" data-go="{% url 'listings:search' %}" data-purpose="rent" role="tab"><svg><use href="#i-key"/></svg>{% trans "Rent" %}</button>
             <button type="button" data-go="{% url 'stays:search' %}" role="tab"><svg><use href="#i-bed"/></svg>{% trans "Stays" %}</button>
             <button type="button" data-go="{% url 'services:directory' %}" role="tab"><svg><use href="#i-wrench"/></svg>{% trans "Services" %}</button>
           </div>
+          <input type="hidden" name="purpose" value="sale">
           <div class="finder-row">
             <label class="finder-f"><span>{% trans "Sector" %}</span>
               <select name="sector"><option value="">{% trans "Any sector" %}</option>{% for s in all_sectors %}<option value="{{ s.pk }}">{{ s.name }}</option>{% endfor %}</select></label>
@@ -116,6 +118,46 @@
     <div class="shop-row">{% for sp in top_shops %}{% include "services/_shop.html" %}{% endfor %}</div>
   </section>
   {% endif %}
+
+  {% if wanted %}
+  <section class="band wrap">
+    <header class="band-head">
+      <div><h2>{% trans "Buyer requests" %}</h2><p>{% trans "People looking for a plot, flat or building in Jolshiri. Have a match? Message them." %}</p></div>
+      <div class="btn-row"><a class="btn btn-ghost" href="{% url 'listings:wanted_list' %}">{% trans "All requests" %}</a><a class="btn btn-primary" href="{% url 'listings:wanted_new' %}">{% trans "Post what you want" %}</a></div>
+    </header>
+    <div class="wgrid">{% for w in wanted %}{% include "listings/_wanted_card.html" %}{% endfor %}</div>
+  </section>
+  {% endif %}
+
+  <section class="band wrap">
+    <header class="band-head">
+      <div><h2>{% trans "Calculators and guides" %}</h2><p>{% trans "Convert land measures, estimate a home loan, and read the basics before you buy, sell or rent." %}</p></div>
+      <a class="link-arrow" href="{% url 'core:tools' %}">{% trans "All tools" %}<svg><use href="#i-arrow"/></svg></a>
+    </header>
+    <div class="tools-band">
+      <div class="card pad tool" data-area>
+        <h3>{% trans "Land area converter" %}</h3>
+        <div class="area-grid">
+          <label><span>{% trans "Katha" %}</span><input class="input" type="number" min="0" step="any" data-u="katha" value="5"></label>
+          <label><span>{% trans "Square feet" %}</span><input class="input" type="number" min="0" step="any" data-u="sqft"></label>
+          <label><span>{% trans "Decimal (shotangsho)" %}</span><input class="input" type="number" min="0" step="any" data-u="decimal"></label>
+          <label><span>{% trans "Bigha" %}</span><input class="input" type="number" min="0" step="any" data-u="bigha"></label>
+        </div>
+        <div class="guide-grid guide-grid-1">{% for g in guides|slice:":4" %}<a class="guide" href="{% url 'operations:page' g.slug %}"><span class="rl-ic"><svg><use href="#i-file"/></svg></span><div><b>{{ g.title }}</b><small>{{ g.summary }}</small></div><svg class="guide-go"><use href="#i-arrow"/></svg></a>{% endfor %}</div>
+      </div>
+      <div class="card pad emi emi-big" data-emi data-free>
+        <h3>{% trans "Home loan (EMI) calculator" %}</h3>
+        <div class="emi-grid emi-grid-2">
+          <label><span>{% trans "Property price (BDT)" %}</span><span class="emi-in"><input type="number" min="0" step="100000" value="15000000" data-k="price"></span></label>
+          <label><span>{% trans "Down payment" %}</span><span class="emi-in"><input type="number" min="0" max="90" step="5" value="30" data-k="down">%</span></label>
+          <label><span>{% trans "Interest" %}</span><span class="emi-in"><input type="number" min="1" max="20" step="0.25" value="9" data-k="rate">%</span></label>
+          <label><span>{% trans "Years" %}</span><span class="emi-in"><input type="number" min="1" max="30" step="1" value="20" data-k="years"></span></label>
+        </div>
+        <div class="emi-out"><small>{% trans "Monthly payment about" %}</small><b data-out="emi">—</b><small data-out="loan"></small><small data-out="total"></small></div>
+        <p class="small muted">{% trans "An estimate only. Your bank decides the real rate and amount." %}</p>
+      </div>
+    </div>
+  </section>
 
   <section class="band wrap roles">
     <header class="band-head band-head-center">

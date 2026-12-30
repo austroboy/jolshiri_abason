@@ -86,6 +86,45 @@ TOPICS = [
          bn="প্রপার্টি পাতায় সেক্টর, ধরন, আয়তন ও বাজেট দিয়ে প্লট, ভবন ও ফ্ল্যাট খুঁজুন। হার্ট চেপে সংরক্ষণ করুন, চারটি পর্যন্ত পাশাপাশি "
             "তুলনা করুন, আর সার্চ সংরক্ষণ করলে নতুন মিল পোস্ট হলে জানানো হবে। যাচাই করা সদস্যরা পুরো বিবরণ দেখেন ও মালিককে মেসেজ করতে পারেন।",
          links=[("Properties", "প্রপার্টি", "/property/"), ("Saved", "সংরক্ষিত", "/property/saved/")]),
+    dict(key="rent", roles=None,
+         kw=["rent", "bhara", "vara", "ভাড়া", "to-let", "tolet", "tenant", "bhaatia", "ভাড়াটিয়া", "monthly", "মাসিক"],
+         en="Owners can offer a flat for rent: tick For rent when posting and give the monthly rent (a flat can be for sale "
+            "and for rent at once). Renters open Properties and choose the Rent tab, then message the owner or ask for a visit. "
+            "Short nightly stays are separate, under Stays.",
+         bn="মালিকেরা ফ্ল্যাট ভাড়া দিতে পারেন: পোস্ট করার সময় ভাড়ার জন্য টিক দিন ও মাসিক ভাড়া লিখুন (একই ফ্ল্যাট বিক্রি ও ভাড়া দুটোর "
+            "জন্যই দেওয়া যায়)। ভাড়াটিয়ারা প্রপার্টি পাতায় ভাড়া ট্যাব বেছে নিন, তারপর মালিককে মেসেজ করুন বা দেখার সময় চান। "
+            "রাত হিসেবে থাকার জায়গা আলাদা, স্টে পাতায়।",
+         links=[("Flats for rent", "ভাড়ার ফ্ল্যাট", "/property/?purpose=rent"), ("Post property", "প্রপার্টি পোস্ট", "/property/new/")]),
+    dict(key="wanted", roles=None,
+         kw=["buyer request", "wanted", "ki chai", "কী চাই", "chai", "চাই", "looking for", "khujchi", "খুঁজছি", "request", "requirement",
+             "post what"],
+         en="Can't find what you want? Post a buyer request under Buyer requests: say buy or rent, the type, sector, size and "
+            "budget. Owners with a match message you here, and your phone number stays private. Requests stay open for 60 days "
+            "and you can close one when you have found a place.",
+         bn="যা চান খুঁজে পাচ্ছেন না? বায়ার রিকোয়েস্টে একটি পোস্ট দিন: কিনবেন না ভাড়া নেবেন, ধরন, সেক্টর, আয়তন ও বাজেট লিখুন। "
+            "মিল থাকলে মালিকেরা এখানেই আপনাকে মেসেজ করবেন, আপনার ফোন নম্বর গোপন থাকে। পোস্ট ৬০ দিন খোলা থাকে, জায়গা পেলে বন্ধ করে দিন।",
+         links=[("Buyer requests", "বায়ার রিকোয়েস্ট", "/property/wanted/"), ("Post a request", "রিকোয়েস্ট দিন", "/property/wanted/new/")]),
+    dict(key="tools", roles=None,
+         kw=["katha", "কাঠা", "sq ft", "square feet", "sqft", "decimal", "shotangsho", "শতাংশ", "bigha", "বিঘা", "acre", "convert",
+             "emi", "loan", "লোন", "ঋণ", "installment", "kisti", "কিস্তি", "calculator", "হিসাব"],
+         en="Land measures: 1 katha = 720 sq ft, 1 decimal (shotangsho) = 435.6 sq ft, 1 bigha = 20 katha = 14,400 sq ft, "
+            "1 acre = 100 decimal. The Calculators page converts any of these and estimates a home-loan monthly payment (EMI) "
+            "from price, down payment, interest and years. It is an estimate; the bank decides the real figure.",
+         bn="জমির মাপ: ১ কাঠা = ৭২০ বর্গফুট, ১ শতাংশ = ৪৩৫.৬ বর্গফুট, ১ বিঘা = ২০ কাঠা = ১৪,৪০০ বর্গফুট, ১ একর = ১০০ শতাংশ। "
+            "ক্যালকুলেটর পাতায় এগুলো রূপান্তর করা যায়, আর দাম, ডাউন পেমেন্ট, সুদ ও বছর দিয়ে হোম লোনের মাসিক কিস্তি (EMI) আন্দাজ করা যায়। "
+            "এটি আনুমানিক; আসল হিসাব ব্যাংক ঠিক করে।",
+         links=[("Calculators", "ক্যালকুলেটর", "/tools/")]),
+    dict(key="legal", roles=None,
+         kw=["namjari", "নামজারি", "mutation", "registration", "রেজিস্ট্রেশন", "dolil", "দলিল", "deed", "power of attorney",
+             "আমমোক্তার", "legal", "আইনি", "papers", "kagoj", "কাগজ", "khatian", "খতিয়ান", "bayna", "বায়না", "safe", "fraud", "প্রতারণা"],
+         en="Before paying, check the allotment letter, mutation (namjari) and tax receipts against the owner's NID, confirm the "
+            "plot with the estate office, and never pay cash to a middleman. After agreeing a price: sale agreement, Authority "
+            "permission if needed, deed registration, then mutation. Our Property guide explains each step; it is general "
+            "information, so confirm with the estate office and a lawyer.",
+         bn="টাকা দেওয়ার আগে বরাদ্দপত্র, নামজারি ও খাজনার রসিদ মালিকের এনআইডির সাথে মিলিয়ে নিন, এস্টেট অফিসে প্লটটি নিশ্চিত করুন, আর "
+            "দালালকে নগদ টাকা দেবেন না। দাম ঠিক হলে: বায়নানামা, দরকার হলে কর্তৃপক্ষের অনুমতি, দলিল রেজিস্ট্রেশন, তারপর নামজারি। "
+            "আমাদের প্রপার্টি গাইডে প্রতিটি ধাপ আছে; এটি সাধারণ তথ্য, তাই এস্টেট অফিস ও আইনজীবীর সাথে নিশ্চিত হোন।",
+         links=[("Property guide", "প্রপার্টি গাইড", "/tools/"), ("Buying safely", "নিরাপদে কেনা", "/p/guide-buying-safely/")]),
     dict(key="messages", roles=None,
          kw=["message", "chat", "inbox", "contact owner", "jogajog", "যোগাযোগ", "মেসেজ", "চ্যাট", "call", "phone number",
              "number dao", "kotha bolbo", "কথা বল"],

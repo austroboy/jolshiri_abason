@@ -157,3 +157,80 @@ class ListingTests(TestCase):
         self.client.post(reverse("listings:review", args=[prop.pk]), {"decision": "approve"})
         prop.refresh_from_db()
         self.assertEqual(prop.status, Property.Status.PUBLISHED)
+
+
+@override_settings(MEDIA_ROOT="/tmp/jtest_media", PRIVATE_MEDIA_ROOT="/tmp/jtest_private")
+class RentWantedToolsTests(TestCase):
+    def setUp(self):
+        self.sector = Sector.objects.create(name="Sector 7", order=7)
+        self.ou, self.owner = member("own2@x.com", "01822222221", "owner")
+        self.vu, self.visitor = member("vis2@x.com", "01822222222", "visitor")
+        now = timezone.now()
+        base = dict(owner=self.owner, sector=self.sector, road="5", plot_no="1", status="published", published_at=now)
+        self.sale = Property.objects.create(kind="flat", title="Sale flat", size_sqft=1800, bedrooms=3,
+                                            asking_price=Decimal("20000000"), **base)
+        self.rent = Property.objects.create(kind="flat", title="Rent flat", size_sqft=1600, bedrooms=3, for_sale=False,
+                                            for_rent=True, rent_amount=Decimal("45000"), is_featured=True, **base)
+
+    def login(self, user, profile):
+        self.client.force_login(user)
+        s = self.client.session
+        s["active_profile_id"] = profile.pk
+        s.save()
+
+    def test_rent_filter_code_and_featured_first(self):
+        r = self.client.get(reverse("listings:search"), {"purpose": "rent"})
+        self.assertContains(r, "Rent flat")
+        self.assertNotContains(r, "Sale flat")
+        self.assertTrue(self.rent.code.startswith("JA-FLT-"))
+        r = self.client.get(reverse("listings:search"), {"q": self.sale.code})
+        self.assertContains(r, "Sale flat")
+        self.assertNotContains(r, "Rent flat")
+        qs, _form = services.filter_properties(Property.objects.visible(), {})
+        self.assertEqual(list(qs)[0], self.rent)
+
+    def test_rent_needs_amount(self):
+        from listings.forms import PropertyForm
+        self.assertTrue(hasattr(PropertyForm, "base_fields"))
+        self.login(self.ou, self.owner)
+        r = self.client.post(reverse("listings:create_kind", args=["flat"]), {
+            "title": "New rent", "description": "x", "sector": self.sector.pk, "road": "5", "plot_no": "1",
+            "size_sqft": "1500", "bedrooms": "3", "bathrooms": "2", "for_rent": "on"})
+        self.assertEqual(r.status_code, 200)
+        self.assertFalse(Property.objects.filter(title="New rent").exists())
+
+    def test_wanted_post_match_and_message(self):
+        from listings.models import WantedPost
+        self.login(self.vu, self.visitor)
+        r = self.client.post(reverse("listings:wanted_new"), {
+            "purpose": "rent", "kind": "flat", "sector": self.sector.pk, "bedrooms": "2", "budget": "50000",
+            "note": "Family of four"})
+        w = WantedPost.objects.get()
+        self.assertRedirects(r, w.get_absolute_url())
+        self.assertEqual(list(w.matches()), [self.rent])
+        self.assertTrue(w.code.startswith("JA-REQ-"))
+        r = self.client.post(reverse("listings:wanted_new"), {"purpose": "buy", "kind": "flat", "note": "call 01711111111"})
+        self.assertEqual(r.status_code, 200)
+        self.assertEqual(WantedPost.objects.count(), 1)
+        self.client.logout()
+        self.assertContains(self.client.get(reverse("listings:wanted_list")), "Family of four")
+        self.login(self.ou, self.owner)
+        r = self.client.get(w.get_absolute_url())
+        self.assertContains(r, "Message the buyer")
+        self.assertContains(r, self.rent.code)
+        r = self.client.get(reverse("messaging:start", args=[self.visitor.pk]) + f"?about=wanted:{w.pk}")
+        self.assertEqual(r.status_code, 302)
+        from messaging.models import Conversation
+        self.assertEqual(Conversation.objects.get().context_type, "wanted")
+        self.login(self.vu, self.visitor)
+        self.client.post(reverse("listings:wanted_close", args=[w.pk]), {"found": "1"})
+        w.refresh_from_db()
+        self.assertEqual(w.status, "found")
+
+    def test_tools_page_and_guides(self):
+        r = self.client.get(reverse("core:tools"))
+        self.assertContains(r, "data-area")
+        self.assertContains(r, "guide-buying-safely")
+        self.assertEqual(self.client.get("/p/guide-power-of-attorney/").status_code, 200)
+        self.login(self.vu, self.visitor)
+        self.assertContains(self.client.get(self.sale.get_absolute_url(), follow=True), "data-emi")

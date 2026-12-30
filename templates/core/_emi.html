@@ -1,0 +1,10 @@
+{% load i18n %}<section class="card pad emi" data-emi data-price="{{ price|floatformat:0 }}">
+  <h4><svg><use href="#i-wallet"/></svg>{% trans "Home loan estimate" %}</h4>
+  <div class="emi-grid">
+    <label><span>{% trans "Down payment" %}</span><span class="emi-in"><input type="number" min="0" max="90" step="5" value="30" data-k="down">%</span></label>
+    <label><span>{% trans "Interest" %}</span><span class="emi-in"><input type="number" min="1" max="20" step="0.25" value="9" data-k="rate">%</span></label>
+    <label><span>{% trans "Years" %}</span><span class="emi-in"><input type="number" min="1" max="30" step="1" value="20" data-k="years"></span></label>
+  </div>
+  <div class="emi-out"><small>{% trans "Monthly payment about" %}</small><b data-out="emi">—</b><small data-out="loan"></small></div>
+  <p class="small muted">{% trans "An estimate only. Your bank decides the real rate and amount." %} <a href="{% url 'core:tools' %}">{% trans "More calculators" %}</a></p>
+</section>

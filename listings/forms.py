@@ -6,14 +6,14 @@ from django.utils.translation import gettext_lazy as _
 from core.models import Sector
 from core.validators import image_size
 
-from .models import OwnershipDocument, Property
+from .models import WantedPost, OwnershipDocument, Property
 
 PHONE = re.compile(r"(?:\+?88)?0?1[3-9][\s\-]?\d{2}[\s\-]?\d{3}[\s\-]?\d{3}")
 EMAIL = re.compile(r"[\w.+-]+@[\w-]+\.[\w.]+")
 LINK = re.compile(r"(https?://|www\.)", re.I)
 
 COMMON = ["title", "description", "sector", "road", "block", "plot_no", "for_sale", "for_developer", "asking_price",
-          "negotiable", "available_from", "video_url", "tour_url"]
+          "negotiable", "for_rent", "rent_amount", "available_from", "video_url", "tour_url"]
 LAND = ["size_katha", "dimensions", "facing", "is_corner", "road_width_ft", "permitted_floors", "soil_test"]
 BUILDING = ["floors", "units_per_floor", "size_sqft", "completion", "year_built", "has_lift", "has_generator",
             "parking_spaces", "approved_plan", "occupancy"]
@@ -31,7 +31,7 @@ SECTIONS = [
     (_("Building"), ["floors", "units_per_floor", "floor_no", "size_sqft", "bedrooms", "bathrooms", "balconies",
                      "completion", "year_built", "has_lift", "has_generator", "parking_spaces", "approved_plan", "gas",
                      "service_charge", "furnished", "occupancy"]),
-    (_("Offer"), ["for_sale", "for_developer", "asking_price", "negotiable", "available_from"]),
+    (_("Offer"), ["for_sale", "for_developer", "asking_price", "negotiable", "for_rent", "rent_amount", "available_from"]),
     (_("Media links"), ["video_url", "tour_url"]),
 ]
 
@@ -80,8 +80,10 @@ class PropertyForm(forms.ModelForm):
             if PHONE.search(text) or EMAIL.search(text) or LINK.search(text):
                 self.add_error(name, _("Please remove phone numbers, email addresses and links. "
                                        "Buyers contact you through the platform's messages."))
-        if not data.get("for_sale") and not data.get("for_developer"):
-            self.add_error("for_sale", _("Choose at least one: for sale, or offered to developers."))
+        if not data.get("for_sale") and not data.get("for_developer") and not data.get("for_rent"):
+            self.add_error("for_sale", _("Choose at least one: for sale, for rent, or offered to developers."))
+        if data.get("for_rent") and not data.get("rent_amount"):
+            self.add_error("rent_amount", _("Enter the monthly rent."))
         if data.get("for_sale") and not data.get("asking_price"):
             self.add_error("asking_price", _("Enter the asking price for a sale."))
         return data
@@ -134,7 +136,9 @@ class SearchForm(forms.Form):
     sector = forms.ModelChoiceField(required=False, queryset=Sector.objects.filter(is_active=True),
                                     empty_label=_("Any sector"), label=_("Sector"))
     purpose = forms.ChoiceField(required=False, label=_("Offer"),
-                                choices=[("", _("Any")), ("sale", _("For sale")), ("developer", _("For developers"))])
+                                choices=[("", _("Any")), ("sale", _("For sale")), ("rent", _("For rent")),
+                                         ("developer", _("For developers"))])
+    road = forms.CharField(required=False, label=_("Road"), max_length=30)
     min_price = forms.DecimalField(required=False, label=_("Min price"), min_value=0)
     max_price = forms.DecimalField(required=False, label=_("Max price"), min_value=0)
     min_katha = forms.DecimalField(required=False, label=_("Min katha"), min_value=0)
@@ -152,3 +156,24 @@ class SearchForm(forms.Form):
         super().__init__(*args, **kwargs)
         for f in self.fields.values():
             f.widget.attrs["class"] = "check" if isinstance(f.widget, forms.CheckboxInput) else "input"
+
+
+class WantedForm(forms.ModelForm):
+    class Meta:
+        model = WantedPost
+        fields = ["purpose", "kind", "sector", "min_katha", "min_sqft", "bedrooms", "budget", "note"]
+        widgets = {"note": forms.Textarea(attrs={"rows": 4})}
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields["sector"].queryset = Sector.objects.filter(is_active=True)
+        self.fields["sector"].empty_label = _("Any sector")
+        for f in self.fields.values():
+            f.widget.attrs["class"] = "input"
+
+    def clean_note(self):
+        text = self.cleaned_data.get("note") or ""
+        if PHONE.search(text) or EMAIL.search(text) or LINK.search(text):
+            raise forms.ValidationError(_("Please remove phone numbers, email addresses and links. "
+                                          "Owners contact you through the platform's messages."))
+        return text

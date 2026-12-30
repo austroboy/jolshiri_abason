@@ -8,10 +8,11 @@ register = template.Library()
 # installed yet the item shows as coming soon.
 NAV = {
     "common_top": [("home", _("Home feed"), "core:home"), ("grid", _("Dashboard"), "accounts:dashboard"),
-                   ("sparkle", _("Jolshiri One"), "assistant:page")],
+                   ("sparkle", _("Jolshiri One"), "assistant:page"), ("area", _("Calculators"), "core:tools")],
     "owner": [
         ("building", _("My properties"), "listings:my_properties"),
         ("search", _("Find property"), "listings:search"),
+        ("megaphone", _("Buyer requests"), "listings:wanted_list"),
         ("hammer", _("Developer tenders"), "bidding:my_tenders"),
         ("sofa", _("Interior work"), "bidding:my_interior"),
         ("layers", _("Projects"), "bidding:projects"),
@@ -25,6 +26,7 @@ NAV = {
     "visitor": [
         ("search", _("Find property"), "listings:search"),
         ("heart", _("Saved"), "listings:saved"),
+        ("megaphone", _("Buyer requests"), "listings:wanted_list"),
         ("layers", _("Compare"), "listings:compare"),
         ("calendar", _("Site visits"), "bidding:visits"),
         ("bed", _("Short stays"), "stays:search"),

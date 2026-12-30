@@ -5,10 +5,10 @@ each zip contains everything from the earlier parts.
 
 ## Run on a Mac (one command)
 
-Download `jolshiri-part-17.zip` to your Downloads folder, open **Terminal** and paste:
+Download `jolshiri-part-19.zip` to your Downloads folder, open **Terminal** and paste:
 
 ```bash
-cd ~/Downloads && unzip -oq jolshiri-part-17.zip && cd jolshiri && bash run.sh
+cd ~/Downloads && unzip -oq jolshiri-part-19.zip && cd jolshiri && bash run.sh
 ```
 
 The browser opens at http://127.0.0.1:8000 by itself. Press `Ctrl+C` in Terminal to stop; run
@@ -60,6 +60,8 @@ For the live server see **DEPLOY.md**.
 | 15 | Landing page rebuilt (photo hero with finder, trust strip, property tiles, stays, sector explorer, tenders, shops, roles, notices, call to action, full footer); new property, stay, tender and shop cards with hover motion; richer dashboards (earnings chart, upcoming guests, own properties, saved items, open tenders, activity); rendered demo photos; more demo owners, stays, tenders, shops and items waiting for officers; `reset_demo.sh` for the test server | Done |
 | 16 | **Jolshiri One** assistant (Bangla, English, Banglish; knows each account type and the member's own status; live property, stay, tender and shop search; Gemini free tier with per-key minute and day limits, cooldown on 429, saved answers, per-person hourly limits and a platform guide that answers when Gemini is busy); chat button on every page, full screen on phones; mobile layout fixes on every page (single column, swipe galleries, scrolling tables, side menu for staff) | Done |
 | 17 | About ten times more demo data (`seed_more`: about 200 more listings, 50 more stays with reviews, 45 more tenders with bids, 40 more shops, many visitors); real free photos from Unsplash downloaded on the server (`fetch_demo_photos`, with a review sheet), illustrations as fallback; Gemini key script accepts the new `AQ.` keys | Done |
+| 18 | Home page hero with three real photos, a live listing card and the best-rated stay | Done |
+| 19 | Ideas from nationwide property sites, sized for Jolshiri: flats for rent with monthly rent and a Rent tab, buyer requests ("what I want" posts that owners answer by message, with matching listings), listing numbers (JA-FLT-00012, searchable), featured listings set by staff, search by road, land area converter (katha, sq ft, decimal, bigha, sq m, acre) and home-loan EMI calculator, property guide pages (buying safely, registration and mutation, power of attorney, renting out), Jolshiri One knows rent, requests, units and the guide | Done |
 
 ## Payments (SSLCommerz)
 

@@ -8,7 +8,8 @@
 <div class="detail-grid">
   <div>
     <section class="card pad">
-      <span class="pill tone-info">{{ p.get_kind_display }}</span> {% if p.for_sale %}<span class="pill tone-ok">{% trans "For sale" %}</span>{% endif %} {% if p.for_developer %}<span class="pill tone-warn">{% trans "Open to developers" %}</span>{% endif %}
+      <span class="pill tone-info">{{ p.get_kind_display }}</span> {% if p.for_sale %}<span class="pill tone-ok">{% trans "For sale" %}</span>{% endif %} {% if p.for_rent %}<span class="pill tone-info">{% trans "For rent" %}</span>{% endif %} {% if p.for_developer %}<span class="pill tone-warn">{% trans "Open to developers" %}</span>{% endif %}{% if p.is_featured %} <span class="pill tone-brass">★ {% trans "Featured" %}</span>{% endif %}
+      <span class="listing-code" title="{% trans 'Listing number' %}">{{ p.code }}</span>
       <h1 class="mt-s">{{ p.title }}</h1>
       <p class="muted"><svg class="inl"><use href="#i-pin"/></svg>{{ p.sector }}{% if show_private %} · {% trans "Road" %} {{ p.road }}{% if p.block %}, {% trans "Block" %} {{ p.block }}{% endif %}, {% trans "Plot" %} {{ p.plot_no }} <span class="pill tone-muted">{% trans "only you and officers see this" %}</span>{% endif %}</p>
       {% include "listings/_facts.html" %}
@@ -51,7 +52,9 @@
       <small>{{ p.asking_price|lakh_crore }}{% if p.negotiable %} · {% trans "negotiable" %}{% endif %}</small>
       {% if p.price_per_katha %}<small class="muted">৳ {{ p.price_per_katha|taka }} {% trans "per katha" %}</small>{% endif %}
       {% if p.price_per_sqft %}<small class="muted">৳ {{ p.price_per_sqft|taka }} {% trans "per sq ft" %}</small>{% endif %}
+      {% elif p.for_rent and p.rent_amount %}<small class="muted">{% trans "Monthly rent" %}</small><b class="big-price">৳ {{ p.rent_amount|taka }}</b><small>{% trans "per month" %}</small>
       {% else %}<b>{% trans "Open to developer offers" %}</b>{% endif %}
+      {% if p.for_rent and p.rent_amount and p.asking_price %}<small class="muted">{% trans "Also for rent:" %} ৳ {{ p.rent_amount|taka }} / {% trans "month" %}</small>{% endif %}
       {% if is_owner %}
         <a class="btn btn-primary btn-block" href="{% url 'listings:edit' p.pk %}">{% trans "Edit listing" %}</a>
         <a class="btn btn-ghost btn-block" href="{% url 'listings:photos' p.pk %}">{% trans "Photos and papers" %}</a>
@@ -68,6 +71,7 @@
       {% endif %}
       <small class="muted center">{% blocktrans with v=p.views_count %}{{ v }} views{% endblocktrans %} · {% trans "posted" %} {{ p.published_at|date:"j M Y"|default:"—" }}</small>
     </section>
+    {% if p.asking_price and p.for_sale %}{% include "core/_emi.html" with price=p.asking_price %}{% endif %}
     <section class="card pad"><h4>{% trans "Your safety" %}</h4><p class="small muted">{% trans "The exact address and owner's number are shared only through the platform. Never pay money before checking the papers at the estate office." %}</p></section>
   </aside>
 </div>

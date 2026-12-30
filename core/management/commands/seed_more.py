@@ -74,6 +74,17 @@ def flat_data(r, sector, n):
                              f"Walk to {r.choice(VIEW)} in a few minutes. All papers clear for transfer."))
 
 
+def with_rent(r, d):
+    """About a third of flats are offered for rent; some of them only for rent."""
+    if d["kind"] == "flat" and r.random() < 0.33:
+        d["for_rent"] = True
+        d["rent_amount"] = Decimal(int(d["size_sqft"] * r.randrange(22, 42) // 500 * 500))
+        if r.random() < 0.55:
+            d["for_sale"], d["asking_price"] = False, None
+            d["description"] = d["description"].replace("All papers clear for transfer.", "Available for families; two months' advance.")
+    return d
+
+
 def plot_data(r, sector, n):
     katha = Decimal(r.choice([3, 3, 4, 5, 5, 5, 6, 7, 8, 10]))
     rate = r.randrange(6500000, 11500000, 250000)
@@ -150,6 +161,8 @@ class Command(BaseCommand):
         self.shops(4 * self.factor)
         self.saved(guests)
         self.notices()
+        self.featured()
+        self.wanted(guests + owners, 4 * self.factor)
         from stays import services as stay_services
         stay_services.publish_reviews()
         self.stdout.write(self.style.SUCCESS(
@@ -189,7 +202,7 @@ class Command(BaseCommand):
             for j in range(self.r.choice([4, 5, 5, 6])):
                 sector = self.r.choice(self.sectors)
                 kind = self.r.choice(["flat", "flat", "flat", "plot", "plot", "building"])
-                data = {"flat": flat_data, "plot": plot_data, "building": building_data}[kind](self.r, sector, k)
+                data = with_rent(self.r, {"flat": flat_data, "plot": plot_data, "building": building_data}[kind](self.r, sector, k))
                 prop = Property.objects.create(owner=owner, **data)
                 listing_services.add_photos(prop, photo_set(kind, k + 40))
                 doc = OwnershipDocument(property=prop, doc_type="allotment", original_name="allotment.pdf")
@@ -358,6 +371,47 @@ class Command(BaseCommand):
         for g in guests[: max(1, len(guests) // 2)]:
             for p in self.r.sample(props, k=min(len(props), self.r.randint(1, 6))):
                 SavedProperty.objects.get_or_create(user=g.user, property=p)
+
+    def featured(self):
+        flats = Property.objects.filter(kind="flat", status="published")
+        if not flats.filter(for_rent=True).exists() or flats.filter(for_rent=True).count() < flats.count() // 5:
+            # data seeded before rentals existed: offer about a third of the flats for rent too
+            for p in flats.filter(for_rent=False):
+                if self.r.random() < 0.33:
+                    p.for_rent = True
+                    p.rent_amount = Decimal(int((p.size_sqft or 1400) * self.r.randrange(22, 42) // 500 * 500))
+                    p.save(update_fields=["for_rent", "rent_amount"])
+        if Property.objects.filter(is_featured=True).count() >= 12:
+            return
+        pks = list(Property.objects.filter(status="published").values_list("pk", flat=True))
+        Property.objects.filter(pk__in=self.r.sample(pks, k=min(len(pks), 12))).update(is_featured=True)
+
+    @transaction.atomic
+    def wanted(self, people, n):
+        from listings.models import WantedPost
+        if WantedPost.objects.count() >= n:
+            return
+        notes = ["Looking for a ready flat for my family, close to a school.",
+                 "Prefer a south or east facing unit with a lift and generator.",
+                 "Cash buyer; can close quickly if the papers are clear.",
+                 "Returning from abroad; need a furnished flat for at least one year.",
+                 "Want a plot on a 30 ft or wider road to build our own house.",
+                 "Looking for a building with rental income as an investment.",
+                 "Need parking for two cars.", ""]
+        for i in range(n):
+            who = self.r.choice(people)
+            purpose = "rent" if self.r.random() < 0.3 else "buy"
+            kind = "flat" if purpose == "rent" else self.r.choice(["flat", "flat", "plot", "plot", "building"])
+            sector = self.r.choice(self.sectors) if self.r.random() < 0.7 else None
+            budget = (Decimal(self.r.randrange(30000, 90000, 5000)) if purpose == "rent" else
+                      Decimal(self.r.randrange(15000000, 60000000, 2500000)) if kind != "building" else
+                      Decimal(self.r.randrange(150000000, 400000000, 10000000)))
+            w = WantedPost.objects.create(
+                author=who, purpose=purpose, kind=kind, sector=sector, budget=budget,
+                bedrooms=self.r.choice([2, 3, 3, 4]) if kind == "flat" else None,
+                min_katha=Decimal(self.r.choice([3, 4, 5, 6])) if kind == "plot" else None,
+                note=self.r.choice(notes), expires_on=timezone.localdate() + timedelta(days=self.r.randint(10, 60)))
+            WantedPost.objects.filter(pk=w.pk).update(created_at=timezone.now() - timedelta(hours=self.r.randint(1, 24 * 40)))
 
     def notices(self):
         extra = [("Annual general meeting of plot owners", "The owners' meeting is on 15 January at the community hall, 10 am."),

@@ -22,7 +22,8 @@ class Conversation(models.Model):
     """A private chat between two profiles, optionally about one item (SRS MSG-07)."""
 
     CONTEXT_TYPES = [("", _("General")), ("property", _("Property")), ("tender", _("Tender")), ("project", _("Project")),
-                     ("booking", _("Stay booking")), ("stay", _("Stay")), ("service", _("Service request"))]
+                     ("booking", _("Stay booking")), ("stay", _("Stay")), ("service", _("Service request")),
+                     ("wanted", _("Buyer request"))]
 
     context_type = models.CharField(max_length=12, choices=CONTEXT_TYPES, blank=True, default="")
     context_id = models.PositiveBigIntegerField(null=True, blank=True)
@@ -59,6 +60,10 @@ class Conversation(models.Model):
                 from listings.models import Property
                 obj = Property.objects.filter(pk=self.context_id).first()
                 return obj and (_("Property"), f"{obj.title} · {obj.sector}", obj.get_absolute_url())
+            if self.context_type == "wanted":
+                from listings.models import WantedPost
+                obj = WantedPost.objects.filter(pk=self.context_id).first()
+                return obj and (_("Buyer request"), obj.title, obj.get_absolute_url())
             if self.context_type == "tender":
                 from bidding.models import Tender
                 obj = Tender.objects.filter(pk=self.context_id).first()

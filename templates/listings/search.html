@@ -5,7 +5,14 @@
 {% block content %}
 <div class="page-head"><div><h1>{% trans "Find property" %}</h1><p class="muted">{% blocktrans count n=total %}{{ n }} listing{% plural %}{{ n }} listings{% endblocktrans %}</p></div>
 {% if active_profile %}<a class="btn btn-ghost" href="{% url 'listings:compare' %}">{% trans "Compare" %} ({{ request.session.compare_ids|length|default:0 }})</a>{% endif %}</div>
-<form method="get" class="card pad search-form">
+{% with pu=request.GET.purpose %}<nav class="purpose-tabs" aria-label="{% trans 'Offer' %}">
+  <a class="{% if not pu %}is-on{% endif %}" href="?">{% trans "All" %}</a>
+  <a class="{% if pu == 'sale' %}is-on{% endif %}" href="?purpose=sale">{% trans "Buy" %}</a>
+  <a class="{% if pu == 'rent' %}is-on{% endif %}" href="?purpose=rent">{% trans "Rent" %}</a>
+  <a class="{% if pu == 'developer' %}is-on{% endif %}" href="?purpose=developer">{% trans "For developers" %}</a>
+  <a href="{% url 'listings:wanted_list' %}">{% trans "Buyer requests" %}</a>
+</nav>{% endwith %}
+<form method="get" class="card pad search-form mt">
   <div class="sf-row">{% for f in form %}{% if f.name in "q kind sector purpose sort" %}<div class="field"><label>{{ f.label }}</label>{{ f }}</div>{% endif %}{% endfor %}</div>
   <details {% if request.GET.min_price or request.GET.min_katha or request.GET.bedrooms %}open{% endif %}><summary>{% trans "More filters" %}</summary>
   <div class="sf-row">{% for f in form %}{% if f.name not in "q kind sector purpose sort corner lift" %}<div class="field"><label>{{ f.label }}</label>{{ f }}</div>{% endif %}{% endfor %}

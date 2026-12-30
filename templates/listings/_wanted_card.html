@@ -1,0 +1,10 @@
+{% load i18n platform_tags %}<a class="wcard" href="{{ w.get_absolute_url }}">
+  <div class="wc-top"><span class="wc-purpose wc-{{ w.purpose }}">{{ w.get_purpose_display }}</span><span class="wc-code">{{ w.code }}</span></div>
+  <h3>{{ w.title|capfirst }}</h3>
+  <ul class="wc-facts">
+    {% if w.budget %}<li><svg><use href="#i-wallet"/></svg>{% trans "Up to" %} ৳ {{ w.budget|lakh_crore }}{% if w.purpose == "rent" %} / {% trans "month" %}{% endif %}</li>{% endif %}
+    {% if w.min_sqft %}<li><svg><use href="#i-area"/></svg>{{ w.min_sqft|taka }}+ {% trans "sq ft" %}</li>{% endif %}
+  </ul>
+  {% if w.note %}<p>{{ w.note|truncatewords:22 }}</p>{% endif %}
+  <div class="wc-foot"><span>{{ w.author.display_name|default:w.author.user.full_name }}</span><time>{{ w.created_at|timesince }}</time></div>
+</a>

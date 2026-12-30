@@ -1,0 +1,30 @@
+{% extends "base.html" %}{% load i18n platform_tags %}
+{% block title %}{{ w.title|capfirst }}{% endblock %}
+{% block shell_class %}{% if not active_profile %}shell-guest{% endif %}{% endblock %}
+{% block rightbar %}{% endblock %}
+{% block content %}
+<p><a class="link-arrow" href="{% url 'listings:wanted_list' %}">{% trans "All buyer requests" %}</a></p>
+<section class="card pad wanted-head">
+  <div class="wc-top"><span class="wc-purpose wc-{{ w.purpose }}">{{ w.get_purpose_display }}</span><span class="wc-code">{{ w.code }}</span>{% if w.status != "open" %}<span class="pill">{{ w.get_status_display }}</span>{% endif %}</div>
+  <h1>{{ w.title|capfirst }}</h1>
+  <ul class="facts">
+    <li><svg><use href="#i-building"/></svg><b>{{ w.get_kind_display }}</b><small>{% trans "Type" %}</small></li>
+    <li><svg><use href="#i-pin"/></svg><b>{{ w.sector|default:_("Any") }}</b><small>{% trans "Sector" %}</small></li>
+    {% if w.budget %}<li><svg><use href="#i-wallet"/></svg><b>৳ {{ w.budget|lakh_crore }}</b><small>{% if w.purpose == "rent" %}{% trans "Budget per month" %}{% else %}{% trans "Budget" %}{% endif %}</small></li>{% endif %}
+    {% if w.bedrooms %}<li><svg><use href="#i-bed"/></svg><b>{{ w.bedrooms }}+</b><small>{% trans "Bedrooms" %}</small></li>{% elif w.min_katha %}<li><svg><use href="#i-area"/></svg><b>{{ w.min_katha|floatformat:"-2" }}+</b><small>{% trans "Katha" %}</small></li>{% endif %}
+  </ul>
+  {% if w.note %}<p class="wanted-note">{{ w.note|linebreaksbr }}</p>{% endif %}
+  <p class="muted small">{% blocktrans with n=w.author.display_name|default:w.author.user.full_name t=w.created_at|timesince d=w.expires_on|date:"j M Y" %}Posted by {{ n }}, {{ t }} ago · shown until {{ d }}{% endblocktrans %}</p>
+  <div class="btn-row wanted-actions">
+    {% if is_author %}{% if w.status == "open" %}
+      <form method="post" action="{% url 'listings:wanted_close' w.pk %}">{% csrf_token %}<input type="hidden" name="found" value="1"><button class="btn btn-primary">{% trans "I found one" %}</button></form>
+      <form method="post" action="{% url 'listings:wanted_close' w.pk %}">{% csrf_token %}<button class="btn btn-ghost">{% trans "Close request" %}</button></form>{% endif %}
+    {% elif can_contact %}<a class="btn btn-primary" href="{% url 'messaging:start' w.author.pk %}?about=wanted:{{ w.pk }}"><svg><use href="#i-chat"/></svg>{% trans "Message the buyer" %}</a>
+    {% elif not user.is_authenticated %}<a class="btn btn-primary" href="{% url 'accounts:login' %}?next={{ request.path }}">{% trans "Log in to reply" %}</a>
+    {% else %}<span class="muted small">{% trans "Replying needs an active registration." %}</span>{% endif %}
+  </div>
+  {% if my_matches %}<div class="banner tone-ok mt"><b>{% trans "Your listings that match:" %}</b> {% for p in my_matches %}<a href="{{ p.get_absolute_url }}">{{ p.code }} {{ p.title }}</a>{% if not forloop.last %}, {% endif %}{% endfor %}</div>{% endif %}
+</section>
+{% if matches %}<div class="sub-head mt"><h2>{% trans "Listings that match" %}</h2></div>
+<div class="tiles">{% for p in matches %}{% include "listings/_tile.html" %}{% endfor %}</div>{% endif %}
+{% endblock %}

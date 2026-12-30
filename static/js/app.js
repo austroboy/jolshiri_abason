@@ -72,10 +72,41 @@ document.querySelectorAll("[data-finder]").forEach(function (f) {
     b.addEventListener("click", function () {
       f.querySelectorAll(".finder-tabs button").forEach(function (x) { x.classList.toggle("is-on", x === b); });
       f.action = b.dataset.go;
+      var pu = f.querySelector('input[name=purpose]');
+      if (pu) { pu.value = b.dataset.purpose || ""; pu.disabled = !b.dataset.purpose; }
       f.querySelectorAll("[data-only=property]").forEach(function (el) {
-        el.hidden = i !== 0;
-        el.querySelectorAll("select").forEach(function (s) { s.disabled = i !== 0; });
+        var on = !!b.dataset.purpose;
+        el.hidden = !on;
+        el.querySelectorAll("select").forEach(function (s) { s.disabled = !on; });
       });
     });
   });
 });
+
+/* Calculators: home-loan EMI and land area. */
+(function () {
+  var fmt = function (n) { return "৳ " + Math.round(n).toLocaleString("en-IN"); };
+  document.querySelectorAll("[data-emi]").forEach(function (box) {
+    function calc() {
+      var get = function (k, d) { var el = box.querySelector('[data-k="' + k + '"]'); return el ? parseFloat(el.value) || 0 : d; };
+      var price = box.dataset.free !== undefined ? get("price", 0) : parseFloat(box.dataset.price) || 0;
+      var loan = price * (1 - get("down", 30) / 100), r = get("rate", 9) / 1200, n = get("years", 20) * 12;
+      var emi = n ? (r ? loan * r * Math.pow(1 + r, n) / (Math.pow(1 + r, n) - 1) : loan / n) : 0;
+      box.querySelector('[data-out="emi"]').textContent = loan > 0 ? fmt(emi) : "—";
+      var l = box.querySelector('[data-out="loan"]'); if (l) l.textContent = loan > 0 ? "Loan " + fmt(loan) : "";
+      var t = box.querySelector('[data-out="total"]'); if (t) t.textContent = loan > 0 ? "Total paid " + fmt(emi * n) : "";
+    }
+    box.addEventListener("input", calc); calc();
+  });
+  document.querySelectorAll("[data-area]").forEach(function (box) {
+    var SQFT = {katha: 720, sqft: 1, decimal: 435.6, bigha: 14400, sqm: 10.7639, acre: 43560};
+    var inputs = box.querySelectorAll("[data-u]");
+    function from(src) {
+      var v = parseFloat(src.value); if (isNaN(v)) return;
+      var sq = v * SQFT[src.dataset.u];
+      inputs.forEach(function (i) { if (i !== src) { var x = sq / SQFT[i.dataset.u]; i.value = x >= 100 ? x.toFixed(0) : x.toFixed(x < 1 ? 4 : 2).replace(/\.?0+$/, ""); } });
+    }
+    inputs.forEach(function (i) { i.addEventListener("input", function () { from(i); }); });
+    from(box.querySelector('[data-u="katha"]'));
+  });
+})();

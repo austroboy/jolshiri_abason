@@ -1,7 +1,8 @@
 {% load i18n platform_tags %}<article class="tile">
   <a class="tile-media" href="{{ p.get_absolute_url }}" tabindex="-1" aria-hidden="true">
     {% with c=p.cover %}{% if c %}<img src="{{ c.image.url }}" alt="" loading="lazy">{% else %}<span class="tile-nophoto"><svg><use href="#i-image"/></svg></span>{% endif %}{% endwith %}
-    <span class="tile-kind k-{{ p.kind }}">{{ p.get_kind_display }}</span>
+    <span class="tile-kind k-{{ p.kind }}">{{ p.get_kind_display }}{% if p.for_rent and not p.for_sale %} · {% trans "Rent" %}{% endif %}</span>
+    {% if p.is_featured %}<span class="tile-feat"><svg><use href="#i-star"/></svg>{% trans "Featured" %}</span>{% endif %}
     {% with n=p.photos.all|length %}{% if n > 1 %}<span class="tile-count"><svg><use href="#i-image"/></svg>{{ n }}</span>{% endif %}{% endwith %}
   </a>
   {% if user.is_authenticated %}
@@ -9,9 +10,9 @@
     <button class="{% if force_saved or p.pk in saved_ids %}is-on{% endif %}" aria-label="{% if force_saved or p.pk in saved_ids %}{% trans 'Saved' %}{% else %}{% trans 'Save' %}{% endif %}"><svg><use href="#i-heart"/></svg></button></form>
   {% endif %}
   <div class="tile-body">
-    <div class="tile-price">{% if p.asking_price %}<b>৳ {{ p.asking_price|lakh_crore }}</b>{% if p.negotiable %}<small>{% trans "Negotiable" %}</small>{% endif %}{% elif p.for_developer %}<b class="tile-dev">{% trans "Open to developers" %}</b>{% endif %}</div>
+    <div class="tile-price">{% if p.asking_price and p.for_sale %}<b>৳ {{ p.asking_price|lakh_crore }}</b>{% if p.for_rent and p.rent_amount %}<small>{% trans "or rent" %} ৳ {{ p.rent_amount|taka }}/{% trans "mo" %}</small>{% elif p.negotiable %}<small>{% trans "Negotiable" %}</small>{% endif %}{% elif p.for_rent and p.rent_amount %}<b>৳ {{ p.rent_amount|taka }}</b><small>/ {% trans "month" %}</small>{% elif p.for_developer %}<b class="tile-dev">{% trans "Open to developers" %}</b>{% endif %}</div>
     <h3 class="tile-title"><a href="{{ p.get_absolute_url }}">{{ p.title }}</a></h3>
-    <div class="tile-loc"><svg><use href="#i-pin"/></svg>{{ p.sector }}{% if p.owner.is_verified %}<span class="tile-ok"><svg><use href="#i-shield"/></svg>{% trans "Verified owner" %}</span>{% endif %}</div>
+    <div class="tile-loc"><svg><use href="#i-pin"/></svg>{{ p.sector }}<span class="tile-code">{{ p.code }}</span>{% if p.owner.is_verified %}<span class="tile-ok"><svg><use href="#i-shield"/></svg>{% trans "Verified owner" %}</span>{% endif %}</div>
     <ul class="tile-specs">
       {% if p.kind == "plot" %}
         {% if p.size_label %}<li><svg><use href="#i-area"/></svg>{{ p.size_label }}</li>{% endif %}

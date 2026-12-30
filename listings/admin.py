@@ -1,6 +1,6 @@
 from django.contrib import admin
 
-from .models import OwnershipDocument, Property, PropertyChange, PropertyPhoto, SavedSearch
+from .models import OwnershipDocument, Property, PropertyChange, PropertyPhoto, SavedSearch, WantedPost
 
 
 class PhotoInline(admin.TabularInline):
@@ -19,8 +19,10 @@ class DocInline(admin.TabularInline):
 
 @admin.register(Property)
 class PropertyAdmin(admin.ModelAdmin):
-    list_display = ("title", "kind", "sector", "asking_price", "status", "owner", "published_at", "views_count")
-    list_filter = ("status", "kind", "sector", "for_developer")
+    list_display = ("title", "kind", "sector", "asking_price", "rent_amount", "status", "is_featured", "owner",
+                    "published_at", "views_count")
+    list_filter = ("status", "kind", "sector", "for_developer", "for_rent", "is_featured")
+    list_editable = ("is_featured",)
     search_fields = ("title", "plot_no", "road", "owner__display_name", "owner__user__email")
     inlines = [PhotoInline, DocInline]
     raw_id_fields = ("owner", "master_plot", "reviewed_by")
@@ -32,3 +34,11 @@ class PropertyChangeAdmin(admin.ModelAdmin):
 
 
 admin.site.register(SavedSearch)
+
+
+@admin.register(WantedPost)
+class WantedPostAdmin(admin.ModelAdmin):
+    list_display = ("__str__", "purpose", "kind", "sector", "budget", "status", "expires_on", "created_at")
+    list_filter = ("status", "purpose", "kind", "sector")
+    search_fields = ("note", "author__display_name", "author__user__email")
+    raw_id_fields = ("author",)

@@ -319,3 +319,68 @@ def review(request, pk):
     Property.objects.filter(pk=pk).update(flags=prop.flags, master_plot=prop.master_plot)
     return render(request, "listings/review.html", {"p": prop, "photos": prop.photos.all(),
                                                     "docs": prop.documents.all(), "changes": prop.changes.all()[:10]})
+
+
+# ---------------------------------------------------------------- buyer requests ("wanted" posts)
+def wanted_list(request):
+    from .models import WantedPost
+    qs = WantedPost.objects.filter(status="open", expires_on__gte=timezone.localdate()).select_related("sector", "author__user")
+    mine = request.GET.get("mine") and request.user.is_authenticated
+    if mine:
+        qs = WantedPost.objects.filter(author__user=request.user).select_related("sector")
+    for key in ("kind", "purpose"):
+        if request.GET.get(key):
+            qs = qs.filter(**{key: request.GET[key]})
+    if request.GET.get("sector", "").isdigit():
+        qs = qs.filter(sector_id=int(request.GET["sector"]))
+    from core.models import Sector
+    page = Paginator(qs, 18).get_page(request.GET.get("page"))
+    return render(request, "listings/wanted_list.html", {
+        "page": page, "mine": mine, "total": qs.count(), "sectors": Sector.objects.filter(is_active=True)})
+
+
+@profile_required()
+def wanted_new(request):
+    from datetime import timedelta
+
+    from .forms import WantedForm
+    if not services.can_see_full(request):
+        messages.info(request, _("Posting a buyer request needs an active registration."))
+        return redirect("listings:wanted_list")
+    form = WantedForm(request.POST or None, initial={"kind": request.GET.get("kind", "flat")})
+    if request.method == "POST" and form.is_valid():
+        w = form.save(commit=False)
+        w.author = request.profile
+        w.expires_on = timezone.localdate() + timedelta(days=60)
+        w.save()
+        n = w.matches().count()
+        messages.success(request, _("Your request is posted. Owners with a match can message you.")
+                         + (" " + _("%(n)s listings already match it.") % {"n": n} if n else ""))
+        return redirect(w.get_absolute_url())
+    return render(request, "listings/wanted_form.html", {"form": form})
+
+
+def wanted_detail(request, pk):
+    from .models import WantedPost
+    w = get_object_or_404(WantedPost.objects.select_related("sector", "author__user"), pk=pk)
+    is_author = request.user.is_authenticated and w.author.user_id == request.user.id
+    if w.status != "open" and not is_author:
+        raise Http404
+    matches = w.matches().select_related("sector").prefetch_related("photos")[:6]
+    my_matches = []
+    if request.user.is_authenticated and not is_author:
+        my_matches = [p for p in w.matches().filter(owner__user=request.user)[:5]]
+    return render(request, "listings/wanted_detail.html", {
+        "w": w, "is_author": is_author, "matches": matches, "my_matches": my_matches,
+        "can_contact": request.user.is_authenticated and not is_author and services.can_see_full(request)})
+
+
+@profile_required()
+@require_POST
+def wanted_close(request, pk):
+    from .models import WantedPost
+    w = get_object_or_404(WantedPost, pk=pk, author__user=request.user)
+    w.status = "found" if request.POST.get("found") else "closed"
+    w.save(update_fields=["status", "updated_at"])
+    messages.success(request, _("Request closed."))
+    return redirect(w.get_absolute_url())

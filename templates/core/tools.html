@@ -1,0 +1,37 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% trans "Calculators and guides" %}{% endblock %}
+{% block shell_class %}{% if not active_profile %}shell-guest{% endif %}{% endblock %}
+{% block rightbar %}{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>{% trans "Calculators and guides" %}</h1><p class="muted">{% trans "Convert land measures, estimate a home loan, and read the basics before you buy, sell or rent." %}</p></div></div>
+<div class="tools-grid">
+  <section class="card pad tool" data-area>
+    <h2><svg><use href="#i-area"/></svg>{% trans "Land area converter" %}</h2>
+    <p class="muted small">{% trans "Type in any box; the others change. 1 katha = 720 sq ft." %}</p>
+    <div class="area-grid">
+      <label><span>{% trans "Katha" %}</span><input class="input" type="number" min="0" step="any" data-u="katha" value="5"></label>
+      <label><span>{% trans "Square feet" %}</span><input class="input" type="number" min="0" step="any" data-u="sqft"></label>
+      <label><span>{% trans "Decimal (shotangsho)" %}</span><input class="input" type="number" min="0" step="any" data-u="decimal"></label>
+      <label><span>{% trans "Bigha" %}</span><input class="input" type="number" min="0" step="any" data-u="bigha"></label>
+      <label><span>{% trans "Square metres" %}</span><input class="input" type="number" min="0" step="any" data-u="sqm"></label>
+      <label><span>{% trans "Acre" %}</span><input class="input" type="number" min="0" step="any" data-u="acre"></label>
+    </div>
+    <p class="small muted">{% trans "1 bigha = 20 katha · 1 decimal = 435.6 sq ft · 1 acre = 100 decimal" %}</p>
+  </section>
+  <section class="card pad tool">
+    <h2><svg><use href="#i-wallet"/></svg>{% trans "Home loan (EMI) calculator" %}</h2>
+    <div class="emi emi-big" data-emi data-price="" data-free>
+      <div class="emi-grid emi-grid-4">
+        <label><span>{% trans "Property price (BDT)" %}</span><span class="emi-in"><input type="number" min="0" step="100000" value="15000000" data-k="price"></span></label>
+        <label><span>{% trans "Down payment" %}</span><span class="emi-in"><input type="number" min="0" max="90" step="5" value="30" data-k="down">%</span></label>
+        <label><span>{% trans "Interest" %}</span><span class="emi-in"><input type="number" min="1" max="20" step="0.25" value="9" data-k="rate">%</span></label>
+        <label><span>{% trans "Years" %}</span><span class="emi-in"><input type="number" min="1" max="30" step="1" value="20" data-k="years"></span></label>
+      </div>
+      <div class="emi-out"><small>{% trans "Monthly payment about" %}</small><b data-out="emi">—</b><small data-out="loan"></small><small data-out="total"></small></div>
+      <p class="small muted">{% trans "An estimate only. Your bank decides the real rate and amount." %}</p>
+    </div>
+  </section>
+</div>
+<div class="sub-head mt"><h2>{% trans "Property guide" %}</h2></div>
+<div class="guide-grid">{% for g in guides %}<a class="guide" href="{% url 'operations:page' g.slug %}"><span class="rl-ic"><svg><use href="#i-file"/></svg></span><div><b>{{ g.title }}</b><small>{{ g.summary }}</small></div><svg class="guide-go"><use href="#i-arrow"/></svg></a>{% endfor %}</div>
+{% endblock %}

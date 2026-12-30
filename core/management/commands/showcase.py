@@ -153,6 +153,7 @@ class Showcase:
         self.notices()
         self.pending(owner_profiles)
         self.saved()
+        self.extras(owner_profiles, guests)
 
     def stay(self, prop, d, i):
         from stays.models import Amenity, PayoutAccount, StayListing, StayPhoto
@@ -292,6 +293,28 @@ class Showcase:
                 cleaning_fee=D("1200"), security_deposit=D("5000"), min_nights=1, max_nights=30, instant_book=False,
                 cancellation_policy="moderate", status="in_review")
             s.amenities.set(Amenity.objects.all())
+
+    def extras(self, owners, guests):
+        """Rentals, featured listings and buyer requests (Part 19)."""
+        from listings.models import WantedPost
+        for p in Property.objects.filter(kind="flat", owner__in=owners, status="published")[:3]:
+            p.for_rent, p.rent_amount = True, Decimal(int((p.size_sqft or 1500) * 30 // 500 * 500))
+            p.save(update_fields=["for_rent", "rent_amount"])
+        top = list(Property.objects.filter(status="published").order_by("-asking_price").values_list("pk", flat=True)[:3])
+        Property.objects.filter(pk__in=top).update(is_featured=True)
+        if WantedPost.objects.exists():
+            return
+        sectors = {x.order: x for x in Sector.objects.all()}
+        visitor = Profile.objects.filter(user__email="visitor@demo.local", kind="visitor").first()
+        rows = [(visitor, "buy", "flat", sectors.get(7), 3, None, Decimal("25000000"), "Ready flat near the lake for my family."),
+                (guests[0], "rent", "flat", None, 2, None, Decimal("45000"), "Need a furnished flat for one year."),
+                (guests[1], "buy", "plot", sectors.get(12), None, Decimal("5"), Decimal("50000000"), "Want to build our own house."),
+                (owners[0], "buy", "building", None, None, None, Decimal("250000000"), "Looking for a building with rental income.")]
+        for author, purpose, kind, sector, beds, katha, budget, note in rows:
+            if author:
+                WantedPost.objects.create(author=author, purpose=purpose, kind=kind, sector=sector, bedrooms=beds,
+                                          min_katha=katha, budget=budget, note=note,
+                                          expires_on=timezone.localdate() + timedelta(days=45))
 
     def saved(self):
         from accounts.models import User

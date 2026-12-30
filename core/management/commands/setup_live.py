@@ -65,4 +65,6 @@ class Command(BaseCommand):
             for code in perms:
                 app, cod = code.split(".")
                 g.permissions.add(Permission.objects.get(content_type__app_label=app, codename=cod))
+        from core import guides
+        guides.install()
         self.stdout.write(self.style.SUCCESS("Base data ready. Next: manage.py createsuperuser"))

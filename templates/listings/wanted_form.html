@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% trans "Post what you want" %}{% endblock %}
+{% block rightbar %}{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>{% trans "Post what you want" %}</h1><p class="muted">{% trans "Tell owners what you are looking for. Your phone number stays private; owners reply by message." %}</p></div></div>
+<form method="post" class="card pad form-card">{% csrf_token %}
+  <div class="form-grid">{% for field in form %}{% if field.name != "note" %}{% include "partials/field.html" %}{% endif %}{% endfor %}</div>
+  {% include "partials/field.html" with field=form.note %}
+  <div class="btn-row mt"><button class="btn btn-primary">{% trans "Post request" %}</button><a class="btn btn-ghost" href="{% url 'listings:wanted_list' %}">{% trans "Cancel" %}</a></div>
+</form>
+{% endblock %}

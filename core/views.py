@@ -50,7 +50,8 @@ def showcase_context(request):
     from accounts.models import Profile
     from bidding.models import Tender
     from core.models import Sector
-    from listings.models import Property
+    from listings.models import Property, WantedPost
+    from operations.models import Page
     from stays.models import StayListing
 
     now = timezone.now()
@@ -83,7 +84,11 @@ def showcase_context(request):
             "shops": shops.count(),
             "members": Profile.objects.filter(status__in=["active", "grace"]).count(),
         },
-        "featured": visible.select_related("sector", "owner__user").prefetch_related("photos")[:6],
+        "featured": visible.select_related("sector", "owner__user").prefetch_related("photos")
+                            .order_by("-is_featured", "-published_at")[:6],
+        "wanted": WantedPost.objects.filter(status="open", expires_on__gte=timezone.localdate())
+                            .select_related("sector", "author__user")[:6],
+        "guides": Page.objects.filter(slug__startswith="guide-", is_published=True).order_by("order"),
         "top_stays": sorted(stays[:24], key=lambda s: (-(s.rating or 0), -s.review_count))[:4],
         "open_tenders": tenders.order_by("closes_at")[:3],
         "top_shops": top_shops,
@@ -93,6 +98,15 @@ def showcase_context(request):
         "kind_counts": {k: visible.filter(kind=k).count() for k in ("plot", "building", "flat")},
         "all_sectors": Sector.objects.filter(is_active=True).order_by("order"),
     }
+
+
+def tools(request):
+    from operations.models import Page
+    from core import guides
+    if not Page.objects.filter(slug__startswith="guide-").exists():
+        guides.install()
+    return render(request, "core/tools.html", {"guides": Page.objects.filter(slug__startswith="guide-", is_published=True)
+                                               .order_by("order")})
 
 
 class StaticPage(TemplateView):

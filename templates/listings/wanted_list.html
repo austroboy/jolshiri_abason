@@ -1,0 +1,20 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% trans "Buyer requests" %}{% endblock %}
+{% block shell_class %}{% if not active_profile %}shell-guest{% endif %}{% endblock %}
+{% block rightbar %}{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>{% if mine %}{% trans "My requests" %}{% else %}{% trans "Buyer requests" %}{% endif %}</h1>
+  <p class="muted">{% trans "People looking for a plot, flat or building in Jolshiri. Owners with a match can message them." %}</p></div>
+  <div class="btn-row">{% if user.is_authenticated %}<a class="btn btn-ghost" href="?mine=1">{% trans "My requests" %}</a>{% endif %}
+  <a class="btn btn-primary" href="{% url 'listings:wanted_new' %}"><svg><use href="#i-plus"/></svg>{% trans "Post what you want" %}</a></div></div>
+<form method="get" class="filter-bar">
+  <select class="input" name="purpose"><option value="">{% trans "Buy or rent" %}</option><option value="buy" {% if request.GET.purpose == 'buy' %}selected{% endif %}>{% trans "To buy" %}</option><option value="rent" {% if request.GET.purpose == 'rent' %}selected{% endif %}>{% trans "To rent" %}</option></select>
+  <select class="input" name="kind"><option value="">{% trans "Any type" %}</option><option value="plot" {% if request.GET.kind == 'plot' %}selected{% endif %}>{% trans "Plot" %}</option><option value="building" {% if request.GET.kind == 'building' %}selected{% endif %}>{% trans "Building" %}</option><option value="flat" {% if request.GET.kind == 'flat' %}selected{% endif %}>{% trans "Flat" %}</option></select>
+  <select class="input" name="sector"><option value="">{% trans "Any sector" %}</option>{% for s in sectors %}<option value="{{ s.pk }}" {% if request.GET.sector == s.pk|stringformat:"s" %}selected{% endif %}>{{ s.name }}</option>{% endfor %}</select>
+  <button class="btn btn-ghost">{% trans "Filter" %}</button>
+</form>
+<p class="muted small">{% blocktrans count n=total %}{{ n }} request{% plural %}{{ n }} requests{% endblocktrans %}</p>
+<div class="wgrid">{% for w in page %}{% include "listings/_wanted_card.html" %}{% empty %}
+  <div class="empty card"><svg><use href="#i-search"/></svg><h3>{% trans "No requests yet" %}</h3><p>{% trans "Post what you are looking for and owners with a match will message you." %}</p></div>{% endfor %}</div>
+{% if page.has_other_pages %}<nav class="pager">{% if page.has_previous %}<a class="btn btn-ghost" href="?page={{ page.previous_page_number }}">{% trans "Previous" %}</a>{% endif %}<span>{% blocktrans with a=page.number b=page.paginator.num_pages %}Page {{ a }} of {{ b }}{% endblocktrans %}</span>{% if page.has_next %}<a class="btn btn-ghost" href="?page={{ page.next_page_number }}">{% trans "Next" %}</a>{% endif %}</nav>{% endif %}
+{% endblock %}
