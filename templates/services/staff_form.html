@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% if mode == 'offer' %}{% trans "Post available staff" %}{% else %}{% trans "Post what you need" %}{% endif %}{% endblock %}
+{% block rightbar %}{% endblock %}
+{% block content %}
+<p><a class="link-arrow back" href="{% url 'services:staff_board' %}">{% trans "Staff supply board" %}</a></p>
+<div class="narrow">
+<h1>{% if mode == 'offer' %}{% if obj %}{% trans "Edit staff post" %}{% else %}{% trans "Post available staff" %}{% endif %}{% else %}{% trans "Post what you need" %}{% endif %}</h1>
+<p class="muted">{% if mode == 'offer' %}{% trans "Say how many people are ready, their shift and training. Families and building committees will message you." %}{% else %}{% trans "Say how many people you need and when. Agencies reply by message; your phone number stays private." %}{% endif %}</p>
+<form method="post" class="card pad form">{% csrf_token %}{% include "partials/form.html" %}
+<button class="btn btn-primary">{% if mode == 'offer' %}{% trans "Publish" %}{% else %}{% trans "Post need" %}{% endif %}</button></form>
+</div>
+{% endblock %}

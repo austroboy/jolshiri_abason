@@ -14,6 +14,7 @@ urlpatterns = [
     path("payments/", include("payments.urls")),
     path("verification/", include("verification.urls")),
     path("property/", include("listings.urls")),
+    path("map/", include("places.urls")),
     path("tenders/", include("bidding.urls")),
     path("messages/", include("messaging.urls")),
     path("stays/", include("stays.urls")),

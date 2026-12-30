@@ -158,7 +158,9 @@ class Command(BaseCommand):
         stays = self.stays(flats)
         self.reviews(stays, guests)
         self.tenders(owners, devs)
-        self.shops(4 * self.factor)
+        self.shops(4 * self.factor, owners)
+        from places import demo as places_demo
+        places_demo.install()
         self.saved(guests)
         self.notices()
         self.featured()
@@ -343,28 +345,82 @@ class Command(BaseCommand):
 
     # ---------------------------------------------------------------- shops
     @transaction.atomic
-    def shops(self, n):
-        from services.models import ProviderInfo, ServiceCategory, ServiceOffering
-        cats = list(ServiceCategory.objects.all())
-        for i in range(min(n, len(SHOP_NAMES))):
-            p = self._member(f"service{100 + i}@demo.local", f"0161{2000000 + i:07d}", name(self.r), "service",
-                             company=(SHOP_NAMES[i], f"TL-RUP-{700000 + i * 41}"))
-            if p.offerings.exists():
-                continue
-            info, _c = ProviderInfo.objects.get_or_create(profile=p)
-            info.emergency = self.r.random() < 0.4
-            info.years, info.team_size = self.r.randint(2, 20), self.r.randint(2, 25)
-            info.jobs_done = self.r.randint(5, 320)
-            info.review_count = self.r.randint(3, max(4, info.jobs_done // 3))
-            info.rating = Decimal(str(round(self.r.uniform(4.0, 5.0), 2)))
-            info.avg_response_minutes = self.r.choice([15, 20, 30, 45, 60, 90])
-            info.save()
-            info.sectors.set(self.r.sample(self.sectors, k=self.r.randint(4, len(self.sectors))))
-            for c in self.r.sample(cats, k=min(len(cats), self.r.randint(1, 3))):
-                lo = self.r.choice([500, 800, 1000, 1500, 2500, 4000])
+    def shops(self, n, owners=()):
+        from services import catalog
+        from services.models import ProviderInfo, ServiceCategory, ServiceOffering, StaffNeed, StaffOffer
+
+        from . import _demo_services as D
+        catalog.install()
+        cats = {c.name: c for c in ServiceCategory.objects.all()}
+
+        def offer(p, names):
+            want = [cats[x] for x in names if x in cats]
+            have = set(p.offerings.values_list("category_id", flat=True))
+            if have == {c.pk for c in want}:
+                return
+            p.offerings.all().delete()  # older demo data had random services; make them match the name
+            for c in want:
+                lo, hi, unit = D.OVERRIDE.get(c.name) or D.PRICES.get(c.group) or (
+                    self.r.choice([500, 800, 1000, 1500, 2500]), None, self.r.choice(["job", "item", "visit"]))
+                hi = hi or lo * self.r.choice([2, 3, 4])
                 ServiceOffering.objects.create(provider=p, category=c, title=c.name, price_from=Decimal(lo),
-                                               price_to=Decimal(lo * self.r.choice([2, 3, 4])),
-                                               unit=self.r.choice(["job", "item", "hour"]))
+                                               price_to=Decimal(hi), unit=unit)
+
+        def info_for(p, ptype, gender="", qual="", years=None):
+            info, _c = ProviderInfo.objects.get_or_create(profile=p)
+            if _c or not info.rating:
+                info.emergency = ptype == "shop" and self.r.random() < 0.4
+                info.years = years or self.r.randint(2, 20)
+                info.team_size = None if ptype == "individual" else self.r.randint(2, 40)
+                info.jobs_done = self.r.randint(5, 320)
+                info.review_count = self.r.randint(3, max(4, info.jobs_done // 3))
+                info.rating = Decimal(str(round(self.r.uniform(4.0, 5.0), 2)))
+                info.avg_response_minutes = self.r.choice([15, 20, 30, 45, 60, 90])
+                info.sectors.set(self.r.sample(self.sectors, k=self.r.randint(4, len(self.sectors))))
+            info.provider_type, info.gender, info.qualification = ptype, gender, qual
+            if ptype == "individual":
+                info.hours = self.r.choice(["Evenings, 4 pm to 9 pm", "Saturday to Thursday, after 3 pm",
+                                            "Mornings and evenings", "Any time, by appointment"])
+            info.save()
+            return info
+
+        def no_emergency_unless_repairs(p):
+            fix = {"electrical", "sanitary", "appliance", "building", "home", "health", "tech"}
+            if not p.offerings.filter(category__group__in=fix).exists():
+                ProviderInfo.objects.filter(profile=p).update(emergency=False)
+
+        names = list(D.SHOPS)
+        for i, shop in enumerate(names[: max(n, 40) + 21]):
+            p = self._member(f"service{100 + i}@demo.local", f"0161{2000000 + i:07d}", name(self.r), "service",
+                             company=(shop, f"TL-RUP-{700000 + i * 41}"))
+            info_for(p, "shop")
+            offer(p, D.SHOPS[shop])
+            no_emergency_unless_repairs(p)
+        for i, (agency, cat_names, posts) in enumerate(D.AGENCIES):
+            p = self._member(f"service{300 + i}@demo.local", f"0162{2000000 + i:07d}", name(self.r), "service",
+                             company=(agency, f"TL-RUP-{810000 + i * 53}"))
+            info_for(p, "company")
+            offer(p, cat_names)
+            if not p.staff_offers.exists():
+                for cname, title, avail, shift, yrs, quals, pay in posts:
+                    o = StaffOffer.objects.create(provider=p, category=cats[cname], title=title, available=avail,
+                                                  shift=shift, min_experience=yrs, qualifications=quals,
+                                                  monthly_rate=Decimal(pay))
+                    o.sectors.set(self.r.sample(self.sectors, k=self.r.randint(0, 6)))
+        for i, (person, gender, cat_names, qual, yrs) in enumerate(D.PEOPLE):
+            p = self._member(f"service{400 + i}@demo.local", f"0163{2000000 + i:07d}", person, "service",
+                             company=("", ""))
+            if p.display_name != person:
+                Profile.objects.filter(pk=p.pk).update(display_name=person, company_name="")
+            info_for(p, "individual", gender, qual, yrs)
+            offer(p, cat_names)
+        owners = list(owners) or list(Profile.objects.filter(kind="owner", status="active")[:20])
+        if owners and not StaffNeed.objects.exists():
+            for cname, count, shift, req, pay in D.NEEDS:
+                StaffNeed.objects.create(author=self.r.choice(owners), category=cats[cname], count=count, shift=shift,
+                                         sector=self.r.choice(self.sectors), requirements=req, budget=Decimal(pay),
+                                         start_on=timezone.localdate() + timedelta(days=self.r.randint(3, 20)),
+                                         expires_on=timezone.localdate() + timedelta(days=self.r.randint(15, 45)))
 
     def saved(self, guests):
         props = list(Property.objects.filter(status="published"))

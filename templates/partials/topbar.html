@@ -8,7 +8,7 @@
       <input name="q" placeholder="{% trans 'Search sector, size, price…' %}" aria-label="{% trans 'Search' %}">
     </form>
     {% if not user.is_authenticated %}<nav class="top-links">
-      <a href="{% url 'listings:search' %}">{% trans "Properties" %}</a><a href="{% url 'stays:search' %}">{% trans "Stays" %}</a><a href="{% url 'services:directory' %}">{% trans "Services" %}</a><a href="{% url 'core:how_it_works' %}">{% trans "How it works" %}</a>
+      <a href="{% url 'listings:search' %}">{% trans "Properties" %}</a><a href="{% url 'stays:search' %}">{% trans "Stays" %}</a><a href="{% url 'services:directory' %}">{% trans "Services" %}</a><a href="{% url 'places:map' %}">{% trans "Map" %}</a><a href="{% url 'core:how_it_works' %}">{% trans "How it works" %}</a>
     </nav>{% endif %}
     <nav class="top-actions">
       <form action="{% url 'set_language' %}" method="post" class="lang">{% csrf_token %}

@@ -56,6 +56,7 @@ INSTALLED_APPS = [
     "notifications",
     "operations",
     "assistant",
+    "places",
 ]
 
 MIDDLEWARE = [

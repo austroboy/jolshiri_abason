@@ -148,6 +148,10 @@ def add_profile(request, kind):
         profile.kind = kind
         profile.status = Profile.Status.PAYMENT_PENDING
         profile.save()
+        if kind == Profile.Kind.SERVICE:
+            from services.models import ProviderInfo
+            ProviderInfo.objects.get_or_create(profile=profile, defaults={
+                "provider_type": form.cleaned_data.get("provider_type") or "shop"})
         set_active_profile(request, profile)
         messages.success(request, _("%(kind)s account created. Pay the registration fee to open it.") % {
             "kind": profile.get_kind_display()})

@@ -144,3 +144,133 @@ class ServiceTests(TestCase):
                                                next_visit=timezone.localdate() + timedelta(days=3), status="active")
         self.assertEqual(logic.schedule_contract_visits(), 1)
         self.assertEqual(ServiceRequest.objects.filter(contract=c, chosen=self.s1, fee=0).count(), 1)
+
+
+class CatalogStaffPlacesTests(TestCase):
+    """Part 20: colour-coded groups, individuals and agencies, the staff supply board and the map."""
+
+    def setUp(self):
+        from services import catalog
+        catalog.install()
+        self.sector = Sector.objects.create(name="Sector 7", order=7)
+        self.tutor_cat = ServiceCategory.objects.get(name="Home tutor (SSC and HSC)")
+        self.guard_cat = ServiceCategory.objects.get(name="Security guard (darwan)")
+        self.tu, self.tutor = member("service")
+        ProviderInfo.objects.create(profile=self.tutor, provider_type="individual", gender="female",
+                                    qualification="MSc in Mathematics")
+        ServiceOffering.objects.create(provider=self.tutor, category=self.tutor_cat, title="Maths", price_from=5000,
+                                       unit="month")
+        self.au, self.agency = member("service", "Shield Security")
+        ProviderInfo.objects.create(profile=self.agency, provider_type="company")
+        ServiceOffering.objects.create(provider=self.agency, category=self.guard_cat, title="Guards", price_from=15000)
+        self.ou, self.owner = member("owner")
+
+    def login(self, user, profile):
+        self.client.force_login(user)
+        s = self.client.session
+        s["active_profile_id"] = profile.pk
+        s.save()
+
+    def test_catalog_groups_and_bangla(self):
+        from django.utils import translation
+        self.assertGreater(ServiceCategory.objects.count(), 70)
+        self.assertTrue(self.guard_cat.staffing)
+        self.assertEqual(self.tutor_cat.meta["colour"], "#4C5FD5")
+        self.assertNotEqual(self.tutor_cat.meta["colour"], ServiceCategory.objects.get(name="Housemaid (bua)").meta["colour"])
+        with translation.override("bn"):
+            self.assertIn("গৃহশিক্ষক", self.tutor_cat.label)
+
+    def test_directory_filters(self):
+        url = reverse("services:directory")
+        r = self.client.get(url, {"group": "education"})
+        self.assertContains(r, self.tutor.display_name)
+        self.assertNotContains(r, "Shield Security")
+        self.assertContains(self.client.get(url, {"type": "company"}), "Shield Security")
+        self.assertNotContains(self.client.get(url, {"type": "company"}), "MSc in Mathematics")
+        self.assertContains(self.client.get(url, {"female": "1"}), "MSc in Mathematics")
+        self.assertContains(self.client.get(url, {"q": "darwan"}), "Shield Security")
+        self.assertContains(self.client.get(url, {"q": "tutor"}), "MSc in Mathematics")
+        r = self.client.get(reverse("services:shop", args=[self.tutor.pk]))
+        self.assertContains(r, "MSc in Mathematics")
+
+    def test_individual_signup_needs_no_trade_licence(self):
+        from verification.models import DocumentType
+        DocumentType.objects.create(name="NID or passport", kinds="owner,service", required=True)
+        DocumentType.objects.create(name="Trade licence", kinds="developer,service", required=True,
+                                    provider_types="shop,company")
+        u = User.objects.create_user("new@x.com", "01611119999", "Pass@12345", full_name="Hafez Rahim",
+                                     email_verified=True, mobile_verified=True)
+        self.client.force_login(u)
+        r = self.client.post(reverse("accounts:add_profile", args=["service"]),
+                             {"provider_type": "individual", "display_name": "Hafez Rahim", "bio": "Quran teacher"})
+        self.assertEqual(r.status_code, 302)
+        p = Profile.objects.get(user=u, kind="service")
+        self.assertEqual(p.provider_info.provider_type, "individual")
+        names = [d.name for d in DocumentType.for_profile(p)]
+        self.assertEqual(names, ["NID or passport"])
+        r = self.client.post(reverse("accounts:add_profile", args=["service"]), {"provider_type": "shop",
+                                                                                "display_name": "X"})
+        self.assertEqual(r.status_code, 302)  # already has a service account
+
+    def test_shop_signup_still_needs_licence(self):
+        u = User.objects.create_user("shop@x.com", "01611118888", "Pass@12345", full_name="Shop Man",
+                                     email_verified=True, mobile_verified=True)
+        self.client.force_login(u)
+        r = self.client.post(reverse("accounts:add_profile", args=["service"]), {"provider_type": "shop",
+                                                                                "display_name": "Shop Man"})
+        self.assertEqual(r.status_code, 200)
+        self.assertFalse(Profile.objects.filter(user=u, kind="service").exists())
+
+    def test_staff_board_flow(self):
+        from messaging.models import Conversation
+        from services.models import StaffNeed, StaffOffer
+        self.login(self.au, self.agency)
+        r = self.client.post(reverse("services:staff_offer_new"), {
+            "category": self.guard_cat.pk, "title": "Night guards, ex-army", "available": 6, "shift": "night",
+            "min_experience": 3, "qualifications": "Police verified", "monthly_rate": "16000"})
+        o = StaffOffer.objects.get()
+        self.assertRedirects(r, o.get_absolute_url())
+        r = self.client.post(reverse("services:staff_offer_new"), {
+            "category": self.guard_cat.pk, "title": "Call us", "available": 1, "shift": "day", "min_experience": 0,
+            "note": "Call 01711111111"})
+        self.assertEqual(r.status_code, 200)
+        self.login(self.ou, self.owner)
+        self.assertContains(self.client.get(reverse("services:staff_board")), "Night guards, ex-army")
+        r = self.client.post(reverse("services:staff_need_new"), {
+            "category": self.guard_cat.pk, "count": 2, "shift": "night", "sector": self.sector.pk,
+            "requirements": "Ex-army preferred", "budget": "17000"})
+        n = StaffNeed.objects.get()
+        self.assertRedirects(r, n.get_absolute_url())
+        self.assertContains(self.client.get(n.get_absolute_url()), "Night guards, ex-army")  # matching agencies
+        self.assertContains(self.client.get(o.get_absolute_url()), "Message the agency")
+        self.login(self.au, self.agency)
+        self.assertContains(self.client.get(n.get_absolute_url()), "Offer your staff")
+        self.client.get(reverse("messaging:start", args=[self.owner.pk]) + f"?about=staffneed:{n.pk}")
+        c = Conversation.objects.get()
+        self.assertEqual(c.context_type, "staffneed")
+        self.assertEqual(c.context[2], n.get_absolute_url())
+        self.login(self.ou, self.owner)
+        self.client.post(n.get_absolute_url(), {"filled": "1"})
+        n.refresh_from_db()
+        self.assertEqual(n.status, "filled")
+
+    def test_visitor_can_request_a_tutor(self):
+        vu, visitor = member("visitor")
+        self.login(vu, visitor)
+        r = self.client.get(reverse("services:new_request") + f"?shop={self.tutor.pk}")
+        self.assertEqual(r.status_code, 200)
+        self.assertContains(r, "Tuition and learning")  # categories grouped in the drop-down
+
+    def test_places_map(self):
+        from places import demo
+        from places.models import Place
+        demo.install()
+        r = self.client.get(reverse("places:map"))
+        self.assertContains(r, "Jolshiri Central Mosque")
+        self.assertContains(r, "https://www.google.com/maps/dir/?api=1&amp;destination=")
+        first = r.context["places"][0]
+        self.assertEqual(first.kind, "mosque")
+        self.assertEqual(len(r.context["data"]), Place.objects.count())
+        from assistant.retrieval import run_search, search_intent
+        rows, url = run_search(search_intent("ATM booth kothay?"))
+        self.assertTrue(rows and url.endswith("kind=atm"))

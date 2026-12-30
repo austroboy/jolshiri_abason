@@ -1,0 +1,11 @@
+{% load i18n %}{% with i=o.provider.provider_info %}<a class="st-card" style="--c:{{ o.category.meta.colour }}" href="{{ o.get_absolute_url }}">
+  <div class="st-top"><span class="st-cat">{{ o.category.label }}</span><span class="st-num"><b>{{ o.available }}</b> {% trans "ready" %}</span></div>
+  <h3>{{ o.title }}</h3>
+  <ul class="st-facts">
+    <li><svg><use href="#i-clock"/></svg>{{ o.get_shift_display }}</li>
+    {% if o.min_experience %}<li><svg><use href="#i-star"/></svg>{% blocktrans count n=o.min_experience %}{{ n }}+ year experience{% plural %}{{ n }}+ years experience{% endblocktrans %}</li>{% endif %}
+    {% if o.monthly_rate %}<li><svg><use href="#i-wallet"/></svg>৳{{ o.monthly_rate|floatformat:"0g" }} / {% trans "month each" %}</li>{% endif %}
+  </ul>
+  {% if o.qualifications %}<p>{{ o.qualifications|truncatechars:110 }}</p>{% endif %}
+  <div class="st-foot"><span>{{ o.provider.company_name|default:o.provider.display_name }}</span>{% if i.rating %}<span class="star">★ {{ i.rating|floatformat:1 }}</span>{% endif %}</div>
+</a>{% endwith %}

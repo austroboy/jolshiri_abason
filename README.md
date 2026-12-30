@@ -5,10 +5,10 @@ each zip contains everything from the earlier parts.
 
 ## Run on a Mac (one command)
 
-Download `jolshiri-part-19.zip` to your Downloads folder, open **Terminal** and paste:
+Download `jolshiri-part-20.zip` to your Downloads folder, open **Terminal** and paste:
 
 ```bash
-cd ~/Downloads && unzip -oq jolshiri-part-19.zip && cd jolshiri && bash run.sh
+cd ~/Downloads && unzip -oq jolshiri-part-20.zip && cd jolshiri && bash run.sh
 ```
 
 The browser opens at http://127.0.0.1:8000 by itself. Press `Ctrl+C` in Terminal to stop; run
@@ -62,6 +62,7 @@ For the live server see **DEPLOY.md**.
 | 17 | About ten times more demo data (`seed_more`: about 200 more listings, 50 more stays with reviews, 45 more tenders with bids, 40 more shops, many visitors); real free photos from Unsplash downloaded on the server (`fetch_demo_photos`, with a review sheet), illustrations as fallback; Gemini key script accepts the new `AQ.` keys | Done |
 | 18 | Home page hero with three real photos, a live listing card and the best-rated stay | Done |
 | 19 | Ideas from nationwide property sites, sized for Jolshiri: flats for rent with monthly rent and a Rent tab, buyer requests ("what I want" posts that owners answer by message, with matching listings), listing numbers (JA-FLT-00012, searchable), featured listings set by staff, search by road, land area converter (katha, sq ft, decimal, bigha, sq m, acre) and home-loan EMI calculator, property guide pages (buying safely, registration and mutation, power of attorney, renting out), Jolshiri One knows rent, requests, units and the guide | Done |
+| 20 | Services page rebuilt with 16 colour-coded groups and 75 categories in English and Bangla (tuition, Quran and Islamic learning, household help, security and staffing, health at home, IT, beauty, events, transport, professional help and the repair trades); providers can be shops, agencies or individuals (tutors and helpers need no trade licence), with gender and qualification; search by plain words (bua, darwan, hujur); staff supply board where agencies post trained darwans, helpers, drivers and nurses and buildings post needs; map of mosques, banks, ATMs, hospitals, pharmacies, schools, markets and more with "nearest to me" and Google Maps directions; renters (visitor accounts) can hire services; Jolshiri One finds tutors, guards and places | Done |
 
 ## Payments (SSLCommerz)
 

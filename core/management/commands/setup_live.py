@@ -67,4 +67,8 @@ class Command(BaseCommand):
                 g.permissions.add(Permission.objects.get(content_type__app_label=app, codename=cod))
         from core import guides
         guides.install()
+        from services import catalog
+        n = catalog.install()
+        if n:
+            self.stdout.write(f"{n} service categories added.")
         self.stdout.write(self.style.SUCCESS("Base data ready. Next: manage.py createsuperuser"))

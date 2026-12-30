@@ -18,37 +18,77 @@ from payments import services as pay
 from payments.sslcommerz import GatewayError
 
 from . import logic
-from .forms import (ContractForm, OfferingForm, ProviderInfoForm, QuoteForm, RequestForm, ReviewForm, TechnicianForm)
+from .forms import (ContractForm, OfferingForm, ProviderInfoForm, QuoteForm, RequestForm, ReviewForm, StaffNeedForm,
+                    StaffOfferForm, TechnicianForm)
 from .logic import ServiceError
 from .models import (Invite, MaintenanceContract, ProviderInfo, Quotation, RequestPhoto, ServiceCategory,
-                     ServiceOffering, ServiceRequest, ServiceReview, Technician)
+                     ServiceOffering, ServiceRequest, ServiceReview, StaffNeed, StaffOffer, Technician)
 
 
 # ------------------------------------------------------------------ directory
 
 
 def directory(request):
-    cat = request.GET.get("category")
-    sector = request.GET.get("sector")
-    qs = Profile.objects.filter(kind="service", status="active", is_verified=True).select_related("provider_info")\
-        .prefetch_related("offerings__category")
-    if cat and cat.isdigit():
-        qs = qs.filter(offerings__category_id=cat, offerings__is_active=True)
+    from django.core.paginator import Paginator
+    from django.db.models import Count
+
+    from . import catalog
+    g = request.GET
+    cat, sector, group, q = g.get("category", ""), g.get("sector", ""), g.get("group", ""), g.get("q", "").strip()
+    ptype = g.get("type", "")
+    live = Profile.objects.filter(kind="service", status="active", is_verified=True)
+    qs = live.select_related("provider_info").prefetch_related("offerings__category")
+    cats = list(ServiceCategory.objects.filter(is_active=True))
+    current = next((c for c in cats if str(c.pk) == cat), None)
+    if current:
+        group = current.group
+        qs = qs.filter(offerings__category=current, offerings__is_active=True)
+    elif group in catalog.GROUPS:
+        qs = qs.filter(offerings__category__group=group, offerings__is_active=True)
+    else:
+        group = ""
+    if q:
+        words = q.lower()
+        hit = [c.pk for c in cats if words in c.name.lower() or words in (c.name_bn or "")
+               or any(w and w in (c.keywords or "").lower().split() for w in words.split())]
+        qs = qs.filter(Q(offerings__category__in=hit) | Q(offerings__title__icontains=q) | Q(company_name__icontains=q)
+                       | Q(display_name__icontains=q) | Q(bio__icontains=q) | Q(provider_info__qualification__icontains=q))
     if sector and sector.isdigit():
         qs = qs.filter(Q(provider_info__sectors=sector) | Q(provider_info__sectors__isnull=True))
-    if request.GET.get("emergency"):
+    if ptype in ("shop", "company", "individual"):
+        qs = qs.filter(provider_info__provider_type=ptype)
+    if g.get("female"):
+        qs = qs.filter(provider_info__gender="female")
+    if g.get("emergency"):
         qs = qs.filter(provider_info__emergency=True)
-    qs = qs.distinct().order_by("-provider_info__rating", "-provider_info__jobs_done")
-    groups = {}
-    for c in ServiceCategory.objects.filter(is_active=True):
-        groups.setdefault(c.get_group_display(), []).append(c)
-    return render(request, "services/directory.html", {"shops": qs, "groups": groups, "cat": cat, "sector": sector,
-                                                       "sectors": Sector.objects.filter(is_active=True)})
+    qs = qs.distinct().order_by("-provider_info__rating", "-provider_info__jobs_done", "pk")
+    page = Paginator(qs, 24).get_page(g.get("page"))
+    logic.decorate(page, current)
+    counts = dict(ServiceOffering.objects.filter(is_active=True, provider__in=live).values("category__group")
+                  .annotate(n=Count("provider", distinct=True)).values_list("category__group", "n"))
+    by_group = {}
+    for c in cats:
+        by_group.setdefault(c.group, []).append(c)
+    groups = [{**catalog.meta(code), "cats": by_group.get(code, []), "count": counts.get(code, 0)}
+              for code in catalog.GROUPS if by_group.get(code)]
+    chosen = next((x for x in groups if x["code"] == group), None)
+    keep = {k: v for k, v in g.items() if k != "page" and v}
+    from urllib.parse import urlencode
+    popular = [_("Math tutor"), _("Quran teacher"), _("Bua"), _("Darwan"), _("AC repair"), _("Nurse"), _("Driver")]
+    return render(request, "services/directory.html", {"popular": popular,
+        "page": page, "shops": page.object_list, "groups": groups, "chosen": chosen, "current": current, "cat": cat,
+        "sector": sector, "q": q, "ptype": ptype, "sectors": Sector.objects.filter(is_active=True),
+        "total": live.count(), "query": urlencode(keep), "filtered": bool(keep),
+        "staff_count": StaffOffer.objects.filter(is_active=True, provider__in=live).count(),
+        "need_count": StaffNeed.objects.filter(status="open", expires_on__gte=timezone.localdate()).count()})
 
 
 def shop(request, pk):
     p = get_object_or_404(Profile.objects.select_related("provider_info", "user"), pk=pk, kind="service")
+    logic.decorate([p])
     return render(request, "services/shop.html", {
+        "tone": p.tone, "cats": p.cats,
+        "staff": p.staff_offers.filter(is_active=True).select_related("category", "provider__provider_info"),
         "p": p, "info": getattr(p, "provider_info", None), "offers": p.offerings.filter(is_active=True).select_related("category"),
         "reviews": ServiceReview.objects.filter(provider=p, hidden=False).select_related("author")[:20],
         "techs": p.technicians.filter(is_active=True).count()})
@@ -57,14 +97,14 @@ def shop(request, pk):
 # ------------------------------------------------------------------ owners
 
 
-@profile_required("owner")
+@profile_required("owner", "visitor")
 def my_requests(request):
     reqs = request.profile.service_requests.select_related("category", "chosen").prefetch_related("quotes")
     contracts = request.profile.maintenance_contracts.select_related("provider", "category")
     return render(request, "services/my_requests.html", {"reqs": reqs, "contracts": contracts})
 
 
-@profile_required("owner")
+@profile_required("owner", "visitor")
 def new_request(request):
     owner = request.profile
     initial = {"preferred_date": timezone.localdate() + timedelta(days=1)}
@@ -86,7 +126,7 @@ def new_request(request):
     form = RequestForm(request.POST or None, owner=owner, initial=initial)
     if request.method == "POST" and form.is_valid():
         if not owner.is_paid_active:
-            messages.warning(request, _("Your owner registration must be active to request a service."))
+            messages.warning(request, _("Your registration must be active to request a service."))
             return redirect("payments:pay_registration")
         req = form.save(commit=False)
         req.owner = owner
@@ -135,7 +175,7 @@ def _req_for(request, pk):
     raise Http404
 
 
-@profile_required("owner", "service")
+@profile_required("owner", "visitor", "service")
 def request_detail(request, pk):
     req, role, inv = _req_for(request, pk)
     me = request.profile
@@ -299,3 +339,94 @@ def provider_contracts(request):
         return redirect("services:provider_contracts")
     return render(request, "services/provider_contracts.html", {
         "contracts": me.provider_contracts.select_related("owner", "category", "property")})
+
+
+# ------------------------------------------------------------------ staff supply board (darwan, bua, driver ...)
+
+
+def _can_post(request):
+    from listings.services import can_see_full
+    return request.user.is_authenticated and request.profile is not None and can_see_full(request)
+
+
+def staff_board(request):
+    from . import catalog
+    tab = "needs" if request.GET.get("tab") == "needs" else "offers"
+    cats = ServiceCategory.objects.filter(is_active=True, staffing=True)
+    cat = request.GET.get("category", "")
+    live = Profile.objects.filter(kind="service", status="active", is_verified=True)
+    offers = StaffOffer.objects.filter(is_active=True, provider__in=live)\
+        .select_related("category", "provider__provider_info").prefetch_related("sectors")
+    needs = StaffNeed.objects.filter(status="open", expires_on__gte=timezone.localdate())\
+        .select_related("category", "sector", "author")
+    if cat.isdigit():
+        offers, needs = offers.filter(category_id=cat), needs.filter(category_id=cat)
+    me = request.profile if request.user.is_authenticated else None
+    return render(request, "services/staff_board.html", {
+        "tab": tab, "cats": cats, "cat": cat, "offers": offers[:60], "needs": needs[:60],
+        "n_offers": offers.count(), "n_needs": needs.count(), "tone": catalog.meta("security"),
+        "my_offers": StaffOffer.objects.filter(provider=me).select_related("category") if me and me.kind == "service" else [],
+        "my_needs": StaffNeed.objects.filter(author=me).select_related("category") if me and me.kind != "service" else []})
+
+
+@profile_required("service")
+def staff_offer_new(request, pk=None):
+    offer = get_object_or_404(StaffOffer, pk=pk, provider=request.profile) if pk else None
+    form = StaffOfferForm(request.POST or None, instance=offer,
+                          initial={"category": request.GET.get("category")} if not offer else None)
+    if request.method == "POST" and form.is_valid():
+        o = form.save(commit=False)
+        o.provider = request.profile
+        o.save()
+        form.save_m2m()
+        messages.success(request, _("Your staff post is live. Residents who need people can message you."))
+        return redirect(o.get_absolute_url())
+    return render(request, "services/staff_form.html", {"form": form, "mode": "offer", "obj": offer})
+
+
+@profile_required()
+def staff_need_new(request):
+    if request.profile.kind == "service":
+        return redirect("services:staff_offer_new")
+    if not _can_post(request):
+        messages.info(request, _("Posting a need needs an active registration."))
+        return redirect(reverse("services:staff_board") + "?tab=needs")
+    form = StaffNeedForm(request.POST or None, initial={"category": request.GET.get("category")})
+    if request.method == "POST" and form.is_valid():
+        n = form.save(commit=False)
+        n.author = request.profile
+        n.expires_on = timezone.localdate() + timedelta(days=45)
+        n.save()
+        messages.success(request, _("Your need is posted. Agencies with staff can message you."))
+        return redirect(n.get_absolute_url())
+    return render(request, "services/staff_form.html", {"form": form, "mode": "need"})
+
+
+def staff_offer(request, pk):
+    o = get_object_or_404(StaffOffer.objects.select_related("category", "provider__provider_info"), pk=pk)
+    mine = request.user.is_authenticated and o.provider.user_id == request.user.id
+    if not o.is_active and not mine:
+        raise Http404
+    if request.method == "POST" and mine:
+        o.is_active = not o.is_active
+        o.save(update_fields=["is_active"])
+        return redirect(o.get_absolute_url())
+    return render(request, "services/staff_offer.html", {"o": o, "mine": mine, "can_contact": not mine and _can_post(request),
+                                                         "tone": o.category.meta})
+
+
+def staff_need(request, pk):
+    n = get_object_or_404(StaffNeed.objects.select_related("category", "sector", "author"), pk=pk)
+    mine = request.user.is_authenticated and n.author.user_id == request.user.id
+    if n.status != "open" and not mine:
+        raise Http404
+    if request.method == "POST" and mine:
+        n.status = "filled" if request.POST.get("filled") else "closed"
+        n.save(update_fields=["status"])
+        messages.success(request, _("Closed. Thank you."))
+        return redirect(n.get_absolute_url())
+    agencies = StaffOffer.objects.filter(category=n.category, is_active=True, provider__status="active")\
+        .select_related("provider__provider_info")[:6]
+    return render(request, "services/staff_need.html", {
+        "n": n, "mine": mine, "agencies": agencies, "tone": n.category.meta,
+        "can_contact": not mine and _can_post(request) and request.profile.kind == "service"})

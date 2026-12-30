@@ -1,14 +1,79 @@
 {% extends "base.html" %}{% load i18n %}
-{% block title %}{% trans "Home services" %}{% endblock %}
+{% block title %}{% trans "Services" %}{% endblock %}
 {% block shell_class %}{% if active_profile %}shell-wide{% else %}shell-guest{% endif %}{% endblock %}
 {% block rightbar %}{% endblock %}
 {% block content %}
-<section class="svc-hero"><div><h1>{% trans "Trusted home services" %}</h1><p>{% trans "Electricians, plumbers, painters and more, verified and rated by residents." %}</p></div>
-{% if active_profile.kind == 'owner' %}<a class="btn btn-primary btn-lg" href="{% url 'services:new_request' %}">{% trans "Request a service" %}</a>{% endif %}</section>
-<div class="cat-groups">{% for g, cats in groups.items %}<div class="cat-group"><small>{{ g }}</small><div class="chips">{% for c in cats %}<a class="{% if cat == c.pk|stringformat:'s' %}on{% endif %}" href="?category={{ c.pk }}{% if sector %}&sector={{ sector }}{% endif %}">{{ c.name }}</a>{% endfor %}</div></div>{% endfor %}</div>
-<form class="tabs" method="get">{% if cat %}<input type="hidden" name="category" value="{{ cat }}">{% endif %}
-<select class="input input-sm" name="sector" onchange="this.form.submit()"><option value="">{% trans "Any sector" %}</option>{% for s in sectors %}<option value="{{ s.pk }}" {% if sector == s.pk|stringformat:'s' %}selected{% endif %}>{{ s.name }}</option>{% endfor %}</select>
-<label class="fchip"><input type="checkbox" name="emergency" value="1" {% if request.GET.emergency %}checked{% endif %} onchange="this.form.submit()">{% trans "Takes emergencies" %}</label>
-{% if cat or sector %}<a class="tab tab-link" href="?">{% trans "Clear" %}</a>{% endif %}</form>
-<div class="shop-row shop-row-3">{% for p in shops %}{% include "services/_shop.html" with sp=p %}{% empty %}<div class="empty card"><svg><use href="#i-wrench"/></svg><h3>{% trans "No shop for this yet" %}</h3></div>{% endfor %}</div>
+<section class="sx-hero">
+  <div class="sx-hero-text">
+    <h1>{% trans "Every service your home needs, inside Jolshiri" %}</h1>
+    <p>{% trans "Tutors and Quran teachers, household help, guards, nurses, electricians and more. Every provider is verified and rated by residents." %}</p>
+    <form class="sx-search" method="get" action="{% url 'services:directory' %}" role="search">
+      <svg><use href="#i-search"/></svg>
+      <input name="q" value="{{ q }}" placeholder="{% trans 'What do you need? e.g. math tutor, bua, AC repair' %}" aria-label="{% trans 'Search services' %}">
+      <button class="btn btn-primary">{% trans "Search" %}</button>
+    </form>
+    <div class="sx-pop">{% for w in popular %}<a href="?q={{ w|urlencode }}">{{ w }}</a>{% endfor %}</div>
+  </div>
+  <div class="sx-mosaic" aria-hidden="true">{% for g in groups|slice:":9" %}<span style="--c:{{ g.colour }}"><svg><use href="#i-{{ g.icon }}"/></svg></span>{% endfor %}</div>
+</section>
+
+<div class="sx-numbers">
+  <div><b>{{ total }}</b><small>{% trans "verified providers" %}</small></div>
+  <div><b>{{ groups|length }}</b><small>{% trans "service groups" %}</small></div>
+  <a href="{% url 'services:staff_board' %}"><b>{{ staff_count }}</b><small>{% trans "staff posts by agencies" %}</small></a>
+  {% if active_profile.kind == 'owner' or active_profile.kind == 'visitor' %}<a class="sx-req" href="{% url 'services:new_request' %}{% if current %}?category={{ current.pk }}{% endif %}"><svg><use href="#i-plus"/></svg>{% trans "Request a service" %}</a>{% elif active_profile.kind == 'service' %}<a class="sx-req" href="{% url 'services:my_services' %}"><svg><use href="#i-wrench"/></svg>{% trans "Manage my services" %}</a>{% else %}<a class="sx-req" href="{% url 'accounts:register' %}?type=service"><svg><use href="#i-plus"/></svg>{% trans "Offer your service" %}</a>{% endif %}
+</div>
+
+<h2 class="sx-h2">{% trans "Browse by group" %}</h2>
+<div class="sx-groups">{% for g in groups %}
+  <a class="sx-group{% if chosen.code == g.code %} on{% endif %}" style="--c:{{ g.colour }}" href="?group={{ g.code }}{% if sector %}&sector={{ sector }}{% endif %}">
+    <span class="sx-ic"><svg><use href="#i-{{ g.icon }}"/></svg></span>
+    <span class="sx-gt"><b>{{ g.label }}</b><small>{{ g.about }}</small></span>
+    <span class="sx-count">{{ g.count }}</span>
+  </a>{% endfor %}
+</div>
+
+{% if chosen %}
+<section class="sx-cats" style="--c:{{ chosen.colour }}">
+  <header><span class="sx-ic"><svg><use href="#i-{{ chosen.icon }}"/></svg></span><h2>{{ chosen.label }}</h2>
+  {% if chosen.code == 'security' or chosen.code == 'domestic' %}<a class="link-arrow" href="{% url 'services:staff_board' %}">{% trans "Staff supply board" %}<svg><use href="#i-arrow"/></svg></a>{% endif %}</header>
+  <div class="sx-chips"><a class="{% if not current %}on{% endif %}" href="?group={{ chosen.code }}">{% trans "All" %}</a>{% for c in chosen.cats %}<a class="{% if current.pk == c.pk %}on{% endif %}" href="?category={{ c.pk }}{% if sector %}&sector={{ sector }}{% endif %}">{{ c.label }}</a>{% endfor %}</div>
+</section>
+{% endif %}
+
+{% if not filtered %}
+<div class="sx-promos">
+  <a class="sx-promo sx-promo-staff" href="{% url 'services:staff_board' %}">
+    <span class="sx-ic"><svg><use href="#i-shield"/></svg></span>
+    <div><b>{% trans "Need a darwan, bua or driver?" %}</b><p>{% trans "Agencies post trained people ready to start. Post how many you need and they reply by message." %}</p></div>
+    <svg class="go"><use href="#i-arrow"/></svg>
+  </a>
+  <a class="sx-promo sx-promo-map" href="{% url 'places:map' %}">
+    <span class="sx-ic"><svg><use href="#i-map"/></svg></span>
+    <div><b>{% trans "Mosques, banks, ATMs and more" %}</b><p>{% trans "See them on the map and get directions from where you are." %}</p></div>
+    <svg class="go"><use href="#i-arrow"/></svg>
+  </a>
+</div>
+{% endif %}
+
+<form class="sx-tools" method="get">
+  {% if current %}<input type="hidden" name="category" value="{{ current.pk }}">{% elif chosen %}<input type="hidden" name="group" value="{{ chosen.code }}">{% endif %}
+  {% if q %}<input type="hidden" name="q" value="{{ q }}">{% endif %}
+  <div class="sx-seg" role="radiogroup" aria-label="{% trans 'Provider type' %}">
+    <label class="{% if not ptype %}on{% endif %}"><input type="radio" name="type" value="" {% if not ptype %}checked{% endif %} onchange="this.form.submit()">{% trans "All" %}</label>
+    <label class="{% if ptype == 'shop' %}on{% endif %}"><input type="radio" name="type" value="shop" {% if ptype == 'shop' %}checked{% endif %} onchange="this.form.submit()">{% trans "Shops" %}</label>
+    <label class="{% if ptype == 'company' %}on{% endif %}"><input type="radio" name="type" value="company" {% if ptype == 'company' %}checked{% endif %} onchange="this.form.submit()">{% trans "Agencies" %}</label>
+    <label class="{% if ptype == 'individual' %}on{% endif %}"><input type="radio" name="type" value="individual" {% if ptype == 'individual' %}checked{% endif %} onchange="this.form.submit()">{% trans "Individuals" %}</label>
+  </div>
+  <select class="input input-sm" name="sector" onchange="this.form.submit()" aria-label="{% trans 'Sector' %}"><option value="">{% trans "Any sector" %}</option>{% for s in sectors %}<option value="{{ s.pk }}" {% if sector == s.pk|stringformat:'s' %}selected{% endif %}>{{ s.name }}</option>{% endfor %}</select>
+  <label class="fchip"><input type="checkbox" name="female" value="1" {% if request.GET.female %}checked{% endif %} onchange="this.form.submit()">{% trans "Female provider" %}</label>
+  <label class="fchip"><input type="checkbox" name="emergency" value="1" {% if request.GET.emergency %}checked{% endif %} onchange="this.form.submit()">{% trans "Takes emergencies" %}</label>
+  {% if filtered %}<a class="tab tab-link" href="?">{% trans "Clear all" %}</a>{% endif %}
+</form>
+
+<div class="sx-result-head"><h2>{% if current %}{{ current.label }}{% elif chosen %}{{ chosen.label }}{% elif q %}{% blocktrans %}Results for “{{ q }}”{% endblocktrans %}{% else %}{% trans "Top rated providers" %}{% endif %}</h2>
+<small>{% blocktrans count n=page.paginator.count %}{{ n }} provider{% plural %}{{ n }} providers{% endblocktrans %}</small></div>
+<div class="sx-grid">{% for p in shops %}{% include "services/_shop.html" with sp=p %}{% empty %}
+  <div class="empty card"><svg><use href="#i-wrench"/></svg><h3>{% trans "No provider for this yet" %}</h3><p class="muted">{% trans "Try another sector or clear the filters. Providers join every week." %}</p></div>{% endfor %}</div>
+{% if page.has_other_pages %}<nav class="pager">{% if page.has_previous %}<a class="btn btn-ghost" href="?{{ query }}&page={{ page.previous_page_number }}">{% trans "Previous" %}</a>{% endif %}<span class="muted">{% blocktrans with a=page.number b=page.paginator.num_pages %}Page {{ a }} of {{ b }}{% endblocktrans %}</span>{% if page.has_next %}<a class="btn btn-ghost" href="?{{ query }}&page={{ page.next_page_number }}">{% trans "Next" %}</a>{% endif %}</nav>{% endif %}
 {% endblock %}

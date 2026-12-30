@@ -25,6 +25,8 @@ class DocumentType(models.Model):
     required = models.BooleanField(_("required"), default=True)
     has_expiry = models.BooleanField(_("has expiry date"), default=False)
     help_text = models.CharField(_("help"), max_length=200, blank=True)
+    provider_types = models.CharField(_("only for these service provider types"), max_length=40, blank=True,
+                                      help_text=_("Comma separated: shop, company, individual. Empty means all."))
     order = models.PositiveSmallIntegerField(default=0)
 
     class Meta:
@@ -36,6 +38,16 @@ class DocumentType(models.Model):
     @classmethod
     def for_kind(cls, kind):
         return [d for d in cls.objects.all() if kind in [k.strip() for k in d.kinds.split(",")]]
+
+    @classmethod
+    def for_profile(cls, profile):
+        """A tutor has no trade licence or shop photo; a shop does not need a teaching certificate."""
+        docs = cls.for_kind(profile.kind)
+        if profile.kind != "service":
+            return docs
+        info = getattr(profile, "provider_info", None)
+        ptype = info.provider_type if info else "shop"
+        return [d for d in docs if not d.provider_types or ptype in [t.strip() for t in d.provider_types.split(",")]]
 
 
 class VerificationRequest(TimeStampedModel):

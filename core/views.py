@@ -74,8 +74,8 @@ def showcase_context(request):
             static(fallback) if fallback else "")
     top_stay = stays.filter(rating__isnull=False).order_by("-rating", "-review_count").first()
     top_shops = list(shops.order_by("-provider_info__jobs_done", "pk")[:4])
-    for sp in top_shops:
-        sp.tags = list(dict.fromkeys(o.category.name for o in sp.offerings.all()))[:3]
+    from services.logic import decorate
+    decorate(top_shops)
     return {
         "facts": {
             "listed": visible.count(),

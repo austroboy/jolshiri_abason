@@ -12,15 +12,21 @@ from accounts.models import Profile
 from core.models import Sector, TimeStampedModel
 from listings.models import Property
 
+from . import catalog
+
 MONEY = {"max_digits": 12, "decimal_places": 2}
 
 
 class ServiceCategory(models.Model):
     """Set by the admin, with the request fee of each (SRS SRV-03, SRV-04)."""
 
-    GROUPS = [("electrical", _("Electrical")), ("sanitary", _("Sanitary and plumbing")), ("building", _("Building work")),
-              ("appliance", _("Appliance")), ("home", _("Home care")), ("management", _("Building management"))]
+    GROUPS = [(k, v[0]) for k, v in catalog.GROUPS.items()]
     name = models.CharField(_("name"), max_length=80, unique=True)
+    name_bn = models.CharField(_("name in Bangla"), max_length=80, blank=True)
+    keywords = models.CharField(_("search words"), max_length=200, blank=True,
+                                help_text=_("Other words people use, in English or Banglish, e.g. bua, kajer lok"))
+    staffing = models.BooleanField(_("on the staff supply board"), default=False,
+                                   help_text=_("Agencies post available staff and residents post needs (e.g. darwan)"))
     group = models.CharField(_("group"), max_length=12, choices=GROUPS)
     icon = models.CharField(max_length=20, default="wrench")
     request_fee = models.DecimalField(_("request fee (BDT)"), default=Decimal("200"), **MONEY)
@@ -37,10 +43,22 @@ class ServiceCategory(models.Model):
     def __str__(self):
         return self.name
 
+    @builtins.property
+    def label(self):
+        from django.utils.translation import get_language
+        return self.name_bn if self.name_bn and (get_language() or "").startswith("bn") else self.name
+
+    @builtins.property
+    def meta(self):
+        return catalog.meta(self.group)
+
 
 class ProviderInfo(TimeStampedModel):
-    """Shop details shown to owners."""
+    """Shop, company or person details shown to residents."""
 
+    TYPES = [("shop", _("Shop or business")), ("company", _("Company or agency")),
+             ("individual", _("Individual (tutor, teacher, helper)"))]
+    GENDERS = [("", _("Not shown")), ("female", _("Female")), ("male", _("Male"))]
     profile = models.OneToOneField(Profile, on_delete=models.CASCADE, related_name="provider_info")
     sectors = models.ManyToManyField(Sector, blank=True, verbose_name=_("sectors served"))
     hours = models.CharField(_("working hours"), max_length=120, default="Saturday to Thursday, 9 am to 8 pm")
@@ -52,11 +70,16 @@ class ProviderInfo(TimeStampedModel):
     review_count = models.PositiveIntegerField(default=0)
     jobs_done = models.PositiveIntegerField(default=0)
     avg_response_minutes = models.PositiveIntegerField(null=True, blank=True)
+    provider_type = models.CharField(_("you are"), max_length=10, choices=TYPES, default="shop", db_index=True)
+    gender = models.CharField(_("gender (individuals)"), max_length=6, choices=GENDERS, blank=True,
+                              help_text=_("Many families ask for a female tutor or helper"))
+    qualification = models.CharField(_("qualification or training"), max_length=160, blank=True,
+                                     help_text=_("e.g. BSc in Physics, Dhaka University; Hafez, 10 years teaching"))
 
 
 class ServiceOffering(TimeStampedModel):
     UNITS = [("job", _("per job")), ("hour", _("per hour")), ("item", _("per item")), ("sqft", _("per sq ft")),
-             ("visit", _("per visit"))]
+             ("visit", _("per visit")), ("month", _("per month")), ("day", _("per day"))]
     provider = models.ForeignKey(Profile, on_delete=models.CASCADE, related_name="offerings")
     category = models.ForeignKey(ServiceCategory, on_delete=models.PROTECT, related_name="offerings")
     title = models.CharField(_("service"), max_length=120)
@@ -251,3 +274,71 @@ class ServiceReview(TimeStampedModel):
 
     class Meta:
         ordering = ["-created_at"]
+
+
+SHIFTS = [("day", _("Day")), ("night", _("Night")), ("rotating", _("24 hours, in shifts")), ("live_in", _("Live-in")),
+          ("part_time", _("Part time")), ("flexible", _("Flexible"))]
+
+
+class StaffOffer(TimeStampedModel):
+    """An agency (or person) posts staff ready to work, e.g. 6 trained darwans for night duty."""
+
+    provider = models.ForeignKey(Profile, on_delete=models.CASCADE, related_name="staff_offers")
+    category = models.ForeignKey(ServiceCategory, on_delete=models.PROTECT, related_name="staff_offers",
+                                 limit_choices_to={"staffing": True})
+    title = models.CharField(_("headline"), max_length=120, help_text=_("e.g. Trained night guards, many ex-army"))
+    available = models.PositiveSmallIntegerField(_("people available now"), default=1)
+    shift = models.CharField(_("shift"), max_length=10, choices=SHIFTS, default="flexible")
+    min_experience = models.PositiveSmallIntegerField(_("experience at least (years)"), default=0)
+    qualifications = models.CharField(_("qualifications"), max_length=255, blank=True,
+                                      help_text=_("e.g. Police verified, SSC passed, fire safety training, height 5'6\" and above"))
+    monthly_rate = models.DecimalField(_("monthly pay per person (BDT)"), null=True, blank=True, **MONEY)
+    sectors = models.ManyToManyField(Sector, blank=True, verbose_name=_("sectors served"))
+    note = models.TextField(_("more details"), max_length=800, blank=True)
+    is_active = models.BooleanField(_("shown"), default=True)
+
+    class Meta:
+        ordering = ["-created_at"]
+
+    def __str__(self):
+        return self.title
+
+    def get_absolute_url(self):
+        return reverse("services:staff_offer", args=[self.pk])
+
+
+class StaffNeed(TimeStampedModel):
+    """A resident or building committee says what staff it needs; agencies answer by message."""
+
+    class Status(models.TextChoices):
+        OPEN = "open", _("Open")
+        FILLED = "filled", _("Filled")
+        CLOSED = "closed", _("Closed")
+
+    author = models.ForeignKey(Profile, on_delete=models.CASCADE, related_name="staff_needs")
+    category = models.ForeignKey(ServiceCategory, on_delete=models.PROTECT, related_name="staff_needs",
+                                 limit_choices_to={"staffing": True})
+    count = models.PositiveSmallIntegerField(_("how many people"), default=1)
+    shift = models.CharField(_("shift"), max_length=10, choices=SHIFTS, default="flexible")
+    sector = models.ForeignKey(Sector, null=True, blank=True, on_delete=models.SET_NULL, verbose_name=_("sector"))
+    requirements = models.CharField(_("requirements"), max_length=255, blank=True,
+                                    help_text=_("e.g. Ex-army preferred, can read and write, no smoking"))
+    budget = models.DecimalField(_("monthly pay per person up to (BDT)"), null=True, blank=True, **MONEY)
+    start_on = models.DateField(_("start from"), null=True, blank=True)
+    note = models.TextField(_("more details"), max_length=800, blank=True)
+    status = models.CharField(max_length=8, choices=Status.choices, default=Status.OPEN, db_index=True)
+    expires_on = models.DateField(_("show until"))
+
+    class Meta:
+        ordering = ["-created_at"]
+
+    def __str__(self):
+        return self.title
+
+    @builtins.property
+    def title(self):
+        from django.utils.translation import gettext
+        return gettext("%(n)s %(what)s needed") % {"n": self.count, "what": self.category.label}
+
+    def get_absolute_url(self):
+        return reverse("services:staff_need", args=[self.pk])

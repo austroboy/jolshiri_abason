@@ -267,3 +267,21 @@ def schedule_contract_visits(today=None):
                reverse("services:request", args=[req.pk]))
         n += 1
     return n
+
+
+def decorate(profiles, current=None):
+    """Adds .cats (categories offered), .tone (colour of the main group) and .from_offer (cheapest price) for cards."""
+    from . import catalog
+    for sp in profiles:
+        seen = []
+        for o in sp.offerings.all():
+            if o.is_active and o.category not in seen:
+                seen.append(o.category)
+        if current and current in seen:
+            seen.remove(current)
+            seen.insert(0, current)
+        sp.cats = seen
+        sp.tone = catalog.meta(seen[0].group if seen else "home")
+        prices = [o for o in sp.offerings.all() if o.is_active and (not current or o.category_id == current.pk)]
+        sp.from_offer = min(prices, key=lambda o: o.price_from) if prices else None
+    return profiles

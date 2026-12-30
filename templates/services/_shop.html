@@ -1,9 +1,16 @@
-{% load i18n platform_tags %}<a class="shop2" href="{% url 'services:shop' sp.pk %}">
-  <span class="shop2-ic">{{ sp.company_name|default:sp.display_name|make_list|first }}</span>
-  <div class="shop2-body">
-    <b>{{ sp.company_name|default:sp.display_name }}</b>
-    <small>{% with i=sp.provider_info %}{% if i.rating %}<span class="star">★ {{ i.rating|floatformat:1 }}</span> · {% endif %}{% if i.years %}{% blocktrans with n=i.years %}{{ n }} years{% endblocktrans %}{% endif %}{% if i.emergency %} · <span class="sos">{% trans "Emergency" %}</span>{% endif %}{% endwith %}</small>
-    <div class="shop2-tags">{% if sp.tags %}{% for t in sp.tags %}<span>{{ t }}</span>{% endfor %}{% else %}{% regroup sp.offerings.all by category.name as cats %}{% for c in cats|slice:":4" %}<span>{{ c.grouper }}</span>{% endfor %}{% endif %}</div>
+{% load i18n %}{% with i=sp.provider_info t=sp.tone %}<a class="sx-card" style="--c:{{ t.colour }}" href="{% url 'services:shop' sp.pk %}">
+  <div class="sx-card-top">
+    <span class="sx-av">{% if sp.avatar %}<img src="{{ sp.avatar.url }}" alt="" loading="lazy">{% else %}{{ sp.company_name|default:sp.display_name|make_list|first }}{% endif %}</span>
+    <div class="sx-card-name">
+      <b>{{ sp.company_name|default:sp.display_name }}</b>
+      <small>{% if i.provider_type == 'individual' %}{% trans "Individual" %}{% elif i.provider_type == 'company' %}{% trans "Agency" %}{% else %}{% trans "Shop" %}{% endif %}{% if i.gender == 'female' %} · {% trans "Female" %}{% endif %}{% if i.years %} · {% blocktrans with n=i.years %}{{ n }} years{% endblocktrans %}{% endif %}</small>
+    </div>
+    {% if sp.is_verified %}<span class="sx-ok" title="{% trans 'Verified' %}"><svg><use href="#i-shield"/></svg></span>{% endif %}
   </div>
-  {% if sp.is_verified %}<span class="shop2-ok" title="{% trans 'Verified' %}"><svg><use href="#i-shield"/></svg></span>{% endif %}
-</a>
+  {% if i.qualification %}<p class="sx-qual"><svg><use href="#i-cap"/></svg>{{ i.qualification }}</p>{% endif %}
+  <div class="sx-tags">{% for c in sp.cats|slice:":3" %}<span style="--c:{{ c.meta.colour }}">{{ c.label }}</span>{% endfor %}{% if sp.cats|length > 3 %}<span class="more">+{{ sp.cats|length|add:"-3" }}</span>{% endif %}</div>
+  <div class="sx-card-foot">
+    <span>{% if i.rating %}<span class="star">★ {{ i.rating|floatformat:1 }}</span> <small>({{ i.review_count }})</small>{% else %}<small>{% trans "New" %}</small>{% endif %}{% if i.emergency %} <span class="sos">{% trans "Emergency" %}</span>{% endif %}</span>
+    {% if sp.from_offer %}<span class="sx-price"><small>{% trans "from" %}</small> ৳{{ sp.from_offer.price_from|floatformat:"0g" }}<small>/{{ sp.from_offer.get_unit_display|cut:"per " }}</small></span>{% endif %}
+  </div>
+</a>{% endwith %}

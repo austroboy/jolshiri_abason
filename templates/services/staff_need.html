@@ -1,0 +1,26 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{{ n.title }}{% endblock %}
+{% block rightbar %}{% endblock %}
+{% block content %}
+<p><a class="link-arrow back" href="{% url 'services:staff_board' %}?tab=needs">{% trans "Staff supply board" %}</a></p>
+<article class="card pad st-detail" style="--c:{{ tone.colour }}">
+  <div class="st-top"><span class="st-cat">{{ n.category.label }}</span><span class="pill tone-{% if n.status == 'open' %}ok{% else %}muted{% endif %}">{{ n.get_status_display }}</span></div>
+  <h1>{{ n.title }}</h1>
+  <ul class="facts">
+    <li><svg><use href="#i-users"/></svg><b>{{ n.count }}</b><small>{% trans "people" %}</small></li>
+    <li><svg><use href="#i-clock"/></svg><b>{{ n.get_shift_display }}</b><small>{% trans "Shift" %}</small></li>
+    <li><svg><use href="#i-pin"/></svg><b>{{ n.sector|default:_("Any sector") }}</b><small>{% trans "Sector" %}</small></li>
+    <li><svg><use href="#i-wallet"/></svg><b>{% if n.budget %}৳{{ n.budget|floatformat:"0g" }}{% else %}—{% endif %}</b><small>{% trans "pay per person up to" %}</small></li>
+  </ul>
+  {% if n.requirements %}<h3>{% trans "Requirements" %}</h3><p>{{ n.requirements }}</p>{% endif %}
+  {% if n.note %}<p class="wanted-note">{{ n.note|linebreaksbr }}</p>{% endif %}
+  <p class="muted small">{% blocktrans with a=n.author.display_name t=n.created_at|timesince d=n.expires_on|date:"j M Y" %}Posted by {{ a }}, {{ t }} ago · shown until {{ d }}{% endblocktrans %}{% if n.start_on %} · {% blocktrans with d=n.start_on|date:"j M Y" %}start from {{ d }}{% endblocktrans %}{% endif %}</p>
+  <div class="wanted-actions">
+    {% if mine %}{% if n.status == 'open' %}<form method="post">{% csrf_token %}<input type="hidden" name="filled" value="1"><button class="btn btn-primary">{% trans "We found people" %}</button></form><form method="post">{% csrf_token %}<button class="btn btn-ghost">{% trans "Close" %}</button></form>{% endif %}
+    {% elif can_contact %}<a class="btn btn-primary" href="{% url 'messaging:start' n.author.pk %}?about=staffneed:{{ n.pk }}"><svg><use href="#i-chat"/></svg>{% trans "Offer your staff" %}</a>
+    {% elif not user.is_authenticated %}<a class="btn btn-primary" href="{% url 'accounts:login' %}?next={{ request.path }}">{% trans "Log in to reply" %}</a>
+    {% else %}<span class="muted small">{% trans "Agencies with an active service account can reply." %}</span>{% endif %}
+  </div>
+</article>
+{% if mine and agencies %}<div class="sub-head mt"><h2>{% trans "Agencies with staff for this" %}</h2></div><div class="st-grid">{% for o in agencies %}{% include "services/_staff_offer_card.html" %}{% endfor %}</div>{% endif %}
+{% endblock %}

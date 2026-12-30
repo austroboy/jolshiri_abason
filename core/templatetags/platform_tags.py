@@ -8,7 +8,8 @@ register = template.Library()
 # installed yet the item shows as coming soon.
 NAV = {
     "common_top": [("home", _("Home feed"), "core:home"), ("grid", _("Dashboard"), "accounts:dashboard"),
-                   ("sparkle", _("Jolshiri One"), "assistant:page"), ("area", _("Calculators"), "core:tools")],
+                   ("sparkle", _("Jolshiri One"), "assistant:page"), ("area", _("Calculators"), "core:tools"),
+                   ("map", _("Map of Jolshiri"), "places:map")],
     "owner": [
         ("building", _("My properties"), "listings:my_properties"),
         ("search", _("Find property"), "listings:search"),
@@ -20,7 +21,8 @@ NAV = {
         ("bed", _("Hosting"), "stays:host_dashboard"),
         ("inbox", _("My stays"), "stays:my_bookings"),
         ("wrench", _("Service requests"), "services:my_requests"),
-        ("search", _("Home services"), "services:directory"),
+        ("search", _("Services"), "services:directory"),
+        ("shield", _("Staff supply board"), "services:staff_board"),
         ("qr", _("Gate passes"), "operations:passes"),
     ],
     "visitor": [
@@ -31,6 +33,8 @@ NAV = {
         ("calendar", _("Site visits"), "bidding:visits"),
         ("bed", _("Short stays"), "stays:search"),
         ("inbox", _("My bookings"), "stays:my_bookings"),
+        ("wrench", _("Services"), "services:directory"),
+        ("shield", _("Staff supply board"), "services:staff_board"),
     ],
     "developer": [
         ("hammer", _("Open tenders"), "bidding:tender_list"),
@@ -43,6 +47,7 @@ NAV = {
         ("wrench", _("My services"), "services:my_services"),
         ("calendar", _("Job calendar"), "services:jobs"),
         ("file", _("Contracts"), "services:provider_contracts"),
+        ("shield", _("Staff supply board"), "services:staff_board"),
     ],
     "common_bottom": [
         ("chat", _("Messages"), "messaging:inbox"),

@@ -18,7 +18,7 @@ from .models import DocumentType, VerificationDocument, VerificationRequest
 def my_verification(request):
     profile = request.profile
     req = services.current_request(profile)
-    types = DocumentType.for_kind(profile.kind)
+    types = DocumentType.for_profile(profile)
     editable = req.status in (VerificationRequest.Status.DRAFT, VerificationRequest.Status.NEEDS_MORE)
     qs = DocumentType.objects.filter(pk__in=[t.pk for t in types])
     form = DocumentForm(request.POST or None, request.FILES or None, doc_types=qs)

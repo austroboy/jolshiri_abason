@@ -129,7 +129,26 @@ class ProfileCreateForm(StyledMixin, forms.ModelForm):
             self.fields["company_name"].required = True
             self.fields["trade_licence_no"].required = True
             self.fields["display_name"].label = _("Contact person")
+        if kind == Profile.Kind.SERVICE and not self.instance.pk:
+            from services.models import ProviderInfo
+            self.fields = {"provider_type": forms.ChoiceField(
+                label=_("You are"), choices=ProviderInfo.TYPES, initial="shop", widget=forms.RadioSelect(attrs={"class": "check"}),
+                help_text=_("Tutors, Quran teachers, helpers and nurses register as individuals: no trade licence needed.")),
+                **self.fields}
+            self.fields["company_name"].required = False
+            self.fields["trade_licence_no"].required = False
         self._style()
+
+    def clean(self):
+        data = super().clean()
+        if self.kind == Profile.Kind.SERVICE and "provider_type" in self.fields:
+            if data.get("provider_type") == "individual":
+                self.cleaned_data["display_name"] = data.get("display_name")
+            else:
+                for f in ("company_name", "trade_licence_no"):
+                    if not data.get(f):
+                        self.add_error(f, _("Needed for a shop or company."))
+        return data
 
 
 class ProfileEditForm(ProfileCreateForm):

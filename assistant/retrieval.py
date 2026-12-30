@@ -100,7 +100,26 @@ STAY_WORDS = ["stay", "night", "book", "thakbo", "থাকব", "স্টে",
 RENT_WORDS = ["rent", "bhara", "vara", "ভাড়া", "to-let", "to let", "tolet", "টু-লেট", "monthly", "mashik", "মাসিক"]
 TENDER_WORDS = ["tender", "টেন্ডার", "bid", "বিড", "joint venture", "জয়েন্ট"]
 SERVICE_WORDS = ["electrician", "plumber", "mistri", "মিস্ত্রি", "ac ", "air condition", "clean", "পরিষ্কার", "repair", "মেরামত",
-                 "cctv", "paint", "shop", "দোকান"]
+                 "cctv", "paint", "shop", "দোকান", "tutor", "teacher", "shikkhok", "শিক্ষক", "টিউটর", "quran", "কুরআন",
+                 "hujur", "huzur", "হুজুর", "bua", "বুয়া", "maid", "darwan", "daroan", "দারোয়ান", "guard", "nurse", "নার্স",
+                 "driver", "ড্রাইভার", "cook", "বাবুর্চি", "service", "সার্ভিস"]
+WHERE_WORDS = ["where", "kothay", "kotay", "কোথায়", "near", "nearest", "kache", "kachakachi", "কাছে", "কাছাকাছি", "map",
+               "ম্যাপ", "location", "lokeshon"]
+PLACE_WORDS = {
+    "mosque": (["mosque", "masjid", "mosjid", "মসজিদ", "jumma", "জুমা", "namaz", "নামাজ"], True),
+    "atm": (["atm", "এটিএম"], True),
+    "pharmacy": (["pharmacy", "farmesi", "ফার্মেসি", "oshudh", "osudh", "ওষুধ"], True),
+    "bank": (["bank", "ব্যাংক"], False),
+    "hospital": (["hospital", "clinic", "হাসপাতাল", "ক্লিনিক", "medical"], False),
+    "school": (["school", "college", "স্কুল", "কলেজ", "madrasa", "madrasha", "মাদ্রাসা"], False),
+    "market": (["market", "bazar", "বাজার", "মার্কেট", "grocery"], False),
+    "police": (["police", "পুলিশ", "thana", "থানা"], False),
+    "fire": (["fire service", "ফায়ার"], False),
+    "park": (["park", "পার্ক", "lake walk", "playground", "মাঠ"], False),
+    "gate": (["gate", "গেট", "ফটক"], False),
+    "fuel": (["fuel", "petrol", "cng", "পেট্রোল", "সিএনজি"], False),
+    "bus": (["bus", "shuttle", "বাস", "শাটল"], False),
+}
 SHOW_WORDS = ["show", "find", "search", "list", "dekhao", "dekhan", "দেখাও", "দেখান", "khujo", "খুঁজ", "ache", "আছে", "available",
               "koto", "কত", "under", "moddhe", "মধ্যে", "chai", "চাই", "kinbo", "কিনব", "sale", "bikri", "বিক্রি"]
 
@@ -120,12 +139,32 @@ SERVICE_MAP = [
 ]
 
 
+STOP = {"sir", "madam", "line", "visit", "test", "plan", "design", "food", "party", "home", "care", "kids", "contract",
+        "maintenance", "lock", "door", "service", "repair", "mistri", "phone", "screen", "mobile", "class", "photo", "video", "lunch", "decor", "drawing", "english"}
+
+
 def _categories(t):
+    from services.catalog import CATALOG
     out = []
     for words, cats in SERVICE_MAP:
         if any(_has(t, w) for w in words):
             out += cats
+    for rows in CATALOG.values():
+        for name, bn, _fee, words, _staff in rows:
+            keys = [w for w in words.split() if len(w) >= 3 and w not in STOP]
+            if name.lower() in t or (bn and bn in t) or any(_has(t, w) for w in keys):
+                if name not in out:
+                    out.append(name)
     return out
+
+
+def place_intent(t):
+    kinds = []
+    where = any(_has(t, w) for w in WHERE_WORDS)
+    for kind, (words, strong) in PLACE_WORDS.items():
+        if any(_has(t, w) for w in words) and (strong or where):
+            kinds.append(kind)
+    return kinds
 
 
 def search_intent(text):
@@ -139,6 +178,9 @@ def search_intent(text):
         if any(_has(t, w) for w in words):
             want["kind"] = kind
             break
+    places = place_intent(t)
+    if places and not want.get("kind"):
+        return {"what": "place", "kinds": places}
     if any(_has(t, w) for w in STAY_WORDS):
         want["what"] = "stay"
     elif any(_has(t, w) for w in TENDER_WORDS):
@@ -146,6 +188,8 @@ def search_intent(text):
     elif (any(_has(t, w) for w in SERVICE_WORDS) or _categories(t)) and not want.get("kind"):
         want["what"] = "service"
         want["categories"] = _categories(t)
+        if any(_has(t, w) for w in ["female", "mohila", "মহিলা", "madam", "apa", "আপা", "lady", "meye", "মেয়ে"]):
+            want["female"] = True
     elif want.get("kind") or any(_has(t, w) for w in RENT_WORDS):
         want["what"] = "property"
         if any(_has(t, w) for w in RENT_WORDS):
@@ -241,17 +285,32 @@ def run_search(want, limit=5):
             rows.append({"title": t.title, "url": t.get_absolute_url(), "price": f"closes {t.closes_at:%d %b}",
                          "facts": f"{t.get_kind_display()}, {t.property.sector}, {t.n} bids"})
         url = reverse("bidding:tender_list")
+    elif want["what"] == "place":
+        from places.models import Place
+        for p in Place.objects.filter(is_active=True, kind__in=want["kinds"]).select_related("sector")[:limit + 3]:
+            bits = [str(p.meta["label"]), str(p.sector or ""), "open 24 hours" if p.open_24h else p.hours, p.note]
+            rows.append({"title": p.label, "url": p.get_absolute_url(), "price": "", "facts": ", ".join(b for b in bits if b)})
+        url = reverse("places:map") + (f"?kind={want['kinds'][0]}" if len(want["kinds"]) == 1 else "")
     else:
         from accounts.models import Profile
         from services.models import ServiceCategory
         qs = Profile.objects.filter(kind="service", status__in=["active", "grace"]).select_related("provider_info")
         if want.get("categories"):
-            qs = qs.filter(offerings__category__name__in=want["categories"]).distinct()
+            qs = qs.filter(offerings__category__name__in=want["categories"], offerings__is_active=True).distinct()
+        if want.get("female"):
+            qs = qs.filter(provider_info__gender="female")
+        qs = qs.order_by("-provider_info__rating")
         for p in qs[:limit]:
+            info = getattr(p, "provider_info", None)
             cats = ", ".join(sorted({o.category.name for o in p.offerings.select_related("category")}))
+            bits = [cats, info.qualification if info else "", f"rating {info.rating:.1f}" if info and info.rating else ""]
             rows.append({"title": p.company_name or p.display_name, "url": reverse("services:shop", args=[p.pk]),
-                         "price": "", "facts": cats})
+                         "price": "", "facts": ", ".join(b for b in bits if b)})
         url = reverse("services:directory")
+        if want.get("categories"):
+            first = ServiceCategory.objects.filter(name=want["categories"][0]).first()
+            if first:
+                url += f"?category={first.pk}" + ("&female=1" if want.get("female") else "")
     return rows, url
 
 

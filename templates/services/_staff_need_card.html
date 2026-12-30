@@ -1,0 +1,11 @@
+{% load i18n %}<a class="st-card st-need" style="--c:{{ n.category.meta.colour }}" href="{{ n.get_absolute_url }}">
+  <div class="st-top"><span class="st-cat">{{ n.category.label }}</span><span class="st-num"><b>{{ n.count }}</b> {% trans "needed" %}</span></div>
+  <h3>{{ n.title }}{% if n.sector %} · {{ n.sector }}{% endif %}</h3>
+  <ul class="st-facts">
+    <li><svg><use href="#i-clock"/></svg>{{ n.get_shift_display }}</li>
+    {% if n.budget %}<li><svg><use href="#i-wallet"/></svg>{% trans "up to" %} ৳{{ n.budget|floatformat:"0g" }} / {% trans "month each" %}</li>{% endif %}
+    {% if n.start_on %}<li><svg><use href="#i-calendar"/></svg>{% blocktrans with d=n.start_on|date:"j M" %}from {{ d }}{% endblocktrans %}</li>{% endif %}
+  </ul>
+  {% if n.requirements %}<p>{{ n.requirements|truncatechars:110 }}</p>{% endif %}
+  <div class="st-foot"><span>{{ n.author.display_name }}</span><span>{% blocktrans with t=n.created_at|timesince %}{{ t }} ago{% endblocktrans %}</span></div>
+</a>

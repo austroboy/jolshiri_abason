@@ -1,0 +1,33 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% trans "Staff supply board" %}{% endblock %}
+{% block shell_class %}{% if active_profile %}shell-wide{% else %}shell-guest{% endif %}{% endblock %}
+{% block rightbar %}{% endblock %}
+{% block content %}
+<p><a class="link-arrow back" href="{% url 'services:directory' %}">{% trans "All services" %}</a></p>
+<section class="st-hero">
+  <div>
+    <h1>{% trans "Staff supply board" %}</h1>
+    <p>{% trans "Security agencies post trained darwans, and agencies or people post household help, drivers and nurses who are ready to start. Buildings and families post how many people they need. Everyone talks through messages; phone numbers stay private until you agree." %}</p>
+    <div class="btn-row">
+      {% if active_profile.kind == 'service' %}<a class="btn btn-primary" href="{% url 'services:staff_offer_new' %}"><svg><use href="#i-plus"/></svg>{% trans "Post available staff" %}</a>
+      {% else %}<a class="btn btn-primary" href="{% url 'services:staff_need_new' %}"><svg><use href="#i-plus"/></svg>{% trans "Post what you need" %}</a>
+      <a class="btn btn-ghost-light" href="{% url 'accounts:register' %}?type=service">{% trans "Register your agency" %}</a>{% endif %}
+    </div>
+  </div>
+  <ol class="st-how">
+    <li><b>{% trans "Agencies post" %}</b><span>{% trans "How many people, shift, training and monthly pay" %}</span></li>
+    <li><b>{% trans "You post a need" %}</b><span>{% trans "For example 2 night guards for your building" %}</span></li>
+    <li><b>{% trans "Talk and agree" %}</b><span>{% trans "Meet the people, check papers, then sign with the agency" %}</span></li>
+  </ol>
+</section>
+
+{% if my_offers or my_needs %}<div class="card pad mt"><h3 class="m0">{% trans "Your posts" %}</h3><ul class="plain-list">{% for o in my_offers %}<li><a href="{{ o.get_absolute_url }}">{{ o.title }}</a> <span class="pill tone-{% if o.is_active %}ok{% else %}muted{% endif %}">{% if o.is_active %}{% trans "Shown" %}{% else %}{% trans "Hidden" %}{% endif %}</span></li>{% endfor %}{% for n in my_needs %}<li><a href="{{ n.get_absolute_url }}">{{ n.title }}</a> <span class="pill tone-{% if n.status == 'open' %}ok{% else %}muted{% endif %}">{{ n.get_status_display }}</span></li>{% endfor %}</ul></div>{% endif %}
+
+<nav class="purpose-tabs mt">
+  <a class="{% if tab == 'offers' %}is-on{% endif %}" href="?tab=offers{% if cat %}&category={{ cat }}{% endif %}">{% trans "Staff available" %} ({{ n_offers }})</a>
+  <a class="{% if tab == 'needs' %}is-on{% endif %}" href="?tab=needs{% if cat %}&category={{ cat }}{% endif %}">{% trans "Staff needed" %} ({{ n_needs }})</a>
+</nav>
+<div class="sx-chips st-chips"><a class="{% if not cat %}on{% endif %}" style="--c:#1F3A68" href="?tab={{ tab }}">{% trans "All" %}</a>{% for c in cats %}<a class="{% if cat == c.pk|stringformat:'s' %}on{% endif %}" style="--c:{{ c.meta.colour }}" href="?tab={{ tab }}&category={{ c.pk }}">{{ c.label }}</a>{% endfor %}</div>
+<div class="st-grid">{% if tab == 'offers' %}{% for o in offers %}{% include "services/_staff_offer_card.html" %}{% empty %}<div class="empty card"><svg><use href="#i-shield"/></svg><h3>{% trans "No staff posted for this yet" %}</h3></div>{% endfor %}
+{% else %}{% for n in needs %}{% include "services/_staff_need_card.html" %}{% empty %}<div class="empty card"><svg><use href="#i-users"/></svg><h3>{% trans "No open needs right now" %}</h3></div>{% endfor %}{% endif %}</div>
+{% endblock %}

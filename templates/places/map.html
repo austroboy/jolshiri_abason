@@ -1,0 +1,32 @@
+{% extends "base.html" %}{% load i18n static %}
+{% block title %}{% trans "Map of Jolshiri" %}{% endblock %}
+{% block shell_class %}{% if active_profile %}shell-wide{% else %}shell-guest{% endif %}{% endblock %}
+{% block rightbar %}{% endblock %}
+{% block head %}<link rel="stylesheet" href="{% static 'vendor/leaflet/leaflet.css' %}">{% endblock %}
+{% block content %}
+<div class="pl-head">
+  <div><h1>{% trans "Mosques, banks, ATMs and more" %}</h1>
+  <p class="muted">{% trans "Tap a place to see it on the map, then Directions opens Google Maps from where you are." %}</p></div>
+  <button type="button" class="btn btn-primary" data-near><svg><use href="#i-target"/></svg>{% trans "Nearest to me" %}</button>
+</div>
+<div class="pl-chips" role="group" aria-label="{% trans 'Show' %}">
+  <button type="button" class="pl-chip{% if not want %} on{% endif %}" data-kind="" style="--c:#0B2F30">{% trans "All" %} <small>{{ places|length }}</small></button>
+  {% for k in kinds %}<button type="button" class="pl-chip{% if want == k.code %} on{% endif %}" data-kind="{{ k.code }}" style="--c:{{ k.colour }}"><svg><use href="#i-{{ k.icon }}"/></svg>{{ k.label }} <small>{{ k.count }}</small></button>{% endfor %}
+</div>
+<div class="pl-wrap">
+  <div class="pl-map" id="pl-map" data-lat="{{ centre.0 }}" data-lng="{{ centre.1 }}" aria-label="{% trans 'Map' %}"></div>
+  <ol class="pl-list" id="pl-list">{% for p in places %}
+    <li class="pl-item" id="p{{ p.pk }}" data-id="{{ p.pk }}" data-kind="{{ p.kind }}" style="--c:{{ p.meta.colour }}">
+      <button type="button" class="pl-show" data-show="{{ p.pk }}">
+        <span class="pl-ic"><svg><use href="#i-{{ p.meta.icon }}"/></svg></span>
+        <span class="pl-txt"><b>{{ p.label }}</b><small>{{ p.meta.label }}{% if p.sector %} · {{ p.sector }}{% endif %}{% if p.open_24h %} · {% trans "Open 24 hours" %}{% elif p.hours %} · {{ p.hours }}{% endif %}</small>{% if p.note %}<small class="pl-note">{{ p.note }}</small>{% endif %}</span>
+        <span class="pl-dist" data-dist></span>
+      </button>
+      <div class="pl-acts"><a class="btn btn-sm btn-primary" href="{{ p.directions_url }}" target="_blank" rel="noopener"><svg><use href="#i-nav"/></svg>{% trans "Directions" %}</a>{% if p.phone %}<a class="btn btn-sm btn-ghost" href="tel:{{ p.phone }}"><svg><use href="#i-phone"/></svg>{% trans "Call" %}</a>{% endif %}</div>
+    </li>{% empty %}<li class="empty card"><svg><use href="#i-map"/></svg><h3>{% trans "No places added yet" %}</h3></li>{% endfor %}
+  </ol>
+</div>
+<p class="small muted mt">{% trans "Places are kept by the estate office. Spotted a mistake or a missing place? Tell us through Help and support." %} {% trans "Map data © OpenStreetMap contributors." %}</p>
+{{ data|json_script:"pl-data" }}
+{% endblock %}
+{% block scripts %}<script src="{% static 'vendor/leaflet/leaflet.js' %}"></script><script src="{% static 'js/places.js' %}"></script>{% endblock %}

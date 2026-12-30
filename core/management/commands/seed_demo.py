@@ -95,6 +95,8 @@ class Command(BaseCommand):
         self.tenders()
         self.stays(admin)
         self.services_demo()
+        from places import demo as places_demo
+        places_demo.install()
         self.chats()
         self.finance_staff()
         from operations import demo as ops_demo
@@ -169,6 +171,8 @@ class Command(BaseCommand):
             ]
             for i, (n, k, req, exp, h) in enumerate(rows):
                 DocumentType.objects.create(name=n, kinds=k, required=req, has_expiry=exp, help_text=h, order=i)
+            from verification import defaults
+            defaults.apply(DocumentType)
 
     def staff(self):
         groups = {
@@ -418,24 +422,8 @@ class Command(BaseCommand):
         from services.forms import QuoteForm
         from services.models import (ProviderInfo, ServiceCategory, ServiceOffering, ServiceRequest, ServiceReview,
                                      Technician)
-        if not ServiceCategory.objects.exists():
-            rows = {
-                "electrical": [("Wiring and switches", 200), ("Lights and fans", 150), ("Generator and IPS", 300),
-                               ("Solar", 300), ("CCTV and intercom", 250)],
-                "sanitary": [("Pipe and leak repair", 200), ("Water pump", 250), ("Tank cleaning", 200),
-                             ("Bathroom fittings", 150), ("Water filter", 150)],
-                "building": [("Masonry and tiles", 250), ("Painting", 250), ("Waterproofing", 300), ("Carpentry", 200),
-                             ("Glass and grille", 200)],
-                "appliance": [("Air conditioner", 250), ("Refrigerator", 200), ("Washing machine", 200),
-                              ("Gas stove", 150), ("Lift service", 400)],
-                "home": [("Cleaning", 150), ("Pest control", 200), ("Moving and shifting", 250), ("Gardening", 150),
-                         ("Waste removal", 100)],
-                "management": [("Caretaker and guard", 300), ("Lift and generator maintenance contract", 400)],
-            }
-            for g, items in rows.items():
-                for i, (n, fee) in enumerate(items):
-                    ServiceCategory.objects.create(name=n, group=g, request_fee=Decimal(fee), emergency_fee=Decimal(fee * 3),
-                                                   order=i)
+        from services import catalog
+        catalog.install()
         shop = Profile.objects.filter(user__email="service@demo.local", kind="service").first()
         if not shop or shop.offerings.exists():
             return

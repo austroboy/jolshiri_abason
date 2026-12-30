@@ -5,10 +5,23 @@ from django.utils.translation import gettext_lazy as _
 from core.models import Sector
 
 from .models import (MaintenanceContract, ProviderInfo, Quotation, ServiceCategory, ServiceOffering, ServiceRequest,
-                     ServiceReview, Technician)
+                     ServiceReview, StaffNeed, StaffOffer, Technician)
+
+
+def group_categories(field):
+    """Category drop-downs grouped under their group name, in the reader's language."""
+    from . import catalog
+    rows = {}
+    for c in field.queryset:
+        rows.setdefault(c.group, []).append((c.pk, c.label))
+    order = list(catalog.GROUPS)
+    field.choices = [("", "---------")] + [(str(catalog.meta(g)["label"]), rows[g])
+                                           for g in sorted(rows, key=lambda g: order.index(g) if g in order else 99)]
 
 
 def style(form):
+    if "category" in form.fields and hasattr(form.fields["category"], "queryset"):
+        group_categories(form.fields["category"])
     for f in form.fields.values():
         w = f.widget
         if isinstance(w, forms.CheckboxInput):
@@ -76,7 +89,8 @@ class TechnicianForm(forms.ModelForm):
 class ProviderInfoForm(forms.ModelForm):
     class Meta:
         model = ProviderInfo
-        fields = ["sectors", "hours", "emergency", "years", "team_size", "shop_photo"]
+        fields = ["provider_type", "gender", "qualification", "sectors", "hours", "emergency", "years", "team_size",
+                  "shop_photo"]
         widgets = {"sectors": forms.CheckboxSelectMultiple}
 
     def __init__(self, *args, **kwargs):
@@ -114,3 +128,52 @@ class ContractForm(forms.ModelForm):
         super().__init__(*args, **kwargs)
         self.fields["property"].queryset = owner.properties.exclude(status="sold")
         style(self)
+
+
+def _no_contacts(text):
+    import re
+    if re.search(r"(\+?88)?01[3-9]\d{8}|@|https?://|www\.", (text or "").replace(" ", "").replace("-", "")):
+        raise forms.ValidationError(_("Please remove phone numbers, email addresses and links. "
+                                      "People contact each other through the platform's messages."))
+    return text
+
+
+class StaffOfferForm(forms.ModelForm):
+    class Meta:
+        model = StaffOffer
+        fields = ["category", "title", "available", "shift", "min_experience", "qualifications", "monthly_rate",
+                  "sectors", "note"]
+        widgets = {"note": forms.Textarea(attrs={"rows": 3}), "sectors": forms.CheckboxSelectMultiple}
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields["category"].queryset = ServiceCategory.objects.filter(is_active=True, staffing=True)
+        self.fields["sectors"].queryset = Sector.objects.filter(is_active=True)
+        self.fields["sectors"].help_text = _("Leave empty to serve every sector")
+        style(self)
+
+    def clean_note(self):
+        return _no_contacts(self.cleaned_data.get("note"))
+
+    def clean_qualifications(self):
+        return _no_contacts(self.cleaned_data.get("qualifications"))
+
+
+class StaffNeedForm(forms.ModelForm):
+    class Meta:
+        model = StaffNeed
+        fields = ["category", "count", "shift", "sector", "requirements", "budget", "start_on", "note"]
+        widgets = {"note": forms.Textarea(attrs={"rows": 3}), "start_on": forms.DateInput(attrs={"type": "date"})}
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields["category"].queryset = ServiceCategory.objects.filter(is_active=True, staffing=True)
+        self.fields["sector"].queryset = Sector.objects.filter(is_active=True)
+        self.fields["count"].min_value = 1
+        style(self)
+
+    def clean_note(self):
+        return _no_contacts(self.cleaned_data.get("note"))
+
+    def clean_requirements(self):
+        return _no_contacts(self.cleaned_data.get("requirements"))

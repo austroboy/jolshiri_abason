@@ -22,7 +22,7 @@ def current_request(profile, create=True):
 
 def missing_required(req):
     have = set(req.documents.values_list("doc_type_id", flat=True))
-    return [d for d in DocumentType.for_kind(req.profile.kind) if d.required and d.pk not in have]
+    return [d for d in DocumentType.for_profile(req.profile) if d.required and d.pk not in have]
 
 
 def notify(profile, subject, body):

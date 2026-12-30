@@ -125,6 +125,51 @@ TOPICS = [
             "দালালকে নগদ টাকা দেবেন না। দাম ঠিক হলে: বায়নানামা, দরকার হলে কর্তৃপক্ষের অনুমতি, দলিল রেজিস্ট্রেশন, তারপর নামজারি। "
             "আমাদের প্রপার্টি গাইডে প্রতিটি ধাপ আছে; এটি সাধারণ তথ্য, তাই এস্টেট অফিস ও আইনজীবীর সাথে নিশ্চিত হোন।",
          links=[("Property guide", "প্রপার্টি গাইড", "/tools/"), ("Buying safely", "নিরাপদে কেনা", "/p/guide-buying-safely/")]),
+    dict(key="services_all", roles=None,
+         kw=["tutor", "tuition", "teacher", "shikkhok", "শিক্ষক", "টিউটর", "quran", "কুরআন", "hujur", "huzur", "হুজুর", "hifz",
+             "arabic", "bua", "বুয়া", "maid", "cook", "nanny", "nurse", "নার্স", "driver", "ড্রাইভার", "parlour", "tailor",
+             "catering", "lawyer", "architect", "internet", "service group", "ki ki service", "কী কী সার্ভিস"],
+         en="The Services page has 16 colour-coded groups: tuition and learning, Quran and Islamic learning, household help "
+            "(bua, cook, nanny, elderly care, driver), security and staffing, health at home, electrical, plumbing, appliances, "
+            "building work, home care, IT and internet, beauty and tailoring, events and food, car and transport, professional "
+            "help and building management. Filter by sector, by shops, agencies or individuals, or ask for a female provider. "
+            "Hiring works like any service request: send a request, get quotes, choose one.",
+         bn="সার্ভিস পাতায় ১৬টি আলাদা রঙের গ্রুপ আছে: টিউশন ও শিক্ষা, কুরআন ও ইসলামি শিক্ষা, গৃহস্থালি সাহায্য (বুয়া, রাঁধুনি, আয়া, "
+            "বয়স্ক সেবা, ড্রাইভার), নিরাপত্তা ও কর্মী, বাসায় স্বাস্থ্যসেবা, ইলেকট্রিক, প্লাম্বিং, যন্ত্রপাতি, নির্মাণকাজ, ঘরের যত্ন, "
+            "আইটি ও ইন্টারনেট, বিউটি ও দর্জি, অনুষ্ঠান ও খাবার, গাড়ি ও পরিবহন, পেশাদার সহায়তা এবং ভবন ব্যবস্থাপনা। সেক্টর, দোকান, "
+            "এজেন্সি বা ব্যক্তি দিয়ে ছাঁকুন, চাইলে শুধু মহিলা সেবাদাতা দেখুন। ভাড়া করা অন্য সার্ভিসের মতোই: রিকোয়েস্ট পাঠান, "
+            "কোটেশন নিন, একজন বেছে নিন।",
+         links=[("Services", "সার্ভিস", "/services/")]),
+    dict(key="provider_join", roles=None,
+         kw=["tuition korabo", "tutor hobo", "teach", "porabo", "পড়াব", "offer service", "service dibo", "সার্ভিস দেব",
+             "register as tutor", "individual", "agency", "provider", "join as"],
+         en="To offer a service, add a Service provider account and choose what you are: a shop, a company or agency, or an "
+            "individual such as a tutor, Quran teacher, helper or nurse. Individuals need only their NID (a certificate or "
+            "reference helps); shops and agencies also give a trade licence. Pay the registration fee, add your services and "
+            "prices, and residents can hire you.",
+         bn="সার্ভিস দিতে একটি সার্ভিস প্রোভাইডার অ্যাকাউন্ট খুলুন এবং বেছে নিন আপনি কী: দোকান, কোম্পানি বা এজেন্সি, অথবা ব্যক্তি "
+            "যেমন টিউটর, কুরআন শিক্ষক, গৃহকর্মী বা নার্স। ব্যক্তির শুধু এনআইডি লাগে (সার্টিফিকেট বা রেফারেন্স দিলে ভালো); দোকান ও "
+            "এজেন্সির ট্রেড লাইসেন্সও লাগে। রেজিস্ট্রেশন ফি দিন, সার্ভিস ও দাম যোগ করুন, তারপর বাসিন্দারা আপনাকে ভাড়া করতে পারবেন।",
+         links=[("Register", "রেজিস্টার", "/accounts/register/?type=service")]),
+    dict(key="staffing", roles=None,
+         kw=["darwan", "daroan", "দারোয়ান", "guard", "security", "নিরাপত্তা", "prohori", "প্রহরী", "agency", "এজেন্সি",
+             "staff", "supply", "lift operator", "caretaker", "কেয়ারটেকার"],
+         en="Darwans and other staff come through the Staff supply board. Security and staffing agencies post how many trained "
+            "people they have, the shift, training and monthly pay. A building or family posts a need, for example 2 night "
+            "guards, and agencies reply by message. Meet the people and check their papers before you sign with the agency.",
+         bn="দারোয়ান ও অন্যান্য কর্মী পাওয়া যায় স্টাফ সাপ্লাই বোর্ডে। নিরাপত্তা ও স্টাফিং এজেন্সিগুলো জানায় কতজন প্রশিক্ষিত লোক "
+            "আছে, কোন শিফট, কী প্রশিক্ষণ ও মাসিক বেতন। ভবন বা পরিবার দরকার পোস্ট করে, যেমন রাতের জন্য ২ জন গার্ড, আর এজেন্সিগুলো "
+            "মেসেজে উত্তর দেয়। এজেন্সির সাথে চুক্তির আগে লোকদের সাথে দেখা করুন ও কাগজ যাচাই করুন।",
+         links=[("Staff supply board", "স্টাফ সাপ্লাই বোর্ড", "/services/staff/")]),
+    dict(key="places", roles=None,
+         kw=["mosque", "masjid", "mosjid", "মসজিদ", "atm", "এটিএম", "bank kothay", "pharmacy", "ফার্মেসি", "hospital",
+             "map", "ম্যাপ", "kothay", "কোথায়", "direction", "rasta", "রাস্তা", "navigate"],
+         en="The Map of Jolshiri shows mosques, bank branches, ATM booths, hospitals, pharmacies, schools, markets, police, "
+            "parks, gates, fuel and bus stops. Tap a type to filter, tap Nearest to me to sort by distance, and Directions opens "
+            "Google Maps from where you are.",
+         bn="জলসিঁড়ির ম্যাপে মসজিদ, ব্যাংক শাখা, এটিএম বুথ, হাসপাতাল, ফার্মেসি, স্কুল, মার্কেট, পুলিশ, পার্ক, গেট, ফুয়েল ও বাস স্টপ "
+            "দেখা যায়। ধরন বেছে ছাঁকুন, আমার কাছে চাপলে দূরত্ব অনুযায়ী সাজাবে, আর দিকনির্দেশনা চাপলে আপনার জায়গা থেকে Google Maps খুলবে।",
+         links=[("Map", "ম্যাপ", "/map/")]),
     dict(key="messages", roles=None,
          kw=["message", "chat", "inbox", "contact owner", "jogajog", "যোগাযোগ", "মেসেজ", "চ্যাট", "call", "phone number",
              "number dao", "kotha bolbo", "কথা বল"],

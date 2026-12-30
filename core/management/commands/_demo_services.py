@@ -1,0 +1,145 @@
+"""Demo service providers whose names match what they offer: shops, agencies and individuals."""
+
+# name: [categories]
+SHOPS = {
+    "Bright Electric": ["Wiring and switches", "Lights and fans", "Generator and IPS"],
+    "Pure Water Plumbing": ["Pipe and leak repair", "Water pump", "Bathroom fittings"],
+    "Sector Cool AC": ["Air conditioner", "Refrigerator"],
+    "Fresh Home Cleaning": ["Cleaning", "Tank cleaning"],
+    "Shine Paint House": ["Painting", "Waterproofing"],
+    "Safe Lock and Door": ["Carpentry", "Glass and grille"],
+    "Power Point Generator": ["Generator and IPS", "Lift and generator maintenance contract"],
+    "Clear Tank Services": ["Tank cleaning", "Water filter"],
+    "Green Pest Control": ["Pest control"],
+    "Smart CCTV Bangladesh": ["CCTV and intercom", "Smart home setup"],
+    "Solar Ghor": ["Solar"],
+    "Quick Fix Repairs": ["Wiring and switches", "Pipe and leak repair", "Carpentry"],
+    "Daily Clean Crew": ["Cleaning", "Waste removal"],
+    "Royal Furniture Works": ["Carpentry"],
+    "City Lift Maintenance": ["Lift service", "Lift and generator maintenance contract"],
+    "Wood Craft Carpentry": ["Carpentry"],
+    "Sparkle Glass and Aluminium": ["Glass and grille"],
+    "Prime Tiles Fitting": ["Masonry and tiles"],
+    "Comfort Sofa Repair": ["Carpentry"],
+    "Home Gas Line Service": ["Gas stove"],
+    "Blue Pipe Solutions": ["Pipe and leak repair", "Bathroom fittings"],
+    "Spark Electric Works": ["Wiring and switches", "Lights and fans"],
+    "Neat Garden Care": ["Gardening"],
+    "Cool Breeze AC Care": ["Air conditioner"],
+    "Laundry Express": ["Laundry and ironing"],
+    "Trusty Locksmith": ["Glass and grille", "Smart home setup"],
+    "Fresh Coat Painters": ["Painting"],
+    "Fix It Today": ["Washing machine", "Refrigerator", "Gas stove"],
+    "Metro Electric and Sanitary": ["Wiring and switches", "Pipe and leak repair", "Water pump"],
+    "Lakeview Interiors": ["Interior design", "Carpentry"],
+    "Signal Internet Setup": ["Internet connection"],
+    "Bright Lights and Fans": ["Lights and fans"],
+    "AquaPure Filter": ["Water filter"],
+    "Sun Solar Systems": ["Solar"],
+    "Iron Grill Works": ["Glass and grille"],
+    "SafeHome Security": ["CCTV and intercom"],
+    "Mosquito Net House": ["Glass and grille"],
+    "Sector Movers": ["Moving and shifting"],
+    "Kitchen Care": ["Gas stove", "Cleaning"],
+    "Door and Window Doctor": ["Carpentry", "Glass and grille"],
+    # new in Part 20
+    "Laptop Clinic": ["Computer and laptop repair", "Mobile phone repair"],
+    "Glow Home Parlour": ["Beauty parlour at home", "Mehedi artist"],
+    "Gentleman Grooming": ["Men's grooming at home"],
+    "Stitch Tailors": ["Tailor"],
+    "Lakeside Catering": ["Catering", "Home-cooked tiffin"],
+    "Joy Decorators": ["Event decoration"],
+    "Frame Story Studio": ["Photography and video"],
+    "Shine Car Wash": ["Car wash at home"],
+    "Auto Care Garage": ["Car mechanic"],
+    "Lake Rent-a-Car": ["Rent-a-car"],
+    "Swift Courier Point": ["Courier and parcel"],
+    "PetPal Care": ["Pet care"],
+    "City Diagnostics Home Service": ["Sample collection for tests"],
+    "HomeCare Physio": ["Physiotherapy at home", "Doctor home visit"],
+    "Legal Aid Chamber": ["Property lawyer", "Tax and accounts"],
+    "Plan Studio Architects": ["Architect", "Interior design"],
+    "Speak Up English Centre": ["Spoken English and IELTS"],
+    "CodeKids Academy": ["Computer and coding lessons"],
+    "Sur Music School": ["Music lessons"],
+    "Rong Tuli Art School": ["Drawing and art"],
+    "Admission Point Coaching": ["Admission coaching"],
+}
+
+# agencies that post staff on the supply board: name, categories, [(category, headline, available, shift, years, quals, pay)]
+AGENCIES = [
+    ("Shield Security Services", ["Security guard (darwan)", "Lift operator"], [
+        ("Security guard (darwan)", "Trained night guards, many ex-army", 8, "night", 3,
+         "Police verified, SSC passed, fire safety and first aid training, height 5'6\" and above", 16000),
+        ("Lift operator", "Lift operators for apartment buildings", 4, "rotating", 2, "Lift safety training", 13000)]),
+    ("Guardian Force Ltd", ["Security guard (darwan)"], [
+        ("Security guard (darwan)", "Day and night guards with uniform and supervisor visits", 12, "rotating", 2,
+         "Police verified, uniform, walkie-talkie, supervisor checks twice a night", 15000)]),
+    ("Veteran Guard Services", ["Security guard (darwan)", "Caretaker and guard"], [
+        ("Security guard (darwan)", "Retired army soldiers as building guards", 6, "rotating", 10,
+         "Retired from the Bangladesh Army, discharge book checked", 18000),
+        ("Caretaker and guard", "Caretakers who look after the building and collect bills", 3, "live_in", 5,
+         "Can read and write, keeps the visitor register", 17000)]),
+    ("Trust Home Staffing", ["Housemaid (bua)", "Cook", "Babysitter and nanny", "Elderly care attendant"], [
+        ("Housemaid (bua)", "Full-time and part-time housemaids", 10, "part_time", 2,
+         "NID and police verification, references from earlier families", 9000),
+        ("Cook", "Cooks for Bangla and Chinese meals", 4, "day", 5, "Kitchen hygiene training", 14000),
+        ("Babysitter and nanny", "Trained nannies for babies and small children", 3, "live_in", 3,
+         "Child care and first aid training", 15000)]),
+    ("Care Plus Nursing Agency", ["Nurse at home", "Elderly care attendant"], [
+        ("Nurse at home", "Registered nurses for patients at home", 5, "rotating", 4,
+         "Diploma in Nursing, BNMC registered", 30000),
+        ("Elderly care attendant", "Attendants for elderly parents, day or night", 6, "rotating", 2,
+         "Care giver training, can help with walking and medicine times", 16000)]),
+    ("Safe Drive Agency", ["Driver"], [
+        ("Driver", "Family drivers with professional licence", 7, "day", 5,
+         "Professional driving licence, police verified, knows Dhaka roads", 20000)]),
+    ("Clean Building Services", ["Building cleaner", "Gardener (mali)"], [
+        ("Building cleaner", "Daily cleaners for stairs, lobby and roof", 9, "day", 1, "Uniform and cleaning materials", 10000),
+        ("Gardener (mali)", "Gardeners for roof and lawn, weekly or full time", 4, "part_time", 3, "", 8000)]),
+]
+
+# individuals: name, gender, categories, qualification, years
+PEOPLE = [
+    ("Farzana Akter", "female", ["Home tutor (SSC and HSC)"], "MSc in Mathematics, Jahangirnagar University", 7),
+    ("Tanvir Ahmed", "male", ["Home tutor (SSC and HSC)", "Admission coaching"], "BSc in Physics, BUET; 6 years teaching", 6),
+    ("Nusrat Jahan Mim", "female", ["Home tutor (Class 1 to 8)"], "BA in English, Dhaka University", 4),
+    ("Rafiul Islam", "male", ["English medium tutor (O and A level)"], "A level physics and maths, Edexcel and Cambridge", 8),
+    ("Sharmin Sultana", "female", ["Home tutor (Class 1 to 8)", "Drawing and art"], "BFA, Faculty of Fine Arts, Dhaka University", 5),
+    ("Mahmudul Hasan", "male", ["Admission coaching"], "MBBS, Dhaka Medical College; medical admission coach", 3),
+    ("Hafez Maulana Abdur Rahim", "male", ["Quran reading (Nazera)", "Hifz teacher"], "Hafez, Kamil; 12 years teaching Hifz", 12),
+    ("Hafeza Ayesha Siddika", "female", ["Quran reading (Nazera)", "Islamic studies for children"],
+     "Hafeza; teaches girls and women at home", 8),
+    ("Maulana Kamrul Hasan", "male", ["Arabic language", "Imam for milad and dua"], "Kamil in Hadith; Imam at a sector mosque", 15),
+    ("Mufti Yusuf Ali", "male", ["Hifz teacher", "Arabic language"], "Mufti; 15 years at a Hifz madrasa", 15),
+    ("Rokeya Begum", "female", ["Housemaid (bua)", "Cook"], "Cooks Bangla meals; 10 years with families, references", 10),
+    ("Salma Khatun", "female", ["Babysitter and nanny"], "Trained in child care and first aid", 6),
+    ("Abdul Karim", "male", ["Driver"], "Professional licence, 12 years, no accident record", 12),
+    ("Jesmin Ara", "female", ["Nurse at home"], "Diploma in Nursing, BNMC registered", 9),
+    ("Mithila Rahman", "female", ["Beauty parlour at home", "Mehedi artist"], "Certificate in beauty care; home visits for women", 5),
+    ("Sabbir Hossain", "male", ["Computer and coding lessons", "Computer and laptop repair"], "BSc in CSE, North South University", 4),
+    ("Nasima Akter", "female", ["Home-cooked tiffin", "Cook"], "Home kitchen, food safety training", 6),
+    ("Imran Khan", "male", ["Music lessons"], "Guitar and vocal, trained at Chhayanaut", 9),
+]
+
+# guide price (from, to, unit) by group, used for every offering
+PRICES = {
+    "education": (4000, 12000, "month"), "religious": (2500, 6000, "month"), "domestic": (6000, 15000, "month"),
+    "security": (14000, 20000, "month"), "health": (1500, 4000, "visit"), "personal": (800, 3500, "visit"),
+    "events": (5000, 50000, "job"), "vehicle": (500, 5000, "job"), "pro": (3000, 25000, "job"),
+    "tech": (500, 3000, "job"), "management": (8000, 30000, "month"),
+}
+OVERRIDE = {"Car wash at home": (500, 1200, "visit"), "Rent-a-car": (3500, 6000, "day"), "Courier and parcel": (60, 200, "item"),
+            "Home-cooked tiffin": (150, 250, "day"), "Internet connection": (800, 2500, "month"),
+            "Doctor home visit": (1500, 3000, "visit"), "Nurse at home": (1500, 2500, "day")}
+NEEDS = [
+    ("Security guard (darwan)", 2, "night", "Ex-army preferred, can read and write", 17000),
+    ("Security guard (darwan)", 1, "day", "Must keep the visitor register", 15000),
+    ("Housemaid (bua)", 1, "part_time", "Morning 8 to 12, cleaning and washing dishes", 7000),
+    ("Cook", 1, "day", "Lunch and dinner for a family of five", 13000),
+    ("Driver", 1, "day", "School run and office, 6 days a week", 20000),
+    ("Nurse at home", 1, "rotating", "For an elderly father after surgery, one month", 28000),
+    ("Babysitter and nanny", 1, "live_in", "For a one-year-old; references needed", 14000),
+    ("Lift operator", 2, "rotating", "For a 10-storey building", 13000),
+    ("Building cleaner", 1, "day", "Stairs and roof, daily", 9000),
+]

@@ -1,0 +1,28 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{{ o.title }}{% endblock %}
+{% block rightbar %}{% endblock %}
+{% block content %}
+{% with i=o.provider.provider_info %}
+<p><a class="link-arrow back" href="{% url 'services:staff_board' %}">{% trans "Staff supply board" %}</a></p>
+<article class="card pad st-detail" style="--c:{{ tone.colour }}">
+  <div class="st-top"><span class="st-cat">{{ o.category.label }}</span>{% if not o.is_active %}<span class="pill tone-muted">{% trans "Hidden" %}</span>{% endif %}</div>
+  <h1>{{ o.title }}</h1>
+  <ul class="facts">
+    <li><svg><use href="#i-users"/></svg><b>{{ o.available }}</b><small>{% trans "people available now" %}</small></li>
+    <li><svg><use href="#i-clock"/></svg><b>{{ o.get_shift_display }}</b><small>{% trans "Shift" %}</small></li>
+    <li><svg><use href="#i-star"/></svg><b>{{ o.min_experience }}+</b><small>{% trans "years experience" %}</small></li>
+    <li><svg><use href="#i-wallet"/></svg><b>{% if o.monthly_rate %}৳{{ o.monthly_rate|floatformat:"0g" }}{% else %}—{% endif %}</b><small>{% trans "monthly pay per person" %}</small></li>
+  </ul>
+  {% if o.qualifications %}<h3>{% trans "Qualifications" %}</h3><p>{{ o.qualifications }}</p>{% endif %}
+  {% if o.note %}<h3>{% trans "More details" %}</h3><p class="wanted-note">{{ o.note|linebreaksbr }}</p>{% endif %}
+  <p class="muted small">{% trans "Sectors served" %}: {% for s in o.sectors.all %}{{ s.name }}{% if not forloop.last %}, {% endif %}{% empty %}{% trans "All sectors" %}{% endfor %}</p>
+  <div class="st-agency"><span class="sx-av" style="--c:{{ tone.colour }}">{{ o.provider.company_name|default:o.provider.display_name|make_list|first }}</span><div><b>{{ o.provider.company_name|default:o.provider.display_name }}</b><small>{% if i.rating %}★ {{ i.rating|floatformat:1 }} · {% endif %}{% if i.years %}{% blocktrans with n=i.years %}{{ n }} years{% endblocktrans %}{% endif %}</small></div><a class="link-arrow" href="{% url 'services:shop' o.provider.pk %}">{% trans "Profile" %}<svg><use href="#i-arrow"/></svg></a></div>
+  <div class="wanted-actions">
+    {% if mine %}<a class="btn btn-primary" href="{% url 'services:staff_offer_edit' o.pk %}">{% trans "Edit" %}</a><form method="post">{% csrf_token %}<button class="btn btn-ghost">{% if o.is_active %}{% trans "Hide this post" %}{% else %}{% trans "Show again" %}{% endif %}</button></form>
+    {% elif can_contact %}<a class="btn btn-primary" href="{% url 'messaging:start' o.provider.pk %}?about=staffoffer:{{ o.pk }}"><svg><use href="#i-chat"/></svg>{% trans "Message the agency" %}</a>
+    {% elif not user.is_authenticated %}<a class="btn btn-primary" href="{% url 'accounts:login' %}?next={{ request.path }}">{% trans "Log in to contact" %}</a>
+    {% else %}<span class="muted small">{% trans "Contacting needs an active registration." %}</span>{% endif %}
+  </div>
+</article>
+{% endwith %}
+{% endblock %}

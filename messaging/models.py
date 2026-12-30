@@ -23,7 +23,8 @@ class Conversation(models.Model):
 
     CONTEXT_TYPES = [("", _("General")), ("property", _("Property")), ("tender", _("Tender")), ("project", _("Project")),
                      ("booking", _("Stay booking")), ("stay", _("Stay")), ("service", _("Service request")),
-                     ("wanted", _("Buyer request"))]
+                     ("wanted", _("Buyer request")), ("staffoffer", _("Staff available")),
+                     ("staffneed", _("Staff needed"))]
 
     context_type = models.CharField(max_length=12, choices=CONTEXT_TYPES, blank=True, default="")
     context_id = models.PositiveBigIntegerField(null=True, blank=True)
@@ -64,6 +65,11 @@ class Conversation(models.Model):
                 from listings.models import WantedPost
                 obj = WantedPost.objects.filter(pk=self.context_id).first()
                 return obj and (_("Buyer request"), obj.title, obj.get_absolute_url())
+            if self.context_type in ("staffoffer", "staffneed"):
+                from services.models import StaffNeed, StaffOffer
+                model = StaffOffer if self.context_type == "staffoffer" else StaffNeed
+                obj = model.objects.filter(pk=self.context_id).first()
+                return obj and (dict(self.CONTEXT_TYPES)[self.context_type], str(obj), obj.get_absolute_url())
             if self.context_type == "tender":
                 from bidding.models import Tender
                 obj = Tender.objects.filter(pk=self.context_id).first()

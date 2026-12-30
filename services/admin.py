@@ -1,14 +1,16 @@
 from django.contrib import admin
 
 from .models import (Invite, JobEvent, MaintenanceContract, ProviderInfo, Quotation, ServiceCategory, ServiceOffering,
-                     ServiceRequest, ServiceReview, Technician)
+                     ServiceRequest, ServiceReview, StaffNeed, StaffOffer, Technician)
 
 
 @admin.register(ServiceCategory)
 class ServiceCategoryAdmin(admin.ModelAdmin):
-    list_display = ("name", "group", "request_fee", "emergency_fee", "response_hours", "emergency_response_hours", "is_active")
+    list_display = ("name", "name_bn", "group", "staffing", "request_fee", "emergency_fee", "response_hours",
+                    "emergency_response_hours", "is_active")
     list_editable = ("request_fee", "emergency_fee", "response_hours", "emergency_response_hours", "is_active")
-    list_filter = ("group",)
+    list_filter = ("group", "staffing", "is_active")
+    search_fields = ("name", "name_bn", "keywords")
 
 
 class InviteInline(admin.TabularInline):
@@ -30,3 +32,17 @@ class ServiceRequestAdmin(admin.ModelAdmin):
 
 
 admin.site.register([ProviderInfo, ServiceOffering, Technician, MaintenanceContract, ServiceReview, JobEvent])
+
+
+@admin.register(StaffOffer)
+class StaffOfferAdmin(admin.ModelAdmin):
+    list_display = ("title", "category", "provider", "available", "shift", "monthly_rate", "is_active", "created_at")
+    list_filter = ("category", "shift", "is_active")
+    raw_id_fields = ("provider",)
+
+
+@admin.register(StaffNeed)
+class StaffNeedAdmin(admin.ModelAdmin):
+    list_display = ("__str__", "category", "author", "count", "shift", "sector", "status", "expires_on")
+    list_filter = ("category", "status", "shift")
+    raw_id_fields = ("author",)
