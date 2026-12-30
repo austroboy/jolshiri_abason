@@ -120,3 +120,16 @@ class GeminiTests(TestCase):
         self.assertIn("Their properties", system)
         self.assertNotIn("owner@demo.local", system)
         self.assertNotIn("01711111111", system)
+
+
+class TutorJoinTests(TestCase):
+    def test_tuition_question_finds_the_join_guide(self):
+        from assistant.engine import build_prompt
+        from assistant.retrieval import search_intent, topics_for
+        q = "Kibhabe tution er account korbo? Ami porate chai"
+        topics, _score = topics_for(q, "guest")
+        self.assertEqual(topics[0]["key"], "provider_join")
+        self.assertIsNone(search_intent(q))
+        prompt = build_prompt("guest", [], topics, [], None)
+        self.assertIn("Individual", prompt)
+        self.assertIn("no trade licence", prompt)

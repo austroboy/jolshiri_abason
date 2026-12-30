@@ -34,13 +34,31 @@ def reply_lang(lang):
     return "bn" if lang in ("bn", "banglish") else "en"
 
 
+def _knowledge_version():
+    """Changes whenever the guide or the instructions change, so old saved answers are not reused."""
+    global _KV
+    if _KV is None:
+        from pathlib import Path
+        here = Path(__file__).resolve().parent
+        h = hashlib.sha256()
+        for name in ("knowledge.py", "engine.py"):
+            h.update((here / name).read_bytes())
+        _KV = h.hexdigest()[:10]
+    return _KV
+
+
+_KV = None
+
+
 def cache_key(text, lang, audience):
-    return hashlib.sha256(f"{lang}|{audience}|{normalize(text)}".encode()).hexdigest()[:64]
+    return hashlib.sha256(f"{_knowledge_version()}|{lang}|{audience}|{normalize(text)}".encode()).hexdigest()[:64]
 
 
 def _has(t, word):
     if " " in word or BN_CHARS.search(word):
         return word in t
+    if len(word) <= 3:  # "ac" must not match "account"
+        return re.search(rf"\b{re.escape(word)}\b", t) is not None
     return re.search(rf"\b{re.escape(word)}", t) is not None
 
 
@@ -103,6 +121,9 @@ SERVICE_WORDS = ["electrician", "plumber", "mistri", "মিস্ত্রি",
                  "cctv", "paint", "shop", "দোকান", "tutor", "teacher", "shikkhok", "শিক্ষক", "টিউটর", "quran", "কুরআন",
                  "hujur", "huzur", "হুজুর", "bua", "বুয়া", "maid", "darwan", "daroan", "দারোয়ান", "guard", "nurse", "নার্স",
                  "driver", "ড্রাইভার", "cook", "বাবুর্চি", "service", "সার্ভিস"]
+JOIN_WORDS = ["porate chai", "porabo", "poraite chai", "account korbo", "account khulbo", "service dite", "service dibo",
+              "register korbo", "kibhabe join", "how do i join", "offer my", "become a tutor", "tutor hobo", "পড়াতে চাই",
+              "পড়াব", "সার্ভিস দিতে", "অ্যাকাউন্ট খুলব"]
 WHERE_WORDS = ["where", "kothay", "kotay", "কোথায়", "near", "nearest", "kache", "kachakachi", "কাছে", "কাছাকাছি", "map",
                "ম্যাপ", "location", "lokeshon"]
 PLACE_WORDS = {
@@ -178,6 +199,8 @@ def search_intent(text):
         if any(_has(t, w) for w in words):
             want["kind"] = kind
             break
+    if any(_has(t, w) for w in JOIN_WORDS):
+        return None  # "how do I offer tuition" is about joining, not a search
     places = place_intent(t)
     if places and not want.get("kind"):
         return {"what": "place", "kinds": places}

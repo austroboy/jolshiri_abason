@@ -7,6 +7,9 @@
     });
     if (btn) { btn.closest("[data-menu]").classList.toggle("open"); return; }
     if (e.target.closest("[data-toggle=sidebar]")) { document.body.classList.toggle("side-open"); }
+    var gm = e.target.closest("[data-toggle=guestnav]");
+    if (gm) { var on = document.body.classList.toggle("guest-open"); gm.setAttribute("aria-expanded", on ? "true" : "false"); }
+    else if (document.body.classList.contains("guest-open") && !e.target.closest(".guest-nav")) { document.body.classList.remove("guest-open"); }
     var x = e.target.closest("[data-dismiss]");
     if (x) { x.parentElement.remove(); }
   });
@@ -14,6 +17,7 @@
     if (e.key === "Escape") {
       document.querySelectorAll("[data-menu].open").forEach(function (m) { m.classList.remove("open"); });
       document.body.classList.remove("side-open");
+      document.body.classList.remove("guest-open");
     }
   });
   document.addEventListener("submit", function (e) {

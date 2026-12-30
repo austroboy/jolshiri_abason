@@ -1,7 +1,7 @@
 {% load static i18n platform_tags %}
 <header class="topbar">
   <div class="topbar-in">
-    {% if user.is_authenticated %}<button class="icon-btn only-mobile" data-toggle="sidebar" aria-label="{% trans 'Menu' %}"><svg><use href="#i-menu"/></svg></button>{% endif %}
+    {% if user.is_authenticated %}<button class="icon-btn only-mobile" data-toggle="sidebar" aria-label="{% trans 'Menu' %}"><svg><use href="#i-menu"/></svg></button>{% else %}<button class="icon-btn gm-btn" data-toggle="guestnav" aria-label="{% trans 'Menu' %}" aria-expanded="false" aria-controls="guest-nav"><svg class="gm-open"><use href="#i-menu"/></svg><svg class="gm-close"><use href="#i-x"/></svg></button>{% endif %}
     <a class="brand" href="{% url 'core:home' %}"><img src="{% static 'img/logo.svg' %}" alt="" width="30" height="30"><span>{{ site.site_name }}</span></a>
     <form class="search" action="{% url_or_none 'listings:search' %}" method="get" role="search">
       <svg><use href="#i-search"/></svg>
@@ -51,4 +51,23 @@
       {% endif %}
     </nav>
   </div>
+  {% if not user.is_authenticated %}
+  <nav class="guest-nav" id="guest-nav" aria-label="{% trans 'Menu' %}">
+    <form class="gn-search" action="{% url 'listings:search' %}" method="get" role="search"><svg><use href="#i-search"/></svg><input name="q" placeholder="{% trans 'Search sector, size, price…' %}" aria-label="{% trans 'Search' %}"></form>
+    <div class="gn-grid">
+      <a href="{% url 'listings:search' %}"><svg><use href="#i-building"/></svg>{% trans "Properties" %}</a>
+      <a href="{% url 'listings:search' %}?purpose=rent"><svg><use href="#i-key"/></svg>{% trans "Flats for rent" %}</a>
+      <a href="{% url 'stays:search' %}"><svg><use href="#i-bed"/></svg>{% trans "Stays" %}</a>
+      <a href="{% url 'services:directory' %}"><svg><use href="#i-wrench"/></svg>{% trans "Services" %}</a>
+      <a href="{% url 'services:staff_board' %}"><svg><use href="#i-shield"/></svg>{% trans "Staff supply board" %}</a>
+      <a href="{% url 'places:map' %}"><svg><use href="#i-map"/></svg>{% trans "Map of Jolshiri" %}</a>
+      <a href="{% url 'listings:wanted_list' %}"><svg><use href="#i-megaphone"/></svg>{% trans "Buyer requests" %}</a>
+      <a href="{% url 'bidding:tender_list' %}"><svg><use href="#i-hammer"/></svg>{% trans "Developer tenders" %}</a>
+      <a href="{% url 'core:tools' %}"><svg><use href="#i-area"/></svg>{% trans "Calculators and guides" %}</a>
+      <a href="{% url 'assistant:page' %}"><svg><use href="#i-sparkle"/></svg>{% trans "Jolshiri One" %}</a>
+      <a href="{% url 'core:how_it_works' %}"><svg><use href="#i-help"/></svg>{% trans "How it works" %}</a>
+      <a href="{% url 'payments:fees' %}"><svg><use href="#i-wallet"/></svg>{% trans "Fees" %}</a>
+    </div>
+  </nav>
+  {% endif %}
 </header>

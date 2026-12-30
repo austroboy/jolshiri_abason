@@ -126,7 +126,7 @@ TOPICS = [
             "আমাদের প্রপার্টি গাইডে প্রতিটি ধাপ আছে; এটি সাধারণ তথ্য, তাই এস্টেট অফিস ও আইনজীবীর সাথে নিশ্চিত হোন।",
          links=[("Property guide", "প্রপার্টি গাইড", "/tools/"), ("Buying safely", "নিরাপদে কেনা", "/p/guide-buying-safely/")]),
     dict(key="services_all", roles=None,
-         kw=["tutor", "tuition", "teacher", "shikkhok", "শিক্ষক", "টিউটর", "quran", "কুরআন", "hujur", "huzur", "হুজুর", "hifz",
+         kw=["tutor", "tuition", "tution", "teacher", "shikkhok", "শিক্ষক", "টিউটর", "quran", "কুরআন", "hujur", "huzur", "হুজুর", "hifz",
              "arabic", "bua", "বুয়া", "maid", "cook", "nanny", "nurse", "নার্স", "driver", "ড্রাইভার", "parlour", "tailor",
              "catering", "lawyer", "architect", "internet", "service group", "ki ki service", "কী কী সার্ভিস"],
          en="The Services page has 16 colour-coded groups: tuition and learning, Quran and Islamic learning, household help "
@@ -141,8 +141,10 @@ TOPICS = [
             "কোটেশন নিন, একজন বেছে নিন।",
          links=[("Services", "সার্ভিস", "/services/")]),
     dict(key="provider_join", roles=None,
-         kw=["tuition korabo", "tutor hobo", "teach", "porabo", "পড়াব", "offer service", "service dibo", "সার্ভিস দেব",
-             "register as tutor", "individual", "agency", "provider", "join as"],
+         kw=["tuition korabo", "tution", "tusion", "tuision", "tiusan", "tuition", "tutor hobo", "teach", "porabo", "porate",
+             "poraite", "porai", "পড়াব", "পড়াতে", "টিউশন", "শিক্ষক হব", "offer service", "service dibo", "service dite",
+             "সার্ভিস দেব", "register as tutor", "tutor account", "account korbo", "account khulbo", "individual", "agency",
+             "provider", "join as", "kaj dite", "kaj korte chai", "hujur hisebe", "bua hisebe"],
          en="To offer a service, add a Service provider account and choose what you are: a shop, a company or agency, or an "
             "individual such as a tutor, Quran teacher, helper or nurse. Individuals need only their NID (a certificate or "
             "reference helps); shops and agencies also give a trade licence. Pay the registration fee, add your services and "
