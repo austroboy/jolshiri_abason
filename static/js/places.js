@@ -8,7 +8,7 @@
   if (window.L && el) {
     map = L.map(el, {scrollWheelZoom: false}).setView([+el.dataset.lat, +el.dataset.lng], 14);
     L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
-      maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map);
+      maxZoom: 19, referrerPolicy: "strict-origin-when-cross-origin", attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map);
     map.on("focus", function () { map.scrollWheelZoom.enable(); });
     data.forEach(function (p) {
       var m = L.circleMarker([p.lat, p.lng], {radius: 9, weight: 3, color: "#fff", fillColor: p.colour, fillOpacity: 1});

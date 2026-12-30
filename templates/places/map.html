@@ -2,7 +2,7 @@
 {% block title %}{% trans "Map of Jolshiri" %}{% endblock %}
 {% block shell_class %}{% if active_profile %}shell-wide{% else %}shell-guest{% endif %}{% endblock %}
 {% block rightbar %}{% endblock %}
-{% block head %}<link rel="stylesheet" href="{% static 'vendor/leaflet/leaflet.css' %}">{% endblock %}
+{% block head %}<meta name="referrer" content="strict-origin-when-cross-origin"><link rel="stylesheet" href="{% static 'vendor/leaflet/leaflet.css' %}">{% endblock %}
 {% block content %}
 <div class="pl-head">
   <div><h1>{% trans "Mosques, banks, ATMs and more" %}</h1>
