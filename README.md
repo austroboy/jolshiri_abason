@@ -5,10 +5,10 @@ each zip contains everything from the earlier parts.
 
 ## Run on a Mac (one command)
 
-Download `jolshiri-part-26.zip` to your Downloads folder, open **Terminal** and paste:
+Download `jolshiri-part-27.zip` to your Downloads folder, open **Terminal** and paste:
 
 ```bash
-cd ~/Downloads && unzip -oq jolshiri-part-26.zip && cd jolshiri && bash run.sh
+cd ~/Downloads && unzip -oq jolshiri-part-27.zip && cd jolshiri && bash run.sh
 ```
 
 The browser opens at http://127.0.0.1:8000 by itself. Press `Ctrl+C` in Terminal to stop; run
@@ -69,6 +69,7 @@ For the live server see **DEPLOY.md**.
 | 24 | Home page sector explorer: all 18 sectors around the lake, shaded by how many listings each has, with dots for stays and open tenders; pointing at a sector (or tapping its number) shows for-sale, for-rent, stays, tenders and the starting price with links | Done |
 | 25 | Home notice board: notices have a type with its own colour and icon (announcement, maintenance, health, transport, security, meeting), pinned and new badges, Bangla title and text; help desk card with office hours (set in site settings), call, email, Jolshiri One and the 999 emergency number | Done |
 | 26 | Menu for visitors who are not logged in on phones and tablets (search plus all main pages); Jolshiri One always knows the whole platform (tuition, Quran teachers, household help, staff board, map, rent, joining as an individual), understands misspellings such as "tution", no longer mistakes "account" for AC, and old saved answers are dropped when its knowledge changes | Done |
+| 27 | Updates show at once on phones that visited before: style and script files get a version code in their name on each deploy (no more stale cached CSS), and pages tell browsers to check for a fresh copy | Done |
 
 ## Payments (SSLCommerz)
 

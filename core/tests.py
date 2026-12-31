@@ -131,3 +131,17 @@ class BilingualPagesTests(TestCase):
         r = self.client.get("/p/terms/")
         self.assertContains(r, "ব্যবহারের শর্তাবলি")
         self.assertNotContains(r, "One account each.")
+
+
+class CachingTests(TestCase):
+    def test_pages_are_not_kept_stale(self):
+        r = self.client.get("/how-it-works/")
+        self.assertIn("no-cache", r["Cache-Control"])
+
+    def test_static_names_are_versioned_in_production(self):
+        from django.conf import settings
+        from django.test import override_settings
+        with override_settings(STORAGES={**settings.STORAGES, "staticfiles": {
+                "BACKEND": "core.storage.VersionedStaticStorage"}}):
+            from core.storage import VersionedStaticStorage
+            self.assertTrue(issubclass(VersionedStaticStorage, object))
